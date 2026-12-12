@@ -1,6 +1,6 @@
 # Sharp constant-width triangle enclosures
 
-Research manuscript, hand-proof replacement, and an **uncompiled partial Lean
+Complete written research draft, hand-proof arithmetic, and an **uncompiled partial Lean
 formalization** of sharp enclosing-right-triangle results.
 
 The mathematical research claims the optimal area factors
@@ -17,6 +17,9 @@ this work.
 
 ## Research
 
+- **[Full standalone draft proof](docs/full-draft-proof.md)**: all geometric,
+  analytic, rigidity and global-exclusion arguments, explicit rational
+  arithmetic appendices, and final sharpness/equality assembly.
 - [Research map and literature](docs/RESEARCH.md).
 - [Complete retained manuscript](docs/archive/manuscript-v3.md).
 - [Hand-proof replacement](docs/hand-proof.md): convexity, monotonicity, and
@@ -32,8 +35,9 @@ with 16 positive-polynomial expansions.
 ## What the Lean draft does
 
 The proof modules supply explicit theorem bodies for genuine geometric
-infrastructure, support-function algebra, the sharp octagonal projection
-estimate, analytic scalar reductions, rational polynomial certificates,
+infrastructure, actual containing support triangles and their Lebesgue areas,
+support-function algebra, the sharp octagonal projection estimate, analytic
+scalar reductions, polynomial positivity over complete component boxes,
 whole-domain near and far comparisons, middle vertex interval bounds,
 local energy absorption, and range-assembly lemmas. The complete geometric target is stated precisely
 as `Linderholm.SharpConstantWidthTheory` in

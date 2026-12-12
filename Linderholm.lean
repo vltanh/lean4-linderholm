@@ -14,6 +14,9 @@ public import Linderholm.NearCertificates
 public import Linderholm.MiddleCertificates
 public import Linderholm.FarCertificates
 public import Linderholm.GlobalAssembly
+public import Linderholm.SupportTriangles
+public import Linderholm.TriangleArea
+public import Linderholm.TrueResidualBounds
 
 /-!
 # Linderholm research draft

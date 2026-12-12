@@ -4,6 +4,14 @@
 that source-level proof terms have been supplied. No successful compilation,
 kernel check, or Comparator run is claimed.
 
+## Full written proof
+
+[docs/full-draft-proof.md](docs/full-draft-proof.md) supplies the complete
+proposed mathematical argument in one document: arbitrary-body normalization,
+exact heptagon geometry, both rigidity arguments, every global range, explicit
+arithmetic appendices, and final sharpness and equality. This written
+completion does not establish completion of its Lean translation.
+
 ## Exact target
 
 `Linderholm.SharpConstantWidthTheory` in `Linderholm/Definitions.lean`
@@ -22,11 +30,13 @@ inserted into the body class.
 | --- | --- | --- |
 | Ordinary geometry and exact constants | Definitions | Euclidean sets, actual Lebesgue area, genuine right triangles, explicit heptagon, exact target |
 | Geometric infrastructure | Geometry | Positive body area, support attainment, supporting halfplanes, compact triangles, area monotonicity, genuine heptagon body |
+| Actual comparison triangles | SupportTriangles; TriangleArea | Explicit perpendicular legs; width lower bound for the numerator; barycentric containment; actual Lebesgue triangle area and support-family area formula |
 | Support algebra | SupportModel; BodySupport | Actual-body normalization; antipodal identities and attained oscillation minima |
 | Aspect profile | AspectGeometry | Exact radical identities, positive denominators and area constant, rationalized profile, derivative equal to stationarity factor |
 | Eight-point projection | OctagonalProjection | Sharp finite-dimensional energy inequality, attaining vertex, orbit mean-square identity |
 | Scalar reductions | AnalyticBounds | Positive-moment tangent, caps, Parseval tail relaxation, balance reduction, convex combinations |
 | Finite polynomial positivity | PolynomialPositivity; RationalChecks | Exact 12 near substitutions, all 232 rational Bernstein inequalities, polynomial identities, interval positivity, perturbation budgets |
+| Full component-box residual positivity | TrueResidualBounds | All 232 true coefficient bounds recomputed over arbitrary real C,D in the full boxes; symbolic polynomial identities and whole-interval nonnegativity; no assumed coefficient-sign or perturbation premise |
 | Near-range exclusion | NearCertificates | Entire near scalar domain under explicit constant enclosures; exact cap switches, separate convexity, high-spread secants, and sign-correct transfer |
 | Middle-range arithmetic | MiddleCertificates | Sound rational interval arithmetic; actual scalar gaps at all 17 polygon/vertex incidences under the printed constant and coordinate boxes |
 | Far-range exclusion | FarCertificates | Entire exact quartic negative for actual pi and sqrt(2), with rational majorization and convexity |
@@ -45,10 +55,12 @@ explicit hypotheses.
    function, prove its regularity, represent its curvature measure by a
    bounded density, and establish the antipodal and first-harmonic facts.
    The elementary angular width identity is already drafted in BodySupport.
-2. **Geometric triangle areas.** Identify the support-halfplane intersection
-   with an actual nondegenerate containing right triangle and prove its
-   Lebesgue-area formula; prove that arbitrary optimal enclosures are
-   captured by the support parametrization.
+2. **Exhaustive support parametrization and attainment.** SupportTriangles
+   constructs genuine nondegenerate enclosing triangles for every acute support
+   parameter and proves barycentric containment. TriangleArea derives their
+   actual Lebesgue areas from product measure and the determinant image theorem.
+   Prove support-halfplane equality, tightening of arbitrary enclosures, and
+   compactness/continuity attainment for the complete optimizing family.
 3. **Fourier and area identities.** Prove the coefficient definitions,
    Parseval identity, full infinite-tail estimates, and area-deficit formula
    for all admissible measurable curvature densities.
@@ -63,10 +75,12 @@ explicit hypotheses.
 6. **Analytic scalar enclosures.** Derive the high-precision heptagon and
    active-kernel constant boxes from their exact expressions. Coarse pi and
    sqrt-two enclosures used by the far quartic are already drafted.
-7. **True residuals.** Prove the trigonometric-to-polynomial identity and
-   enclose the actual C,D coefficients about the rational centers; transfer
-   the coefficient error estimates. Rational-center positivity alone is
-   deliberately not presented as this missing step.
+7. **Analytic identification of the true residuals.** TrueResidualBounds
+   now proves the polynomial inequality uniformly on the full C,D component
+   boxes, preserving the exact central equalities. It assumes neither positive
+   Bernstein coefficients nor a perturbation budget. Formalize the actual
+   kernel's trigonometric-to-polynomial identity and derive its component boxes
+   from the exact transcendental expressions.
 8. **Near and middle geometric reductions.** Connect the scalar envelopes
    to actual candidates; prove polygon incidence/coverage and the actual
    coordinate boxes for all middle vertices. Negative proposed bounds alone

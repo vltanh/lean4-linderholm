@@ -4,8 +4,9 @@ version: "v0.4"
 project:
   name: "Sharp constant-width triangle enclosures: research and Lean draft"
   description: >-
-    An uncompiled partial Lean development supporting proposed sharp right-
-    triangle and isosceles-right-triangle enclosure results for planar convex
+    A complete written mathematical draft and an uncompiled partial Lean
+    development supporting proposed sharp bounds for right triangles and
+    isosceles right triangles enclosing planar convex
     bodies of constant width. The compared declarations concern the sharp
     finite octagonal projection estimate, twelve exact rational near-range
     substitutions, positivity of sixteen rational-center residual
@@ -22,6 +23,14 @@ classification:
   msc2020: ["52A10", "52A38", "68V15"]
 
 sources:
+  - title: "Full draft proof: sharp right-triangle enclosures of constant-width bodies"
+    type: "working research manuscript"
+    location: "docs/full-draft-proof.md"
+    relationship: "formalizes"
+    note: >-
+      Current complete written argument, with arbitrary-body reduction, exact
+      heptagon geometry, local rigidity, global exclusions and explicit
+      rational arithmetic appendices. The Lean translation is incomplete.
   - title: "Right-triangle enclosures of planar bodies of constant width"
     type: "working research manuscript"
     location: "docs/archive/manuscript-v3.md"
@@ -51,8 +60,9 @@ status:
   scope: >-
     Partial uncompiled formalization. The geometric target uses actual
     Euclidean sets, Lebesgue area and unrestricted positive constant width.
-    Proof source is supplied for supporting geometry, scalar reductions and
-    finite arithmetic. The curvature/Fourier representation, exact heptagon
+    Proof source is supplied for supporting geometry, actual comparison
+    triangles and their Lebesgue areas, scalar reductions, and finite
+    arithmetic including positivity throughout the real residual-component boxes. The curvature/Fourier representation, exact heptagon
     width/area/optimality, local rigidity, true-coefficient enclosures and
     global geometric transfer remain unproved. There is no theorem asserting
     SharpConstantWidthTheory. The comparator selects four supporting
@@ -91,9 +101,10 @@ fidelity:
     The geometric target has the intended unrestricted constant-width
     quantifiers and actual geometric meanings. Formal proof coverage is
     partial: the compared supporting theorems must not be mistaken for the
-    sharp enclosure theorem. The residual result is about the printed
-    rational centers; the true transcendental coefficient transfer remains
-    a separately documented obligation.
+    sharp enclosure theorem. The compared residual result concerns rational centers. The additional
+    TrueResidualBounds module proves the polynomial inequality uniformly on
+    the full real component boxes. Deriving the actual transcendental boxes
+    and identifying the trigonometric residual in Lean remain obligations.
 
 review:
   status: "uncompiled draft; source review only"

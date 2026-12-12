@@ -36,6 +36,14 @@ Heptagon compactness, convexity, nonempty interior, constant width one and
 the exact area identity are separately named geometric facts. The latter
 facts are not built into a bespoke definition of the body.
 
+## Newly supplied geometric bridge
+
+SupportTriangles constructs actual containing triangles with nonzero
+orthogonal legs. TriangleArea derives their areas from the existing Lebesgue
+measure definition, using product measure and determinant scaling. Thus the
+support-family area expression is no longer only a scalar model. The full
+curvature, Fourier, rigidity and optimization transfer remains separate.
+
 ## Formal coverage boundary
 
 The finite certificate lemmas and conditional scalar assembly do not prove

@@ -95,7 +95,7 @@ $$
 \tag{1}
 $$
 
-The mean of the fourteen reference active oscillations is at least M₇−κε. If γ is their mean-to-maximum gap, set
+Let m̄ be the mean of the fourteen sampled reference-active oscillations. The active-average estimate gives m̄ ≥ M₇−κε. Define γ=M−m̄ using the full reflected-family norm M, and set
 
 $$
 \Gamma=M-M_7+\kappa\varepsilon.

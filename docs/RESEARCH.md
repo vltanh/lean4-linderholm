@@ -21,15 +21,19 @@ not claim the unrestricted conjecture.
 
 ## Reading order
 
-1. [The retained manuscript](archive/manuscript-v3.md) contains the support
+1. **[The full standalone proof](full-draft-proof.md)** is the current written
+   proof. It includes all analytic prerequisites, complete seven-disk and
+   heptagon contact calculations, the global hand-proof replacement and explicit
+   rational arithmetic appendices. Start here.
+2. [The retained manuscript](archive/manuscript-v3.md) contains the support
    representation, Fourier inequalities, exact heptagon calculation, symmetry
    results, isosceles completion, and local rigidity proofs.
-2. [The hand-proof companion](hand-proof.md) replaces the global 190-box
+3. [The hand-proof companion](hand-proof.md) replaces the global 190-box
    certificate and residual meshes. Its formulas and finite arithmetic tables
    are the current proof route for the arbitrary-right global completion.
-3. [Formalization status](../FORMALIZATION_STATUS.md) distinguishes the actual
+4. [Formalization status](../FORMALIZATION_STATUS.md) distinguishes the actual
    Lean proof terms from the unproved geometric and analytic bridges.
-4. [Statement fidelity](STATEMENT_FIDELITY.md) explains the exact formal
+5. [Statement fidelity](STATEMENT_FIDELITY.md) explains the exact formal
    geometric target.
 
 The retained manuscript is preserved verbatim at its pre-hand-proof version,

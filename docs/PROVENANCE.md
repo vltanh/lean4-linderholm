@@ -16,6 +16,23 @@ The manuscript is original research from this collaboration. Citations to
 published work retain their original attribution. No external publication or
 independent human review is claimed.
 
+## Full written proof follow-up
+
+The standalone full-draft-proof.md consolidates the retained research with an
+expanded arbitrary-body curvature and attainment justification, explicit
+seven-disk support/area identification, exhaustive heptagon contact analysis,
+and two rational arithmetic appendices. Parallel agents independently audited
+local rigidity, proximity, true residual coefficients, and middle-polygon
+coverage. Tight bounds were reconstructed using exact rational outward
+arithmetic and printed as finite recipes and tables. No external script is a
+premise of the written proof.
+
+The mathematical audit found no remaining gap in the supplied written route.
+This records AI review, not external expert approval. The Lean translation
+remains incomplete. The additional source drafts construct actual comparison
+triangles, prove their Lebesgue area formula, and prove residual positivity
+over the full independent component boxes.
+
 ## Lean draft
 
 The source was drafted with ChatGPT (GPT-6 Astra Pro), using parallel agents

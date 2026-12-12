@@ -5,8 +5,8 @@ Comparator, or CI process was run.
 
 ## Snapshot
 
-- 17 Lean source files; 4212 physical lines.
-- 253 theorem declarations, including the four deliberate
+- 20 Lean source files; 5017 physical lines.
+- 301 theorem declarations, including the four deliberate
   Challenge stubs and four matching Solution wrappers. Counts are descriptive;
   they do not certify elaboration or proof validity.
 - All Lean files have the modern module header and are below the 10,000-line
@@ -43,6 +43,25 @@ Relevant Mathlib APIs for geometry, trigonometry, pi bounds, rational casts,
 and positive reciprocals were inspected at the pinned revision.
 Independent AI source review and exact rational cross-checks are recorded
 in the provenance document.
+
+## Follow-up proof and source review
+
+The standalone written proof incorporates the complete geometric and analytic
+route, including two explicit arithmetic appendices. The review checked the
+seven-disk support identification, actual heptagon area, all contact cases and
+boundaries, root monotonicity and endpoint signs, full-body local estimates,
+proximity endpoints, true residual coefficients and polygon coverage.
+The global spread is explicitly defined as the full reflected-family maximum
+minus the fourteen-point average, avoiding confusion with the local finite-array
+spread. The energy kernel's standard complex Fourier normalization is explicit.
+The strict local absorptions explicitly separate the zero-defect case.
+
+New Lean modules were reviewed for actual barycentric containment, Tonelli's
+simplex-area calculation, determinant scaling and the full component-box
+Bernstein transfer. Their source scan found no intentional placeholders,
+custom axioms, unsafe declarations or native/oracle proofs. Critical measure,
+coordinate-equivalence, determinant and translation APIs were read at the exact
+Mathlib pin. No build or compilation was used to perform this review.
 
 ## Limits
 
