@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Linderholm.PalomarDraft.octagonal_projection_bound",
+    "Linderholm.PalomarDraft.near_rational_endpoints",
+    "Linderholm.PalomarDraft.residual_center_positivity",
+    "Linderholm.PalomarDraft.far_range_quartic_negative"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

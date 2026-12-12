@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp constant-width triangle enclosures: research and Lean draft"
+  description: >-
+    An uncompiled partial Lean development supporting proposed sharp right-
+    triangle and isosceles-right-triangle enclosure results for planar convex
+    bodies of constant width. The compared declarations concern the sharp
+    finite octagonal projection estimate, twelve exact rational near-range
+    substitutions, positivity of sixteen rational-center residual
+    polynomials, and the actual pi/sqrt-two far-range quartic. The full
+    geometric theorem is stated as an explicit target but is not yet proved.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["math.MG", "cs.LO"]
+  msc2020: ["52A10", "52A38", "68V15"]
+
+sources:
+  - title: "Right-triangle enclosures of planar bodies of constant width"
+    type: "working research manuscript"
+    location: "docs/archive/manuscript-v3.md"
+    relationship: "formalizes"
+    note: >-
+      Research from this collaboration dated 12 December 2026. The full
+      geometric argument is not yet formalized. Its historical global
+      computational route is superseded by the hand-proof companion.
+  - title: "Hand proof of the sharp constant-width theorem"
+    type: "working research companion"
+    location: "docs/hand-proof.md"
+    relationship: "formalizes"
+    note: >-
+      The source for the near, middle and far scalar exclusions and the
+      sixteen residual polynomial expansions. Only the explicitly documented
+      supporting portion currently has Lean proof drafts.
+  - title: "A note on a problem posed by Linderholm"
+    authors: ["Christoph Thäle"]
+    id: "doi:10.1007/s00022-025-00783-4"
+    type: "journal article"
+    relationship: "background"
+    note: "Historical problem and published constant-width comparison; no priority claim is made."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Partial uncompiled formalization. The geometric target uses actual
+    Euclidean sets, Lebesgue area and unrestricted positive constant width.
+    Proof source is supplied for supporting geometry, scalar reductions and
+    finite arithmetic. The curvature/Fourier representation, exact heptagon
+    width/area/optimality, local rigidity, true-coefficient enclosures and
+    global geometric transfer remain unproved. There is no theorem asserting
+    SharpConstantWidthTheory. The comparator selects four supporting
+    declarations only. Zero intentional proof holes in the proof modules
+    does not imply completion of the omitted target. No compilation,
+    Comparator execution, or transitive kernel-axiom audit has occurred.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6 Astra Pro"]
+      framework: "ChatGPT with parallel research and formalization agents"
+      tool_setup: >-
+        Source drafting and static review; hosted GitHub and document tools;
+        exact rational arithmetic cross-checks during development.
+        No Lean/Lake execution, build, compilation, or CI.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "hosted tools"
+      prompting_notes: >-
+        Preserve the exact unrestricted constant-width theorem, expose gaps,
+        use kernel-oriented proof terms without external oracles, and supply
+        only an uncompiled draft as explicitly requested.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human directed the research and requested the PR. The sources were
+    generated and reviewed with AI assistance. No independent human expert
+    approval or machine verification is claimed.
+
+fidelity:
+  divergences: >-
+    The geometric target has the intended unrestricted constant-width
+    quantifiers and actual geometric meanings. Formal proof coverage is
+    partial: the compared supporting theorems must not be mistaken for the
+    sharp enclosure theorem. The residual result is about the printed
+    rational centers; the true transcendental coefficient transfer remains
+    a separately documented obligation.
+
+review:
+  status: "uncompiled draft; source review only"
+  reviewers: []
+  notes: >-
+    AI agents independently reviewed definitions and algebra, inspected
+    relevant pinned Mathlib APIs, and cross-checked finite arithmetic.
+    No build, compiler, kernel, Comparator, NanoDa, or CI was invoked.
+    External mathematical peer review remains outstanding.
+
+alignment:
+  namespace: "Linderholm"
+  statements:
+    - source: "Full sharp constant-width claims"
+      lean: "Linderholm.SharpConstantWidthTheory"
+      module: "Linderholm.Definitions"
+      status: "partial"
+      note: "Exact target proposition; no theorem proof is supplied."
+    - source: "Eight-point projected energy inequality"
+      lean: "Linderholm.PalomarDraft.octagonal_projection_bound"
+      module: "Solution"
+      status: "uncompiled proof draft"
+      note: "Sharp finite-dimensional inequality; integral/Fourier lifting is separate."
+    - source: "Hand-proof Section 3, rational endpoint substitutions"
+      lean: "Linderholm.PalomarDraft.near_rational_endpoints"
+      module: "Solution"
+      status: "uncompiled proof draft"
+      note: "Recomputes the twelve rational expressions."
+    - source: "Hand-proof Sections 7-8, rational-center polynomials"
+      lean: "Linderholm.PalomarDraft.residual_center_positivity"
+      module: "Solution"
+      status: "uncompiled proof draft"
+      note: "Whole-interval positivity for all sixteen rational-center expressions."
+    - source: "Hand-proof Section 5, quartic exclusion"
+      lean: "Linderholm.PalomarDraft.far_range_quartic_negative"
+      module: "Solution"
+      status: "uncompiled proof draft"
+      note: "Whole-interval negativity with actual pi and sqrt(2); geometric reduction is separate."
+
+acknowledgements: >-
+  Lean, Mathlib, and the Palomar template and metadata standards.
+  Earlier literature is credited in the manuscript bibliography.
