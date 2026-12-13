@@ -19,6 +19,14 @@ The unrestricted Linderholm question ranges over arbitrary planar convex
 bodies. This project addresses its entire constant-width subclass. It does
 not claim the unrestricted conjecture.
 
+**Subsequent literature correction and separate extension:** the original
+unrestricted factor-two assertion has an exact pentagonal counterexample in
+Seamons's 10 November 2026 preprint, DOI 10.5281/zenodo.24095174. The separate
+[unrestricted research](unrestricted/README.md) credits that result, improves
+its specific stronger 32-gon with a new 64-gon, and studies the still
+undetermined best universal constant. This does not alter the constant-width
+targets in the retained manuscript.
+
 ## Reading order
 
 1. **[The full standalone proof](full-draft-proof.md)** is the current written

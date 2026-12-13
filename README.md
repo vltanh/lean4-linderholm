@@ -2,6 +2,35 @@
 
 Full written research proof and a **complete uncompiled Lean proof draft** of the sharp constant-width enclosure theory.
 
+## Separate unrestricted research
+
+The [unrestricted research extension](docs/unrestricted/README.md) credits the
+November 2026 preprint disproving the original factor-two assertion and proves
+a stronger continuum lower bound and a universal upper bound:
+**2.02648738 < C_* ≤ 10000/4497 < 2.224**. The
+[new pen-and-paper bound](docs/unrestricted/adaptive-direction-bound.md)
+combines the cap argument with an adaptive quadrilateral enclosure, using
+Mögling's classical factor-two theorem for quadrilaterals. The earlier
+[diameter-frame theorem](docs/unrestricted/sharp-two-cap-bound.md) remains
+sharp at `9/4` under its directional restriction. A separate
+[moving-contact theorem](docs/unrestricted/free-contact-continuation.md)
+proves a unique optimum over a specified union of contact cages; this class
+has not been shown to contain an unrestricted maximizer.
+The continuum construction's complete
+hand proof covers every triangle orientation and gives an exact minimum for
+the stated body. Global results include attainment of the unrestricted supremum, a
+quantitative thin-body bound, necessary contact conditions, and finite
+approximations with explicit error. **The sharp unrestricted constant remains
+undetermined**; the numerical roof-family value near 2.02648739024 is a
+candidate only.
+
+This extension has its own [Lean aggregate](Unrestricted.lean),
+[Challenge](UnrestrictedChallenge.lean), [Solution](UnrestrictedSolution.lean),
+and [status record](docs/unrestricted/STATUS.md). Its source formalization is
+partial and uncompiled; the constant-width draft below is preserved.
+
+## Constant-width results
+
 | Containing triangle | Proposed sharp area factor | Equality bodies |
 | --- | ---: | --- |
 | Arbitrary right triangle | 1.87596216939762040335… | Regular Reuleaux heptagons, up to similarity |
@@ -30,7 +59,7 @@ The draft connects arbitrary nonsmooth convex bodies to support and curvature, d
 
 **Source-complete does not mean machine-verified.** No Lean or Lake execution, compilation, build, Comparator run, independent kernel replay, or CI was performed, as explicitly requested. The proof terms may still require elaboration, API, or tactic corrections. No independent mathematical peer review is claimed.
 
-Source review found no deliberate proof holes, custom axioms, native decision procedures, unsafe declarations, or external proof-checker premises in the proof modules. The only deliberate `sorry` occurrences are the fourteen standalone Challenge stubs. See [FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md) and [the static review record](docs/STATIC_REVIEW.md).
+Source review found no deliberate proof holes, custom axioms, native decision procedures, unsafe declarations, or external proof-checker premises in the proof modules. The constant-width package has fourteen deliberate standalone Challenge stubs; the separate unrestricted package has six. See [FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md) and [the static review record](docs/STATIC_REVIEW.md).
 
 ## Palomar draft package
 

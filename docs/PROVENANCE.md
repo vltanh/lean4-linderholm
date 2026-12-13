@@ -104,3 +104,28 @@ The subsequent extension supplies both actual-body global proximity proofs, exac
 The comparator now selects fourteen declarations, including both complete sharp theorems and their joint target. The original geometric definitions and quantifiers were preserved; explanatory comments were updated. Challenge copies those definitions verbatim. No additional analytic premise or intentional proof hole was inserted into the main proof.
 
 Parallel agents reviewed their own chains and cross-reviewed the response trace, potential pairing, calibration factors, exact constants, and final normalization. Source scans and exact rational checks are development evidence, not kernel verification. All files remain uncompiled. No Lean/Lake, build, Comparator, independent kernel replay, CI, registry submission, or external expert verification was performed.
+
+## Separate unrestricted research PR (12 December 2026)
+
+The user requested an attack on the unrestricted problem in another PR.
+A fresh literature audit located and read Seamons's 10 November 2026
+preprint, DOI 10.5281/zenodo.24095174, which already disproves factor two.
+The original disproof and point-product method are credited to that source.
+The earlier description of the unrestricted assertion as open was corrected.
+
+Parallel AI-assisted work refined the cited 32-gon to a new rational 64-gon,
+proved its strict ratio bracket 2.0264864<R<2.0264865 by an exact finite
+certificate, derived active quartic/parabolic envelopes and a finite polygon
+reduction, and gave an explicit analytic positively curved counterexample.
+The exact universal constant and extremizers remain undetermined.
+
+The new Lean aggregate supplies supporting arithmetic and actual-triangle
+proof drafts. It embeds all 311 rows and invokes no external verifier. Its
+polygon shoelace/Lebesgue-area identification and analytic regularity remain
+explicit formalization obligations. Six new independent Challenge/Solution
+statements are packaged separately; all previous Lean files are preserved.
+
+Numerical exploration, exact rational replay, symbolic identity checks, and
+source review were performed. No Lean/Lake, compilation, build, Comparator,
+kernel replay, CI, registry submission, or independent human expert review
+was performed. See docs/unrestricted/STATIC_REVIEW.md for the concrete checks.

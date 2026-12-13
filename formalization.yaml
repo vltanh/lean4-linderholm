@@ -1,10 +1,10 @@
-version: v0.5
+version: v0.11
 project:
   name: 'Sharp constant-width triangle enclosures: research and Lean draft'
   description: Complete written research proof and complete uncompiled Lean source draft of both sharp
-    constant-width triangle enclosure theorems. The unrestricted geometric target, exact best constants,
-    and full equality classifications now have explicit proof bodies. No compilation or kernel verification
-    is claimed.
+    constant-width triangle enclosure theorems. Those targets quantify over all positive-width constant-width
+    bodies, with exact best constants and full equality classifications. The separate unrestricted-body
+    extension remains partial. No compilation or kernel verification is claimed.
   authors:
   - The-Anh Vu-Le
   license: Apache-2.0
@@ -165,3 +165,111 @@ alignment:
     note: Every positive-width convex body, exact best constant, and complete equality classification.
 acknowledgements: Lean, Mathlib, and the Palomar template and metadata standards. Earlier literature is
   credited in the manuscript bibliography.
+unrestricted_extension:
+  name: Adaptive bound below 2.224, moving-contact optimum, and continuum obstruction
+  literature_correction: >-
+    The factor-two conjecture was already disproved in John W. G. Seamons's
+    unrefereed 10 November 2026 preprint, DOI 10.5281/zenodo.24095174. The
+    original disproof and point-product method are credited to that source.
+  mathematical_results:
+    - Every planar convex body has R(K) <= 10000/4497 < 2.224 by an adaptive quadrilateral and cap hand proof; Mögling's classical quadrilateral theorem is an explicitly cited input.
+    - A unique algebraically specified optimizer maximizes R over an explicit union of moving contact cages; the common area level and contact geometry remain restrictions.
+    - A positively curved C2 local maximizer has an interval of active frames; analyticity forces every frame active, and constant aspect then forces a disk, which is not locally maximal.
+    - Every global maximizer has a nontrivial flat face or a minimum enclosing right triangle with leg aspect greater than 33/20; the strictly convex case follows from curvature balance and isoperimetry.
+    - Every pentagon in an explicitly specified asymmetric cap family has a right-triangle enclosure ratio below 11/5 for every allowed physical aspect; no stability transfer to arbitrary bodies is proved.
+    - Every planar convex body has R(K) < 9/4 by a complete pen-and-paper proof; prior attainment gives C_* < 9/4.
+    - The enclosure constant is exactly 9/4 if the triangle legs must follow a diameter frame; equality classification gives rhombi.
+    - An explicit pentagon shows that the minimum-area-rectangle frame alone requires ratio at least (4+8 sqrt(2))/7, while that pentagon has an oblique cover of ratio below 2.
+    - Every planar convex body has a containing right triangle of area at most 12/5 times its own area, by a complete diameter and two-cap hand proof.
+    - The proved unrestricted bracket is 2.02648738 < C_* <= 10000/4497 < 2.224; its endpoints do not match.
+    - Explicit continuum convex body with exact minimum right-triangle area 2M and R > 2.02648738, proved by all-orientation envelopes and rational area bounds.
+    - New explicit integer 64-gon with 2.0264864 < R < 2.0264865, exceeding the cited 32-gon's upper bound.
+    - Explicit real-analytic positively curved convex counterexample with R > 2.02.
+    - Quantitative ratio continuity and equality of the supremum over all bodies with that over analytic positively curved bodies.
+    - Exact rational/quartic candidate reduction for every fixed rational polygon.
+    - Central quartic and outer parabolic envelope identities and complete convex joining for the stated rational body.
+    - Prescribed-side product inequality and quantitative thin-body estimate R <= 2(1+4 epsilon^2).
+    - Attainment of the unrestricted supremum by a nondegenerate convex body.
+    - Necessary contact-hull and smooth measure-balance conditions for global maximizers.
+    - The continuum body uniquely maximizes the ratio over all convex bodies between an explicit fixed trapezoid and pentagon, including asymmetric competitors with smaller minimum triangle area.
+    - Every unrestricted local maximizer satisfies a nonsmooth curvature obstacle; strict convexity removes the obstacle and gives a measure balance.
+    - Uniform finite polygon and rational-grid approximations with explicit error; fixed-N constants algebraic in principle.
+    - The exact sharp unrestricted constant remains undetermined; the numerical roof-family candidate is not a universal upper bound.
+  source_status: partial uncompiled formalization of supporting results
+  source_aggregate: Unrestricted
+  comparator: unrestricted-comparator.json
+  compared_namespace: Linderholm.UnrestrictedPalomarDraft
+  compared_statements:
+    - refined_all_containing_triangles
+    - refined_actual_upper_triangle
+    - refined_strict_comparison
+    - smooth_set_sandwich
+    - smooth_quadratic_form_positive
+    - hypotenuse_stationarity
+  proof_holes: 0
+  deliberate_challenge_stubs: 6
+  new_axioms: []
+  supplied: >-
+    Embedded 64 vertices and 311 exact arithmetic row proofs; two-chart and
+    reflection coverage; actual convex-hull witness membership; absolute
+    area lower bound for every actual containing right triangle; actual
+    upper triangle and its Lebesgue area; smoothing set inclusions,
+    symmetry, Hessian-form positivity, and actual-body sandwich transfer.
+    Additional modules supply thin-body algebra and exact continuum rational
+    endpoint, interval, root-bracket, and area-cap comparison inequalities.
+    A further supporting module supplies scalar identities and inequalities
+    for the new two-cap upper-bound proof; it does not formalize the full
+    geometric upper theorem. This includes all three coefficient bounds over
+    their full parameter ranges, square-root and AM-GM estimates, all four
+    scalar regions, and the concluding ratio arithmetic.
+    The later sharp diameter-frame 9/4 theorem and its equality analysis are
+    supplied as pen-and-paper proofs only, with no additional Lean source.
+    The adaptive bound below 2.224, moving-cage optimum, and smooth-extremizer
+    restrictions likewise remain written proofs with no new Lean code.
+    The active-aspect necessary condition also remains a written proof.
+    The adaptive pentagon enclosure and finite-difference area identity
+    likewise have no new Lean source; the global coercivity inequality
+    identified by the latter remains unproved.
+  remaining_formalization:
+    - Identify the polygon shoelace area with actual convex-hull Lebesgue measure and package the ratio theorem.
+    - Identify the smoothing Hessian and formalize analytic-boundary and curvature conclusions.
+    - Complete formal geometric contact-cell and Hausdorff/density developments beyond the drafted algebra.
+    - Formalize the continuum body and area integral, prescribed-side geometry, thin-body bound, global attainment, contact conditions, and finite-accuracy theorems.
+    - Formalize the cap geometry and complete scalar assembly for the body-level universal 12/5 upper bound.
+    - Formalize the later single-cap square-factor proof, sharp 9/4 diameter-frame bound, and equality analysis; these remain written proofs.
+    - Formalize the fixed-cage optimality theorem and nonsmooth curvature-obstacle theorem, currently supplied as written proofs.
+    - Formalize the adaptive quadrilateral/mixed-area bound below 2.224, the moving-contact optimum, and smooth-extremizer restrictions.
+    - Formalize the perimeter/isoperimetry consequence of strict-convex curvature balance and its exact active-aspect threshold.
+    - Formalize the adaptive pentagon enclosure and exact finite-difference area identity; do not treat the remaining global inequality as proved.
+    - Elaborate, compile, inspect transitive axioms, and run the comparator when authorized.
+  verification: >-
+    Exact rational and symbolic development checks and source review only.
+    No Lean/Lake execution, compilation, build, Comparator, kernel replay,
+    or CI. No Palomar acceptance, registry submission, or independent human
+    peer review is claimed.
+  provenance: >-
+    AI-assisted numerical exploration generated the refined witness; exact
+    rational certificates provide its mathematical evidence. The Lean
+    source embeds all row data and does not invoke an external checker.
+    Constant-width target definitions and prior proof modules are preserved.
+  documents:
+    - docs/unrestricted/adaptive-direction-bound.md
+    - docs/unrestricted/free-contact-continuation.md
+    - docs/unrestricted/global-deformation-continuation.md
+    - docs/unrestricted/aspect-dispersion.md
+    - docs/unrestricted/pentagon-aspect-enclosure.md
+    - docs/unrestricted/README.md
+    - docs/unrestricted/continuum-sharp-candidate.md
+    - docs/unrestricted/sharp-two-cap-bound.md
+    - docs/unrestricted/frame-obstructions.md
+    - docs/unrestricted/universal-upper-continuation.md
+    - docs/unrestricted/cap-inequality-audit.md
+    - docs/unrestricted/prescribed-side-and-flat-limit.md
+    - docs/unrestricted/sharp-global-analysis.md
+    - docs/unrestricted/extremal-stationarity.md
+    - docs/unrestricted/global-search-notes.md
+    - docs/unrestricted/beyond-roof-search.md
+    - docs/unrestricted/refined-roof.md
+    - docs/unrestricted/geometry-reduction.md
+    - docs/unrestricted/smooth-counterexamples.md
+    - docs/unrestricted/STATUS.md
