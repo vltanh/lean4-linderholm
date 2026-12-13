@@ -16,7 +16,6 @@ not need to assume which ninth-harmonic cap is minimal: each available cap
 is an upper bound and the chosen branch suffices. This removes the need to
 install an unproved polygon-incidence interface.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section

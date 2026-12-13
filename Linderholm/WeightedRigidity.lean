@@ -7,14 +7,9 @@ public import Mathlib
 /-!
 # Zero weighted curvature discrepancy
 
-This uncompiled draft proves the measure-theoretic zero-defect implication.
 A nonnegative discrepancy with zero cosine-weighted moment vanishes almost
-everywhere. The cosine zeros are shown to form a countable null set, including
-for arbitrary phase shifts and nonzero real frequencies. No continuity of
-the discrepancy is required.
-
-Recovering a convex body up to translation from equality of its curvature
-densities remains a separate support-function uniqueness theorem.
+everywhere. The zeros of the cosine form a countable null set for each
+phase shift and nonzero real frequency.
 -/
 
 noncomputable section

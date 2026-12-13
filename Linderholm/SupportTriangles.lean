@@ -10,13 +10,9 @@ public import Linderholm.SupportModel
 /-!
 # Actual supporting right triangles
 
-This uncompiled draft constructs a genuine RightTriangle from three support
-values of an arbitrary positive-constant-width ConvexBody. In particular,
-the supporting-triangle parameter is no longer only an abstract scalar.
-
-The final norm-product identity is the Euclidean base-times-height expression.
-The separate TriangleArea module identifies it with the Lebesgue-area
-definition. No area identity is assumed here.
+The support values in the leg and hypotenuse directions define a containing
+right triangle. Its leg lengths give the area by the Euclidean
+base-times-height formula.
 -/
 
 @[expose] public section

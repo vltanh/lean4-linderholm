@@ -13,7 +13,7 @@ public import Linderholm.BlochGreen
 The bounded actual curvature controls every support coefficient beyond the
 two translation modes by a summable inverse-square majorant. The continuous
 circle lift then gives the Fourier series at every orientation, including
-all endpoints used by the finite contact arrays. Uncompiled source draft.
+all endpoints used by the finite contact arrays.
 -/
 
 @[expose] public section

@@ -14,7 +14,6 @@ entire remaining invisible series by the first possible denominator 528.
 The visible contribution is controlled by the actual global oscillation.
 All coefficients and energy caps are obtained from the actual body.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section

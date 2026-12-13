@@ -10,7 +10,7 @@ public import Linderholm.LocalMassBounds
 These are the actual third and fifth Bloch projections of the two reflected
 triangle families.  Their Lipschitz constants and switch-value lower bounds
 are derived from the global Green kernels and the exact rational enclosures
-of the unique aspect root.  Uncompiled source draft.
+of the unique aspect root.
 -/
 
 noncomputable section
@@ -55,7 +55,7 @@ theorem projected_difference_le (j : Fin 2) (t α x y : ℝ) :
       (a - x) (a - y)
     rw [Real.toNNReal_of_nonneg hC, Real.norm_eq_abs,
       show a - x - (a - y) = -(x - y) by ring, abs_neg] at h
-    simpa only [g, mode_eq] using h
+    simpa only [g, mode_eq, NNReal.coe_mk] using h
   have he : projectedTriangle (residualHarmonic (residualIndex j))
       (residual_gap_pos (residualIndex j)).ne' t α x -
       projectedTriangle (residualHarmonic (residualIndex j))
@@ -97,7 +97,7 @@ theorem minus_difference_le (z : ℝ) (j : Fin 2) (x y : ℝ) :
 
 theorem switch_lower_checks : ∀ j : Fin 2,
     switchLower j ^ 2 ≤ (Expr.bounds inputBoxes
-      (denominatorNormExpr (residualHarmonic (residualIndex j)))).lower := by decide
+      (denominatorNormExpr (residualHarmonic (residualIndex j)))).lower := by decide +kernel
 
 theorem actual_switch_lower {z : ℝ} (hz : RootSpecification z) (j : Fin 2) :
     (switchLower j : ℝ) ≤ ‖actualProjected z (residualIndex j) heptagonL‖ := by
@@ -133,12 +133,14 @@ theorem reference_projected_integral_zero (h : Fin 4) (t α : ℝ) :
   have hp : Function.Periodic (fun θ => (ActualRecovery.referenceStep θ : ℂ) * F θ)
       (2 * Real.pi) := by
     intro θ
+    dsimp only [F]
     rw [ActualRecovery.referenceStep_full_periodic θ, projected_full_periodic h t α θ]
   have he (θ : ℝ) : (ActualRecovery.referenceStep (θ + 2 * heptagonP) : ℂ) *
       F (θ + 2 * heptagonP) = phase (-((residualHarmonic h : ℝ) * 2 * heptagonP)) *
         ((ActualRecovery.referenceStep θ : ℂ) * F θ) := by
     have hs := projectedTriangle_shift (residualHarmonic h) (residual_gap_pos h).ne' t α θ 2
     norm_num only [Int.cast_ofNat] at hs
+    dsimp only [F]
     rw [ActualRecovery.referenceStep_periodic θ, hs]
     ring
   have hs := periodic_integral_shift hp (2 * heptagonP)
@@ -160,9 +162,11 @@ theorem projected_deviation_integral (K : ConvexBody) (hw : HasConstantWidth K.c
   have hi : IntervalIntegrable (fun θ => (ActualRecovery.referenceStep θ : ℂ) *
       projectedTriangle (residualHarmonic h) (residual_gap_pos h).ne' t α θ)
       volume 0 (2 * Real.pi) := by
-    apply (complexBounded_intervalIntegrable
+    apply (complexBounded_intervalIntegrable (C := 1 / 2)
       (Complex.continuous_ofReal.measurable.comp ActualRecovery.referenceStep_measurable)
-      (fun θ => by simpa only [Complex.norm_real, Real.norm_eq_abs] using
+      (fun θ => by
+        change ‖(ActualRecovery.referenceStep θ : ℂ)‖ ≤ 1 / 2
+        simpa only [Complex.norm_real, Real.norm_eq_abs] using
         (ActualRecovery.referenceStep_abs θ).le) _ _).mul_continuousOn hc.continuousOn
   simp only [ActualRecovery.deviation, Complex.ofReal_sub, sub_mul]
   rw [intervalIntegral.integral_sub (curvature_projected_intervalIntegrable K hw
@@ -213,9 +217,12 @@ theorem projected_atomic_sum (K : ConvexBody) (hw : HasConstantWidth K.carrier 1
   have hn : Odd (residualHarmonic h : ℤ) := by fin_cases h <;> norm_num [residualHarmonic]
   change (1 / Real.pi : ℂ) * (∑ j ∈ Finset.range 14,
       (SwitchPrimitive.mass K j : ℂ) * F (SwitchPrimitive.switch j)) = _
-  rw [hs, SwitchPrimitive.switch_atoms_odd K hw _ hn]
+  have ha := SwitchPrimitive.switch_atoms_odd K hw (residualHarmonic h : ℤ) hn
+  rw [Int.cast_natCast] at ha
+  simp_rw [neg_mul] at ha
+  rw [hs, ha]
   unfold SwitchMass.coefficient
-  norm_num only [Int.cast_natCast]
+  simp only [F, Int.cast_natCast, neg_mul]
   ring
 
 end Linderholm.LocalResponse

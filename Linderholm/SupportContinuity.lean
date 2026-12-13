@@ -9,9 +9,8 @@ public import Linderholm.BodySupport
 /-!
 # Continuity and determination by support halfplanes
 
-The estimates concern the supremum defining the support function of an actual
-compact body.  No regularity or representation of that support function is
-assumed.  This source draft has not been compiled.
+A compact convex body has a continuous support function and is the
+intersection of its supporting half-planes.
 -/
 
 @[expose] public section

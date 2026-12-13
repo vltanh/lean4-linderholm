@@ -17,7 +17,6 @@ amplitudes below 9/1000. A rational split at 13/100 makes the elementary
 exclusion a pair of quadratic inequalities; no mesh or numerical oracle
 is used.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section

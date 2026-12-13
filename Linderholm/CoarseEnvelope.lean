@@ -14,7 +14,6 @@ width one. The first retains only the visible support energy. The second
 completes a square in the invisible energy in the full spectral estimate.
 All sums are infinite; no finite Fourier support is assumed.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section

@@ -10,10 +10,9 @@ public import Linderholm.LocalResponseKernels
 /-!
 # Genuine third and fifth isosceles response multipliers
 
-The active isosceles projection is reduced to three actual Bloch cells by
-their exact shifts and reflection. Its complex norm is enclosed with rational
-arithmetic at the actual trigonometric constants. No multiplier lower bound
-is an input hypothesis. Uncompiled source draft.
+Exact shifts and reflection express the active isosceles projection in
+terms of Bloch cells. Rational interval evaluation gives lower bounds for
+the norms of the third and fifth response multipliers.
 -/
 
 @[expose] public section
@@ -69,18 +68,18 @@ theorem center_cell (j : Fin 2) : center j =
       -(heptagonL - active) := by ring
   have ha₁ : active - Real.pi / 4 - heptagonL = node 0 + (-2 : ℤ) * heptagonP := by
     norm_num only [Int.cast_neg, Int.cast_ofNat]
-    unfold node heptagonL heptagonP
+    simp [node, heptagonL, heptagonP]
     ring
   have ha₂ : active - Real.pi / 4 + Real.pi / 2 - heptagonL =
       -node 2 + (2 : ℤ) * heptagonP := by
     norm_num only [Int.cast_ofNat]
-    unfold node heptagonL heptagonP
+    simp [node, heptagonL, heptagonP]
     ring
   have he₁ : (n : ℝ) * (-2 : ℤ) * heptagonP = -2 * (n : ℝ) * heptagonP := by
-    norm_num
+    norm_num only [Int.cast_neg, Int.cast_ofNat]
     ring
   have he₂ : (n : ℝ) * (2 : ℤ) * heptagonP = 2 * (n : ℝ) * heptagonP := by
-    norm_num
+    norm_num only [Int.cast_ofNat]
     ring
   rw [he₁] at hleg₁
   rw [he₂] at hleg₂
@@ -101,7 +100,7 @@ theorem center_cell (j : Fin 2) : center j =
           (phase (-2 * (n : ℝ) * heptagonP) * cell n (node 0)) +
         ((Real.sqrt 2 : ℂ) ^ 2 / 2) *
           (phase (2 * (n : ℝ) * heptagonP) * star (cell n (node 2))) := by ring
-    _ = _ := by rw [hs]; norm_num
+    _ = _ := by rw [hs]; norm_num <;> rfl
 
 def qExpr : CExpr := HeptagonIsoCalibration.fullUnit
 def pExpr : Expr := .var 6 / 7
@@ -128,7 +127,9 @@ theorem q_power_value (n : ℕ) :
       phase ((n : ℝ) * heptagonL) := by
   rw [CExpr.value_powExpr, q_value, ResidualTrig.phase_nat_mul]
 
-theorem p_value : Expr.value IsoscelesProximity.geometricValues pExpr = heptagonP := rfl
+theorem p_value : Expr.value IsoscelesProximity.geometricValues pExpr = heptagonP := by
+  rw [pExpr, Expr.value_div]
+  norm_num [Expr.value, IsoscelesProximity.geometricValues, heptagonP]
 
 theorem gap_value (n : ℕ) :
     Expr.value IsoscelesProximity.geometricValues (gapExpr n) = gap n := by
@@ -138,7 +139,7 @@ theorem gap_value (n : ℕ) :
     Real.cos (2 * heptagonL) at hc
   change Expr.value IsoscelesProximity.geometricValues (qExpr.powExpr (2 * n)).re =
     Real.cos (((2 * n : ℕ) : ℝ) * heptagonL) at hn
-  simp only [gapExpr, Expr.value, hc, hn, gap]
+  simp only [gapExpr, Expr.value_sub, hc, hn, gap]
   unfold heptagonP heptagonL
   push_cast
   congr 1 <;> congr 1 <;> ring
@@ -159,11 +160,18 @@ theorem a_value (n : ℕ) :
     Expr.value IsoscelesProximity.geometricValues (aExpr n) = greenA n := by
   have h := power_imag_value 1
   norm_num only [Nat.mul_one, Nat.cast_one, one_mul] at h
-  simp only [aExpr, Expr.value, p_value, gap_value, h, greenA]
+  simp only [aExpr, Expr.value_mul, Expr.value_div, p_value, gap_value, h, greenA]
+  norm_num [Expr.value]
 
 theorem b_value (n : ℕ) : CExpr.value IsoscelesProximity.geometricValues (bExpr n) = greenB n := by
-  apply Complex.ext <;>
-    simp only [bExpr, CExpr.value, Expr.value, p_value, gap_value, power_imag_value, greenB]
+  apply Complex.ext
+  · have hneg : Expr.value IsoscelesProximity.geometricValues (-pExpr) =
+        -Expr.value IsoscelesProximity.geometricValues pExpr := rfl
+    simp only [bExpr, CExpr.value, Expr.value_div, hneg, p_value, greenB]
+    norm_num [Expr.value]
+  · simp only [bExpr, CExpr.value, Expr.value_mul, Expr.value_div, p_value, gap_value,
+      power_imag_value, greenB]
+    norm_num [Expr.value]
 
 theorem cell_value (n : ℕ) (w : CExpr) (x : ℝ)
     (hw : CExpr.value IsoscelesProximity.geometricValues w = phase x) :
@@ -209,14 +217,13 @@ theorem normExpr_value (j : Fin 2) :
   have hi := congrArg Complex.im (centerExpr_value j)
   change Expr.value IsoscelesProximity.geometricValues (centerExpr j).re = (center j).re at hr
   change Expr.value IsoscelesProximity.geometricValues (centerExpr j).im = (center j).im at hi
-  rw [normExpr, Expr.value, Expr.value, Expr.value, hr, hi, ← Complex.normSq_eq_norm_sq]
+  simp only [normExpr, Expr.value_add, Expr.value_mul, hr, hi, ← Complex.normSq_eq_norm_sq]
   simp only [Complex.normSq_apply]
-  ring
 
 theorem response_checks : ∀ j : Fin 2,
     Expr.safe IsoscelesProximity.geometricBoxes (normExpr j) = true ∧
       switchLower j ^ 2 ≤ (Expr.bounds IsoscelesProximity.geometricBoxes (normExpr j)).lower := by
-  decide
+  decide +kernel
 
 theorem switch_lower (j : Fin 2) : (switchLower j : ℝ) ≤
     Real.sqrt 2 * ‖projectedTriangle (residualHarmonic (LocalResponse.residualIndex j))

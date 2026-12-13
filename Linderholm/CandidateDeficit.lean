@@ -16,7 +16,6 @@ triangles. The global spread parameter is defined from actual amplitudes
 and the actual weighted seventh defect. Its nonnegativity follows later
 from the Green calibration and is not asserted without that argument.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import Linderholm.Definitions
 public import Linderholm.AnalyticBounds
 
 /-!
@@ -25,37 +25,18 @@ def pLo : ℝ := 3141592 / 1000000
 def pHi : ℝ := 3141593 / 1000000
 def sLo : ℝ := 1414213 / 1000000
 def sHi : ℝ := 1414214 / 1000000
-def c₀ : ℝ := 937981 / 500000
 def bLo : ℝ := (1 + sLo) / 2
 def bHi : ℝ := (1 + sHi) / 2
 def etaHi : ℝ := pHi * (sHi - 1) / 8
 def kHi : ℝ := (80 * sHi - 32) / pLo
 def baseHi : ℝ := pHi * ((2 + sHi) / 8) / 448 - pLo / 4 + bHi ^ 2 / c₀
 def q₂ : ℝ := 11 * pHi / 1344 + etaHi / 160 - 2 * bLo / (160 * sHi * c₀)
-def q₄ : ℝ := 1 / (51200 * c₀)
 def qg : ℝ := 9 * pHi / 2240
 def xUpper (ε : ℝ) : ℝ := 2 / pLo - ε
 def innerUpper (ε : ℝ) : ℝ := sHi * ε + (kHi / 160) * xUpper ε ^ 2
 
 def upper (ε : ℝ) : ℝ :=
   baseHi + q₂ * xUpper ε ^ 2 + q₄ * xUpper ε ^ 4 + qg * innerUpper ε ^ 2
-
-def actualBase (p s : ℝ) : ℝ :=
-  p * ((2 + s) / 8) / 448 - p / 4 + ((1 + s) / 2) ^ 2 / c₀
-
-def actualQ₂ (p s : ℝ) : ℝ :=
-  11 * p / 1344 + (p * (s - 1) / 8) / 160 -
-    2 * ((1 + s) / 2) / (160 * s * c₀)
-
-def actualX (p ε : ℝ) : ℝ := 2 / p - ε
-
-def actualInner (p s ε : ℝ) : ℝ :=
-  s * ε + (((80 * s - 32) / p) / 160) * actualX p ε ^ 2
-
-/-- The exact polynomial F of the farther-range argument. -/
-def actual (p s ε : ℝ) : ℝ :=
-  actualBase p s + actualQ₂ p s * actualX p ε ^ 2 +
-    q₄ * actualX p ε ^ 4 + (9 * p / 2240) * actualInner p s ε ^ 2
 
 theorem c₀_pos : 0 < c₀ := by norm_num [c₀]
 theorem pLo_pos : 0 < pLo := by norm_num [pLo]
@@ -252,7 +233,6 @@ theorem actual_negative {p s ε : ℝ}
     (hε : ε ∈ Set.Icc (1 / 6 : ℝ) (2 / 5)) :
     actual p s ε < 0 :=
   lt_of_le_of_lt (actual_le_upper hp hs hε) (upper_negative hε)
-
 
 theorem pi_enclosure : Real.pi ∈ Set.Icc pLo pHi := by
   constructor

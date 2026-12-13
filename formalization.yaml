@@ -64,8 +64,8 @@ related_formalizations:
 status:
   scope: >-
     The statements cover all convex bodies of positive constant width and use
-    Lebesgue area and Euclidean containment. The project build and comparison
-    are pending. See FORMALIZATION_STATUS.md for verification status.
+    Lebesgue area and Euclidean containment. They include exact constants,
+    attainment, optimality, and equality up to similarity.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -88,7 +88,7 @@ fidelity:
     arbitrary positive width, actual Euclidean enclosures, Lebesgue area,
     and the same equality conditions.
 review:
-  status: local elaboration in progress
+  status: local Lean build and axiom audit
   reviewers: []
   notes: See FORMALIZATION_STATUS.md for the verification status and docs/PRIOR_WORK.md for the literature.
 alignment:
@@ -97,72 +97,72 @@ alignment:
   - source: Full sharp constant-width claims
     lean: Linderholm.Palomar.sharp_constant_width_theory
     module: Solution
-    status: verification pending
+    status: proved
     note: Joint statement of both enclosure bounds, optimality, and equality cases.
   - source: Eight-point projected energy inequality
     lean: Linderholm.Palomar.octagonal_projection_bound
     module: Solution
-    status: verification pending
+    status: proved
     note: Sharp finite projection estimate for the curvature-energy bound.
   - source: Hand-proof Section 3, rational endpoint substitutions
     lean: Linderholm.Palomar.near_rational_endpoints
     module: Solution
-    status: verification pending
+    status: proved
     note: Strict negativity at the selected rational endpoints.
   - source: Hand-proof Sections 7-8, rational-center polynomials
     lean: Linderholm.Palomar.residual_center_positivity
     module: Solution
-    status: verification pending
+    status: proved
     note: Whole-interval nonnegativity for the rational-center expressions.
   - source: Hand-proof Section 5, quartic exclusion
     lean: Linderholm.Palomar.far_range_quartic_negative
     module: Solution
-    status: verification pending
+    status: proved
     note: Whole-interval negativity with pi and sqrt(2).
   - source: Actual heptagon geometry
     lean: Linderholm.Palomar.heptagon_geometric_facts
     module: Solution
-    status: verification pending
+    status: proved
     note: Seven-disk compactness, convexity, interior, width and actual area.
   - source: Isolated exact aspect root
     lean: Linderholm.Palomar.aspect_root_exists_unique
     module: Solution
-    status: verification pending
+    status: proved
     note: Existence and uniqueness within the open rational interval.
   - source: All right-triangle attainment
     lean: Linderholm.Palomar.right_minimum_exists
     module: Solution
-    status: verification pending
+    status: proved
     note: Actual global minimizing enclosure for every positive-width body.
   - source: All isosceles-triangle attainment
     lean: Linderholm.Palomar.isosceles_minimum_exists
     module: Solution
-    status: verification pending
+    status: proved
     note: Actual global minimizing isosceles enclosure.
   - source: Exact reference isosceles optimum
     lean: Linderholm.Palomar.heptagon_isosceles_optimum
     module: Solution
-    status: verification pending
+    status: proved
     note: All actual containing isosceles triangles and an attained equality triangle.
   - source: Geometric area consequence
     lean: Linderholm.Palomar.body_area_bounds
     module: Solution
-    status: verification pending
+    status: proved
     note: Actual-area bounds from full Fourier/curvature representation.
   - source: Exact reference arbitrary-right optimum
     lean: Linderholm.Palomar.heptagon_right_optimum
     module: Solution
-    status: verification pending
+    status: proved
     note: Exhaustive actual contact classification, all containing right triangles, and attained equality.
   - source: Full sharp arbitrary-right theorem
     lean: Linderholm.Palomar.sharp_right_theorem
     module: Solution
-    status: verification pending
+    status: proved
     note: Every positive-width convex body, exact best constant, and complete equality classification.
   - source: Full sharp isosceles-right theorem
     lean: Linderholm.Palomar.sharp_isosceles_theorem
     module: Solution
-    status: verification pending
+    status: proved
     note: Every positive-width convex body, exact best constant, and complete equality classification.
 acknowledgements: Lean, Mathlib, and the Palomar template and metadata standards. Earlier literature is
   credited in the manuscript bibliography.

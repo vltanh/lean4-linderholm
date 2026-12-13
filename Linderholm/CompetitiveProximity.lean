@@ -15,7 +15,6 @@ Near, middle, farther, and tail exclusions cover the entire complement of
 [0,1/160). Rotation preserves actual triangles and area, so the final
 proximity statement imposes no phase or symmetry condition on the body.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section

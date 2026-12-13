@@ -5,12 +5,7 @@ public import Mathlib
 /-!
 # Scalar analytic lemmas for the constant-width hand proof
 
-This is an uncompiled draft. It contains ordinary proof terms and tactics:
-no external numerical oracle is part of these statements.
-
-The Fourier identities, support-function representation, and geometric
-comparison-triangle formulas are separate obligations. None of them is an
-implicit hypothesis of a theorem advertised as the geometric main result.
+Scalar inequalities for the curvature energy and triangle enclosure bounds.
 -/
 
 @[expose] public section

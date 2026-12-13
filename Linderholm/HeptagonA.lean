@@ -15,7 +15,6 @@ This direct comparison replaces the manuscript's moving stationary-branch
 argument. Its only scalar calculation is a quadratic endpoint comparison
 after squaring twice; no minimizer or differentiability assumption is needed.
 
-Uncompiled draft.
 -/
 
 @[expose] public section

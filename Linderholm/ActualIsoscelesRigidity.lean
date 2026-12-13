@@ -13,12 +13,8 @@ public import Linderholm.MomentRigidity
 # Actual arbitrary-body isosceles rigidity
 
 Global spectral proximity supplies the local moment and spread bounds.
-The actual Green calibration and full energy estimate force zero moment.
-The proved curvature rigidity then identifies the actual convex body.
-Only the harmless seventh-phase normalization is exposed in the final
-interface; similarity normalization is handled by the geometric wrapper.
-
-Uncompiled source draft.
+The calibrated triangle comparison and the energy estimate force zero
+moment, which identifies the heptagon after phase alignment.
 -/
 
 @[expose] public section

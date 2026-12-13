@@ -12,7 +12,7 @@ public import Linderholm.HeptagonCalibrationData
 This is the positive Neumann--Dirichlet Green kernel on the actual sector
 `[0, pi/14]`. Its active combination is evaluated on all four closed pieces.
 Both the jump formula and the terminal expression are proved algebraically
-from min/max, including the switch endpoints. Uncompiled source draft.
+from min/max, including the switch endpoints.
 -/
 
 @[expose] public section

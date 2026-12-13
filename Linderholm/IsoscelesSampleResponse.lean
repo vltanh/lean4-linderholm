@@ -15,7 +15,6 @@ times the actual fourteen-sample spread. The genuine projected Green
 quadrature bounds the residual response by 4T/5. No assumed response
 matrix or reconstructed support function enters these estimates.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -44,6 +43,7 @@ theorem leg_oscillation_eq_numerator (K : ConvexBody) (t : ℝ) :
     nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
   unfold isoscelesOscillation SupportModel.numeratorOscillation
   rw [isoscelesLeg_eq_sqrt_two_numerator, SupportTriangles.numerator_eq_supportModel, hmean]
+  unfold angularSupport
   ring
 
 theorem shiftedLeg_numerator (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) (t : ℝ) :
@@ -115,7 +115,8 @@ theorem actual_sample_error (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     unfold multiplier
     ring
   rw [he, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg 2)]
-  nlinarith only [hscaled, hconstant]
+  apply hscaled.trans
+  convert hconstant using 1 <;> ring
 
 theorem multiplier_norm (j : Fin 2) :
     ‖multiplier j‖ = Real.sqrt 2 *

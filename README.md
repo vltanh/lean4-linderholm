@@ -5,7 +5,7 @@ of a containing right triangle as a multiple of the body's Lebesgue area.
 The proof gives a sharp bound for arbitrary right triangles and another
 when the legs must have equal length.
 
-| Enclosure class | Sharp factor in the written proof | Equality bodies |
+| Enclosure class | Sharp factor (approximate) | Equality bodies |
 | --- | ---: | --- |
 | Right triangle | 1.87596216939762040335… | Regular Reuleaux heptagons up to similarity |
 | Isosceles right triangle | 1.8841974735258338… | Regular Reuleaux heptagons up to similarity |
@@ -46,12 +46,14 @@ comparisons, and the search scope. [Thäle](https://doi.org/10.1007/s00022-025-0
 
 [Challenge.lean](Challenge.lean) states the compared results using Mathlib.
 [Solution.lean](Solution.lean) supplies their proofs from the project library.
+[Definitions.lean](Linderholm/Definitions.lean) and the Challenge use the same
+ordered declaration block for the types and scalar expressions in those statements.
 [comparator.json](comparator.json) lists the declarations and permitted
 axioms, and [formalization.yaml](formalization.yaml) records their alignment
 with the written argument. The deliberate proof placeholders belong to
 the standalone Challenge.
 
-From the repository root, with the pinned Lean toolchain:
+Run these commands from the repository root with the pinned Lean toolchain.
 
 ~~~sh
 lake exe cache get

@@ -14,7 +14,6 @@ The reverse comparison between the seventh defect and the switch moment
 is an elementary sine bound on the true dihedral density. Thus vanishing
 moment implies the already established actual zero-defect rigidity.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section

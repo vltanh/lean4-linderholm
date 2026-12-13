@@ -11,7 +11,6 @@ public import Linderholm.SwitchQuadrature
 Both reflected sample families enter one common spread. Their two response
 errors are bounded by the actual switch moment. Exact switch multipliers
 then give the constants 1.3, 8, 2.8, 27 and the finite-inversion mass bound.
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -43,6 +42,7 @@ theorem normalized_quadrature_error (K : ConvexBody)
       (responseLip j : ℝ) * localMoment K / Real.pi := by
   have h := SwitchQuadrature.error_bound K hw (projected_lipschitz j t α)
   rw [Real.toNNReal_of_nonneg (responseLip_nonneg j)] at h
+  simp only [NNReal.coe_mk] at h
   rw [norm_mul, norm_div, norm_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos Real.pi_pos]
   have hs := mul_le_mul_of_nonneg_left h (show 0 ≤ 1 / Real.pi by positivity)
@@ -78,9 +78,10 @@ theorem paired_sample_norm_bound (K : ConvexBody) (hw : HasConstantWidth K.carri
   have hm := sampleCoefficient_norm_le (residualSampleIndex h)
     (ActualRecovery.minusSamples K z) (ActualRecovery.globalMaximum K z)
     (ActualRecovery.minusSamples_le K hw z)
-  rw [ActualRecovery.plusSamples, ActualRecovery.sampleCoefficient_neg, norm_neg] at hp
-  rw [ActualRecovery.minusSamples, ActualRecovery.sampleCoefficient_neg, norm_neg] at hm
-  unfold ActualRecovery.spread globalSpread
+  unfold ActualRecovery.plusSamples at hp
+  unfold ActualRecovery.minusSamples at hm
+  rw [ActualRecovery.sampleCoefficient_neg, norm_neg] at hp hm
+  unfold ActualRecovery.spread globalSpread ActualRecovery.plusSamples ActualRecovery.minusSamples
   linarith
 
 theorem multiplier_times_mass_le (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
@@ -138,9 +139,10 @@ theorem actual_third_fifth_mass_bounds (K : ConvexBody)
   have hl1 := hlower 1
   have hr0 := hratio 0
   have hr1 := hratio 1
-  norm_num only [residualIndex, residualHarmonic, switchLower, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.head_cons, Fin.val_zero, Fin.val_one] at h0 h1 hl0 hl1 hr0 hr1
-  constructor <;> nlinarith
+  norm_num [residualIndex, residualHarmonic, switchLower] at h0 h1 hl0 hl1 hr0 hr1
+  have hscale (r : ℝ) : r * localMoment K / Real.pi = r / Real.pi * localMoment K := by ring
+  rw [hscale] at h0 h1
+  exact ⟨by linarith only [h0, hl0, hr0], by linarith only [h1, hl1, hr1, hg]⟩
 
 theorem actual_max_mass_bound (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     {z : ℝ} (hz : RootSpecification z)

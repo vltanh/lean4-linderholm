@@ -7,12 +7,7 @@ public import Mathlib
 /-!
 # Algebra of the two support-function triangle families
 
-These lemmas keep the width-one hypothesis explicit. The separate geometric
-bridge must prove that a body's support function has this property and that
-the displayed numerators give areas of actual containing triangles.
-No such geometric assertion is an axiom here.
-
-Uncompiled draft; no build or compiler has been run.
+Support-function identities for right and isosceles right triangles at width one.
 -/
 
 namespace Linderholm.SupportModel

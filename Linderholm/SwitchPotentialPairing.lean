@@ -15,7 +15,7 @@ public import Linderholm.SwitchQuadrature
 The infinite Fourier series may be integrated against the actual bounded
 measurable perturbation: an explicit summable majorant proves this exchange.
 The result identifies the cross term with the genuine switch quadrature
-error. Uncompiled source draft.
+error.
 -/
 
 @[expose] public section
@@ -46,8 +46,10 @@ theorem massNorm_nonneg (m : Fin 7 → ℝ) : 0 ≤ massNorm m := by
   positivity
 
 theorem mode_continuous (m : Fin 7 → ℝ) (k : ℕ) : Continuous (mode m k) := by
-  unfold mode phase
-  fun_prop
+  unfold mode
+  have hp : Continuous (fun t : ℝ => phase ((frequency k : ℝ) * t)) :=
+    BlochGreen.phase_continuous.comp (by fun_prop)
+  exact (Complex.continuous_re.comp (hp.const_mul _)).div_const _
 
 theorem mode_bound (m : Fin 7 → ℝ) (k : ℕ) (t : ℝ) :
     |mode m k t| ≤ massNorm m / denominator k := by
@@ -105,8 +107,10 @@ theorem integrated_modes_hasSum (K : ConvexBody) (hw : HasConstantWidth K.carrie
         (ActualRecovery.deviation K t * SwitchMass.potential m t) := by
       convert hs using 1
       funext k
-      simp only [testedMode, mode, frequency, denominator, Int.cast_natCast,
-        Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+      simp only [testedMode, mode, frequency, denominator]
+      have hk : (((2 * k + 3 : ℕ) : ℤ) : ℝ) = ((2 * k + 3 : ℕ) : ℝ) := Int.cast_natCast _
+      rw [hk]
+      push_cast <;> rfl
     exact he.tsum_eq
   simp_rw [hpoint] at h
   simpa only [intervalIntegral.integral_of_le (show (0 : ℝ) ≤ 2 * Real.pi by positivity)] using h
@@ -173,7 +177,6 @@ theorem potential_antipodal (m : Fin 7 → ℝ) (t : ℝ) :
   simp only [show ∀ j : Fin 7, t + Real.pi - switch j.val =
     (t - switch j.val) + Real.pi by intro j; ring, kernel_antipodal,
     mul_neg, Finset.sum_neg_distrib]
-  ring
 
 theorem full_mass_pairing (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     (∑ j ∈ Finset.range 14, mass K j * SwitchMass.potential (SwitchMass.bodyMasses K) (switch j)) =
@@ -186,6 +189,7 @@ theorem full_mass_pairing (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     SwitchMass.potential (SwitchMass.bodyMasses K) (switch j)) (fun j => by
       rw [mass_antipodal K hw, hp, potential_antipodal]
       ring), ← Fin.sum_univ_eq_sum_range, SwitchMass.energy_eq_pairing]
+  rfl
 
 theorem square_polarization (z r : ℂ) :
     ‖z + r‖ ^ 2 + ‖z‖ ^ 2 - ‖r‖ ^ 2 = 2 * inner ℝ (z + r) z := by

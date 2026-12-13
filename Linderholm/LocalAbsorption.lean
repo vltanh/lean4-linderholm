@@ -14,7 +14,7 @@ manuscript. The energy estimates and calibration inequalities are explicit
 premises. Deriving them from an arbitrary curvature perturbation, and proving
 that zero moment forces the heptagon, remain geometric/analytic obligations.
 
-All constants are exact rationals. This is an uncompiled proof draft.
+All constants are exact rationals.
 -/
 
 namespace Linderholm.LocalAbsorption

@@ -16,8 +16,7 @@ strictly positive beyond pi/28 by uniform rational bounds. A concrete B1
 triangle has smaller area than that entire excluded region.
 
 Consequently any supporting triangle no larger than this concrete comparison
-triangle has aspect strictly between 3*pi/14 and 2*pi/7. There is no numerical
-search or Fourier-series assumption in this reduction. Uncompiled draft.
+triangle has aspect strictly between 3*pi/14 and 2*pi/7.
 -/
 
 @[expose] public section

@@ -1,11 +1,9 @@
 # Formalization status
 
-The standalone Challenge elaborates on the pinned Lean and Mathlib release.
-Local checks cover minimum attainment, both exact heptagon optima, the
-heptagon's geometry, the aspect root, the Fourier area bounds, the finite
-projection bound, and the rational certificates. These proofs depend on
+The library, standalone Challenge, and Solution build on the pinned Lean
+and Mathlib release. The library-wide axiom audit checks the sharp
+theorems, every compared theorem, and the supporting declarations against
 `propext`, `Quot.sound`, and `Classical.choice`.
-The full Solution build and Comparator verification are pending.
 
 ## Main declarations
 
@@ -53,6 +51,8 @@ The proof constructs the energy, moment, and spread from the body. The cross-ene
 The Challenge uses Mathlib and states both sharp bounds, their joint
 geometric target, minimum attainment, the exact reference optima, the
 heptagon's width and area, the aspect root, and the area, projection and
-scalar bounds. The intended proof placeholders occur in the Challenge.
-The Comparator configuration permits only propext, Quot.sound, and
-Classical.choice.
+scalar bounds. The shared declaration block lives in
+[Definitions.lean](Linderholm/Definitions.lean) and the standalone
+[Challenge](Challenge.lean). The intended proof placeholders occur in the
+Challenge. The [Comparator configuration](comparator.json) permits the
+standard axioms above and invokes Nanoda.

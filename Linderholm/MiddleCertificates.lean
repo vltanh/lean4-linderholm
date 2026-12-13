@@ -7,16 +7,9 @@ public import Linderholm.RationalChecks
 /-!
 # Exact interval majorants for the middle-range vertices
 
-This uncompiled draft strengthens the sign-only table in RationalChecks.
-A structural soundness proof connects exact rational interval evaluation to
-arbitrary real inputs in the printed boxes. The actual expressions D_lo-L_rt
-and D_hi-L_rt are checked at all seventeen polygon--vertex incidences, covering
-ten distinct vertices.
-
-The remaining inputs are the true transcendental constant enclosures, the
-coordinate enclosures for the exact intersections, and the polygon-coverage
-argument. This module neither asserts those inputs nor replaces an exact
-intersection by its rounded center.
+Exact rational interval evaluation bounds the lower and upper envelopes at
+the vertices of the middle-range polygons. The soundness theorem applies to
+real inputs enclosed in the rational intervals.
 -/
 
 namespace Linderholm.IntervalCertificate

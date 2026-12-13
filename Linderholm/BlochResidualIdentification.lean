@@ -11,7 +11,6 @@ public import Linderholm.HeptagonB1
 This file connects the algebraic coefficient expressions with the actual
 root angles and the continuous Fourier Green kernel.  The three switches
 are the true angles, and their order comes from the proved tangent boxes.
-Source draft only; no Lean process has been run.
 -/
 
 noncomputable section

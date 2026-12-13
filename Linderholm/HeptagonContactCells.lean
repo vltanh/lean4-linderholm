@@ -15,7 +15,7 @@ At a fixed admissible aspect the actual support numerator attains a global
 orientation minimum. Its closed B0, C, and D0 cells are excluded by the
 harmonic-cell lemma, including every switch endpoint. The A cell is excluded
 by its strict numerical gap. The two remaining open cells are related by an
-exact reflection, leaving the genuine B1 configuration. Uncompiled draft.
+exact reflection, leaving the genuine B1 configuration.
 -/
 
 @[expose] public section

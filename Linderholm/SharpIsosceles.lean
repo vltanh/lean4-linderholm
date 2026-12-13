@@ -11,7 +11,7 @@ public import Linderholm.SharpAssembly
 # The unrestricted sharp isosceles-right-triangle theorem
 
 Actual rotation removes the phase normalization, and actual similarity
-removes the width normalization. Uncompiled source draft.
+removes the width normalization.
 -/
 
 @[expose] public section
@@ -30,8 +30,7 @@ theorem isosceles_widthOne_competitor_similar (K : ConvexBody)
     (RotationNormalization.aligned_seventh_real K hw) hc
   exact (S.similarToHeptagon_body_iff K).mp h
 
-/-- Full uncompiled proof draft, including every positive-width convex body,
-the exact best constant, and the complete equality classification. -/
+/-- The sharp ratio for isosceles right triangles enclosing a positive constant-width body. -/
 theorem sharp_isosceles_theorem : SharpIsoscelesTheorem :=
   sharpIsosceles_of_widthOne_classification isosceles_widthOne_competitor_similar
 

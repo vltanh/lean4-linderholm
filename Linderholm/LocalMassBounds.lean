@@ -11,7 +11,6 @@ The first atomic amplitude is controlled by closure of the actual body;
 the seventh is controlled by actual phase alignment.  Both follow from
 the proved weak derivative identity and the actual primitive moment.
 
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -61,7 +60,7 @@ theorem residual_energy_terms_summable (K : ConvexBody)
 
 theorem deviation_first_harmonic (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     harmonic (ActualRecovery.deviation K) 1 = 0 := by
-  rw [harmonic, CurvaturePerturbationEnergy.complexCoefficient_congr_ae
+  rw [FourierPrimitiveEnergy.harmonic, CurvaturePerturbationEnergy.complexCoefficient_congr_ae
     (CurvaturePerturbationEnergy.deviation_eq_difference_ae K),
     CurvaturePerturbationEnergy.curvatureDifference_first K hw, mul_zero]
 
@@ -82,6 +81,7 @@ theorem coefficient_reflection {f : ℝ → ℝ}
     complexCoefficient f (-n) = complexCoefficient f n := by
   have hg : Function.Periodic (fun t => kernel n t * (f t : ℂ)) (2 * Real.pi) := by
     intro t
+    change kernel n (t + 2 * Real.pi) * (f (t + 2 * Real.pi) : ℂ) = kernel n t * (f t : ℂ)
     rw [kernel_periodic n t, hp t]
   have hker (t : ℝ) : kernel (-n) t = kernel n (-t) := by
     unfold kernel
@@ -93,7 +93,7 @@ theorem coefficient_reflection {f : ℝ → ℝ}
   have hprod (t : ℝ) : kernel (-n) t * (f t : ℂ) = kernel n (-t) * (f (-t) : ℂ) := by
     rw [hker, he]
   simp_rw [hprod]
-  rw [intervalIntegral.integral_comp_neg, neg_zero]
+  rw [intervalIntegral.integral_comp_neg (f := fun t => kernel n t * (f t : ℂ)), neg_zero]
   have hs := hg.intervalIntegral_add_eq (-(2 * Real.pi)) 0
   simpa only [neg_add_cancel, zero_add] using hs
 
@@ -115,15 +115,15 @@ theorem deviation_seventh_im (K : ConvexBody)
   have hK : (complexCoefficient (centeredCurvature K 1) 7).im = 0 := by
     have h := congrArg Complex.im hphase
     simpa only [curvatureComplexCoefficient_eq, Complex.neg_im, Complex.ofReal_im, neg_zero] using h
-  rw [harmonic, ActualRecovery.deviation,
-    complexCoefficient_sub (centeredCurvature_measurable K 1)
+  unfold FourierPrimitiveEnergy.harmonic ActualRecovery.deviation
+  rw [complexCoefficient_sub (centeredCurvature_measurable K 1)
       (centeredCurvature_abs_le K hw) ActualRecovery.referenceStep_measurable
       (fun θ => (ActualRecovery.referenceStep_abs θ).le)]
   norm_num [Complex.mul_im, Complex.sub_im, hK, reference_coefficient_im]
 
 theorem complex_norm_of_re_zero {z : ℂ} (hz : z.re = 0) : ‖z‖ = |z.im| := by
   have he : z = Complex.I * (z.im : ℂ) := by
-    ext <;> simp [hz]
+    apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im, hz]
   calc
     ‖z‖ = ‖Complex.I * (z.im : ℂ)‖ := congrArg norm he
     _ = |z.im| := by
@@ -140,7 +140,7 @@ theorem actual_seventh_mass_bound (K : ConvexBody) (hw : HasConstantWidth K.carr
       -7 * (harmonic (primitive K) 7).re := by linarith
   unfold SwitchMass.amplitude
   rw [complex_norm_of_re_zero (SwitchMass.coefficient_seven_re _), he, abs_mul]
-  norm_num only [abs_neg, abs_ofNat]
+  norm_num only [abs_neg, abs_of_nonneg (by norm_num : 0 ≤ (7 : ℝ))]
   calc
     7 * |(harmonic (primitive K) 7).re| ≤ 7 * ‖harmonic (primitive K) 7‖ :=
       mul_le_mul_of_nonneg_left (Complex.abs_re_le_norm _) (by norm_num)

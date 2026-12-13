@@ -18,8 +18,7 @@ that minimum to B1 or its reflected copy. Cauchy--Schwarz and the proved
 global scalar-profile minimum then give the exact lower bound.
 
 The cofinal support-family theorem transfers this result to every genuine
-containing right triangle. A genuine triangle attains equality. All source
-remains an uncompiled draft.
+containing right triangle. A genuine triangle attains equality.
 -/
 
 @[expose] public section

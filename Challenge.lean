@@ -25,11 +25,11 @@ open scoped BigOperators
 
 open Set MeasureTheory
 
-/- The following geometric definitions are copied verbatim from Definitions.lean. -/
+/- Shared declaration block. -/
 
 namespace Linderholm
 
-/-- The Euclidean plane with its Euclidean, rather than product-sup, norm. -/
+/-- The plane with its Euclidean norm. -/
 abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 /-- Lebesgue area. For compact sets this is finite. -/
@@ -318,13 +318,13 @@ structure ResidualCenter where
   imD : ℚ
   deriving DecidableEq
 
-/-- The four recovery harmonics, in order: 3,5,9,11. -/
+/-- The recovery harmonics in order. -/
 def residualHarmonic : Fin 4 → ℕ := ![3, 5, 9, 11]
 
 /-- The target residual amplitude for each harmonic. -/
 def residualAmplitude : Fin 4 → ℚ := ![1 / 20, 3 / 25, 6 / 5, 11 / 10]
 
-/-- The sixteen rational centers printed in the hand-proof companion. -/
+/-- The exact rational centers of the residual polynomials. -/
 def residualCenter : Fin 4 → Fin 4 → ResidualCenter :=
   ![![⟨1, 0, 0, -316884452 / 100000000⟩,
       ⟨105178119 / 100000000, -7723765 / 100000000,
@@ -401,7 +401,7 @@ end Linderholm.Certificate
 
 namespace Linderholm.Far
 
-/-- Exact rational comparison constant 1.875962, below the proposed sharp ratio. -/
+/-- Exact rational comparison constant 1.875962, strictly below the sharp ratio. -/
 def c₀ : ℝ := 937981 / 500000
 
 /-- Positive fourth-power coefficient 1/(51200*c0) of the far quartic. -/
@@ -429,6 +429,8 @@ def actual (p s ε : ℝ) : ℝ :=
     q₄ * actualX p ε ^ 4 + (9 * p / 2240) * actualInner p s ε ^ 2
 
 end Linderholm.Far
+
+/- End shared declaration block. -/
 
 namespace Linderholm.Palomar
 

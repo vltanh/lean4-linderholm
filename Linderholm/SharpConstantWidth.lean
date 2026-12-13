@@ -10,10 +10,8 @@ public import Linderholm.SharpIsosceles
 /-!
 # Sharp constant-width triangle enclosure theory
 
-The joint statement uses the unchanged geometric target: actual convex
-bodies, actual Lebesgue area, actual containing triangles, both exact best
-constants, and all equality cases. No analytic reduction is a premise of
-this declaration. Uncompiled source draft; no kernel acceptance is claimed.
+Both sharp triangle enclosure ratios, their equality cases, and the width
+and area of the regular Reuleaux heptagon.
 -/
 
 @[expose] public section

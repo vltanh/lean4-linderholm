@@ -16,7 +16,6 @@ Closure and seventh-phase alignment recover the remaining two. The full
 mass energy, actual primitive energy, and actual cross term then give the
 local energy envelope with no analytic estimates left as hypotheses.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -39,10 +38,8 @@ theorem actual_third_fifth_mass_bounds (K : ConvexBody) (hw : HasConstantWidth K
   have hl0 := hl 0
   have hl1 := hl 1
   rw [← multiplier_norm] at hl0 hl1
-  norm_num only [switchLower, LocalResponse.residualIndex, residualHarmonic,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Fin.val_zero, Fin.val_one,
-    Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] at h0 h1 hl0 hl1
-  constructor <;> nlinarith
+  norm_num [switchLower, LocalResponse.residualIndex, residualHarmonic] at h0 h1 hl0 hl1
+  exact ⟨by linarith only [hl0.trans h0], by linarith only [hl1.trans h1]⟩
 
 theorem first_seventh_mass_rational (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (hphase : curvatureComplexCoefficient K 1 7 = -(‖curvatureComplexCoefficient K 1 7‖ : ℂ)) :
@@ -105,7 +102,6 @@ theorem potential_slope_upper (K : ConvexBody) (hw : HasConstantWidth K.carrier 
     (show 0 ≤ Real.pi / 2 by positivity)
   have he : (Real.pi / 2) * (localMoment K / Real.pi) = localMoment K / 2 := by
     field_simp [Real.pi_ne_zero]
-    ring
   rw [he] at h1
   have h7 := (first_seventh_mass_rational K hw hphase).2
   obtain ⟨h3, h5⟩ := actual_third_fifth_mass_bounds K hw
@@ -119,10 +115,10 @@ theorem primitive_energy_upper (K : ConvexBody) (hw : HasConstantWidth K.carrier
     linarith [Real.pi_gt_d6]
   have hscaled := mul_le_mul_of_nonneg_right hπ (sq_nonneg (localMoment K))
   have h := residualEnergy_mass_free K hw
+  simp only [div_eq_mul_inv, one_mul] at hscaled h ⊢
   nlinarith
 
-/-- A slightly stronger exact intermediate estimate than the manuscript's
-rounded envelope, using the proved mass-free primitive estimate. -/
+/-- Exact energy bound using the mass-free primitive estimate. -/
 theorem actual_energy_rational (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (hphase : curvatureComplexCoefficient K 1 7 = -(‖curvatureComplexCoefficient K 1 7‖ : ℂ)) :
     CurvaturePerturbationEnergy.actualEnergy K ≤

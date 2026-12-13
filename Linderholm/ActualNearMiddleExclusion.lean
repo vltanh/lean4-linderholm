@@ -20,7 +20,7 @@ tail, containing-triangle comparisons, and exact scalar inequalities.
 
 The phase premise is discharged for every body by RotationNormalization.
 There are no assumed numerical constant boxes, energy estimates, or
-recovery bounds in the final statements. Uncompiled source draft.
+recovery bounds in the final statements.
 -/
 
 @[expose] public section

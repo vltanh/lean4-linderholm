@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import Linderholm.Definitions
 
 @[expose] public section
 
@@ -19,10 +19,6 @@ coefficients remains a separate analytic obligation.
 namespace Linderholm.Certificate
 
 open scoped BigOperators
-
-/-- A finite power expansion, with the degree bound included in the definition. -/
-noncomputable def powerSum (d : ℕ) (c : ℕ → ℝ) (x : ℝ) : ℝ :=
-  ∑ k ∈ Finset.range (d + 1), c k * x ^ k
 
 theorem powerSum_nonneg (d : ℕ) (c : ℕ → ℝ) (x : ℝ)
     (hc : ∀ k ≤ d, 0 ≤ c k) (hx : 0 ≤ x) :

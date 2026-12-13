@@ -10,11 +10,9 @@ public import Linderholm.SwitchPotentialPairing
 /-!
 # Actual mass and primitive energies in the local right-triangle argument
 
-All coefficients below are the actual coefficients of the body, its switch
-masses, or its explicit primitive.  A rational Young inequality supplies
-the coarse energy estimate without an abstract Hilbert-space premise.
-The sharper bounds retain the actual common triangle spread.
-
+The switch-mass and primitive Fourier series give a Young inequality for
+the curvature perturbation energy. The finer energy bounds depend on the
+common triangle spread.
 -/
 
 noncomputable section
@@ -68,11 +66,11 @@ theorem actual_energy_young (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     have h := div_le_div_of_nonneg_right hy hd
     simpa only [w, a, b, SwitchMass.amplitude, add_div, mul_div_assoc] using h
   have ht := hwS.tsum_le_tsum hp ((ha.mul_left _).add (hb.mul_left _))
-  rw [tsum_add (ha.mul_left _) (hb.mul_left _), tsum_mul_left, tsum_mul_left] at ht
+  rw [Summable.tsum_add (ha.mul_left _) (hb.mul_left _), tsum_mul_left, tsum_mul_left] at ht
   have h := mul_le_mul_of_nonneg_left ht (show 0 ≤ Real.pi / 2 by positivity)
   rw [residual_energy_eq]
   unfold actualEnergy CurvaturePerturbationEnergy.energy SwitchMass.energy
-  simpa only [a, b, w, harmonic, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
+  simpa only [a, b, w, FourierPrimitiveEnergy.harmonic, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
     mul_add, mul_assoc, mul_left_comm] using h
 
 theorem reciprocal_eight_pi : 1 / (8 * Real.pi) ≤ (1 / 25 : ℝ) := by
@@ -89,6 +87,7 @@ theorem primitive_energy_coarse (K : ConvexBody) (hw : HasConstantWidth K.carrie
   have hq := mul_le_mul_of_nonneg_left hTu hT
   have hpi := mul_le_mul_of_nonneg_right reciprocal_eight_pi (sq_nonneg (localMoment K))
   have he := residualEnergy_mass_free K hw
+  simp only [div_eq_mul_inv, one_mul] at hpi he
   nlinarith
 
 theorem sqrt_two_coefficient : 1 / (3 * Real.sqrt 2) ≤ (59 / 250 : ℝ) := by
@@ -109,8 +108,9 @@ theorem primitive_energy_fine (K : ConvexBody) (hw : HasConstantWidth K.carrier 
   have he := residualEnergy_mass_linear K hw
   have hm := mul_le_mul_of_nonneg_right (LocalResponse.actual_max_mass_bound K hw hz hphase) hT
   have hs := mul_le_mul_of_nonneg_right sqrt_two_coefficient
-    (mul_nonneg hT (Real.sqrt_nonneg _))
+    (mul_nonneg hT (Real.sqrt_nonneg (localMoment K)))
   have hpi := mul_le_mul_of_nonneg_right reciprocal_eight_pi (sq_nonneg (localMoment K))
+  simp only [div_eq_mul_inv, one_mul] at hs hpi he
   nlinarith
 
 theorem first_seventh_mass_rational (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
@@ -192,7 +192,7 @@ theorem actual_mass_parseval (K : ConvexBody) (hw : HasConstantWidth K.carrier 1
        SwitchMass.amplitude (SwitchMass.bodyMasses K) 7 ^ 2 / 2) := by
   have hp := sum_fourteen_eq_twice_seven (fun j => (mass K j) ^ 2)
     (fun j => by rw [mass_antipodal K hw j]; ring)
-  rw [← Fin.sum_univ_eq_sum_range] at hp
+  rw [← Fin.sum_univ_eq_sum_range (fun j => (mass K j) ^ 2) 7] at hp
   have he := SwitchMass.finite_parseval (SwitchMass.bodyMasses K)
   change (∑ j : Fin 7, (mass K j.val) ^ 2) = _ at he
   rw [hp, he]

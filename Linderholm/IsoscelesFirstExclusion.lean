@@ -14,7 +14,6 @@ plus an affine function. Its convexity follows directly from the variance
 identity. A secant proves that it decreases with G on the full rectangle;
 three exact rational endpoints exclude epsilon in [7/1000,1/10].
 
-Uncompiled source draft.
 -/
 
 @[expose] public section

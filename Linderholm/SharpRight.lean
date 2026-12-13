@@ -29,8 +29,7 @@ theorem right_widthOne_competitor_similar (K : ConvexBody)
     (RotationNormalization.aligned_seventh_real K hw) (CompetitiveProximity.aligned_competitor K hcomp)
   exact ((RotationNormalization.similarity (RotationNormalization.alignmentAngle K)).similarToHeptagon_body_iff K).mp h
 
-/-- Full uncompiled proof draft: arbitrary acute aspect, unrestricted
-positive constant width, sharp constant, and uniqueness up to similarity. -/
+/-- The sharp ratio for right triangles enclosing a positive constant-width body. -/
 theorem sharp_right_theorem : SharpRightTheorem :=
   sharpRight_of_widthOne_classification (fun K hw _ hz hcomp =>
     right_widthOne_competitor_similar K hw hz hcomp)

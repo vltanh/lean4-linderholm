@@ -18,7 +18,7 @@ calibrations and harmonic concavity then prove the sharp local coefficient
 
 The final integration lemmas apply to every nonnegative integrable density.
 Identifying a body's dihedral average with that density remains a separate
-representation theorem. Uncompiled draft.
+representation theorem.
 -/
 
 @[expose] public section

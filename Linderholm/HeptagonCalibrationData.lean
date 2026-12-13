@@ -13,7 +13,7 @@ Every scalar here is evaluated at the actual unique aspect root. The unit
 complex numbers are the exact radicals from the feasible B1 construction.
 The angle brackets use only the cubic sine estimate and its fifth-order
 remainder; the four endpoint calibration tests are rational field-expression
-checks justified by the proved interval evaluator. Uncompiled draft.
+checks justified by the proved interval evaluator.
 -/
 
 @[expose] public section

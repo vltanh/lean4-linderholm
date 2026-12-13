@@ -14,7 +14,6 @@ energy is divided by 71^2-1 = 5040. The finite amplitude table was proved
 from actual moments in `IsoscelesAliases`; it is not an assumption here.
 Two rational endpoint signs and a convexity identity finish the exclusion.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section

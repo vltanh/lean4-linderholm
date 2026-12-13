@@ -16,7 +16,6 @@ small-spread condition. The sharp estimate then forces zero moment, and the
 proved curvature rigidity identifies the body. Global spectral proximity
 removes the local smallness condition for every phase-aligned competitor.
 
-Uncompiled source draft.
 -/
 
 noncomputable section

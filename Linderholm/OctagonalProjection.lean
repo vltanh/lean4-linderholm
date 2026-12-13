@@ -1,18 +1,14 @@
 module
 
-public import Mathlib
+public import Linderholm.Definitions
 
 @[expose] public section
 
 /-!
 # The eight-point projection estimate
 
-This is the finite-dimensional core of the manuscript's projected-curvature
-energy bound. Every declaration below has a proof term; none assumes a Fourier
-or geometric conclusion. The passage from orbitwise projection to an integral
-and Parseval remains a separate analytic task.
-
-Uncompiled draft. No Lean process was run when this file was prepared.
+The orthogonal projection on a finite orbit bounds the energy carried by
+the Fourier modes that are invisible to the isosceles triangle functional.
 -/
 
 namespace Linderholm.Octagonal
@@ -62,15 +58,6 @@ theorem square_le_one {x : ℝ} (hx : |x| ≤ 1) : x ^ 2 ≤ 1 := by
   have h₁ : 0 ≤ 1 - x := by linarith
   have h₂ : 0 ≤ 1 + x := by linarith
   nlinarith [mul_nonneg h₁ h₂]
-
-/-- Real coordinate of the discrete frequency-one projection.
-The factor sqrt(2)/2 equals 1/sqrt(2), but avoids a variable denominator. -/
-noncomputable def projectionA (x₀ x₁ x₃ : ℝ) : ℝ :=
-  (x₀ + (x₁ - x₃) * Real.sqrt 2 / 2) / 4
-
-/-- Imaginary coordinate of the discrete frequency-one projection. -/
-noncomputable def projectionB (x₁ x₂ x₃ : ℝ) : ℝ :=
-  (x₂ + (x₁ + x₃) * Real.sqrt 2 / 2) / 4
 
 /-- Exact expansion before the four scalar square bounds are applied. -/
 theorem projection_energy_identity (x₀ x₁ x₂ x₃ : ℝ) :

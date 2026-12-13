@@ -14,7 +14,7 @@ public import Linderholm.AnalyticBounds
 Integer classes 8m+1 and 8m+3 encode the invisible and visible real residue
 pairs. Every sum here is infinite. The discarded invisible frequencies are
 bounded at their actual first tail denominator 224; visible energy is
-controlled by the actual global isosceles amplitude. Uncompiled source draft.
+controlled by the actual global isosceles amplitude.
 -/
 
 @[expose] public section

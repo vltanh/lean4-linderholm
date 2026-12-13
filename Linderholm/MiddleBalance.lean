@@ -11,7 +11,7 @@ public import Linderholm.MiddleRange
 
 All monotonicity estimates are secant inequalities. Minima of affine caps
 and the low/high changeover are handled explicitly, so no differentiability
-at cap crossings is assumed. Uncompiled source draft.
+at cap crossings is assumed.
 -/
 
 @[expose] public section

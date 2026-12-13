@@ -10,11 +10,9 @@ public import Linderholm.SupportTriangles
 /-!
 # Regularity derived directly from constant width
 
-The support point in every direction is constructed from compactness. Constant
-width then proves uniqueness and a Lipschitz estimate for these actual points.
-The argument does not posit a curvature measure, a Fourier representation, or
-a smooth boundary. It applies to the ConvexBody of Definitions without a
-regularity hypothesis. All source is an uncompiled draft.
+Compactness gives a support point in each direction. Constant width gives
+uniqueness of the support point and a Lipschitz bound for its dependence on
+the direction.
 -/
 
 @[expose] public section
