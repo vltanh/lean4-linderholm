@@ -80,3 +80,19 @@ Policy sources:
 - https://palomar-registry.org/how-to-submit
 - https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md
 - https://github.com/PalomarRegistry/PalomarTemplate
+
+## Actual-body formalization extension (12 December 2026)
+
+Parallel AI drafting added actual support/curvature/area and infinite Fourier
+bridges, both exact heptagon enclosure optima, true residual constants,
+positive moments, spectral envelopes and the complete middle balance-point
+scalar exclusion. Critical APIs were inspected at the exact dependency pin.
+A separate source pass checked definitions, signatures, imports and forbidden
+constructs. Exact rational calculations were used during development to
+cross-check literal intervals; their Lean proofs use ordinary arithmetic
+proofs and kernel-oriented decision, with no external checker premise.
+
+The comparator now includes eleven geometric/supporting declarations.
+The full universal sharp and equality theorems are still absent. No Lean/Lake,
+compile/build, Comparator, kernel replay, CI, registry submission, or external
+expert verification was performed.

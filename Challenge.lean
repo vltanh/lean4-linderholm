@@ -3,17 +3,17 @@ module
 public import Mathlib
 
 /-!
-# Compared supporting results for the constant-width hand proof
+# Compared geometric and supporting results
 
-UNCOMPILED DRAFT. This Challenge intentionally compares supporting results:
-the sharp octagonal projection bound, twelve rational near endpoints,
-sixteen rational-center residual polynomials, and the actual far-range
-quartic. It does not assert the geometric sharp constant-width theorem.
+UNCOMPILED DRAFT. Eleven declarations compare actual heptagon geometry, aspect
+root uniqueness, both minimum-attainment theorems, the exact isosceles
+heptagon optimum, geometric area bounds, and four finite/scalar results.
+The complete geometric definitions are copied verbatim below.
 
-The full geometric target is separately and explicitly defined in
-Linderholm/Definitions.lean. Its missing geometric/Fourier proof is disclosed
-in FORMALIZATION_STATUS.md. A successful comparison of this file would not
-prove that larger target.
+This Challenge does not assert the full sharp constant-width theory. Its
+remaining proof obligations are disclosed in FORMALIZATION_STATUS.md.
+Successful comparison of these declarations would not prove that larger
+unproved target.
 
 All definitions needed for these statements are supplied below. The only
 import is canonical Mathlib. Deliberate theorem stubs occur only here.
@@ -24,6 +24,212 @@ import is canonical Mathlib. Deliberate theorem stubs occur only here.
 noncomputable section
 
 open scoped BigOperators
+
+open Set MeasureTheory
+
+/- The following geometric definitions are copied verbatim from Definitions.lean. -/
+
+namespace Linderholm
+
+/-- The Euclidean plane with its Euclidean, rather than product-sup, norm. -/
+abbrev Plane := EuclideanSpace ℝ (Fin 2)
+
+/-- Lebesgue area. For compact sets this is finite. -/
+def planarArea (s : Set Plane) : ℝ :=
+  (volume s).toReal
+
+/-- A genuine planar convex body. In particular, line segments are excluded. -/
+structure ConvexBody where
+  carrier : Set Plane
+  compact : IsCompact carrier
+  convex : Convex ℝ carrier
+  interior_nonempty : (interior carrier).Nonempty
+
+def ConvexBody.area (K : ConvexBody) : ℝ :=
+  planarArea K.carrier
+
+/-- The support function, defined directly from the body. -/
+def support (s : Set Plane) (u : Plane) : ℝ :=
+  sSup ((fun x : Plane => inner ℝ x u) '' s)
+
+def directionalWidth (s : Set Plane) (u : Plane) : ℝ :=
+  support s u + support s (-u)
+
+/-- Constant width in every Euclidean unit direction. -/
+def HasConstantWidth (s : Set Plane) (w : ℝ) : Prop :=
+  ∀ u : Plane, ‖u‖ = 1 → directionalWidth s u = w
+
+def PositiveConstantWidth (K : ConvexBody) : Prop :=
+  ∃ w : ℝ, 0 < w ∧ HasConstantWidth K.carrier w
+
+/-- A geometric right triangle, described by the two nonzero orthogonal legs
+emanating from its right-angle vertex. -/
+structure RightTriangle where
+  vertex : Plane
+  leg₁ : Plane
+  leg₂ : Plane
+  leg₁_ne_zero : leg₁ ≠ 0
+  leg₂_ne_zero : leg₂ ≠ 0
+  orthogonal : inner ℝ leg₁ leg₂ = 0
+
+/-- The usual closed triangular region in barycentric coordinates. -/
+def RightTriangle.carrier (T : RightTriangle) : Set Plane :=
+  {x | ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a + b ≤ 1 ∧
+    x = T.vertex + a • T.leg₁ + b • T.leg₂}
+
+def RightTriangle.area (T : RightTriangle) : ℝ :=
+  planarArea T.carrier
+
+def RightTriangle.Isosceles (T : RightTriangle) : Prop :=
+  ‖T.leg₁‖ = ‖T.leg₂‖
+
+def RightTriangle.Contains (T : RightTriangle) (s : Set Plane) : Prop :=
+  s ⊆ T.carrier
+
+/-- Reflections are allowed: the isometry need not preserve orientation. -/
+def SimilarSets (s t : Set Plane) : Prop :=
+  ∃ r : ℝ, 0 < r ∧
+    ∃ p : Plane, ∃ U : Plane ≃ₗᵢ[ℝ] Plane,
+      t = (fun x : Plane => p + r • U x) '' s
+
+def normal (θ : ℝ) : Plane :=
+  !₂[Real.cos θ, Real.sin θ]
+
+/-- Half of the angular spacing used in the heptagon calculations. -/
+def heptagonL : ℝ :=
+  Real.pi / 14
+
+def heptagonP : ℝ :=
+  Real.pi / 7
+
+/-- The largest vertex-to-vertex distance of this regular seven-gon is one. -/
+def heptagonCircumradius : ℝ :=
+  1 / (2 * Real.cos heptagonL)
+
+def heptagonVertex (i : Fin 7) : Plane :=
+  heptagonCircumradius • normal (2 * Real.pi * (i.val : ℝ) / 7)
+
+/-- The regular Reuleaux heptagon as an intersection of seven unit disks.
+Its constant width and area are geometric proof obligations, not assumptions
+built into the representation. -/
+def reuleauxHeptagon : Set Plane :=
+  ⋂ i : Fin 7, Metric.closedBall (heptagonVertex i) 1
+
+def SimilarToHeptagon (K : ConvexBody) : Prop :=
+  SimilarSets reuleauxHeptagon K.carrier
+
+/-- The exact proposed area of the width-one Reuleaux heptagon. -/
+def heptagonArea : ℝ :=
+  (Real.pi - 7 * Real.tan heptagonL) / 2
+
+def isoscelesBeta : ℝ :=
+  1 + 1 / Real.sqrt 2
+
+def heptagonIsoscelesOscillation : ℝ :=
+  Real.sqrt
+      (2 + 4 * Real.sin (heptagonL / 2) ^ 2 -
+        4 * Real.sqrt 2 * Real.sin heptagonL * Real.sin (heptagonL / 2)) /
+      (2 * Real.cos heptagonL) -
+    1 / Real.sqrt 2
+
+/-- Approximately 1.8841974735258338. The definition is exact. -/
+def isoscelesConstant : ℝ :=
+  (isoscelesBeta - heptagonIsoscelesOscillation) ^ 2 /
+    (2 * heptagonArea)
+
+def heptagonA₇ : ℝ :=
+  4 * Real.sin heptagonL ^ 2
+
+def heptagonD : ℝ :=
+  2 * Real.sin heptagonL * Real.sin (2 * heptagonP)
+
+def heptagonE : ℝ :=
+  2 * Real.sin heptagonL * Real.cos (2 * heptagonP)
+
+/-- The stationarity equation for the optimal unequal-leg aspect. -/
+def aspectStationarity (z : ℝ) : ℝ :=
+  z + (z ^ 2 - 1) / Real.sqrt (1 + z ^ 2) -
+    (z ^ 2 - heptagonA₇) /
+      Real.sqrt (z ^ 2 - 2 * heptagonD * z + heptagonA₇)
+
+/-- Root existence and uniqueness are explicit obligations. In particular,
+no default value of an infimum or unproved choice names the constant. -/
+def RootSpecification (z : ℝ) : Prop :=
+  (111 / 100 : ℝ) < z ∧ z < (113 / 100 : ℝ) ∧
+    aspectStationarity z = 0
+
+def heptagonAlpha (z : ℝ) : ℝ :=
+  Real.arctan z
+
+def heptagonS (z : ℝ) : ℝ :=
+  Real.sin (2 * heptagonAlpha z)
+
+def heptagonH (z : ℝ) : ℝ :=
+  (Real.sqrt (1 + z ^ 2) + z -
+      Real.sqrt (z ^ 2 - 2 * heptagonD * z + heptagonA₇)) /
+    Real.sqrt (1 + z ^ 2)
+
+/-- Approximately 1.87596216939762040335 at the specified root. -/
+def rightConstantAt (z : ℝ) : ℝ :=
+  heptagonH z ^ 2 / (heptagonArea * heptagonS z)
+
+/-- Every body in the unrestricted constant-width class has an actual
+containing right triangle satisfying the given area bound. -/
+def UniversalRightBound (c : ℝ) : Prop :=
+  ∀ K : ConvexBody, PositiveConstantWidth K →
+    ∃ T : RightTriangle, T.Contains K.carrier ∧ T.area ≤ c * K.area
+
+def UniversalIsoscelesBound (c : ℝ) : Prop :=
+  ∀ K : ConvexBody, PositiveConstantWidth K →
+    ∃ T : RightTriangle,
+      T.Isosceles ∧ T.Contains K.carrier ∧ T.area ≤ c * K.area
+
+/-- An extremal body has no smaller enclosing right triangle.
+Combined with the universal bound, this asserts attainment of equality. -/
+def RightExtremal (K : ConvexBody) (c : ℝ) : Prop :=
+  ∀ T : RightTriangle, T.Contains K.carrier → c * K.area ≤ T.area
+
+def IsoscelesExtremal (K : ConvexBody) (c : ℝ) : Prop :=
+  ∀ T : RightTriangle, T.Isosceles →
+    T.Contains K.carrier → c * K.area ≤ T.area
+
+def RightBestConstant (c : ℝ) : Prop :=
+  ∀ d : ℝ, d < c → ¬ UniversalRightBound d
+
+def IsoscelesBestConstant (c : ℝ) : Prop :=
+  ∀ d : ℝ, d < c → ¬ UniversalIsoscelesBound d
+
+/-- Required geometric facts about the concrete seven-disk intersection. -/
+def HeptagonGeometricFacts : Prop :=
+  IsCompact reuleauxHeptagon ∧
+  Convex ℝ reuleauxHeptagon ∧
+  (interior reuleauxHeptagon).Nonempty ∧
+  HasConstantWidth reuleauxHeptagon 1 ∧
+  planarArea reuleauxHeptagon = heptagonArea
+
+/-- The full right-triangle target: exact root, unique root, universal bound,
+sharpness, and every equality case. This is a proposition definition. -/
+def SharpRightTheorem : Prop :=
+  ∃ z : ℝ, RootSpecification z ∧
+    (∀ y : ℝ, RootSpecification y → y = z) ∧
+    UniversalRightBound (rightConstantAt z) ∧
+    RightBestConstant (rightConstantAt z) ∧
+    ∀ K : ConvexBody, PositiveConstantWidth K →
+      (RightExtremal K (rightConstantAt z) ↔ SimilarToHeptagon K)
+
+/-- The full isosceles-right-triangle target, including equality cases. -/
+def SharpIsoscelesTheorem : Prop :=
+  UniversalIsoscelesBound isoscelesConstant ∧
+  IsoscelesBestConstant isoscelesConstant ∧
+  ∀ K : ConvexBody, PositiveConstantWidth K →
+    (IsoscelesExtremal K isoscelesConstant ↔ SimilarToHeptagon K)
+
+/-- The intended joint theorem. No declaration in this draft asserts it. -/
+def SharpConstantWidthTheory : Prop :=
+  HeptagonGeometricFacts ∧ SharpRightTheorem ∧ SharpIsoscelesTheorem
+
+end Linderholm
+
 
 namespace Linderholm.Octagonal
 
@@ -255,6 +461,50 @@ The geometric reduction to this quartic is not part of this statement. -/
 theorem far_range_quartic_negative {ε : ℝ}
     (hε : ε ∈ Set.Icc (1 / 6 : ℝ) (2 / 5)) :
     Far.actual Real.pi (Real.sqrt 2) ε < 0 := by
+  sorry
+
+
+/-- Actual geometric compactness and width, with actual Lebesgue area. -/
+theorem heptagon_geometric_facts : HeptagonGeometricFacts := by
+  sorry
+
+/-- Root existence and uniqueness are proved, rather than encoded by choice. -/
+theorem aspect_root_exists_unique : ∃! z : ℝ, RootSpecification z := by
+  sorry
+
+/-- An actual minimum over every enclosing right triangle is attained. -/
+theorem right_minimum_exists (K : ConvexBody) (hw : PositiveConstantWidth K) :
+    ∃ T : RightTriangle, T.Contains K.carrier ∧
+      ∀ S : RightTriangle, S.Contains K.carrier → T.area ≤ S.area := by
+  sorry
+
+/-- An actual minimum over every enclosing isosceles right triangle is attained. -/
+theorem isosceles_minimum_exists (K : ConvexBody) (hw : PositiveConstantWidth K) :
+    ∃ T : RightTriangle, T.Isosceles ∧ T.Contains K.carrier ∧
+      ∀ S : RightTriangle, S.Isosceles → S.Contains K.carrier → T.area ≤ S.area := by
+  sorry
+
+/-- The reference heptagon's exact optimum in the isosceles class. -/
+theorem heptagon_isosceles_optimum :
+    (∀ T : RightTriangle, T.Isosceles → T.Contains reuleauxHeptagon →
+      isoscelesConstant * heptagonArea ≤ T.area) ∧
+    ∃ T : RightTriangle, T.Isosceles ∧ T.Contains reuleauxHeptagon ∧
+      T.area = isoscelesConstant * heptagonArea := by
+  sorry
+
+/-- Direct geometric consequence of the actual infinite Fourier area formula. -/
+theorem body_area_bounds (K : ConvexBody) {w : ℝ}
+    (hw : HasConstantWidth K.carrier w) :
+    7 * Real.pi * w ^ 2 / 32 ≤ K.area ∧ K.area ≤ Real.pi * w ^ 2 / 4 := by
+  sorry
+
+
+/-- The exact reference optimum over all actual enclosing right triangles. -/
+theorem heptagon_right_optimum {z : ℝ} (hz : RootSpecification z) :
+    (∀ T : RightTriangle, T.Contains reuleauxHeptagon →
+      rightConstantAt z * heptagonArea ≤ T.area) ∧
+    ∃ T : RightTriangle, T.Contains reuleauxHeptagon ∧
+      T.area = rightConstantAt z * heptagonArea := by
   sorry
 
 end Linderholm.PalomarDraft

@@ -34,25 +34,27 @@ with 16 positive-polynomial expansions.
 
 ## What the Lean draft does
 
-The proof modules supply explicit theorem bodies for genuine geometric
-infrastructure, actual containing support triangles and their Lebesgue areas,
-support-function algebra, the sharp octagonal projection estimate, analytic
-scalar reductions, polynomial positivity over complete component boxes,
-whole-domain near and far comparisons, middle vertex interval bounds,
-local energy absorption, and range-assembly lemmas. The complete geometric target is stated precisely
-as `Linderholm.SharpConstantWidthTheory` in
-[Linderholm/Definitions.lean](Linderholm/Definitions.lean).
+The draft now connects actual convex bodies to the analytic model: support
+separation and similarity; exhaustive triangle tightening and attainment;
+C¹,¹ support and bounded curvature; actual Lebesgue area from vertical
+sections; and the full infinite Fourier area-deficit formula. It also drafts
+integrated octagonal and joint seventh/ninth bounds, positive-moment
+constraints, and the spectral envelope.
 
-**That target is not yet proved in Lean.** The arbitrary-body
-curvature/Fourier representation, the rigidity proofs, exact heptagon
-optimal-enclosure calculations, and the remaining analytic transfer steps
-must still be formalized. The status file lists the boundaries explicitly:
-[FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md).
+For the explicit seven-disk heptagon it supplies constant width, actual area,
+root existence/uniqueness, and both exact attained enclosure optima. The true
+residual constants and all middle vertices are derived from exact expressions;
+convex interpolation covers the whole middle balance-point domain.
 
-The supporting source has no intentional proof holes, custom axioms,
-native decision procedure, or external checker dependency. The only
-deliberate theorem stubs are in the standalone Challenge. This source-level
-statement is not a claim of successful elaboration or kernel verification.
+**The full target is still not proved.** The remaining response-kernel
+connections, quantitative local rigidity, global analytic transfer, and final
+sharpness/equality assembly are listed in
+[FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md). The exact target
+`Linderholm.SharpConstantWidthTheory` is unchanged. 
+No intentional proof holes, custom axioms, native decision procedure, or
+external checker occur in the proof modules. Deliberate theorem stubs occur
+only in the standalone Challenge. This source statement does not establish
+successful elaboration or kernel verification.
 
 ## Palomar draft package
 
@@ -64,10 +66,11 @@ The project includes:
 - Lean and Mathlib pinned to matching exact versions;
 - Apache-2.0 licensing and explicit AI/review provenance.
 
-The comparator currently selects **four supporting results**, accurately
-described in the Challenge: octagonal projection, the near rational
-substitutions, rational-center residual positivity, and the actual far
-quartic. It does not certify the larger geometric theorem.
+The comparator now selects **eleven results**, including actual heptagon
+geometry, root uniqueness, both geometric minimum-attainment theorems,
+both exact heptagon enclosure optima, and actual area bounds. The original
+four finite/scalar comparisons remain. It does not certify the larger sharp
+geometric theorem.
 
 No Lean execution, build, compilation, Comparator run, or CI workflow was
 performed, as requested. This is not yet a Palomar-ready proof of the sharp

@@ -5,7 +5,14 @@
     "Linderholm.PalomarDraft.octagonal_projection_bound",
     "Linderholm.PalomarDraft.near_rational_endpoints",
     "Linderholm.PalomarDraft.residual_center_positivity",
-    "Linderholm.PalomarDraft.far_range_quartic_negative"
+    "Linderholm.PalomarDraft.far_range_quartic_negative",
+    "Linderholm.PalomarDraft.heptagon_geometric_facts",
+    "Linderholm.PalomarDraft.aspect_root_exists_unique",
+    "Linderholm.PalomarDraft.right_minimum_exists",
+    "Linderholm.PalomarDraft.isosceles_minimum_exists",
+    "Linderholm.PalomarDraft.heptagon_isosceles_optimum",
+    "Linderholm.PalomarDraft.body_area_bounds",
+    "Linderholm.PalomarDraft.heptagon_right_optimum"
   ],
   "definition_names": [],
   "permitted_axioms": [

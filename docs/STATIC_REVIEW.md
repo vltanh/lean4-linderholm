@@ -1,71 +1,54 @@
 # Static review record
 
-This is source inspection, not compiler output. No Lean, Lake, build,
-Comparator, or CI process was run.
+This records source inspection only. No Lean, Lake, compilation, build,
+Comparator, independent kernel replay, or CI process was run.
 
 ## Snapshot
 
-- 20 Lean source files; 5017 physical lines.
-- 301 theorem declarations, including the four deliberate
-  Challenge stubs and four matching Solution wrappers. Counts are descriptive;
-  they do not certify elaboration or proof validity.
-- All Lean files have the modern module header and are below the 10,000-line
-  file limit. The Challenge is 260 lines.
-- All local imports resolve to files in this snapshot.
-- Challenge imports only Mathlib. Solution does not import Challenge.
-- The four Challenge/Solution theorem signatures match under whitespace
-  normalization. The 32 necessary supporting definitions were copied
-  verbatim from their source declarations.
-- A comment/string-aware source scan found no intentional proof placeholders,
-  custom axiom declarations, native_decide, Lean.ofReduceBool, or unsafe
-  declarations in the proof modules. The only four deliberate sorry terms
-  are in Challenge.
-- Mathlib's exact toolchain was read at the pinned commit and matches.
-  All transitive dependency revision/URL pairs match the upstream manifest.
-- The archived manuscript retains its exact 153,398-byte UTF-8 text.
+- 70 Lean files; 19,072 physical lines; 1,235 theorem/lemma declarations.
+- Eleven intentional Challenge stubs and eleven matching Solution declarations.
+- The selected signatures match under whitespace normalization.
+- The complete geometric definitions are copied verbatim into Challenge.
+- Challenge imports only Mathlib; proof modules and Solution do not import Challenge.
+- Local import resolution and acyclicity were checked. Root imports expose the current modules.
+- Comment/string-aware source scans found no intentional holes, custom axioms,
+  native decision procedures, unsafe declarations, or external proof oracles
+  outside the deliberate Challenge stubs.
+- The original geometric target, dependency pins, license, and archived
+  manuscript remain unchanged. Counts do not establish proof validity.
 
 ## Mathematical source review
 
-The review checked the ordinary geometric meanings and main target;
-the octagonal identity; support shifts and denominator signs;
-the aspect-profile derivative; the two scalar local absorptions;
-the actual near endpoint expressions and cap switches;
-the middle interval evaluator's structural soundness and branch formulas;
-the rational residual polynomial coefficient and representation formulas;
-and the far quartic's rational transfer and convexity.
+The new development was inspected for actual support separation, similarity
+and measure scaling, triangle halfplane coordinates, cofinal tightening,
+compact attainment, support-point uniqueness and Lipschitz regularity,
+curvature representation, and actual area via vertical sections. The area
+proof does not assume a generic Green theorem for an arbitrary convex body:
+it derives the needed identity through Cavalieri, Lipschitz substitution,
+and coordinate integration by parts.
 
-The high-spread near range does not extend the signed upper-lambda
-substitution past its valid domain. It uses actual lower-lambda and
-upper-mu secant estimates. Middle vertices are treated through enclosures
-of their actual coordinates, with shared branches checked separately.
+Fourier review covered normalization, infinite Parseval, zero mean/even/first
+modes, the actual weighted area deficit, Haar projection, nonresonant seventh
+and ninth moments, positive-measure Gram inequalities, and exact Green alias
+coefficients. Critical topology, measure, Fourier, and calculus APIs were
+read from the pinned Mathlib revision.
 
-Relevant Mathlib APIs for geometry, trigonometry, pi bounds, rational casts,
-and positive reciprocals were inspected at the pinned revision.
-Independent AI source review and exact rational cross-checks are recorded
-in the provenance document.
+The heptagon reference chain now contains actual width and area, both attained
+enclosure optima, exact root uniqueness, all closed contact cases, and a
+boundary-safe harmonic-minimum exclusion. The direct A-cell comparison and
+seventh-harmonic support approximation use elementary polynomial bounds.
 
-## Follow-up proof and source review
-
-The standalone written proof incorporates the complete geometric and analytic
-route, including two explicit arithmetic appendices. The review checked the
-seven-disk support identification, actual heptagon area, all contact cases and
-boundaries, root monotonicity and endpoint signs, full-body local estimates,
-proximity endpoints, true residual coefficients and polygon coverage.
-The global spread is explicitly defined as the full reflected-family maximum
-minus the fourteen-point average, avoiding confusion with the local finite-array
-spread. The energy kernel's standard complex Fourier normalization is explicit.
-The strict local absorptions explicitly separate the zero-defect case.
-
-New Lean modules were reviewed for actual barycentric containment, Tonelli's
-simplex-area calculation, determinant scaling and the full component-box
-Bernstein transfer. Their source scan found no intentional placeholders,
-custom axioms, unsafe declarations or native/oracle proofs. Critical measure,
-coordinate-equivalence, determinant and translation APIs were read at the exact
-Mathlib pin. No build or compilation was used to perform this review.
+Exact rational cross-checks confirmed the actual middle constants and all
+ten symbolic vertex coordinate enclosures. The middle domain is covered by
+six affine strips; convex interpolation uses the 17 true branch incidences.
+No cap-minimality or polygon-coverage hypothesis is assumed by that theorem.
+The positive majorant for the joint harmonic estimate has an explicit
+factorization into squares and a polynomial with positive coefficients.
 
 ## Limits
 
 No parsed Lean environment or exported proof was inspected. Syntax,
-elaboration, tactic performance, transitive axioms and kernel acceptance
-remain unverified. The full geometric theorem is still unproved in this
-development; the exact outstanding tasks are in FORMALIZATION_STATUS.md.
+elaboration, tactic performance, transitive axioms, and kernel acceptance
+remain unverified. The full sharp geometric theorem remains unproved;
+FORMALIZATION_STATUS.md records the mathematical gaps. Zero source holes
+in auxiliary modules do not close a missing main theorem.

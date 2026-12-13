@@ -38,4 +38,56 @@ theorem far_range_quartic_negative {ε : ℝ}
     Far.actual Real.pi (Real.sqrt 2) ε < 0 := by
   exact Far.pi_sqrt_two_negative hε
 
+
+/-- Actual geometric compactness and width, with actual Lebesgue area. -/
+theorem heptagon_geometric_facts : HeptagonGeometricFacts := by
+  exact heptagonGeometricFacts
+
+/-- Root existence and uniqueness are proved, rather than encoded by choice. -/
+theorem aspect_root_exists_unique : ∃! z : ℝ, RootSpecification z := by
+  exact HeptagonRoot.existsUnique_rootSpecification
+
+/-- An actual minimum over every enclosing right triangle is attained. -/
+theorem right_minimum_exists (K : ConvexBody) (hw : PositiveConstantWidth K) :
+    ∃ T : RightTriangle, T.Contains K.carrier ∧
+      ∀ S : RightTriangle, S.Contains K.carrier → T.area ≤ S.area := by
+  exact exists_minimal_right_triangle K hw
+
+/-- An actual minimum over every enclosing isosceles right triangle is attained. -/
+theorem isosceles_minimum_exists (K : ConvexBody) (hw : PositiveConstantWidth K) :
+    ∃ T : RightTriangle, T.Isosceles ∧ T.Contains K.carrier ∧
+      ∀ S : RightTriangle, S.Isosceles → S.Contains K.carrier → T.area ≤ S.area := by
+  exact exists_minimal_isosceles_triangle K hw
+
+/-- The reference heptagon's exact optimum in the isosceles class. -/
+theorem heptagon_isosceles_optimum :
+    (∀ T : RightTriangle, T.Isosceles → T.Contains reuleauxHeptagon →
+      isoscelesConstant * heptagonArea ≤ T.area) ∧
+    ∃ T : RightTriangle, T.Isosceles ∧ T.Contains reuleauxHeptagon ∧
+      T.area = isoscelesConstant * heptagonArea := by
+  refine ⟨?_, heptagon_isosceles_exact.2⟩
+  intro T hi hc
+  have h := heptagon_isosceles_exact.1 T hi hc
+  simpa only [reuleauxHeptagon_area] using h
+
+/-- Direct geometric consequence of the actual infinite Fourier area formula. -/
+theorem body_area_bounds (K : ConvexBody) {w : ℝ}
+    (hw : HasConstantWidth K.carrier w) :
+    7 * Real.pi * w ^ 2 / 32 ≤ K.area ∧ K.area ≤ Real.pi * w ^ 2 / 4 := by
+  have h := RealFourier.area_deficit_bounds K hw
+  dsimp [RealFourier.areaDeficit] at h
+  constructor <;> nlinarith
+
+
+/-- The exact reference optimum over all actual enclosing right triangles. -/
+theorem heptagon_right_optimum {z : ℝ} (hz : RootSpecification z) :
+    (∀ T : RightTriangle, T.Contains reuleauxHeptagon →
+      rightConstantAt z * heptagonArea ≤ T.area) ∧
+    ∃ T : RightTriangle, T.Contains reuleauxHeptagon ∧
+      T.area = rightConstantAt z * heptagonArea := by
+  refine ⟨?_, (heptagon_right_exact hz).2⟩
+  intro T hc
+  have h := (heptagon_right_exact hz).1 T hc
+  simpa only [reuleauxHeptagon_area] using h
+
 end Linderholm.PalomarDraft

@@ -36,13 +36,23 @@ Heptagon compactness, convexity, nonempty interior, constant width one and
 the exact area identity are separately named geometric facts. The latter
 facts are not built into a bespoke definition of the body.
 
-## Newly supplied geometric bridge
+## Newly supplied geometric bridges
 
-SupportTriangles constructs actual containing triangles with nonzero
-orthogonal legs. TriangleArea derives their areas from the existing Lebesgue
-measure definition, using product measure and determinant scaling. Thus the
-support-family area expression is no longer only a scalar model. The full
-curvature, Fourier, rigidity and optimization transfer remains separate.
+The source now drafts actual support separation, similarity and Lebesgue-area
+scaling, tightening and cofinality for every enclosing triangle, and attained
+minima in both classes. C¹,¹ support and bounded curvature are derived from
+arbitrary nonsmooth constant-width bodies. Their area is connected to
+support/curvature integrals by actual vertical sections, then to full infinite
+Fourier sums.
+
+The explicit seven-disk heptagon has drafted proofs of width one, actual
+area, both exact optimal enclosure formulas, and actual attaining triangles.
+The scalar root is proved to exist uniquely. These statements do not assume
+that the heptagon is globally extremal among all constant-width bodies.
+
+The comparator now includes these actual geometric statements alongside the
+original finite/scalar results. Its eleven selected declarations remain
+strictly weaker than the unchanged joint sharp target.
 
 ## Formal coverage boundary
 
