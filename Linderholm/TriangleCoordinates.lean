@@ -13,7 +13,6 @@ The membership test is a closed system of polynomial inequalities in the
 vertex and the two legs.  It is used to prove existence of a minimum enclosure
 without presupposing that a minimizing triangle exists.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -53,23 +52,26 @@ theorem vector_eq_zero_of_inner_eq_zero (T : RightTriangle) (x : Plane)
 theorem frame_reconstruct (T : RightTriangle) (x : Plane) :
     x = (inner ℝ x T.leg₁ / ‖T.leg₁‖ ^ 2) • T.leg₁ +
       (inner ℝ x T.leg₂ / ‖T.leg₂‖ ^ 2) • T.leg₂ := by
-  have ha : ‖T.leg₁‖ ^ 2 ≠ 0 := ne_of_gt (sq_pos_of_pos T.leg₁_norm_pos)
-  have hb : ‖T.leg₂‖ ^ 2 ≠ 0 := ne_of_gt (sq_pos_of_pos T.leg₂_norm_pos)
+  have ha : ‖T.leg₁‖ ≠ 0 := T.leg₁_norm_pos.ne'
+  have hb : ‖T.leg₂‖ ≠ 0 := T.leg₂_norm_pos.ne'
+  have hrev : inner ℝ T.leg₂ T.leg₁ = 0 := (real_inner_comm _ _).trans T.orthogonal
   apply sub_eq_zero.mp
   apply T.vector_eq_zero_of_inner_eq_zero
-  · simp only [inner_sub_left, inner_add_left, inner_smul_left,
-      real_inner_self_eq_norm_sq, real_inner_comm T.leg₂ T.leg₁, T.orthogonal,
+  · simp only [inner_sub_left, inner_add_left, real_inner_smul_left,
+      real_inner_self_eq_norm_sq, hrev,
       mul_zero, add_zero]
     field_simp [ha, hb]
-  · simp only [inner_sub_left, inner_add_left, inner_smul_left,
+    simp
+  · simp only [inner_sub_left, inner_add_left, real_inner_smul_left,
       real_inner_self_eq_norm_sq, T.orthogonal, mul_zero, zero_add]
     field_simp [ha, hb]
+    simp
 
 theorem inner_leg₁_of_barycentric (T : RightTriangle) (a b : ℝ) :
     inner ℝ ((T.vertex + a • T.leg₁ + b • T.leg₂) - T.vertex) T.leg₁ =
       a * ‖T.leg₁‖ ^ 2 := by
-  simp [inner_sub_left, inner_add_left, inner_smul_left,
-    real_inner_self_eq_norm_sq, real_inner_comm T.leg₂ T.leg₁, T.orthogonal]
+  have hrev : inner ℝ T.leg₂ T.leg₁ = 0 := (real_inner_comm _ _).trans T.orthogonal
+  simp [inner_sub_left, inner_add_left, real_inner_smul_left, hrev]
 
 theorem inner_leg₂_of_barycentric (T : RightTriangle) (a b : ℝ) :
     inner ℝ ((T.vertex + a • T.leg₁ + b • T.leg₂) - T.vertex) T.leg₂ =
@@ -105,7 +107,7 @@ theorem mem_carrier_iff (T : RightTriangle) (x : Plane) :
             (‖T.leg₁‖ ^ 2 * ‖T.leg₂‖ ^ 2) =
             inner ℝ (x - T.vertex) T.leg₁ * ‖T.leg₂‖ ^ 2 +
               inner ℝ (x - T.vertex) T.leg₂ * ‖T.leg₁‖ ^ 2 := by
-          field_simp [ne_of_gt hp₁, ne_of_gt hp₂]
+          field_simp [ne_of_gt T.leg₁_norm_pos, ne_of_gt T.leg₂_norm_pos]
           <;> ring
         _ ≤ 1 * (‖T.leg₁‖ ^ 2 * ‖T.leg₂‖ ^ 2) := by simpa using hab
     · have he := T.frame_reconstruct (x - T.vertex)
@@ -143,19 +145,20 @@ theorem width_le_leg₁ (T : RightTriangle) (K : ConvexBody) {w : ℝ}
     simp only [u, inner_smul_right, real_inner_self_eq_norm_sq]
     field_simp [ne_of_gt T.leg₁_norm_pos]
   have hi₂ : inner ℝ T.leg₂ u = 0 := by
-    simp [u, inner_smul_right, real_inner_comm T.leg₂ T.leg₁, T.orthogonal]
+    have hrev : inner ℝ T.leg₂ T.leg₁ = 0 := (real_inner_comm _ _).trans T.orthogonal
+    simp [u, real_inner_smul_right, hrev]
   have hplus : support K.carrier u ≤ inner ℝ T.vertex u + ‖T.leg₁‖ := by
     apply (support_le_iff K _ _).2
     intro x hx
     obtain ⟨a, b, ha, hb, hab, rfl⟩ := hc hx
-    simp only [inner_add_left, inner_smul_left, hi₁, hi₂, mul_zero, add_zero]
+    simp only [inner_add_left, real_inner_smul_left, hi₁, hi₂, mul_zero, add_zero]
     have hmul := mul_le_mul_of_nonneg_right (show a ≤ 1 by linarith) T.leg₁_norm_pos.le
     linarith
   have hminus : support K.carrier (-u) ≤ -inner ℝ T.vertex u := by
     apply (support_le_iff K _ _).2
     intro x hx
     obtain ⟨a, b, ha, hb, hab, rfl⟩ := hc hx
-    simp only [inner_neg_right, inner_add_left, inner_smul_left, hi₁, hi₂,
+    simp only [inner_neg_right, inner_add_left, real_inner_smul_left, hi₁, hi₂,
       mul_zero, add_zero]
     have hmul := mul_nonneg ha T.leg₁_norm_pos.le
     linarith

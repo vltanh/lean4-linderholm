@@ -14,7 +14,7 @@ The curvature is extracted from the Lipschitz map of actual support points.
 This module proves measurability, local integrability, the almost-everywhere
 support ODE, and the vanishing first curvature harmonics. None of these facts
 is an assumption about the body. The Euclidean area formula is a separate
-statement and is not asserted here. Uncompiled source draft.
+statement and is not asserted here.
 -/
 
 @[expose] public section
@@ -37,6 +37,7 @@ theorem curvatureDensity_intervalIntegrable (K : ConvexBody) {w : ℝ}
     (curvatureDensity_measurable K).aestronglyMeasurable
   apply Filter.Eventually.of_forall
   intro t
+  change ‖curvatureDensity K t‖ ≤ w
   rw [Real.norm_eq_abs, abs_of_nonneg (curvatureDensity_bounds K hw t).1]
   exact (curvatureDensity_bounds K hw t).2
 
@@ -53,7 +54,10 @@ theorem vector_deriv_periodic {f : ℝ → Plane} {P : ℝ}
   by_cases ht : DifferentiableAt ℝ f t
   · have hx : HasDerivAt f (deriv f t) ((t + P) - P) := by
       simpa only [add_sub_cancel_right] using ht.hasDerivAt
-    have hd := hx.comp (t + P) ((hasDerivAt_id (t + P)).sub_const P)
+    have ht' : HasDerivAt (fun s : ℝ => s - P) 1 (t + P) :=
+      (hasDerivAt_id (t + P)).sub_const P
+    have hd := hx.scomp (t + P) ht'
+    change HasDerivAt (fun s : ℝ => f (s - P)) (1 • deriv f t) (t + P) at hd
     have he : (fun s : ℝ => f (s - P)) = f := by
       funext s
       simpa only [sub_add_cancel] using (hf (s - P)).symm
@@ -61,7 +65,10 @@ theorem vector_deriv_periodic {f : ℝ → Plane} {P : ℝ}
     simpa only [one_smul] using hd.deriv
   · have ht' : ¬DifferentiableAt ℝ f (t + P) := by
       intro h
-      have hd := h.hasDerivAt.comp t ((hasDerivAt_id t).add_const P)
+      have ht' : HasDerivAt (fun s : ℝ => s + P) 1 t :=
+        (hasDerivAt_id t).add_const P
+      have hd := h.hasDerivAt.scomp t ht'
+      change HasDerivAt (fun s : ℝ => f (s + P)) (1 • deriv f (t + P)) t at hd
       have he : (fun s : ℝ => f (s + P)) = f := funext hf
       rw [he] at hd
       exact ht hd.differentiableAt
@@ -94,9 +101,10 @@ theorem angularSupport_lipschitz (K : ConvexBody) {w : ℝ}
         rw [sub_add_cancel]
       _ ≤ ‖x - angularSupportPoint K 0‖ + ‖angularSupportPoint K 0‖ := norm_add_le _ _
       _ ≤ w + ‖angularSupportPoint K 0‖ := by
-        exact add_le_add_right (diameter_le_width K hw hx (K.supportPoint_mem _)) _
-  simpa only [angularSupport, Function.comp_def, mul_one] using
-    (support_lipschitzWith K hR).comp normal_lipschitz
+        exact add_le_add (diameter_le_width K hw hx (K.supportPoint_mem _)) le_rfl
+  have h := (support_lipschitzWith K hR).comp normal_lipschitz
+  rw [mul_one] at h
+  exact h
 
 theorem angularSupport_absolutelyContinuous (K : ConvexBody) {w : ℝ}
     (hw : HasConstantWidth K.carrier w) (a b : ℝ) :
@@ -119,8 +127,9 @@ theorem boundaryCoordinate_lipschitz (K : ConvexBody) {w : ℝ}
   intro s t
   rw [Real.dist_eq, Real.dist_eq]
   have hx : ‖angularSupportPoint K s - angularSupportPoint K t‖ ≤ w * |s - t| := by
-    simpa only [dist_eq_norm, Real.dist_eq] using
-      (angularSupportPoint_lipschitz K hw).dist_le_mul s t
+    have h := (angularSupportPoint_lipschitz K hw).dist_le_mul s t
+    change dist (angularSupportPoint K s) (angularSupportPoint K t) ≤ w * dist s t at h
+    simpa only [dist_eq_norm, Real.norm_eq_abs] using h
   calc
     |boundaryCoordinate K e s - boundaryCoordinate K e t| =
         |inner ℝ (angularSupportPoint K s - angularSupportPoint K t) e| := by
@@ -137,7 +146,8 @@ theorem boundaryCoordinate_hasDerivAt (K : ConvexBody) {w : ℝ}
     HasDerivAt (boundaryCoordinate K e)
       (curvatureDensity K t * inner ℝ (tangent t) e) t := by
   have h := ht.hasDerivAt.inner ℝ (hasDerivAt_const t e)
-  simpa only [boundaryCoordinate, inner_zero_right, zero_add,
+  unfold boundaryCoordinate
+  simpa only [inner_zero_right, zero_add,
     angularSupportPoint_deriv_eq K hw ht, real_inner_smul_left] using h
 
 /-- Integration of the true curvature velocity reproduces the chord between
@@ -200,7 +210,7 @@ theorem angularSupportPoint_sub_eq_of_curvature_eq_ae (K J : ConvexBody)
   have hf₀ : ∀ᵐ s : ℝ, s ∈ uIcc 0 t → HasDerivAt f 0 s := by
     filter_upwards [angularSupportPoint_ae_differentiable K hK,
       angularSupportPoint_ae_differentiable J hJ, hρ] with s hsK hsJ hsρ _
-    have hd := hsK.hasDerivAt.sub hsJ.hasDerivAt
+    have hd := hsK.hasDerivAt.fun_sub hsJ.hasDerivAt
     simpa only [f, angularSupportPoint_deriv_eq K hK hsK,
       angularSupportPoint_deriv_eq J hJ hsJ, hsρ, sub_self] using hd
   obtain ⟨C, hC⟩ := hAC.const_of_ae_hasDerivAt_zero hf₀
@@ -215,6 +225,7 @@ theorem angularSupport_eq_of_curvature_eq_ae (K J : ConvexBody)
   have h := congrArg (fun x : Plane => inner ℝ x (normal t))
     (angularSupportPoint_sub_eq_of_curvature_eq_ae K J hK hJ hρ t)
   simp only [inner_sub_left, angularSupportPoint_inner] at h
+  rw [inner_sub_left]
   linarith
 
 end Linderholm

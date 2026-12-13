@@ -15,7 +15,7 @@ The average is a finite expression in the support and curvature of the
 given body. Its differential equation and both mixed boundary conditions
 are proved here. In particular the nonnegative density in the active
 calibrations is no longer an abstract input. No symmetry is imposed on the
-original body. Uncompiled source draft.
+original body.
 -/
 
 @[expose] public section
@@ -160,13 +160,13 @@ theorem odd_hasDerivAt {f f' : ℝ → ℝ} {t : ℝ}
   convert ((orbit_hasDerivAt hp).sub hn).div_const 2 using 1 <;>
     simp only [even, odd, mul_neg_one, sub_neg_eq_add]
 
-theorem shifted_lipschitz {f : ℝ → ℝ} {C : ℝ≥0} (hf : LipschitzWith C f) (a : ℝ) :
+theorem shifted_lipschitz {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a : ℝ) :
     LipschitzWith C (fun t => f (t + a)) := by
   apply LipschitzWith.of_dist_le_mul
   intro x y
   simpa only [Real.dist_eq, add_sub_add_right_eq_sub] using hf.dist_le_mul (x + a) (y + a)
 
-theorem reflected_shift_lipschitz {f : ℝ → ℝ} {C : ℝ≥0} (hf : LipschitzWith C f) (a : ℝ) :
+theorem reflected_shift_lipschitz {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a : ℝ) :
     LipschitzWith C (fun t => f (-t + a)) := by
   apply LipschitzWith.of_dist_le_mul
   intro x y
@@ -185,26 +185,26 @@ theorem finite_sum_ac {ι : Type*} (s : Finset ι) {f : ι → ℝ → ℝ} {a b
     exact (hf i (Finset.mem_insert_self _ _)).add
       (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
 
-theorem orbit_ac {f : ℝ → ℝ} {C : ℝ≥0} (hf : LipschitzWith C f) (a b : ℝ) :
+theorem orbit_ac {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a b : ℝ) :
     AbsolutelyContinuousOnInterval (orbit f) a b := by
   have hs := finite_sum_ac Finset.univ (fun j _ =>
     (shifted_lipschitz hf (sampleShift j)).lipschitzOnWith.absolutelyContinuousOnInterval
       (a := a) (b := b))
   simpa only [orbit, div_eq_mul_inv, mul_comm] using hs.const_mul (1 / 7 : ℝ)
 
-theorem orbit_reflected_ac {f : ℝ → ℝ} {C : ℝ≥0} (hf : LipschitzWith C f) (a b : ℝ) :
+theorem orbit_reflected_ac {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a b : ℝ) :
     AbsolutelyContinuousOnInterval (fun t => orbit f (-t)) a b := by
   have hs := finite_sum_ac Finset.univ (fun j _ =>
     (reflected_shift_lipschitz hf (sampleShift j)).lipschitzOnWith.absolutelyContinuousOnInterval
       (a := a) (b := b))
   simpa only [orbit, div_eq_mul_inv, mul_comm] using hs.const_mul (1 / 7 : ℝ)
 
-theorem even_ac {f : ℝ → ℝ} {C : ℝ≥0} (hf : LipschitzWith C f) (a b : ℝ) :
+theorem even_ac {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a b : ℝ) :
     AbsolutelyContinuousOnInterval (even f) a b := by
   simpa only [even, div_eq_mul_inv, mul_comm] using
     ((orbit_ac hf a b).add (orbit_reflected_ac hf a b)).const_mul (1 / 2 : ℝ)
 
-theorem odd_ac {f : ℝ → ℝ} {C : ℝ≥0} (hf : LipschitzWith C f) (a b : ℝ) :
+theorem odd_ac {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a b : ℝ) :
     AbsolutelyContinuousOnInterval (odd f) a b := by
   simpa only [odd, div_eq_mul_inv, mul_comm] using
     ((orbit_ac hf a b).sub (orbit_reflected_ac hf a b)).const_mul (1 / 2 : ℝ)
@@ -308,9 +308,9 @@ theorem perturbation_ode (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
   have hm : ∀ᵐ t : ℝ, ∀ j : Fin 7,
       DifferentiableAt ℝ (angularSupportPoint K) (-t + sampleShift j) :=
     ae_all_iff.mpr fun j => ae_reflected_shift (angularSupportPoint_ae_differentiable K hw) (sampleShift j)
-  filter_upwards [hp, hm] with t ht₊ ht₋
-  have hd := odd_hasDerivAt (fun j => angularSupport_second_derivative K hw (ht₊ j))
-    (fun j => angularSupport_second_derivative K hw (ht₋ j))
+  filter_upwards [hp, hm] with t htPlus htMinus
+  have hd := odd_hasDerivAt (fun j => angularSupport_second_derivative K hw (htPlus j))
+    (fun j => angularSupport_second_derivative K hw (htMinus j))
   have hd' := hd.add ((Real.hasDerivAt_sin t).const_mul heptagonCircumradius)
   rw [← perturbation_deriv K hw] at hd'
   rw [hd'.deriv, even_sub]

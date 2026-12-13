@@ -9,7 +9,7 @@ public import Linderholm.Geometry
 /-!
 # Exact aspect geometry and denominator control
 
-Uncompiled draft. This file proves the elementary trigonometric identities
+This file proves the elementary trigonometric identities
 and all denominator signs needed to interpret the stationarity equation.
 It also relates that equation to the derivative of the exact proposed
 heptagon enclosure profile. It does not assert that the profile has been
@@ -91,7 +91,7 @@ theorem heptagonA₇_lt_one : heptagonA₇ < 1 := by
 
 theorem heptagonD_lt_one : heptagonD < 1 := by
   have h := mul_le_mul_of_nonneg_left (Real.sin_le_one (2 * heptagonP))
-    (mul_nonneg (by norm_num) heptagon_sin_pos.le)
+    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) heptagon_sin_pos.le)
   unfold heptagonD
   nlinarith [heptagon_sin_lt_half]
 
@@ -120,13 +120,13 @@ theorem heptagonArea_pos : 0 < heptagonArea := by
   have ht : Real.tan heptagonL < 2 * heptagonL := by
     rw [Real.tan_eq_sin_div_cos]
     exact (div_lt_iff₀ heptagon_cos_pos).2 (hs.trans_lt hp)
-  unfold heptagonArea
+  unfold heptagonArea heptagonL
   unfold heptagonL at ht
   linarith
 
 theorem heptagonArea_lt_diskArea : heptagonArea < Real.pi / 4 := by
   have ht := Real.lt_tan heptagonL_pos heptagonL_lt_pi_div_two
-  unfold heptagonArea
+  unfold heptagonArea heptagonL
   unfold heptagonL at ht
   linarith
 
@@ -197,16 +197,16 @@ def heptagonNumeratorDerivative (z : ℝ) : ℝ :=
 theorem hasDerivAt_heptagonNumerator (z : ℝ) :
     HasDerivAt heptagonNumerator (heptagonNumeratorDerivative z) z := by
   have hpow : HasDerivAt (fun t : ℝ => t ^ 2) (2 * z) z := by
-    simpa using (hasDerivAt_id z).pow 2
+    simpa using (hasDerivAt_id z).fun_pow 2
   have hfirst : HasDerivAt (fun t : ℝ => 1 + t ^ 2) (2 * z) z := by
-    simpa using (hasDerivAt_const z (1 : ℝ)).add hpow
+    exact hpow.const_add 1
   have hlinear : HasDerivAt (fun t : ℝ => 2 * heptagonD * t)
       (2 * heptagonD) z := by
     simpa using HasDerivAt.const_mul (2 * heptagonD) (hasDerivAt_id z)
   have hsecond : HasDerivAt
       (fun t : ℝ => t ^ 2 - 2 * heptagonD * t + heptagonA₇)
       (2 * z - 2 * heptagonD) z := by
-    simpa using (hpow.sub hlinear).add (hasDerivAt_const z heptagonA₇)
+    exact (hpow.fun_sub hlinear).add_const heptagonA₇
   have hfirstRoot : HasDerivAt (fun t : ℝ => Real.sqrt (1 + t ^ 2))
       (z / Real.sqrt (1 + z ^ 2)) z := by
     convert hfirst.sqrt (show 1 + z ^ 2 ≠ 0 by nlinarith [sq_nonneg z]) using 1
@@ -217,8 +217,7 @@ theorem hasDerivAt_heptagonNumerator (z : ℝ) :
         Real.sqrt (z ^ 2 - 2 * heptagonD * z + heptagonA₇)) z := by
     convert hsecond.sqrt (ne_of_gt (heptagon_radicand_pos z)) using 1
     field_simp [ne_of_gt (heptagon_second_sqrt_pos z)] <;> ring
-  simpa [heptagonNumerator, heptagonNumeratorDerivative] using
-    (hfirstRoot.add (hasDerivAt_id z)).sub hsecondRoot
+  exact (hfirstRoot.fun_add (hasDerivAt_id z)).fun_sub hsecondRoot
 
 /-- The displayed root equation is exactly the numerator of the derivative
 after the positive factors have been removed. -/
@@ -237,7 +236,10 @@ theorem aspectStationarity_identity (z : ℝ) :
           Real.sqrt (z ^ 2 - 2 * heptagonD * z + heptagonA₇) ^ 2) /
           Real.sqrt (z ^ 2 - 2 * heptagonD * z + heptagonA₇) := by
       unfold heptagonNumeratorDerivative heptagonNumerator
-      field_simp [h₁, h₂] <;> ring
+      generalize Real.sqrt (1 + z ^ 2) = u at h₁ ⊢
+      generalize Real.sqrt (z ^ 2 - 2 * heptagonD * z + heptagonA₇) = v at h₂ ⊢
+      field_simp [h₁, h₂]
+      ring
     _ = aspectStationarity z := by
       rw [Real.sq_sqrt (by nlinarith [sq_nonneg z]),
         Real.sq_sqrt (heptagon_radicand_pos z).le]
@@ -253,13 +255,13 @@ theorem hasDerivAt_rightConstantAt {z : ℝ} (hz : z ≠ 0) :
     funext t
     exact rightConstantAt_formula t
   rw [hfun]
-  have hnum := (hasDerivAt_heptagonNumerator z).pow 2
+  have hnum := (hasDerivAt_heptagonNumerator z).fun_pow 2
   have hden : HasDerivAt (fun t : ℝ => 2 * heptagonArea * t)
       (2 * heptagonArea) z := by
     simpa using HasDerivAt.const_mul (2 * heptagonArea) (hasDerivAt_id z)
   have hn : 2 * heptagonArea * z ≠ 0 :=
     mul_ne_zero (mul_ne_zero (by norm_num) (ne_of_gt heptagonArea_pos)) hz
-  convert hnum.div hden hn using 1
+  convert hnum.fun_div hden hn using 1
   rw [← aspectStationarity_identity z]
   field_simp [hz, ne_of_gt heptagonArea_pos] <;> ring
 

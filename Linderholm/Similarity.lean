@@ -13,7 +13,7 @@ public import Linderholm.TriangleArea
 Positive scaling, arbitrary orthogonal isometries, and translations act on the
 geometric objects in Definitions.  Area scaling uses Lebesgue measure, not a
 replacement area functional.  The normalization lemmas reduce the entire
-positive-width class to width one.  Uncompiled source draft.
+positive-width class to width one.
 -/
 
 @[expose] public section
@@ -53,8 +53,9 @@ theorem apply_symm_apply (S : BodySimilarity) (x : Plane) : S (S.symm x) = x := 
   simp [apply, symm, map_add, map_smul, smul_add, smul_smul,
     ne_of_gt S.scale_pos]
 
-theorem continuous (S : BodySimilarity) : Continuous S :=
-  continuous_const.add (continuous_const.smul S.isometry.continuous)
+theorem continuous (S : BodySimilarity) : Continuous S := by
+  change Continuous (fun x : Plane => S.offset + S.scale • S.isometry x)
+  fun_prop
 
 def toHomeomorph (S : BodySimilarity) : Plane ≃ₜ Plane where
   toFun := S
@@ -128,8 +129,8 @@ theorem support_body (S : BodySimilarity) (K : ConvexBody) (u : Plane) :
   · apply (support_le_iff (S.body K) _ _).2
     rintro _ ⟨x, hx, rfl⟩
     rw [hformula]
-    exact add_le_add_left
-      (mul_le_mul_of_nonneg_left (inner_le_support K _ x hx) S.scale_pos.le) _
+    exact add_le_add le_rfl
+      (mul_le_mul_of_nonneg_left (inner_le_support K _ x hx) S.scale_pos.le)
   · obtain ⟨x, hx, he⟩ := support_attained K (S.isometry.symm u)
     have h := inner_le_support (S.body K) u (S x) ⟨x, hx, rfl⟩
     simpa only [hformula, he] using h
@@ -153,8 +154,7 @@ theorem positiveConstantWidth_body (S : BodySimilarity) (K : ConvexBody)
 
 private theorem volume_translation (p : Plane) (s : Set Plane) :
     volume ((fun x : Plane => p + x) '' s) = volume s := by
-  have h := (measurePreserving_add_left (volume : Measure Plane) p).
-    measure_preimage_emb (measurableEmbedding_addLeft p)
+  have h := (measurePreserving_add_left (volume : Measure Plane) p).measure_preimage_emb (measurableEmbedding_addLeft p)
       ((fun x : Plane => p + x) '' s)
   have he : (fun x : Plane => p + x) ⁻¹' ((fun x => p + x) '' s) = s := by
     ext x
@@ -172,7 +172,8 @@ private theorem volume_isometry (U : Plane ≃ₗᵢ[ℝ] Plane) (s : Set Plane)
   let e : Plane ≃ᵐ Plane := U.toHomeomorph.toMeasurableEquiv
   have hp : MeasurePreserving e (volume : Measure Plane) volume := U.measurePreserving
   have h := hp.measure_preimage_equiv (e '' s)
-  rw [e.toEquiv.preimage_image] at h
+  have he : e ⁻¹' (e '' s) = s := e.injective.preimage_image s
+  rw [he] at h
   exact h.symm
 
 /-- Similarity scaling for actual planar Lebesgue measure, for arbitrary sets. -/
@@ -246,6 +247,7 @@ theorem pullback_contains (S : BodySimilarity) (K : ConvexBody) (T : RightTriang
     (h : T.Contains (S.body K).carrier) : (S.symm.triangle T).Contains K.carrier := by
   have h' := S.symm.triangle_contains_image T h
   change S.symm '' (S '' K.carrier) ⊆ (S.symm.triangle T).carrier at h'
+  change K.carrier ⊆ (S.symm.triangle T).carrier
   simpa only [S.image_symm_image] using h'
 
 theorem rightExtremal_body (S : BodySimilarity) {K : ConvexBody} {c : ℝ}

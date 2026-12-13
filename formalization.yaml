@@ -58,6 +58,9 @@ related_formalizations:
 - id: https://github.com/jpbald93/barbier
   relationship: other
   note: A Lean support-function formalization of Barbier's theorem for the Reuleaux triangle and of the convex four-vertex theorem.
+- id: https://github.com/tejasvi/lebesgue-cover-bound/tree/v9/formal
+  relationship: other
+  note: Formalizes the regular Reuleaux heptagon as a test body for lower bounds on Lebesgue's universal covering constant.
 status:
   scope: >-
     The statements cover all convex bodies of positive constant width and use

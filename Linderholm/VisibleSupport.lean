@@ -15,7 +15,7 @@ public import Linderholm.OctagonalFourier
 The regular-octagon radius estimate is applied to the actual shifted support
 functional. Its eight-point recurrence follows just from constant width.
 Fourier translation then identifies the visible class, and infinite Parseval
-gives the sharp bound needed in the area envelope. Uncompiled source draft.
+gives the sharp bound needed in the area envelope.
 -/
 
 @[expose] public section
@@ -122,8 +122,7 @@ theorem oscillation_mean_square_le (K : ConvexBody)
     rw [isoscelesOscillation_periodic K hw t]
   have hi := (hc.pow 2).intervalIntegrable 0 (2 * Real.pi)
   have hj := ((hc.comp (continuous_id.add
-    (continuous_const : Continuous (fun _ : ℝ => Real.pi / 2)))).pow 2).
-    intervalIntegrable 0 (2 * Real.pi)
+    (continuous_const : Continuous (fun _ : ℝ => Real.pi / 2)))).pow 2).intervalIntegrable 0 (2 * Real.pi)
   have hbound := intervalIntegral.integral_mono
     (show (0 : ℝ) ≤ 2 * Real.pi by positivity) (hi.add hj)
     (show IntervalIntegrable (fun _ : ℝ =>

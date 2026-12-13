@@ -37,12 +37,11 @@ theorem far_range_quartic_negative {ε : ℝ}
     Far.actual Real.pi (Real.sqrt 2) ε < 0 := by
   exact Far.pi_sqrt_two_negative hε
 
-
 /-- Actual geometric compactness and width, with actual Lebesgue area. -/
 theorem heptagon_geometric_facts : HeptagonGeometricFacts := by
   exact heptagonGeometricFacts
 
-/-- Root existence and uniqueness are proved, rather than encoded by choice. -/
+/-- The aspect equation has one solution in the isolating interval. -/
 theorem aspect_root_exists_unique : ∃! z : ℝ, RootSpecification z := by
   exact _root_.Linderholm.existsUnique_rootSpecification
 
@@ -67,14 +66,15 @@ theorem heptagon_isosceles_optimum :
   refine ⟨?_, heptagon_isosceles_exact.2⟩
   intro T hi hc
   have h := heptagon_isosceles_exact.1 T hi hc
-  simpa only [reuleauxHeptagon_area] using h
+  have harea : heptagonBody.area = heptagonArea := reuleauxHeptagon_area
+  simpa only [harea] using h
 
 /-- Direct geometric consequence of the actual infinite Fourier area formula. -/
 theorem body_area_bounds (K : ConvexBody) {w : ℝ}
     (hw : HasConstantWidth K.carrier w) :
     7 * Real.pi * w ^ 2 / 32 ≤ K.area ∧ K.area ≤ Real.pi * w ^ 2 / 4 := by
   have h := RealFourier.area_deficit_bounds K hw
-  dsimp [RealFourier.areaDeficit] at h
+  dsimp [areaDeficit] at h
   constructor <;> nlinarith
 
 
@@ -87,7 +87,8 @@ theorem heptagon_right_optimum {z : ℝ} (hz : RootSpecification z) :
   refine ⟨?_, (heptagon_right_exact hz).2⟩
   intro T hc
   have h := (heptagon_right_exact hz).1 T hc
-  simpa only [reuleauxHeptagon_area] using h
+  have harea : heptagonBody.area = heptagonArea := reuleauxHeptagon_area
+  simpa only [harea] using h
 
 /-- Every positive-width convex body, the exact best arbitrary-right
 constant, and all equality cases. -/
@@ -99,7 +100,7 @@ constant, and all equality cases. -/
 theorem sharp_isosceles_theorem : SharpIsoscelesTheorem := by
   exact _root_.Linderholm.sharp_isosceles_theorem
 
-/-- The unchanged complete geometric target, with no additional premises. -/
+/-- The sharp bounds and the geometric properties of the extremizer. -/
 theorem sharp_constant_width_theory : SharpConstantWidthTheory := by
   exact _root_.Linderholm.sharp_constant_width_theory
 

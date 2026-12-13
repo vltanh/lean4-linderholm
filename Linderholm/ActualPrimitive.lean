@@ -13,7 +13,6 @@ identified with the previously proved cell moments.  Thus the sharp
 primitive energy estimate is instantiated with an actual function of the
 given body, with no assumed moment identities.
 
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -187,8 +186,7 @@ theorem integral_primitive_composition (K : ConvexBody) (hw : HasConstantWidth K
     have hi : Integrable
         ((pieceInterval i).indicator (fun θ => F (pieceValue K i θ))) volume := by
       apply (integrable_indicator_iff measurableSet_Ioc).mpr
-      exact ((hF.comp (pieceValue_continuous K hw i)).integrableOn_Icc).
-        mono_set Ioc_subset_Icc_self
+      exact ((hF.comp (pieceValue_continuous K hw i)).integrableOn_Icc).mono_set Ioc_subset_Icc_self
     exact hi.intervalIntegrable
 
 theorem left_piece_interval (j : Fin 14) :

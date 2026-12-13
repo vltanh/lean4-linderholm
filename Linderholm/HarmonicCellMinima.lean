@@ -15,7 +15,6 @@ If its value exceeds C, a stationary point is the maximum branch of that
 sinusoid. This lemma excludes that entire cell from global minima, including
 boundary contacts. No second derivative across a contact switch is assumed.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -30,7 +29,9 @@ def value (C A B t : ℝ) : ℝ := C + A * Real.cos t + B * Real.sin t
 theorem hasDerivAt_value (C A B t : ℝ) :
     HasDerivAt (value C A B) (-A * Real.sin t + B * Real.cos t) t := by
   convert (((Real.hasDerivAt_cos t).const_mul A).const_add C).add
-    ((Real.hasDerivAt_sin t).const_mul B) using 1 <;> simp [value] <;> ring
+    ((Real.hasDerivAt_sin t).const_mul B) using 1
+  · rfl
+  · ring
 
 theorem stationary_difference (C A B x y : ℝ)
     (hx : -A * Real.sin x + B * Real.cos x = 0) :

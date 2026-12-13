@@ -9,7 +9,7 @@ public import Linderholm.Definitions
 /-!
 # Geometric infrastructure
 
-Uncompiled proof draft. These lemmas concern the actual Euclidean sets and
+These lemmas concern the actual Euclidean sets and
 Lebesgue measures defined in Definitions. None asserts the sharp theorem.
 No numerical oracle or external certificate is used.
 -/
@@ -18,6 +18,7 @@ No numerical oracle or external certificate is used.
 noncomputable section
 
 open Set MeasureTheory Metric
+open scoped ENNReal
 
 namespace Linderholm
 

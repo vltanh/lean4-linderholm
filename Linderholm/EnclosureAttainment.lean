@@ -17,7 +17,6 @@ The proof bounds both legs below by the width and above by an area sublevel,
 then bounds the vertex using one point of the body.  Containment is expressed
 by closed polynomial inequalities, so the extreme value theorem applies.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -167,8 +166,8 @@ theorem exists_minimal (K : ConvexBody) {w : ℝ} (hwpos : 0 < w)
   let T := decode K hwpos iso p hp.2
   have hTa : T.area = areaExpression p := decode_area K hwpos iso p hp.2
   have hT₀ : T.area ≤ T₀.area := by
-    rw [hTa, T₀.area_eq_half_leg_product]
-    exact hmin h₀
+    have hm : areaExpression p ≤ areaExpression (encode T₀) := hmin h₀
+    rwa [hTa, T₀.area_eq_half_leg_product]
   refine ⟨T, decode_contains K hwpos iso p hp.2,
     decode_isosceles K hwpos iso p hp.2, ?_⟩
   intro S hc hi
@@ -176,8 +175,8 @@ theorem exists_minimal (K : ConvexBody) {w : ℝ} (hwpos : 0 < w)
   · have hS : encode S ∈ C :=
       ⟨encode_bounded K hwpos hw hx T₀.area_pos S hc ha,
         encode_mem K hw iso S hc hi⟩
-    rw [hTa, S.area_eq_half_leg_product]
-    exact hmin hS
+    have hm : areaExpression p ≤ areaExpression (encode S) := hmin hS
+    rwa [hTa, S.area_eq_half_leg_product]
   · exact hT₀.trans (le_of_lt (lt_of_not_ge ha))
 
 end EnclosureCompactness

@@ -12,7 +12,7 @@ public import Linderholm.CurvatureRepresentation
 Two integrations by parts for the actual absolutely continuous support
 derivative prove the curvature/support coefficient relation. This does not
 assume finite Fourier support or smooth curvature. The Euclidean area bridge
-and the infinite Parseval assembly remain separate. Uncompiled source draft.
+and the infinite Parseval assembly remain separate.
 -/
 
 @[expose] public section
@@ -74,18 +74,18 @@ theorem integral_curvature_mul_periodic_test (K : ConvexBody) {w : ℝ}
     _ = _ := by rw [hlink]
 
 theorem integral_curvature_mul_eigenfunction (K : ConvexBody) {w : ℝ}
-    (hw : HasConstantWidth K.carrier w) (φ : ℝ → ℝ) (λ : ℝ)
+    (hw : HasConstantWidth K.carrier w) (φ : ℝ → ℝ) (lam : ℝ)
     (hφ : AbsolutelyContinuousOnInterval φ 0 (2 * Real.pi))
     (hdφ : AbsolutelyContinuousOnInterval (deriv φ) 0 (2 * Real.pi))
     (hpφ : φ (2 * Real.pi) = φ 0)
     (hpdφ : deriv φ (2 * Real.pi) = deriv φ 0)
-    (hode : ∀ t, deriv (deriv φ) t = λ * φ t) :
+    (hode : ∀ t, deriv (deriv φ) t = lam * φ t) :
     (∫ t in (0 : ℝ)..2 * Real.pi, curvatureDensity K t * φ t) =
-      (1 + λ) * ∫ t in (0 : ℝ)..2 * Real.pi, angularSupport K t * φ t := by
+      (1 + lam) * ∫ t in (0 : ℝ)..2 * Real.pi, angularSupport K t * φ t := by
   rw [integral_curvature_mul_periodic_test K hw φ hφ hdφ hpφ hpdφ]
   simp_rw [hode]
-  have he : (fun t : ℝ => angularSupport K t * (λ * φ t)) =
-      fun t => λ * (angularSupport K t * φ t) := by
+  have he : (fun t : ℝ => angularSupport K t * (lam * φ t)) =
+      fun t => lam * (angularSupport K t * φ t) := by
     funext t
     ring
   rw [he, intervalIntegral.integral_const_mul]
@@ -106,12 +106,18 @@ def sinCoefficient (f : ℝ → ℝ) (n : ℕ) : ℝ :=
 theorem cosWave_hasDerivAt (n : ℕ) (t : ℝ) :
     HasDerivAt (cosWave n) (-(n : ℝ) * sinWave n t) t := by
   have h := ((hasDerivAt_id t).const_mul (n : ℝ)).cos
-  convert h using 1 <;> simp [cosWave, sinWave] <;> ring
+  convert h using 1
+  · rfl
+  · simp only [id_eq, sinWave, mul_one]
+    ring
 
 theorem sinWave_hasDerivAt (n : ℕ) (t : ℝ) :
     HasDerivAt (sinWave n) ((n : ℝ) * cosWave n t) t := by
   have h := ((hasDerivAt_id t).const_mul (n : ℝ)).sin
-  convert h using 1 <;> simp [cosWave, sinWave] <;> ring
+  convert h using 1
+  · rfl
+  · simp only [id_eq, cosWave, mul_one]
+    ring
 
 theorem cosWave_deriv (n : ℕ) :
     deriv (cosWave n) = fun t => -(n : ℝ) * sinWave n t :=
@@ -141,11 +147,15 @@ theorem sinWave_contDiff (n : ℕ) : ContDiff ℝ 1 (sinWave n) := by
 
 theorem cosWave_deriv_contDiff (n : ℕ) : ContDiff ℝ 1 (deriv (cosWave n)) := by
   rw [cosWave_deriv]
-  exact (sinWave_contDiff n).const_mul _
+  change ContDiff ℝ 1 (fun t => (-(n : ℝ)) * sinWave n t)
+  unfold sinWave
+  fun_prop
 
 theorem sinWave_deriv_contDiff (n : ℕ) : ContDiff ℝ 1 (deriv (sinWave n)) := by
   rw [sinWave_deriv]
-  exact (cosWave_contDiff n).const_mul _
+  change ContDiff ℝ 1 (fun t => (n : ℝ) * cosWave n t)
+  unfold cosWave
+  fun_prop
 
 theorem cosWave_period_end (n : ℕ) : cosWave n (2 * Real.pi) = 1 :=
   Real.cos_nat_mul_two_pi n
@@ -164,7 +174,7 @@ theorem curvature_cosCoefficient (K : ConvexBody) {w : ℝ}
     (cosWave_contDiff n).contDiffOn.absolutelyContinuousOnInterval
     (cosWave_deriv_contDiff n).contDiffOn.absolutelyContinuousOnInterval
     (by simp [cosWave_period_end, cosWave])
-    (by simp [cosWave_deriv, sinWave_period_end, sinWave])
+    (by simp only [cosWave_deriv, sinWave_period_end]; simp [sinWave])
     (cosWave_second_deriv n)
   unfold cosCoefficient
   rw [hi]
@@ -177,7 +187,7 @@ theorem curvature_sinCoefficient (K : ConvexBody) {w : ℝ}
   have hi := integral_curvature_mul_eigenfunction K hw (sinWave n) (-(n : ℝ) ^ 2)
     (sinWave_contDiff n).contDiffOn.absolutelyContinuousOnInterval
     (sinWave_deriv_contDiff n).contDiffOn.absolutelyContinuousOnInterval
-    (by simp [sinWave_period_end, sinWave])
+    (by rw [sinWave_period_end]; simp [sinWave])
     (by simp [sinWave_deriv, cosWave_period_end, cosWave])
     (sinWave_second_deriv n)
   unfold sinCoefficient

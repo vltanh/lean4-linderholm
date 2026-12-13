@@ -14,7 +14,7 @@ The alias energies are the values of the already identified Bloch Green
 series at zero. Rational interval evaluation supplies the strict numerical
 bounds for the third, fifth and seventh classes. The derivative estimates
 hold on every cell and are extended across the actual derivative jumps by
-one-sided differentiation and the mean-value inequality. Uncompiled draft.
+one-sided differentiation and the mean-value inequality.
 -/
 
 @[expose] public section
@@ -165,7 +165,7 @@ theorem green_right_derivative (n : ℕ) (hn : gap n ≠ 0) (x : ℝ) :
   have h := hd.hasDerivWithinAt.congr_of_eventuallyEq hh (heq x ⟨le_rfl, hxr.le⟩)
   simpa only [rightDerivative, cellCoordinate, j, r, mul_one] using h
 
-theorem green_lipschitz_of_cell_bound (n : ℕ) (hn : gap n ≠ 0) {C : ℝ≥0}
+theorem green_lipschitz_of_cell_bound (n : ℕ) (hn : gap n ≠ 0) {C : NNReal}
     (hC : ∀ x, ‖cellDerivative n x‖ ≤ C) : LipschitzWith C (green n hn) := by
   have hbound (x : ℝ) : ‖rightDerivative n x‖ ≤ C := by
     rw [rightDerivative, norm_mul, norm_phase, one_mul]

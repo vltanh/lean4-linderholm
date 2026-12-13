@@ -67,7 +67,7 @@ theorem support_lipschitzWith (K : ConvexBody) {R : ℝ}
     LipschitzWith (Real.toNNReal R) (support K.carrier) := by
   apply LipschitzWith.of_dist_le'
   intro u v
-  simpa only [Real.dist_eq, dist_eq_norm] using support_abs_sub_le_norm K hR u v
+  simpa only [dist_eq_norm, Real.norm_eq_abs] using support_abs_sub_le_norm K hR u v
 
 theorem support_continuous (K : ConvexBody) : Continuous (support K.carrier) := by
   obtain ⟨x, _, hx⟩ := K.compact.exists_isMaxOn K.nonempty continuous_norm.continuousOn
@@ -109,9 +109,9 @@ theorem exists_support_separating_direction (K : ConvexBody) {x : Plane}
     apply (support_le_iff K _ _).2
     intro z hz
     have h := hproj z hz
-    rw [inner_sub_right, real_inner_comm (x - y) z,
-      real_inner_comm (x - y) y] at h
-    linarith
+    rw [inner_sub_right] at h
+    rw [real_inner_comm (x - y) z, real_inner_comm (x - y) y]
+    exact sub_nonpos.mp h
   refine ⟨x - y, hupper.trans_lt ?_⟩
   have hpos := sq_pos_of_pos (norm_pos_iff.mpr hxy)
   have hid : inner ℝ x (x - y) - inner ℝ y (x - y) = ‖x - y‖ ^ 2 := by

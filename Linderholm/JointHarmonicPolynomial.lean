@@ -16,7 +16,7 @@ and the final cubic bound are also proved symbolically.
 
 The final integration lemma explicitly requires the eight moment identities;
 it does not assert them for the actual trigonometric polynomial. The needed
-nonresonance/integration proof is a separate obligation. Uncompiled draft.
+nonresonance/integration proof is a separate obligation.
 -/
 
 @[expose] public section
@@ -80,15 +80,15 @@ def amplitudeBound : ℝ := 4552417071303563 / 7083376759800000
 
 def energyBound : ℝ := amplitudeBound ^ 2
 
-/-- All eight even moments contract to the printed cubic, exactly. -/
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
+/-- The weighted sum of the independent cosine moments equals the cubic. -/
 theorem moment_contraction {a b : ℝ} (hab : a + b = 1) :
     (∑ k : Fin 8, (coefficient k : ℝ) * independentMoment k.val a b) = cubic (a * b) := by
   have hb : b = 1 - a := by linarith
   rw [hb]
   norm_num [coefficient, coefficientNumerator, independentMoment,
-    Fin.sum_univ_succ, Finset.sum_range_succ, cubic]
+    Fin.sum_univ_succ, Finset.sum_range_succ, Nat.choose, cubic]
   <;> ring
 
 /-- A one-line cubic comparison after p^3 <= p^2/4. No root search or
@@ -126,7 +126,7 @@ theorem mean_majorant (f : ℝ → ℝ) (hf : Continuous f) :
     intro k _
     ring
   · intro k _
-    exact ((continuous_const.mul ((hf.pow 2).pow k.val))).intervalIntegrable
+    exact (continuous_const.mul ((hf.pow 2).pow k.val)).intervalIntegrable _ _
 
 /-- Genuine integration of the global majorant, given exactly the eight
 moment identities and no pre-assumed norm or energy bound. -/
@@ -138,7 +138,8 @@ theorem mean_abs_le_of_moments (f : ℝ → ℝ) (hf : Continuous f)
   have hm : mean (fun t => |f t|) ≤ mean (fun t => majorant (f t ^ 2)) := by
     apply div_le_div_of_nonneg_right _ (by positivity)
     exact intervalIntegral.integral_mono (by positivity)
-      hf.abs.intervalIntegrable (majorant_continuous.comp (hf.pow 2)).intervalIntegrable
+      (hf.abs.intervalIntegrable _ _)
+      ((majorant_continuous.comp (hf.pow 2)).intervalIntegrable _ _)
       (fun t => abs_le_majorant (f t))
   rw [mean_majorant f hf] at hm
   simp_rw [hmom] at hm

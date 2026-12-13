@@ -9,7 +9,7 @@ public import Linderholm.AspectGeometry
 /-!
 # The exact heptagon aspect root
 
-Uncompiled draft. The defining stationarity equation has exactly one root
+The defining stationarity equation has exactly one root
 on `[79/100, ∞)`, and that root lies in `(111/100, 113/100)`. The explicit
 aspect profile has its unique minimum there on the same half-line.
 
@@ -133,20 +133,25 @@ theorem v_sq (z : ℝ) :
 theorem hasDerivAt_u (z : ℝ) :
     HasDerivAt U (z / U z) z := by
   have h : HasDerivAt (fun t : ℝ => 1 + t ^ 2) (2 * z) z := by
-    simpa using (hasDerivAt_const z (1 : ℝ)).add ((hasDerivAt_id z).pow 2)
+    have hp : HasDerivAt (fun t : ℝ => t ^ 2) (2 * z) z := by
+      simpa using (hasDerivAt_id z).fun_pow 2
+    exact hp.const_add 1
+  unfold U
   convert h.sqrt (show 1 + z ^ 2 ≠ 0 by nlinarith [sq_nonneg z]) using 1
-  field_simp [ne_of_gt (u_pos z)] <;> ring
+  field_simp [show Real.sqrt (1 + z ^ 2) ≠ 0 from ne_of_gt (u_pos z)]
 
 theorem hasDerivAt_v (z : ℝ) :
     HasDerivAt V ((z - heptagonD) / V z) z := by
   have hp : HasDerivAt (fun t : ℝ => t ^ 2) (2 * z) z := by
-    simpa using (hasDerivAt_id z).pow 2
+    simpa using (hasDerivAt_id z).fun_pow 2
   have hl : HasDerivAt (fun t : ℝ => 2 * heptagonD * t)
       (2 * heptagonD) z := by
     simpa using HasDerivAt.const_mul (2 * heptagonD) (hasDerivAt_id z)
-  have h := (hp.sub hl).add (hasDerivAt_const z heptagonA₇)
+  have h := (hp.fun_sub hl).add_const heptagonA₇
+  unfold V
   convert h.sqrt (ne_of_gt (heptagon_radicand_pos z)) using 1
-  field_simp [ne_of_gt (v_pos z)] <;> ring
+  field_simp [show Real.sqrt (z ^ 2 - 2 * heptagonD * z + heptagonA₇) ≠ 0
+    from ne_of_gt (v_pos z)]
 
 def stationarityDerivative (z : ℝ) : ℝ :=
   1 + z / U z + 2 * z / U z ^ 3 -
@@ -155,10 +160,10 @@ def stationarityDerivative (z : ℝ) : ℝ :=
 theorem hasDerivAt_stationarity (z : ℝ) :
     HasDerivAt aspectStationarity (stationarityDerivative z) z := by
   have hp : HasDerivAt (fun t : ℝ => t ^ 2) (2 * z) z := by
-    simpa using (hasDerivAt_id z).pow 2
-  have hfirst := (hp.sub (hasDerivAt_const z (1 : ℝ))).div
+    simpa using (hasDerivAt_id z).fun_pow 2
+  have hfirst := (hp.sub_const 1).fun_div
     (hasDerivAt_u z) (ne_of_gt (u_pos z))
-  have hsecond := (hp.sub (hasDerivAt_const z heptagonA₇)).div
+  have hsecond := (hp.sub_const heptagonA₇).fun_div
     (hasDerivAt_v z) (ne_of_gt (v_pos z))
   have h₁ :
       (2 * z * U z - (z ^ 2 - 1) * (z / U z)) / U z ^ 2 =
@@ -173,10 +178,11 @@ theorem hasDerivAt_stationarity (z : ℝ) :
     nlinarith only
       [congrArg (fun q : ℝ => (z + heptagonD) * q) (v_sq z),
         congrArg (fun q : ℝ => 2 * z * q) heptagonDE_identity]
-  convert ((hasDerivAt_id z).add hfirst).sub hsecond using 1
-  dsimp [stationarityDerivative]
-  rw [h₁, h₂]
-  ring
+  convert ((hasDerivAt_id z).fun_add hfirst).fun_sub hsecond using 1
+  · rfl
+  · unfold stationarityDerivative
+    rw [h₁, h₂]
+    ring
 
 theorem stationarity_continuous : Continuous aspectStationarity :=
   continuous_iff_continuousAt.mpr fun z => (hasDerivAt_stationarity z).continuousAt
@@ -225,7 +231,8 @@ theorem stationarityDerivative_pos {z : ℝ} (hz : (79 / 100 : ℝ) ≤ z) :
     have hfirst : z / U z + 2 * z / U z ^ 3 =
         z * (z ^ 2 + 3) / U z ^ 3 := by
       field_simp [ne_of_gt hu]
-      nlinarith only [congrArg (fun q : ℝ => z * q) (u_sq z)]
+      rw [u_sq z]
+      ring
     unfold stationarityDerivative
     rw [show 1 + z / U z + 2 * z / U z ^ 3 =
         1 + (z / U z + 2 * z / U z ^ 3) by ring, hfirst]
@@ -325,8 +332,8 @@ theorem RootSpecification.profile_strictAnti {z : ℝ} (hz : RootSpecification z
     StrictAntiOn rightConstantAt (Icc (79 / 100 : ℝ) z) := by
   apply strictAntiOn_of_deriv_neg (convex_Icc _ _)
   · intro y hy
-    exact (hasDerivAt_rightConstantAt (show y ≠ 0 by linarith [hy.1])).continuousAt.
-      continuousWithinAt
+    have hypos : 0 < y := by linarith [hy.1]
+    exact (hasDerivAt_rightConstantAt hypos.ne').continuousAt.continuousWithinAt
   · intro y hy
     rw [interior_Icc] at hy
     have hypos : 0 < y := by linarith [hy.1]
@@ -343,10 +350,11 @@ theorem RootSpecification.profile_strictMono {z : ℝ} (hz : RootSpecification z
     StrictMonoOn rightConstantAt (Ici z) := by
   apply strictMonoOn_of_deriv_pos (convex_Ici _)
   · intro y hy
-    exact (hasDerivAt_rightConstantAt (show y ≠ 0 by linarith [hz.pos])).continuousAt.
-      continuousWithinAt
+    have hypos : 0 < y := hz.pos.trans_le hy
+    exact (hasDerivAt_rightConstantAt hypos.ne').continuousAt.continuousWithinAt
   · intro y hy
     rw [interior_Ici] at hy
+    change z < y at hy
     have hypos : 0 < y := hz.pos.trans hy
     have hA := heptagonArea_pos
     have hphi : 0 < aspectStationarity y := by

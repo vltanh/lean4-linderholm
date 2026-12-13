@@ -40,8 +40,7 @@ theorem tangent_norm (θ : ℝ) : ‖tangent θ‖ = 1 := by
 
 theorem normal_inner_self (θ : ℝ) :
     inner ℝ (normal θ) (normal θ) = 1 := by
-  simpa [normal, PiLp.inner_apply, Fin.sum_univ_two, pow_two] using
-    Real.cos_sq_add_sin_sq θ
+  rw [real_inner_self_eq_norm_sq, normal_norm, one_pow]
 
 theorem tangent_inner_self (θ : ℝ) :
     inner ℝ (tangent θ) (tangent θ) = 1 := by
@@ -94,7 +93,7 @@ def numerator (K : ConvexBody) (θ α : ℝ) : ℝ :=
 theorem numerator_eq_supportModel (K : ConvexBody) (θ α : ℝ) :
     numerator K θ α =
       SupportModel.numerator (fun u => support K.carrier (normal u)) θ α := by
-  unfold numerator SupportModel.numerator
+  dsimp only [numerator, SupportModel.numerator]
   rw [normal_add_pi]
   have h : normal (θ + 3 * Real.pi / 2) = -tangent θ := by
     rw [tangent_eq_normal]
@@ -106,13 +105,13 @@ theorem inner_corner_normal (K : ConvexBody) (θ : ℝ) :
     inner ℝ (corner K θ) (normal θ) =
       -support K.carrier (-normal θ) := by
   simp [corner, inner_add_left, inner_smul_left,
-    normal_inner_self, tangent_inner_normal]
+    normal_norm, tangent_inner_normal]
 
 theorem inner_corner_tangent (K : ConvexBody) (θ : ℝ) :
     inner ℝ (corner K θ) (tangent θ) =
       -support K.carrier (-tangent θ) := by
   simp [corner, inner_add_left, inner_smul_left,
-    tangent_inner_self, normal_inner_tangent]
+    tangent_norm, normal_inner_tangent]
 
 /-- A width-w body forces each supporting-triangle altitude to be at least w. -/
 theorem width_le_numerator (K : ConvexBody) {w : ℝ}
@@ -216,7 +215,7 @@ theorem leg₁_norm (K : ConvexBody) {w : ℝ} (hwpos : 0 < w)
     ‖(triangle K hwpos hw θ α hc hs).leg₁‖ =
       numerator K θ α / Real.cos α := by
   simp [triangle, norm_smul, normal_norm, Real.norm_eq_abs,
-    abs_of_pos (div_pos (numerator_pos K hwpos hw θ α hc.le hs.le) hc)]
+    abs_of_pos (numerator_pos K hwpos hw θ α hc.le hs.le), abs_of_pos hc]
 
 theorem leg₂_norm (K : ConvexBody) {w : ℝ} (hwpos : 0 < w)
     (hw : HasConstantWidth K.carrier w) (θ α : ℝ)
@@ -224,7 +223,7 @@ theorem leg₂_norm (K : ConvexBody) {w : ℝ} (hwpos : 0 < w)
     ‖(triangle K hwpos hw θ α hc hs).leg₂‖ =
       numerator K θ α / Real.sin α := by
   simp [triangle, norm_smul, tangent_norm, Real.norm_eq_abs,
-    abs_of_pos (div_pos (numerator_pos K hwpos hw θ α hc.le hs.le) hs)]
+    abs_of_pos (numerator_pos K hwpos hw θ α hc.le hs.le), abs_of_pos hs]
 
 /-- Exact base-times-height expression for the constructed triangle. -/
 theorem half_leg_product (K : ConvexBody) {w : ℝ} (hwpos : 0 < w)

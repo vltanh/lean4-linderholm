@@ -181,7 +181,9 @@ theorem a_formula_closed {t a : ℝ}
   rw [hqangle] at hq
   rw [hhangle] at hh
   rw [numerator_complement]
-  unfold angularSupport
+  change Real.cos a + Real.sin a + support reuleauxHeptagon (normal (t + a)) -
+    Real.cos a * support reuleauxHeptagon (normal t) -
+    Real.sin a * support reuleauxHeptagon (normal (t + Real.pi / 2)) = _
   rw [h₀, hq, hh]
   obtain ⟨h₁, h₂, h₃, h₄⟩ := a_coefficient_identities
   unfold aOscillation

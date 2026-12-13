@@ -4,18 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Linderholm.AnalyticBounds
 public import Linderholm.AspectComparison
 
 /-!
 # Exact descent in the acute angle
 
-The containing unit disk centred at the opposite contact point gives the
-support-function comparison directly. Thus the exact descent requires no
-Taylor remainder and no additional smoothness or ODE hypothesis. The
-derivative used below is the actual continuous derivative of the support
-function of an arbitrary width-one body.
-
-Uncompiled source draft.
+The unit disk centered at the opposite contact point gives an exact bound
+for changing the acute angle. The comparison uses the continuous derivative
+of the support function of a width-one body.
 -/
 
 @[expose] public section
@@ -101,6 +98,7 @@ theorem numerator_disk_upper (K : ConvexBody) (hw : HasConstantWidth K.carrier 1
           deriv (angularSupport K) (t + α) * Real.sin v) := by
     simp only [numerator_eq_supportModel, SupportModel.numerator, numeratorDerivative,
       Real.cos_add, Real.sin_add, add_assoc]
+    unfold angularSupport
     ring
   linarith
 
@@ -155,7 +153,10 @@ theorem favorable_orientation (K : ConvexBody) (hw : HasConstantWidth K.carrier 
     ∃ t, numerator K t (Real.pi / 4) ≤ mean ∧ j ≤ |J K t| := by
   obtain ⟨t, ht⟩ := (derivativeAmplitude_spec K hw).2
   have hp := SupportModel.numerator_antipodal (angularSupport_widthOne K hw) t (Real.pi / 4)
-  rw [mean_eq, ← numerator_eq_supportModel, ← numerator_eq_supportModel] at hp
+  have he (u : ℝ) : numerator K u (Real.pi / 4) =
+      SupportModel.numerator (angularSupport K) u (Real.pi / 4) :=
+    numerator_eq_supportModel K u (Real.pi / 4)
+  rw [mean_eq, ← he (t + Real.pi), ← he t] at hp
   by_cases h : numerator K t (Real.pi / 4) ≤ mean
   · exact ⟨t, h, hj.trans_eq ht.symm⟩
   · refine ⟨t + Real.pi, by linarith, ?_⟩
@@ -167,9 +168,11 @@ theorem derivativeAmplitude_le_mean_sub_one (K : ConvexBody)
   obtain ⟨t, hmean, hJ⟩ := favorable_orientation K hw (le_refl (derivativeAmplitude K))
   have hzero : numerator K t 0 = 1 := by
     rw [numerator_eq_supportModel]
+    change SupportModel.numerator (angularSupport K) t 0 = 1
     simpa [SupportModel.numerator] using angularSupport_antipodal K hw t
   have hhalf : numerator K t (Real.pi / 2) = 1 := by
     rw [numerator_eq_supportModel]
+    change SupportModel.numerator (angularSupport K) t (Real.pi / 2) = 1
     have h := angularSupport_antipodal K hw (t + Real.pi / 2)
     simpa [SupportModel.numerator,
       show t + Real.pi / 2 + Real.pi = t + 3 * Real.pi / 2 by ring] using h
@@ -314,7 +317,8 @@ theorem exists_triangle_of_derivative (K : ConvexBody) (hw : HasConstantWidth K.
           1 + (numerator K t (Real.pi / 4) - 1) * Real.cos u + J K t * (-Real.sin u) at hbound
         nlinarith
   obtain ⟨α, hα, hangle, hnum⟩ := hstep
-  have hc : 0 < Real.cos α := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], hα.2⟩
+  have hc : 0 < Real.cos α :=
+    Real.cos_pos_of_mem_Ioo ⟨by linarith [hα.1, Real.pi_pos], hα.2⟩
   have hs : 0 < Real.sin α := Real.sin_pos_of_pos_of_lt_pi hα.1 (by linarith [hα.2, Real.pi_pos])
   have hS : 0 < Real.sin (2 * α) :=
     Real.sin_pos_of_pos_of_lt_pi (by linarith [hα.1]) (by linarith [hα.2])

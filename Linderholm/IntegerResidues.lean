@@ -11,7 +11,7 @@ public import Mathlib
 
 An explicit quotient/remainder equivalence justifies regrouping every
 integer frequency. The resulting formula is used for both curvature energy
-and its weighted area energy. Uncompiled source draft.
+and its weighted area energy.
 -/
 
 @[expose] public section
@@ -44,8 +44,11 @@ def reflection : ℤ ≃ ℤ where
   right_inv n := by ring
 
 theorem class_summable {a : ℤ → ℝ} (ha : Summable a) (r : ℤ) :
-    Summable (fun m : ℤ => a (8 * m + r)) :=
-  ha.comp_injective (by intro m n h; omega)
+    Summable (fun m : ℤ => a (8 * m + r)) := by
+  refine ha.comp_injective (i := fun m : ℤ => 8 * m + r) ?_
+  intro m n h
+  change 8 * m + r = 8 * n + r at h
+  omega
 
 theorem sum_eight_classes {a : ℤ → ℝ} (ha : Summable a) :
     (∑' n : ℤ, a n) = ∑ r : Fin 8, ∑' m : ℤ, a (8 * m + r.val) := by

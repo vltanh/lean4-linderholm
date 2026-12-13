@@ -43,10 +43,10 @@ theorem phase_eq_tan_mul_cos (u : ℝ) (hc : Real.cos u ≠ 0) :
   · simp [phase]
   · simp [phase, Real.tan_eq_sin_div_cos, hc]
 
-/-- This is only a polynomial expansion, for the five harmonics used below.
-The seventh is included for the right-hand side of the residual bound. -/
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
+/-- This is only a polynomial expansion, for the five harmonics used below.
+The seventh is included for the right-hand side of the residual bound. -/
 theorem binomial_components (n : ℕ)
     (hn : n = 3 ∨ n = 5 ∨ n = 7 ∨ n = 9 ∨ n = 11) (x : ℝ) :
     (⟨1, x⟩ : ℂ) ^ n =
@@ -112,11 +112,11 @@ theorem residual_harmonic_cases (h : Fin 4) :
       residualHarmonic h = 11 := by
   fin_cases h <;> norm_num [residualHarmonic]
 
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
 /-- Exact tangent substitution for the true, unrounded components of C,D.
 It holds for every angle with nonzero cosine, so there is no endpoint loss
 at the central zero and no dependence on an approximate angle. -/
-set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
 theorem polynomial_eq_scaled_residual (h : Fin 4)
     (cr ci dr di u : ℝ) (hc : Real.cos u ≠ 0) :
     residualExpression h cr ci dr di (Real.tan u) =

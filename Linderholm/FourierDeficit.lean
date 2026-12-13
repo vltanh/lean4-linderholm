@@ -11,12 +11,8 @@ public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 /-!
 # The actual odd Fourier area deficit
 
-The support and curvature entering this file are constructed from the given
-convex body. Their means, parity, differential coefficient relation, and
-Lebesgue area have already been proved or are proved below. Polarized Parseval
-then gives the infinite weighted deficit, with exactly the manuscript's real
-coefficient normalization. No finite Fourier approximation is assumed.
-Uncompiled source draft.
+The means, parity, and differential coefficient relation of the support and
+curvature give the infinite weighted Lebesgue area deficit by polarized Parseval.
 -/
 
 @[expose] public section
@@ -48,9 +44,10 @@ theorem centeredSupport_periodic (K : ConvexBody) (w : ℝ) :
 theorem centeredSupport_abs_le (K : ConvexBody) {w : ℝ}
     (hw : HasConstantWidth K.carrier w) (t : ℝ) :
     |centeredSupport K w t| ≤ w + ‖angularSupportPoint K 0‖ + |w / 2| := by
-  exact (by simpa only [centeredSupport, Real.norm_eq_abs] using
-    norm_sub_le (angularSupport K t) (w / 2)).trans
-      (add_le_add_right (angularSupport_abs_le K hw t) _)
+  have h : |centeredSupport K w t| ≤ |angularSupport K t| + |w / 2| := by
+    simpa only [centeredSupport, Real.norm_eq_abs] using
+      norm_sub_le (angularSupport K t) (w / 2)
+  exact h.trans (add_le_add (angularSupport_abs_le K hw t) le_rfl)
 
 theorem centeredSupport_antipodal (K : ConvexBody) {w : ℝ}
     (hw : HasConstantWidth K.carrier w) (t : ℝ) :
@@ -91,7 +88,8 @@ theorem areaDeficit_eq_centered_product (K : ConvexBody) {w : ℝ}
     (hw : HasConstantWidth K.carrier w) :
     areaDeficit K w = -(1 / 2 : ℝ) *
       ∫ t in (0 : ℝ)..2 * Real.pi, centeredSupport K w t * centeredCurvature K w t := by
-  have hiS := (centeredSupport_continuous K w).intervalIntegrable 0 (2 * Real.pi)
+  have hiS : IntervalIntegrable (centeredSupport K w) volume 0 (2 * Real.pi) :=
+    (centeredSupport_continuous K w).intervalIntegrable _ _
   have hiR := RealFourier.bounded_intervalIntegrable
     (centeredCurvature_measurable K w) (centeredCurvature_abs_le K hw) 0 (2 * Real.pi)
   have hiP := hiR.continuousOn_mul (centeredSupport_continuous K w).continuousOn
@@ -150,8 +148,7 @@ theorem centered_curvature_coefficient (K : ConvexBody) {w : ℝ}
   by_cases hn : n = 0
   · subst n
     simp
-  · have hn' : (n : ℤ) ≠ 0 := by exact_mod_cast hn
-    simp [hn']
+  · simp [hn]
 
 theorem centered_curvature_first_zero (K : ConvexBody) {w : ℝ}
     (hw : HasConstantWidth K.carrier w) :
@@ -163,7 +160,10 @@ theorem centered_curvature_coefficient_int (K : ConvexBody) {w : ℝ}
     complexCoefficient (centeredCurvature K w) n =
       (1 - (n : ℝ) ^ 2) • complexCoefficient (centeredSupport K w) n := by
   cases n with
-  | ofNat k => simpa only [Int.cast_natCast] using centered_curvature_coefficient K hw k
+  | ofNat k =>
+      change complexCoefficient (centeredCurvature K w) (k : ℤ) =
+        (1 - ((k : ℤ) : ℝ) ^ 2) • complexCoefficient (centeredSupport K w) (k : ℤ)
+      simpa only [Int.cast_natCast] using centered_curvature_coefficient K hw k
   | negSucc k =>
       have he : Int.negSucc k = -((k + 1 : ℕ) : ℤ) := by omega
       have h := congrArg conj (centered_curvature_coefficient K hw (k + 1))
@@ -180,7 +180,9 @@ theorem centered_curvature_even_int_zero (K : ConvexBody) {w : ℝ}
     (hw : HasConstantWidth K.carrier w) (k : ℤ) :
     complexCoefficient (centeredCurvature K w) (2 * k) = 0 := by
   cases k with
-  | ofNat k => simpa only [Nat.cast_mul, Nat.cast_ofNat] using centered_curvature_even_zero K hw k
+  | ofNat k =>
+      change complexCoefficient (centeredCurvature K w) (2 * (k : ℤ)) = 0
+      simpa only [Nat.cast_mul, Nat.cast_ofNat] using centered_curvature_even_zero K hw k
   | negSucc k =>
       have he : 2 * Int.negSucc k = -((2 * (k + 1) : ℕ) : ℤ) := by omega
       rw [he, complexCoefficient_neg_index, centered_curvature_even_zero K hw]
@@ -202,7 +204,9 @@ theorem centeredSupport_even_int_zero (K : ConvexBody) {w : ℝ}
     complexCoefficient_even_zero (centeredSupport_continuous K w).measurable
       (centeredSupport_abs_le K hw) (Filter.Eventually.of_forall (centeredSupport_antipodal K hw)) k
   cases n with
-  | ofNat k => simpa only [Nat.cast_mul, Nat.cast_ofNat] using hnat k
+  | ofNat k =>
+      change complexCoefficient (centeredSupport K w) (2 * (k : ℤ)) = 0
+      simpa only [Nat.cast_mul, Nat.cast_ofNat] using hnat k
   | negSucc k =>
       have he : 2 * Int.negSucc k = -((2 * (k + 1) : ℕ) : ℤ) := by omega
       rw [he, complexCoefficient_neg_index, hnat]
@@ -223,8 +227,8 @@ theorem curvature_energy_first_zero (K : ConvexBody) {w : ℝ}
     coefficientEnergy (centeredCurvature K w) 1 = 0 := by
   have h := complexCoefficient_nat_norm_sq (centeredCurvature_measurable K w)
     (centeredCurvature_abs_le K hw) 1
-  rw [centered_curvature_first_zero K hw] at h
-  simp only [norm_zero, zero_pow (by decide : 2 ≠ 0)] at h
+  simp only [Nat.cast_one, centered_curvature_first_zero K hw, norm_zero,
+    zero_pow (by decide : 2 ≠ 0)] at h
   change 0 = coefficientEnergy (centeredCurvature K w) 1 / 4 at h
   linarith
 
@@ -240,6 +244,7 @@ theorem hasSum_odd_from_three {a : ℕ → ℝ} {S : ℝ} (hs : HasSum a S)
     HasSum (fun k => a (2 * k + 3)) S := by
   have hinj : Function.Injective (fun k : ℕ => 2 * k + 3) := by
     intro i j hij
+    change 2 * i + 3 = 2 * j + 3 at hij
     omega
   apply (hinj.hasSum_iff ?_).mpr hs
   intro n hn
@@ -251,7 +256,9 @@ theorem hasSum_odd_from_three {a : ℕ → ℝ} {S : ℝ} (hs : HasSum a S)
     · simpa [h₁] using hone
     · exfalso
       apply hn
-      exact ⟨(n - 3) / 2, by omega⟩
+      refine ⟨(n - 3) / 2, ?_⟩
+      change 2 * ((n - 3) / 2) + 3 = n
+      omega
 
 /-- Parseval in the real normalization 1/pi, after discarding the actual
 vanishing mean, even modes, and first harmonic. -/
@@ -290,8 +297,7 @@ theorem curvature_coefficient_weight_identity (K : ConvexBody) {w : ℝ}
     coefficientEnergy (centeredCurvature K w) n / 4 at hnorm
   by_cases hn : n = 1
   · subst n
-    rw [centered_curvature_first_zero K hw]
-    simp
+    simp [centered_curvature_first_zero K hw]
   · have hnat : (n : ℝ) ≠ 1 := by exact_mod_cast hn
     have hden : (n : ℝ) ^ 2 - 1 ≠ 0 := by
       have hnnonneg : (0 : ℝ) ≤ n := Nat.cast_nonneg _
@@ -355,7 +361,12 @@ theorem complex_weight_identity (K : ConvexBody) {w : ℝ}
     rw [div_right_comm, curvature_coefficient_weight_identity K hw]
     ring
   cases n with
-  | ofNat k => simpa only [Int.cast_natCast] using hnat k
+  | ofNat k =>
+      change ‖complexCoefficient (centeredCurvature K w) (k : ℤ)‖ ^ 2 /
+          (((k : ℤ) : ℝ) ^ 2 - 1) =
+        -inner ℝ (complexCoefficient (centeredSupport K w) (k : ℤ))
+          (complexCoefficient (centeredCurvature K w) (k : ℤ))
+      simpa only [Int.cast_natCast] using hnat k
   | negSucc k =>
       have he : Int.negSucc k = -((k + 1 : ℕ) : ℤ) := by omega
       simpa only [he, complexCoefficient_neg_index, Complex.norm_conj, real_inner_conj,

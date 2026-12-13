@@ -7,7 +7,7 @@ public import Linderholm.RationalChecks
 /-!
 # Near-range finite-domain mechanics
 
-Uncompiled draft. The positive-square representation below proves separate
+The positive-square representation below proves separate
 convexity and propagates the twelve exact rational endpoint comparisons to
 four entire rectangles. Exact cap-switch identities identify the active
 Fourier-amplitude branches. No sampled interior parameter values are used.
@@ -152,11 +152,11 @@ theorem rectangle_max {f : ℝ → ℝ → ℝ}
     (hf : SeparatelyConvex f) {a b c d x y : ℝ}
     (hx : x ∈ Set.Icc a b) (hy : y ∈ Set.Icc c d) :
     f x y ≤ max (max (f a c) (f a d)) (max (f b c) (f b d)) := by
-  have hxmax := interval_max_of_chords hx
+  have hxmax := interval_max_of_chords (f := fun s => f s y) hx
     (fun t ht0 ht1 => hf.1 a b y t ht0 ht1)
-  have ha := interval_max_of_chords hy
+  have ha := interval_max_of_chords (f := f a) hy
     (fun t ht0 ht1 => hf.2 a c d t ht0 ht1)
-  have hb := interval_max_of_chords hy
+  have hb := interval_max_of_chords (f := f b) hy
     (fun t ht0 ht1 => hf.2 b c d t ht0 ht1)
   exact hxmax.trans (max_le_max ha hb)
 
@@ -208,45 +208,45 @@ theorem eleventh_alias {ε t : ℝ} (hε : 0 ≤ ε) (ht : t₁₁ ≤ t) :
   have hp := mul_le_mul_of_nonneg_left hc hε
   nlinarith
 
-def P₋ : ℝ := Certificate.nearPiLower
-def P₊ : ℝ := Certificate.nearPiUpper
-def m₊ : ℝ := Certificate.nearMUpper
-def A₊ : ℝ := Certificate.nearAreaUpper
-def H₋ : ℝ := Certificate.nearHLower
-def κ₊ : ℝ := Certificate.nearKappaUpper
+def piLower : ℝ := Certificate.nearPiLower
+def piUpper : ℝ := Certificate.nearPiUpper
+def amplitudeUpper : ℝ := Certificate.nearMUpper
+def areaUpper : ℝ := Certificate.nearAreaUpper
+def numeratorLower : ℝ := Certificate.nearHLower
+def kappaUpper : ℝ := Certificate.nearKappaUpper
 
 /-- The two low-slope branches; the ninth cap switches between them. -/
 def amplitudeForm (branch : Fin 2) (n : ℕ) : BiAffine :=
   match n with
   | 3 => ⟨0, 1 / 20, 0, 13⟩
   | 5 => ⟨0, 3 / 25, 0, 31⟩
-  | 7 => ⟨m₊, -1, 0, 0⟩
+  | 7 => ⟨amplitudeUpper, -1, 0, 0⟩
   | 9 => if branch = 0 then ⟨0, 6 / 5, 0, 300⟩ else ⟨0, 53 / 25, 0, 31⟩
   | 11 => ⟨0, 11 / 10, 0, 230⟩
   | 13 => ⟨0, 2, 0, 0⟩
   | 15 => ⟨0, 2, 0, 0⟩
   | 17 => ⟨0, 41 / 20, 0, 13⟩
   | 19 => ⟨0, 53 / 25, 0, 31⟩
-  | 21 => ⟨m₊ / 3, 1, 0, 0⟩
+  | 21 => ⟨amplitudeUpper / 3, 1, 0, 0⟩
   | 23 => ⟨0, 103 / 25, 0, 31⟩
   | 25 => ⟨0, 81 / 20, 0, 13⟩
   | 27 => ⟨0, 4, 0, 0⟩
   | 29 => ⟨0, 4, 0, 0⟩
   | 31 => ⟨0, 81 / 20, 0, 13⟩
   | 33 => ⟨0, 103 / 25, 0, 31⟩
-  | 35 => ⟨m₊ / 5, 3, 0, 0⟩
+  | 35 => ⟨amplitudeUpper / 5, 3, 0, 0⟩
   | _ => ⟨0, 0, 0, 0⟩
 
 def squareWeight (N j : ℕ) : ℝ :=
-  if j = 0 then A₊ / H₋ ^ 2 else
-    (P₊ / 2) * (1 / ((2 * (j : ℝ) + 1) ^ 2 - 1) - 1 / ((N : ℝ) ^ 2 - 1))
+  if j = 0 then areaUpper / numeratorLower ^ 2 else
+    (piUpper / 2) * (1 / ((2 * (j : ℝ) + 1) ^ 2 - 1) - 1 / ((N : ℝ) ^ 2 - 1))
 
 def squareForm (branch : Fin 2) (j : ℕ) : BiAffine :=
-  if j = 0 then ⟨0, κ₊, 0, -1⟩ else amplitudeForm branch (2 * j + 1)
+  if j = 0 then ⟨0, kappaUpper, 0, -1⟩ else amplitudeForm branch (2 * j + 1)
 
 def affinePart (N : ℕ) : BiAffine :=
-  ⟨P₊ / (4 * ((N : ℝ) ^ 2 - 1)) - P₋ / 4 + A₊,
-    (2 * A₊ / H₋) * κ₊, 0, -(2 * A₊ / H₋)⟩
+  ⟨piUpper / (4 * ((N : ℝ) ^ 2 - 1)) - piLower / 4 + areaUpper,
+    (2 * areaUpper / numeratorLower) * kappaUpper, 0, -(2 * areaUpper / numeratorLower)⟩
 
 def branchUpper (N : ℕ) (branch : Fin 2) : ℝ → ℝ → ℝ :=
   squareEnvelope (Finset.range ((N - 3) / 2 + 1))
@@ -259,12 +259,12 @@ theorem squareWeight_nonnegative {N : ℕ} (hN : N = 21 ∨ N = 37)
   · simp only [Finset.mem_range] at hj
     norm_num at hj
     interval_cases j <;>
-      norm_num [squareWeight, P₊, A₊, H₋, Certificate.nearPiUpper,
+      norm_num [squareWeight, piUpper, areaUpper, numeratorLower, Certificate.nearPiUpper,
         Certificate.nearAreaUpper, Certificate.nearHLower]
   · simp only [Finset.mem_range] at hj
     norm_num at hj
     interval_cases j <;>
-      norm_num [squareWeight, P₊, A₊, H₋, Certificate.nearPiUpper,
+      norm_num [squareWeight, piUpper, areaUpper, numeratorLower, Certificate.nearPiUpper,
         Certificate.nearAreaUpper, Certificate.nearHLower]
 
 theorem branchUpper_separatelyConvex {N : ℕ} (hN : N = 21 ∨ N = 37)
@@ -278,9 +278,9 @@ def stripEnd (branch side : Fin 2) : ℝ :=
 def stripColumn (branch side : Fin 2) : Fin 3 :=
   ⟨branch.val + side.val, by omega⟩
 
-/-- Equality with the already certified rational substitutions. -/
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
+/-- Equality with the already certified rational substitutions. -/
 theorem branch_endpoint_identity (row : Fin 4) (branch side : Fin 2) :
     branchUpper (Certificate.nearCutoff row) branch
       (Certificate.nearEpsilon row) (stripEnd branch side) =
@@ -290,7 +290,7 @@ theorem branch_endpoint_identity (row : Fin 4) (branch side : Fin 2) :
   fin_cases row <;> fin_cases branch <;> fin_cases side <;>
     norm_num [branchUpper, squareEnvelope, squareWeight, squareForm,
       affinePart, amplitudeForm, BiAffine.eval, stripEnd, stripColumn,
-      t₉, t₁₁, P₋, P₊, m₊, A₊, H₋, κ₊,
+      t₉, t₁₁, piLower, piUpper, amplitudeUpper, areaUpper, numeratorLower, kappaUpper,
       Certificate.nearCutoff, Certificate.nearEpsilon, Certificate.nearSlope,
       Certificate.nearRationalUpper, Certificate.nearAmplitude,
       Certificate.nearPiLower, Certificate.nearPiUpper, Certificate.nearMUpper,
@@ -336,33 +336,33 @@ def realAmplitude (n : ℕ) (ε t : ℝ) : ℝ :=
   match n with
   | 3 => b3
   | 5 => b5
-  | 7 => m₊ - ε
+  | 7 => amplitudeUpper - ε
   | 9 => min (b5 + 2 * ε) (6 * ε / 5 + 300 * ε * t)
   | 11 => min (b3 + 2 * ε) (11 * ε / 10 + 230 * ε * t)
   | 13 => 2 * ε
   | 15 => 2 * ε
   | 17 => b3 + 2 * ε
   | 19 => b5 + 2 * ε
-  | 21 => m₊ / 3 + ε
+  | 21 => amplitudeUpper / 3 + ε
   | 23 => b5 + 4 * ε
   | 25 => b3 + 4 * ε
   | 27 => 4 * ε
   | 29 => 4 * ε
   | 31 => b3 + 4 * ε
   | 33 => b5 + 4 * ε
-  | 35 => m₊ / 5 + 3 * ε
+  | 35 => amplitudeUpper / 5 + 3 * ε
   | _ => 0
 
 def realUpper (N : ℕ) (ε t : ℝ) : ℝ :=
-  P₊ / (4 * ((N : ℝ) ^ 2 - 1)) +
-    (P₊ / 2) *
+  piUpper / (4 * ((N : ℝ) ^ 2 - 1)) +
+    (piUpper / 2) *
       (∑ j ∈ Finset.range ((N - 3) / 2),
         (1 / ((2 * (j : ℝ) + 3) ^ 2 - 1) -
           1 / ((N : ℝ) ^ 2 - 1)) *
           realAmplitude (2 * j + 3) ε t ^ 2) -
-    P₋ / 4 + A₊ +
-    (2 * A₊ / H₋) * ε * (κ₊ - t) +
-    (A₊ / H₋ ^ 2) * ε ^ 2 * (κ₊ - t) ^ 2
+    piLower / 4 + areaUpper +
+    (2 * areaUpper / numeratorLower) * ε * (kappaUpper - t) +
+    (areaUpper / numeratorLower ^ 2) * ε ^ 2 * (kappaUpper - t) ^ 2
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
@@ -457,26 +457,26 @@ deficit. This closes every point beyond a certified boundary once the two
 explicit rational slope bounds are instantiated.
 -/
 theorem gap_strictly_decreases {D : ℝ → ℝ}
-    {δ₇ λ μ κ ε u v U d c : ℝ}
+    {δ₇ lam μ κ ε u v U d c : ℝ}
     (hμ : 0 ≤ μ) (huv : u < v) (hvU : v ≤ U)
     (hD : D v - D u ≤ d * (v - u))
-    (hL : c ≤ λ - 2 * μ * (U - κ * ε))
+    (hL : c ≤ lam - 2 * μ * (U - κ * ε))
     (hdc : d < c) :
-    D v - requiredDeficit δ₇ λ μ κ ε v <
-      D u - requiredDeficit δ₇ λ μ κ ε u := by
-  have hrequired := requiredDeficit_secant_lower hμ huv.le hvU hL
+    D v - requiredDeficit δ₇ lam μ κ ε v <
+      D u - requiredDeficit δ₇ lam μ κ ε u := by
+  have hrequired := requiredDeficit_secant_lower (δ₇ := δ₇) hμ huv.le hvU hL
   have hslope : d * (v - u) < c * (v - u) :=
     mul_lt_mul_of_pos_right hdc (sub_pos.mpr huv)
   linarith
 
 theorem high_branch_negative_from_boundary {D : ℝ → ℝ}
-    {δ₇ λ μ κ ε u v U d c : ℝ}
+    {δ₇ lam μ κ ε u v U d c : ℝ}
     (hμ : 0 ≤ μ) (huv : u ≤ v) (hvU : v ≤ U)
     (hD : D v - D u ≤ d * (v - u))
-    (hL : c ≤ λ - 2 * μ * (U - κ * ε))
+    (hL : c ≤ lam - 2 * μ * (U - κ * ε))
     (hdc : d < c)
-    (hboundary : D u - requiredDeficit δ₇ λ μ κ ε u < 0) :
-    D v - requiredDeficit δ₇ λ μ κ ε v < 0 := by
+    (hboundary : D u - requiredDeficit δ₇ lam μ κ ε u < 0) :
+    D v - requiredDeficit δ₇ lam μ κ ε v < 0 := by
   rcases eq_or_lt_of_le huv with h | h
   · subst v
     exact hboundary
@@ -495,7 +495,7 @@ def highIntercept (n : ℕ) (ε : ℝ) : ℝ :=
 def energyWeight (N j : ℕ) : ℝ := squareWeight N (j + 1)
 
 def highEnergy (N : ℕ) (ε Γ : ℝ) : ℝ :=
-  P₊ / (4 * ((N : ℝ) ^ 2 - 1)) +
+  piUpper / (4 * ((N : ℝ) ^ 2 - 1)) +
     ∑ j ∈ Finset.range ((N - 3) / 2),
       energyWeight N j *
         (highIntercept (2 * j + 3) ε + (highForm (2 * j + 3)).c * Γ) ^ 2
@@ -505,13 +505,13 @@ def highDerivative (N : ℕ) (ε Γ : ℝ) : ℝ :=
     2 * energyWeight N j * (highForm (2 * j + 3)).c *
       (highIntercept (2 * j + 3) ε + (highForm (2 * j + 3)).c * Γ)
 
-def λᵣ : ℝ := 2 * A₊ / H₋
-def μᵣ : ℝ := A₊ / H₋ ^ 2
-def δᵣ : ℝ := P₋ / 4 - A₊
-def gammaCap (ε : ℝ) : ℝ := 657 / 250000 + κ₊ * ε
+def lambdaRational : ℝ := 2 * areaUpper / numeratorLower
+def μᵣ : ℝ := areaUpper / numeratorLower ^ 2
+def δᵣ : ℝ := piLower / 4 - areaUpper
+def gammaCap (ε : ℝ) : ℝ := 657 / 250000 + kappaUpper * ε
 
 def highGap (N : ℕ) (ε Γ : ℝ) : ℝ :=
-  highEnergy N ε Γ - requiredDeficit δᵣ λᵣ μᵣ κ₊ ε Γ
+  highEnergy N ε Γ - requiredDeficit δᵣ lambdaRational μᵣ kappaUpper ε Γ
 
 theorem energyWeight_nonnegative {N : ℕ} (hN : N = 21 ∨ N = 37)
     (j : ℕ) (hj : j ∈ Finset.range ((N - 3) / 2)) :
@@ -549,8 +549,8 @@ theorem highDerivative_mono {N : ℕ} (hN : N = 21 ∨ N = 37)
 
 theorem gammaCap_monotone : Monotone gammaCap := by
   intro ε E hε
-  have hk : 0 ≤ κ₊ := by
-    norm_num [κ₊, Certificate.nearKappaUpper, Certificate.nearPiUpper]
+  have hk : 0 ≤ kappaUpper := by
+    norm_num [kappaUpper, Certificate.nearKappaUpper, Certificate.nearPiUpper]
   have h := mul_le_mul_of_nonneg_left hε hk
   dsimp [gammaCap]
   linarith
@@ -563,7 +563,7 @@ theorem high_derivative_endpoint (box : Fin 2) :
   fin_cases box <;>
     norm_num [boxCutoff, boxEnd, highDerivative, highIntercept, highForm,
       amplitudeForm, energyWeight, squareWeight, gammaCap,
-      P₊, m₊, A₊, H₋, κ₊, Certificate.nearPiUpper, Certificate.nearMUpper,
+      piUpper, amplitudeUpper, areaUpper, numeratorLower, kappaUpper, Certificate.nearPiUpper, Certificate.nearMUpper,
       Certificate.nearAreaUpper, Certificate.nearHLower, Certificate.nearKappaUpper,
       Finset.sum_range_succ]
 
@@ -595,12 +595,12 @@ theorem highEnergy_secant {N : ℕ} (hN : N = 21 ∨ N = 37)
   exact h
 
 theorem rational_required_slope (ε : ℝ) :
-    (32 / 25 : ℝ) ≤ λᵣ - 2 * μᵣ * (gammaCap ε - κ₊ * ε) := by
-  have hcancel : gammaCap ε - κ₊ * ε = (657 / 250000 : ℝ) := by
+    (32 / 25 : ℝ) ≤ lambdaRational - 2 * μᵣ * (gammaCap ε - kappaUpper * ε) := by
+  have hcancel : gammaCap ε - kappaUpper * ε = (657 / 250000 : ℝ) := by
     unfold gammaCap
     ring
   rw [hcancel]
-  norm_num [λᵣ, μᵣ, A₊, H₋, Certificate.nearAreaUpper, Certificate.nearHLower]
+  norm_num [lambdaRational, μᵣ, areaUpper, numeratorLower, Certificate.nearAreaUpper, Certificate.nearHLower]
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
@@ -611,7 +611,7 @@ theorem highGap_matches_realUpper {N : ℕ} (hN : N = 21 ∨ N = 37)
   have h11 := eleventh_alias hε ht
   rcases hN with rfl | rfl <;>
     norm_num [highGap, highEnergy, highIntercept, highForm, amplitudeForm,
-      energyWeight, squareWeight, requiredDeficit, δᵣ, λᵣ, μᵣ,
+      energyWeight, squareWeight, requiredDeficit, δᵣ, lambdaRational, μᵣ,
       realUpper, realAmplitude, Finset.sum_range_succ, h9, h11] <;> ring
 
 /-- The alias branch is negative everywhere above the last switch. -/
@@ -625,7 +625,7 @@ theorem near_high_slope_negative (box : Fin 2) {ε t : ℝ}
     have hbottom : 0 ≤ boxEnd box 0 := by fin_cases box <;> norm_num [boxEnd]
     exact le_trans hbottom hε.1
   have hμ : 0 ≤ μᵣ := by
-    norm_num [μᵣ, A₊, H₋, Certificate.nearAreaUpper, Certificate.nearHLower]
+    norm_num [μᵣ, areaUpper, numeratorLower, Certificate.nearAreaUpper, Certificate.nearHLower]
   have huv : ε * t₁₁ ≤ ε * t := mul_le_mul_of_nonneg_left ht hε0
   have hD :
       highEnergy (boxCutoff box) ε (ε * t) -
@@ -637,7 +637,7 @@ theorem near_high_slope_negative (box : Fin 2) {ε t : ℝ}
     nlinarith
   have hboundary :
       highEnergy (boxCutoff box) ε (ε * t₁₁) -
-        requiredDeficit δᵣ λᵣ μᵣ κ₊ ε (ε * t₁₁) < 0 := by
+        requiredDeficit δᵣ lambdaRational μᵣ kappaUpper ε (ε * t₁₁) < 0 := by
     change highGap (boxCutoff box) ε (ε * t₁₁) < 0
     rw [highGap_matches_realUpper hN hε0 le_rfl]
     exact real_rectangle_negative box hε
@@ -656,7 +656,7 @@ theorem real_all_slopes_rectangle_negative (box : Fin 2) {ε t : ℝ}
 
 /--
 The auxiliary rational polynomial is negative, including all slopes above
-the last cap switch. Its signed-λ substitution is not asserted to be a true
+the last cap switch. Its signed-lam substitution is not asserted to be a true
 deficit majorant there. The actual-gap theorem below treats that issue separately.
 -/
 theorem near_all_slopes_negative {ε t : ℝ}
@@ -679,8 +679,8 @@ theorem near_all_slopes_negative {ε t : ℝ}
 /-! ## Transfer to the actual deficit: respecting the signed linear term -/
 
 def energyUpper (N : ℕ) (ε t : ℝ) : ℝ :=
-  P₊ / (4 * ((N : ℝ) ^ 2 - 1)) +
-    (P₊ / 2) *
+  piUpper / (4 * ((N : ℝ) ^ 2 - 1)) +
+    (piUpper / 2) *
       (∑ j ∈ Finset.range ((N - 3) / 2),
         (1 / ((2 * (j : ℝ) + 3) ^ 2 - 1) -
           1 / ((N : ℝ) ^ 2 - 1)) *
@@ -688,8 +688,8 @@ def energyUpper (N : ℕ) (ε t : ℝ) : ℝ :=
 
 theorem realUpper_energy_identity (N : ℕ) (ε t : ℝ) :
     realUpper N ε t =
-      energyUpper N ε t - requiredDeficit δᵣ λᵣ μᵣ κ₊ ε (ε * t) := by
-  unfold realUpper energyUpper requiredDeficit δᵣ λᵣ μᵣ
+      energyUpper N ε t - requiredDeficit δᵣ lambdaRational μᵣ kappaUpper ε (ε * t) := by
+  unfold realUpper energyUpper requiredDeficit δᵣ lambdaRational μᵣ
   ring
 
 theorem highEnergy_eq_energyUpper {N : ℕ} (hN : N = 21 ∨ N = 37)
@@ -701,22 +701,22 @@ theorem highEnergy_eq_energyUpper {N : ℕ} (hN : N = 21 ∨ N = 37)
 
 /--
 The rational upper substitutions are sound when t≤κ. This hypothesis is
-essential: the coefficient of λ changes sign beyond κ.
+essential: the coefficient of lam changes sign beyond κ.
 -/
-theorem rational_required_lower {δ λ μ κ ε t : ℝ}
-    (hε : 0 ≤ ε) (hδ : δᵣ ≤ δ) (hλ : λ ≤ λᵣ) (hμ : μ ≤ μᵣ)
-    (hκ : κ ≤ κ₊) (htκ : t ≤ κ) :
-    requiredDeficit δᵣ λᵣ μᵣ κ₊ ε (ε * t) ≤
-      requiredDeficit δ λ μ κ ε (ε * t) := by
+theorem rational_required_lower {δ lam μ κ ε t : ℝ}
+    (hε : 0 ≤ ε) (hδ : δᵣ ≤ δ) (hLambda : lam ≤ lambdaRational) (hμ : μ ≤ μᵣ)
+    (hκ : κ ≤ kappaUpper) (htκ : t ≤ κ) :
+    requiredDeficit δᵣ lambdaRational μᵣ kappaUpper ε (ε * t) ≤
+      requiredDeficit δ lam μ κ ε (ε * t) := by
   let z := ε * (κ - t)
-  let Z := ε * (κ₊ - t)
+  let Z := ε * (kappaUpper - t)
   have hz : 0 ≤ z := mul_nonneg hε (sub_nonneg.mpr htκ)
   have hzZ : z ≤ Z := mul_le_mul_of_nonneg_left (by linarith) hε
-  have hλ0 : 0 ≤ λᵣ := by
-    norm_num [λᵣ, A₊, H₋, Certificate.nearAreaUpper, Certificate.nearHLower]
+  have hLambda0 : 0 ≤ lambdaRational := by
+    norm_num [lambdaRational, areaUpper, numeratorLower, Certificate.nearAreaUpper, Certificate.nearHLower]
   have hμ0 : 0 ≤ μᵣ := by
-    norm_num [μᵣ, A₊, H₋, Certificate.nearAreaUpper, Certificate.nearHLower]
-  have hlinear := mul_le_mul hλ hzZ hz hλ0
+    norm_num [μᵣ, areaUpper, numeratorLower, Certificate.nearAreaUpper, Certificate.nearHLower]
+  have hlinear := mul_le_mul hLambda hzZ hz hLambda0
   have hquadratic := mul_le_mul hμ (square_monotone hz hzZ) (sq_nonneg z) hμ0
   dsimp [z, Z] at hlinear hquadratic
   unfold requiredDeficit
@@ -724,14 +724,14 @@ theorem rational_required_lower {δ λ μ κ ε t : ℝ}
 
 def lambdaLo : ℝ := 2 * (7719441 / 10000000) / (1199633 / 1000000)
 
-/-- The actual-deficit slope uses a lower λ bound and an upper μ bound. -/
-theorem actual_required_slope {λ μ κ ε : ℝ}
-    (hλ : lambdaLo ≤ λ) (hμ : μ ≤ μᵣ) :
+/-- The actual-deficit slope uses a lower lam bound and an upper μ bound. -/
+theorem actual_required_slope {lam μ κ ε : ℝ}
+    (hLambda : lambdaLo ≤ lam) (hμ : μ ≤ μᵣ) :
     (32 / 25 : ℝ) ≤
-      λ - 2 * μ * ((657 / 250000 + κ * ε) - κ * ε) := by
+      lam - 2 * μ * ((657 / 250000 + κ * ε) - κ * ε) := by
   have hconstant :
       (32 / 25 : ℝ) ≤ lambdaLo - 2 * μᵣ * (657 / 250000) := by
-    norm_num [lambdaLo, μᵣ, A₊, H₋,
+    norm_num [lambdaLo, μᵣ, areaUpper, numeratorLower,
       Certificate.nearAreaUpper, Certificate.nearHLower]
   have hp := mul_le_mul_of_nonneg_left hμ
     (show 0 ≤ 2 * (657 / 250000 : ℝ) by norm_num)
@@ -742,15 +742,15 @@ Whole-band exclusion for the actual deficit parameters. The energy is the
 explicit rational Fourier-tail envelope; all parameter enclosures are visible.
 -/
 theorem actual_rectangle_negative (box : Fin 2)
-    {δ λ μ κ ε t : ℝ}
+    {δ lam μ κ ε t : ℝ}
     (hε : ε ∈ Set.Icc (boxEnd box 0) (boxEnd box 1))
     (ht : 0 ≤ t)
-    (hδ : δᵣ ≤ δ) (hλLo : lambdaLo ≤ λ) (hλHi : λ ≤ λᵣ)
+    (hδ : δᵣ ≤ δ) (hLambdaLo : lambdaLo ≤ lam) (hLambdaHi : lam ≤ lambdaRational)
     (hμ0 : 0 ≤ μ) (hμHi : μ ≤ μᵣ)
-    (hκLo : t₁₁ ≤ κ) (hκHi : κ ≤ κ₊)
+    (hκLo : t₁₁ ≤ κ) (hκHi : κ ≤ kappaUpper)
     (hcap : ε * t ≤ 657 / 250000 + κ * ε) :
     energyUpper (boxCutoff box) ε t -
-      requiredDeficit δ λ μ κ ε (ε * t) < 0 := by
+      requiredDeficit δ lam μ κ ε (ε * t) < 0 := by
   have hN : boxCutoff box = 21 ∨ boxCutoff box = 37 := by
     fin_cases box <;> norm_num [boxCutoff]
   have hε0 : 0 ≤ ε := by
@@ -758,7 +758,7 @@ theorem actual_rectangle_negative (box : Fin 2)
     exact le_trans hbottom hε.1
   by_cases hlow : t ≤ t₁₁
   · have hnegative := real_rectangle_negative box hε ⟨ht, hlow⟩
-    have hrequired := rational_required_lower hε0 hδ hλHi hμHi hκHi
+    have hrequired := rational_required_lower hε0 hδ hLambdaHi hμHi hκHi
       (le_trans hlow hκLo)
     rw [realUpper_energy_identity] at hnegative
     linarith
@@ -778,45 +778,45 @@ theorem actual_rectangle_negative (box : Fin 2)
       nlinarith
     have hboundary :
         highEnergy (boxCutoff box) ε (ε * t₁₁) -
-          requiredDeficit δ λ μ κ ε (ε * t₁₁) < 0 := by
+          requiredDeficit δ lam μ κ ε (ε * t₁₁) < 0 := by
       have hnegative := real_rectangle_negative box hε
         ⟨by norm_num [t₁₁], le_rfl⟩
-      have hrequired := rational_required_lower hε0 hδ hλHi hμHi hκHi hκLo
+      have hrequired := rational_required_lower hε0 hδ hLambdaHi hμHi hκHi hκLo
       rw [realUpper_energy_identity] at hnegative
       rw [highEnergy_eq_energyUpper hN hε0 le_rfl]
       linarith
     have hresult := high_branch_negative_from_boundary hμ0 huv hcap hD
-      (actual_required_slope hλLo hμHi) (by norm_num) hboundary
+      (actual_required_slope hLambdaLo hμHi) (by norm_num) hboundary
     rw [highEnergy_eq_energyUpper hN hε0 hlast] at hresult
     exact hresult
 
 /--
 The complete near-range scalar exclusion, with true deficit parameters.
-There is no requirement t≤κ and no invalid use of an upper λ bound when
+There is no requirement t≤κ and no invalid use of an upper lam bound when
 its coefficient changes sign.
 -/
-theorem near_actual_gap_negative {δ λ μ κ ε t : ℝ}
+theorem near_actual_gap_negative {δ lam μ κ ε t : ℝ}
     (hε : ε ∈ Set.Icc (1 / 160 : ℝ) (3 / 40))
     (ht : 0 ≤ t)
-    (hδ : δᵣ ≤ δ) (hλLo : lambdaLo ≤ λ) (hλHi : λ ≤ λᵣ)
+    (hδ : δᵣ ≤ δ) (hLambdaLo : lambdaLo ≤ lam) (hLambdaHi : lam ≤ lambdaRational)
     (hμ0 : 0 ≤ μ) (hμHi : μ ≤ μᵣ)
-    (hκLo : t₁₁ ≤ κ) (hκHi : κ ≤ κ₊)
+    (hκLo : t₁₁ ≤ κ) (hκHi : κ ≤ kappaUpper)
     (hcap : ε * t ≤ 657 / 250000 + κ * ε) :
     energyUpper (cutoffAt ε) ε t -
-      requiredDeficit δ λ μ κ ε (ε * t) < 0 := by
+      requiredDeficit δ lam μ κ ε (ε * t) < 0 := by
   by_cases hsplit : ε ≤ 1 / 20
   · rw [cutoffAt, if_pos hsplit]
     have hbox : ε ∈ Set.Icc (boxEnd 0 0) (boxEnd 0 1) := by
       change 1 / 160 ≤ ε ∧ ε ≤ 1 / 20
       exact ⟨hε.1, hsplit⟩
     simpa [boxCutoff] using actual_rectangle_negative 0 hbox ht
-      hδ hλLo hλHi hμ0 hμHi hκLo hκHi hcap
+      hδ hLambdaLo hLambdaHi hμ0 hμHi hκLo hκHi hcap
   · rw [cutoffAt, if_neg hsplit]
     have hbox : ε ∈ Set.Icc (boxEnd 1 0) (boxEnd 1 1) := by
       change 1 / 20 ≤ ε ∧ ε ≤ 3 / 40
       exact ⟨le_of_lt (lt_of_not_ge hsplit), hε.2⟩
     simpa [boxCutoff] using actual_rectangle_negative 1 hbox ht
-      hδ hλLo hλHi hμ0 hμHi hκLo hκHi hcap
+      hδ hLambdaLo hLambdaHi hμ0 hμHi hκLo hκHi hcap
 
 
 end Linderholm.Near

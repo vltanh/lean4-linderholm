@@ -11,7 +11,7 @@ public import Linderholm.SupportArea
 /-!
 # Exact curvature integral of the actual seven-disk body
 
-Uncompiled draft. The support points and the a.e. curvature are obtained
+The support points and the a.e. curvature are obtained
 from the geometric support cells. Their integral is evaluated by a finite
 partition into seven vertex intervals and seven circular-arc intervals.
 No asserted area formula is built into this calculation.
@@ -42,6 +42,7 @@ theorem supportPoint_arc_cell (k : ℤ) {t : ℝ}
   symm
   apply supportPoint_unique heptagonBody reuleauxHeptagon_constantWidth
     (normal_norm _) (arc_mem k htₗ htᵤ)
+  change _ = support reuleauxHeptagon (normal (angle k + t))
   rw [inner_add_left, arc_center_inner, real_inner_self_eq_norm_sq, normal_norm,
     support_arc_cell k htₗ htᵤ]
   ring
@@ -71,8 +72,7 @@ theorem curvature_arc_cell (k : ℤ) {t : ℝ}
     simpa only [show angle k + (x - angle k) = x by ring] using h
   have hd : HasDerivAt (fun x => vertex (k + 4) + normal x)
       (tangent (angle k + t)) (angle k + t) := by
-    simpa using (hasDerivAt_const (angle k + t) (vertex (k + 4))).add
-      (normal_hasDerivAt (angle k + t))
+    exact (normal_hasDerivAt (angle k + t)).const_add (vertex (k + 4))
   rw [curvatureDensity, (hd.congr_of_eventuallyEq hlocal).deriv, tangent_inner_self]
 
 def areaIntegrand (x : ℝ) : ℝ :=
@@ -117,13 +117,14 @@ theorem integral_arc_cell (k : ℤ) :
       (fun y : ℝ => y - heptagonCircumradius * Real.sin (y - angle k - heptagonP))
       (1 - heptagonCircumradius * Real.cos (x - angle k - heptagonP)) x := by
     have ha := ((hasDerivAt_id x).sub_const (angle k)).sub_const heptagonP
-    simpa using (hasDerivAt_id x).sub (ha.sin.const_mul heptagonCircumradius)
+    simpa only [id_eq, mul_one] using
+      (hasDerivAt_id x).fun_sub (ha.sin.const_mul heptagonCircumradius)
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x)
     (show IntervalIntegrable
       (fun x => 1 - heptagonCircumradius * Real.cos (x - angle k - heptagonP))
       volume (angle k + heptagonL) (angle k + 3 * heptagonL) from
       (by fun_prop : Continuous (fun x : ℝ =>
-        1 - heptagonCircumradius * Real.cos (x - angle k - heptagonP))).intervalIntegrable)]
+        1 - heptagonCircumradius * Real.cos (x - angle k - heptagonP))).intervalIntegrable _ _)]
   rw [p_eq_two_l]
   have h₁ : angle k + 3 * heptagonL - angle k - 2 * heptagonL = heptagonL := by ring
   have h₂ : angle k + heptagonL - angle k - 2 * heptagonL = -heptagonL := by ring
@@ -163,7 +164,8 @@ theorem integral_cells (n : ℕ) :
 
 theorem areaIntegrand_periodic : Function.Periodic areaIntegrand (2 * Real.pi) := by
   intro x
-  simp only [areaIntegrand, angularSupport, normal_two_pi, curvatureDensity_periodic]
+  unfold areaIntegrand
+  rw [angularSupport_periodic heptagonBody x, curvatureDensity_periodic heptagonBody x]
 
 /-- An exact integral of the genuine support and curvature, prior to the
 general theorem identifying this integral with Lebesgue area. -/
@@ -172,6 +174,8 @@ theorem curvature_area_integral :
       angularSupport heptagonBody x * curvatureDensity heptagonBody x) =
         2 * heptagonArea := by
   have h := integral_cells 7
+  change (∫ x in (-heptagonL)..(angle (7 : ℤ) - heptagonL), areaIntegrand x) =
+    7 * (heptagonP - 2 * heptagonCircumradius * Real.sin heptagonL) at h
   have ha : angle (7 : ℤ) - heptagonL = -heptagonL + 2 * Real.pi := by
     unfold angle heptagonP
     norm_num

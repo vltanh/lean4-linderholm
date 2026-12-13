@@ -15,7 +15,6 @@ now derived from the exact aspect root and actual heptagon area. Both signs
 of the linear deficit coefficient are handled by the existing near proof.
 No transcendental constant enclosure is a premise of the final theorem.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -63,17 +62,17 @@ theorem parameters_contained {z : ℝ} (hz : RootSpecification z) (j : Fin 4) :
 theorem required_constants {z : ℝ} (hz : RootSpecification z) :
     Near.δᵣ ≤ Real.pi / 4 - heptagonArea ∧
     Near.lambdaLo ≤ 2 * heptagonArea / heptagonH z ∧
-    2 * heptagonArea / heptagonH z ≤ Near.λᵣ ∧
+    2 * heptagonArea / heptagonH z ≤ Near.lambdaRational ∧
     0 ≤ heptagonArea / heptagonH z ^ 2 ∧
     heptagonArea / heptagonH z ^ 2 ≤ Near.μᵣ ∧
     Near.t₁₁ ≤ 81 * Real.pi / 14000 ∧
-    81 * Real.pi / 14000 ≤ Near.κ₊ := by
+    81 * Real.pi / 14000 ≤ Near.kappaUpper := by
   have h0 := parameters_contained hz 0
   have h1 := parameters_contained hz 1
   have h2 := parameters_contained hz 2
   have h3 := parameters_contained hz 3
   norm_num [parameterBox, parameters, Interval.Contains,
-    Near.δᵣ, Near.λᵣ, Near.μᵣ, Near.κ₊, Near.P₋, Near.A₊, Near.H₋,
+    Near.δᵣ, Near.lambdaRational, Near.μᵣ, Near.kappaUpper, Near.piLower, Near.areaUpper, Near.numeratorLower,
     Near.lambdaLo, Near.t₁₁, Certificate.nearPiLower, Certificate.nearAreaUpper,
     Certificate.nearHLower, Certificate.nearKappaUpper, Certificate.nearPiUpper]
     at h0 h1 h2 h3 ⊢
@@ -103,8 +102,8 @@ theorem actual_near_exclusion {z ε Γ : ℝ} (hz : RootSpecification z)
   have hΓcap : ε * (Γ / ε) ≤ 657 / 250000 + (81 * Real.pi / 14000) * ε := by
     rw [hcancel]
     linarith [amplitude_lower hz]
-  obtain ⟨hδ, hλlo, hλhi, hμlo, hμhi, hκlo, hκhi⟩ := required_constants hz
-  have h := Near.near_actual_gap_negative hε ht hδ hλlo hλhi hμlo hμhi hκlo hκhi hΓcap
+  obtain ⟨hδ, hLambdalo, hLambdahi, hμlo, hμhi, hκlo, hκhi⟩ := required_constants hz
+  have h := Near.near_actual_gap_negative hε ht hδ hLambdalo hLambdahi hμlo hμhi hκlo hκhi hΓcap
   simpa only [hcancel] using h
 
 end Linderholm.NearConstants

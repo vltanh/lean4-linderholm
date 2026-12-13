@@ -14,7 +14,6 @@ The amplitude is the attained global supremum over every orientation, and
 the reflected amplitude includes both complementary acute angles. The
 resulting area expressions are realized by genuine containing triangles.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -77,7 +76,9 @@ theorem numerator_minimum (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) (
   obtain ⟨t, ht⟩ := (amplitude_spec K hw α).2
   obtain ⟨u, hu⟩ := SupportModel.numerator_minimum_attained
     (angularSupport_widthOne K hw) ht
-  exact ⟨u, by simpa only [SupportTriangles.numerator_eq_supportModel] using hu⟩
+  refine ⟨u, ?_⟩
+  rw [SupportTriangles.numerator_eq_supportModel]
+  exact hu
 
 theorem numerator_minimum_ge_one (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     {α : ℝ} (hα : α ∈ Ioo 0 (Real.pi / 2)) :
@@ -85,7 +86,7 @@ theorem numerator_minimum_ge_one (K : ConvexBody) (hw : HasConstantWidth K.carri
   obtain ⟨t, ht⟩ := numerator_minimum K hw α
   rw [← ht]
   exact SupportTriangles.width_le_numerator K hw t α
-    (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], hα.2⟩).le
+    (Real.cos_pos_of_mem_Ioo ⟨by linarith [hα.1, Real.pi_pos], hα.2⟩).le
     (Real.sin_pos_of_pos_of_lt_pi hα.1 (by linarith [hα.2, Real.pi_pos])).le
 
 theorem triangle_at_amplitude (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
@@ -93,7 +94,8 @@ theorem triangle_at_amplitude (K : ConvexBody) (hw : HasConstantWidth K.carrier 
     ∃ T : RightTriangle, T.Contains K.carrier ∧
       T.area = (SupportModel.numeratorMean α - amplitude K α) ^ 2 / Real.sin (2 * α) := by
   obtain ⟨t, ht⟩ := numerator_minimum K hw α
-  have hc : 0 < Real.cos α := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], hα.2⟩
+  have hc : 0 < Real.cos α :=
+    Real.cos_pos_of_mem_Ioo ⟨by linarith [hα.1, Real.pi_pos], hα.2⟩
   have hs : 0 < Real.sin α :=
     Real.sin_pos_of_pos_of_lt_pi hα.1 (by linarith [hα.2, Real.pi_pos])
   refine ⟨SupportTriangles.triangle K (by norm_num) hw t α hc hs,

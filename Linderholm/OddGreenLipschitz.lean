@@ -12,7 +12,7 @@ public import Linderholm.SwitchPotentialBounds
 
 The cell derivative is bounded directly, then extended across every seam by
 right derivatives and the mean value theorem. In the normalization used for
-point masses the exact bound is `Lip(J / π) ≤ 1/4`. Uncompiled draft.
+point masses the exact bound is `Lip(J / π) ≤ 1/4`.
 -/
 
 @[expose] public section
@@ -114,7 +114,7 @@ theorem complexValue_lipschitz :
   convert h using 1 <;> ring
 
 /-- The derivative estimate for the genuine full odd Green kernel. -/
-theorem kernel_lipschitz : LipschitzWith (1 / 4 : ℝ≥0) kernel := by
+theorem kernel_lipschitz : LipschitzWith (1 / 4 : NNReal) kernel := by
   apply LipschitzWith.of_dist_le_mul
   intro x y
   have h := complexValue_lipschitz.dist_le_mul x y

@@ -14,7 +14,6 @@ The energy is the complete positive odd Fourier series. The actual
 perturbation is the curvature difference from the reference heptagon.
 Its geometric meaning is derived from the actual support-area identity.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -214,8 +213,7 @@ theorem mixed_symmetry (K J : ConvexBody) {v w : ℝ}
   have hi₂ : IntervalIntegrable
       (fun t => angularSupport K t * deriv (deriv (angularSupport J)) t)
       volume 0 (2 * Real.pi) :=
-    (angularSupport_deriv_absolutelyContinuous J hJ 0 (2 * Real.pi)).
-      intervalIntegrable_deriv.continuousOn_mul (angularSupport_continuous K).continuousOn
+    (angularSupport_deriv_absolutelyContinuous J hJ 0 (2 * Real.pi)).intervalIntegrable_deriv.continuousOn_mul (angularSupport_continuous K).continuousOn
   calc
     _ = ∫ t in (0 : ℝ)..2 * Real.pi, curvatureDensity K t * angularSupport J t := by
       apply intervalIntegral.integral_congr

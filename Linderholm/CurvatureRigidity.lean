@@ -12,7 +12,7 @@ public import Linderholm.Similarity
 
 Equality of curvature almost everywhere determines the body up to translation.
 The conclusion refers to the original carriers, using their defining support
-suprema and support-halfplane separation. Uncompiled draft.
+suprema and support-halfplane separation.
 -/
 
 @[expose] public section
@@ -68,7 +68,11 @@ theorem carrier_eq_translation_of_curvature_eq_ae (K J : ConvexBody)
     apply carrier_eq_of_angularSupport_eq
     intro t
     rw [angularSupport_eq_of_curvature_eq_ae K J hK hJ hρ]
-    simp [angularSupport, S.support_body, S, translationSimilarity, v, add_comm]
+    unfold angularSupport
+    rw [S.support_body]
+    change support J.carrier (normal t) + inner ℝ v (normal t) =
+      inner ℝ v (normal t) + 1 * support J.carrier (normal t)
+    rw [one_mul, add_comm]
   simpa only [BodySimilarity.body_carrier, S, translationSimilarity_apply, v] using he
 
 theorem similar_of_curvature_eq_ae (K J : ConvexBody)

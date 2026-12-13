@@ -13,7 +13,7 @@ The area of the closed region between two continuous graphs is derived from
 Tonelli and actual Euclidean Lebesgue measure. Substitution along a Lipschitz
 real parametrization is proved by a primitive and the absolutely continuous
 fundamental theorem of calculus; constant portions of a boundary curve are
-allowed. Uncompiled source draft.
+allowed.
 -/
 
 @[expose] public section
@@ -52,13 +52,16 @@ theorem product_volume_eq_open (l r : ℝ) (lower upper : ℝ → ℝ)
       volume (regionBetween lower upper (Icc l r)) := by
   change (volume : Measure ℝ).prod volume (productRegion l r lower upper) =
     (volume : Measure ℝ).prod volume (regionBetween lower upper (Icc l r))
+  unfold productRegion
   rw [Measure.prod_apply (measurableSet_region_between_cc hl hu measurableSet_Icc),
     Measure.prod_apply (measurableSet_regionBetween hl hu measurableSet_Icc)]
   apply lintegral_congr
   intro x
+  change volume {y : ℝ | x ∈ Icc l r ∧ y ∈ Icc (lower x) (upper x)} =
+    volume {y : ℝ | x ∈ Icc l r ∧ y ∈ Ioo (lower x) (upper x)}
   by_cases hx : x ∈ Icc l r
-  · simp [productRegion, regionBetween, Set.preimage, hx, Real.volume_Icc, Real.volume_Ioo]
-  · simp [productRegion, regionBetween, Set.preimage, hx]
+  · simp only [hx, true_and, setOf_mem_eq, Real.volume_Icc, Real.volume_Ioo]
+  · simp only [hx, false_and, setOf_false, measure_empty]
 
 theorem area_continuous (l r : ℝ) (lower upper : ℝ → ℝ)
     (hl : Continuous lower) (hu : Continuous upper)
@@ -135,7 +138,7 @@ namespace VerticalArea
 
 /-- Substitution for a Lipschitz coordinate and a globally bounded continuous
 integrand. It does not require an everywhere derivative or strict monotonicity. -/
-theorem integral_comp_mul_deriv_lipschitz {f g : ℝ → ℝ} {k : ℝ≥0}
+theorem integral_comp_mul_deriv_lipschitz {f g : ℝ → ℝ} {k : NNReal}
     (hf : LipschitzWith k f) (hg : Continuous g) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ x : ℝ, |g x| ≤ C) (a b : ℝ) :
     (∫ t in a..b, g (f t) * deriv f t) = ∫ x in f a..f b, g x := by
@@ -161,7 +164,7 @@ theorem integral_comp_mul_deriv_lipschitz {f g : ℝ → ℝ} {k : ℝ≥0}
 
 /-- The version needed for boundary graphs: the graph is only continuous on
 its compact horizontal range, and the parameter may have constant pieces. -/
-theorem integral_comp_mul_deriv_on {f g : ℝ → ℝ} {k : ℝ≥0} {l r a b : ℝ}
+theorem integral_comp_mul_deriv_on {f g : ℝ → ℝ} {k : NNReal} {l r a b : ℝ}
     (hf : LipschitzWith k f) (hlr : l ≤ r) (hg : ContinuousOn g (Icc l r))
     (hmap : ∀ t ∈ uIcc a b, f t ∈ Icc l r) :
     (∫ t in a..b, g (f t) * deriv f t) = ∫ x in f a..f b, g x := by
@@ -173,6 +176,7 @@ theorem integral_comp_mul_deriv_on {f g : ℝ → ℝ} {k : ℝ≥0} {l r a b : 
       ∫ t in a..b, g (f t) * deriv f t := by
     apply intervalIntegral.integral_congr
     intro t ht
+    change G (f t) * deriv f t = g (f t) * deriv f t
     rw [show G (f t) = g (f t) from extension_eq g (hmap t ht)]
   have hfa := hmap a (by simp)
   have hfb := hmap b (by simp)

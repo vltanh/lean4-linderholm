@@ -14,7 +14,6 @@ on one positive cosine cell give the exact exceptional coefficients at 14
 and 28.  These identities produce the full amplitude table used by the
 near-range spectral cutoff, including the sharper modes 21 and 35.
 
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -367,11 +366,11 @@ theorem actual_special_aliases (K : ConvexBody) (hw : HasConstantWidth K.carrier
     dsimp [p, q, e] at hnorm hsub
     linarith
 
-theorem seventh_upper_constant : 2 / Real.pi ≤ Near.m₊ := by
+theorem seventh_upper_constant : 2 / Real.pi ≤ Near.amplitudeUpper := by
   apply (div_le_iff₀ Real.pi_pos).2
   have hp := HeptagonEnclosures.pi_contains.1
   norm_num [HeptagonEnclosures.pi20Box, IntervalCertificate.Interval.Contains] at hp
-  norm_num [Near.m₊, Certificate.nearMUpper]
+  norm_num [Near.amplitudeUpper, Certificate.nearMUpper]
   nlinarith
 
 /-- Every entry in the actual near spectral table. The spread upper bound
@@ -407,7 +406,7 @@ theorem actual_near_amplitudes (K : ConvexBody) (hw : HasConstantWidth K.carrier
   have hfirst : ‖curvatureHarmonic K 1‖ = 0 := by rw [curvatureHarmonic_one K hw, norm_zero]
   have hneg (n : ℤ) : ‖curvatureHarmonic K (-n)‖ = ‖curvatureHarmonic K n‖ := by
     rw [curvatureHarmonic_neg, Complex.norm_conj]
-  have hseven : ‖curvatureHarmonic K 7‖ ≤ Near.m₊ - e := by
+  have hseven : ‖curvatureHarmonic K 7‖ ≤ Near.amplitudeUpper - e := by
     have hx := ActualRecovery.seventhDefect_eq K hw
     rw [hphase] at hx
     simp only [Complex.neg_re, Complex.ofReal_re] at hx
@@ -432,13 +431,13 @@ theorem actual_near_amplitudes (K : ConvexBody) (hw : HasConstantWidth K.carrier
   rw [hneg 1, hfirst, zero_add] at a6
   rw [hfirst, zero_add] at a8
   obtain ⟨h21, h35⟩ := actual_special_aliases K hw hphase he
-  have h21' : ‖curvatureHarmonic K 21‖ ≤ Near.m₊ / 3 + e := by
+  have h21' : ‖curvatureHarmonic K 21‖ ≤ Near.amplitudeUpper / 3 + e := by
     have hm := seventh_upper_constant
     have hid : 2 / (3 * Real.pi) = (2 / Real.pi) / 3 := by ring
     rw [hid] at h21
     dsimp [e]
     linarith
-  have h35' : ‖curvatureHarmonic K 35‖ ≤ Near.m₊ / 5 + 3 * e := by
+  have h35' : ‖curvatureHarmonic K 35‖ ≤ Near.amplitudeUpper / 5 + 3 * e := by
     have hm := seventh_upper_constant
     have hid : 2 / (5 * Real.pi) = (2 / Real.pi) / 5 := by ring
     rw [hid] at h35

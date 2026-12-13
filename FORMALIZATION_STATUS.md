@@ -1,6 +1,10 @@
 # Formalization status
 
 The standalone Challenge elaborates on the pinned Lean and Mathlib release.
+Local checks cover minimum attainment, both exact heptagon optima, the
+heptagon's geometry, the aspect root, the Fourier area bounds, the finite
+projection bound, and the rational certificates. These proofs depend on
+`propext`, `Quot.sound`, and `Classical.choice`.
 The full Solution build and Comparator verification are pending.
 
 ## Main declarations
@@ -9,7 +13,7 @@ The full Solution build and Comparator verification are pending.
 | --- | --- | --- |
 | `Linderholm.sharp_right_theorem` | `Linderholm/SharpRight.lean` | Every positive constant-width body, exact optimal arbitrary-right factor, all equality cases |
 | `Linderholm.sharp_isosceles_theorem` | `Linderholm/SharpIsosceles.lean` | Every positive constant-width body, exact optimal isosceles-right factor, all equality cases |
-| `Linderholm.sharp_constant_width_theory` | `Linderholm/SharpConstantWidth.lean` | The unchanged joint geometric target, including the reference body's geometric facts |
+| `Linderholm.sharp_constant_width_theory` | `Linderholm/SharpConstantWidth.lean` | Both sharp bounds and the reference body's geometric facts |
 
 The geometric definitions use Euclidean bodies, Lebesgue area, nondegenerate
 containing triangles, and every positive constant width.

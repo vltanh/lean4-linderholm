@@ -16,7 +16,6 @@ coefficients and the full curvature-energy budget. Frequencies beyond the
 cutoff are bounded by their first possible denominator. No frequency is
 discarded and no finite-support hypothesis is made.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -138,8 +137,8 @@ theorem actual_cutoff_amplitude (K : ConvexBody) (hw : HasConstantWidth K.carrie
     (Analytic.square_monotone (norm_nonneg _) (hu k hk))
     (correction_nonneg (Finset.mem_range.mp hk))
 
-theorem pi_le_near_upper : Real.pi ≤ Near.P₊ := by
-  norm_num [Near.P₊, Certificate.nearPiUpper]
+theorem pi_le_near_upper : Real.pi ≤ Near.piUpper := by
+  norm_num [Near.piUpper, Certificate.nearPiUpper]
   linarith [Real.pi_lt_d20]
 
 /-- Replace pi in an expression all of whose displayed coefficients are
@@ -148,8 +147,8 @@ theorem actual_cutoff_rational (K : ConvexBody) (hw : HasConstantWidth K.carrier
     (m : ℕ) (u : ℕ → ℝ)
     (hu : ∀ k ∈ Finset.range m,
       ‖PositiveMoments.curvatureHarmonic K ((2 * k + 3 : ℕ) : ℤ)‖ ≤ u (2 * k + 3)) :
-    areaDeficit K 1 ≤ Near.P₊ / (4 * denominator m) +
-      (Near.P₊ / 2) * ∑ k ∈ Finset.range m,
+    areaDeficit K 1 ≤ Near.piUpper / (4 * denominator m) +
+      (Near.piUpper / 2) * ∑ k ∈ Finset.range m,
         (1 / denominator k - 1 / denominator m) * u (2 * k + 3) ^ 2 := by
   have hsum : 0 ≤ ∑ k ∈ Finset.range m,
       (1 / denominator k - 1 / denominator m) * u (2 * k + 3) ^ 2 := by

@@ -15,7 +15,7 @@ extremes. The continuous semicircle parametrizations descend through compact
 quotient maps to continuous graphs on the complete projection interval.
 Convexity then identifies the original carrier with the closed vertical
 region between these graphs. No graph or boundary regularity is assumed.
-Uncompiled source draft.
+
 -/
 
 @[expose] public section
@@ -51,7 +51,7 @@ theorem y_continuous (K : ConvexBody) {w : ℝ} (hw : HasConstantWidth K.carrier
 
 theorem normal_inner (p : Plane) (t : ℝ) :
     inner ℝ p (normal t) = p 0 * Real.cos t + p 1 * Real.sin t := by
-  simp [normal, PiLp.inner_apply, Fin.sum_univ_two]
+  simp [normal, PiLp.inner_apply, Fin.sum_univ_two, mul_comm]
 
 theorem x_period_end (K : ConvexBody) : x K (2 * Real.pi) = right K := by
   have h := angularSupportPoint_periodic K 0
@@ -61,6 +61,8 @@ theorem coordinate_bounds (K : ConvexBody) {p : Plane} (hp : p ∈ K.carrier) :
     left K ≤ p 0 ∧ p 0 ≤ right K := by
   have hl := inner_le_support K (normal Real.pi) p hp
   have hr := inner_le_support K (normal 0) p hp
+  change inner ℝ p (normal Real.pi) ≤ angularSupport K Real.pi at hl
+  change inner ℝ p (normal 0) ≤ angularSupport K 0 at hr
   rw [← angularSupportPoint_inner K Real.pi, normal_inner, normal_inner] at hl
   rw [← angularSupportPoint_inner K 0, normal_inner, normal_inner] at hr
   simp only [Real.cos_pi, Real.sin_pi, Real.cos_zero, Real.sin_zero,
@@ -103,6 +105,7 @@ theorem eq_point_of_zero_sine (K : ConvexBody) {w : ℝ}
     {p : Plane} (hp : p ∈ K.carrier) (hpx : p 0 = x K t) :
     p = angularSupportPoint K t := by
   apply supportPoint_unique K hw (normal_norm t) hp
+  change inner ℝ p (normal t) = angularSupport K t
   rw [← angularSupportPoint_inner K t, normal_inner, normal_inner]
   simp only [ht, mul_zero, add_zero, hpx, x]
 
@@ -115,8 +118,9 @@ theorem upper_support_point (K : ConvexBody) {w : ℝ}
     exact le_refl _
   · have hspos : 0 < Real.sin t := lt_of_le_of_ne hs (Ne.symm hs₀)
     have h := inner_le_support K (normal t) p hp
+    change inner ℝ p (normal t) ≤ angularSupport K t at h
     rw [← angularSupportPoint_inner K t, normal_inner, normal_inner] at h
-    apply (mul_le_mul_right hspos).mp
+    apply le_of_mul_le_mul_right _ hspos
     dsimp [y, x] at hpx ⊢
     rw [hpx] at h
     linarith
@@ -134,8 +138,9 @@ theorem lower_support_point (K : ConvexBody) {w : ℝ}
     exact le_refl _
   · have hsneg : Real.sin t < 0 := lt_of_le_of_ne hs hs₀
     have h := inner_le_support K (normal t) p hp
+    change inner ℝ p (normal t) ≤ angularSupport K t at h
     rw [← angularSupportPoint_inner K t, normal_inner, normal_inner] at h
-    apply (mul_le_mul_right (neg_pos.mpr hsneg)).mp
+    apply le_of_mul_le_mul_right _ (neg_pos.mpr hsneg)
     dsimp [y, x] at hpx ⊢
     rw [hpx] at h
     nlinarith
@@ -261,7 +266,8 @@ theorem mem_of_between (K : ConvexBody) {w : ℝ}
       fin_cases i
       · rfl
       · exact hy
-    simpa only [← hvec] using hhi
+    change !₂[p 0, hi] ∈ K.carrier at hhi
+    rwa [hvec]
   · have hpos : 0 < hi - lo := sub_pos.mpr (lt_of_le_of_ne horder he)
     let β := (p 1 - lo) / (hi - lo)
     have hβ₀ : 0 ≤ β := div_nonneg (sub_nonneg.mpr hp₁.1) hpos.le

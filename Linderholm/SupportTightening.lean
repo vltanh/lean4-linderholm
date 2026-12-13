@@ -15,7 +15,6 @@ is an actual containing triangle with the same aspect and no larger area.
 This supplies the reduction from arbitrary enclosures to supporting triples.
 No assertion about the minimizing orientation or aspect is assumed.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -68,7 +67,8 @@ def dualLeg₂ (T : RightTriangle) : Plane := (‖T.leg₂‖ ^ 2)⁻¹ • T.le
 
 @[simp] theorem inner_leg₂_dualLeg₁ (T : RightTriangle) :
     inner ℝ T.leg₂ T.dualLeg₁ = 0 := by
-  simp [dualLeg₁, inner_smul_right, real_inner_comm T.leg₂ T.leg₁, T.orthogonal]
+  have h : inner ℝ T.leg₂ T.leg₁ = 0 := (real_inner_comm _ _).trans T.orthogonal
+  simp [dualLeg₁, inner_smul_right, h]
 
 theorem dual_frame_reconstruct (T : RightTriangle) (x : Plane) :
     x = inner ℝ x T.dualLeg₁ • T.leg₁ + inner ℝ x T.dualLeg₂ • T.leg₂ := by
@@ -82,7 +82,7 @@ theorem mem_carrier_iff_dual (T : RightTriangle) (x : Plane) :
       inner ℝ (x - T.vertex) (T.dualLeg₁ + T.dualLeg₂) ≤ 1 := by
   constructor
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
-    simpa only [inner_sub_left, inner_add_left, inner_add_right, inner_smul_left,
+    simpa only [inner_sub_left, inner_add_left, inner_add_right, real_inner_smul_left,
       inner_leg₁_dualLeg₁, inner_leg₂_dualLeg₂, inner_leg₁_dualLeg₂,
       inner_leg₂_dualLeg₁, mul_one, mul_zero, add_zero, zero_add,
       add_sub_cancel_left, add_sub_cancel_right] using ⟨ha, hb, hab⟩
@@ -97,7 +97,7 @@ theorem mem_carrier_iff_dual (T : RightTriangle) (x : Plane) :
 theorem dual_sum_ne_zero (T : RightTriangle) : T.dualLeg₁ + T.dualLeg₂ ≠ 0 := by
   intro h
   have hi := congrArg (fun u : Plane => inner ℝ T.leg₁ u) h
-  simp at hi
+  simpa [inner_add_right] using hi
 
 end RightTriangle
 
@@ -152,7 +152,7 @@ def triangle (K : ConvexBody) (T : RightTriangle) {w : ℝ}
   leg₂ := factor K T • T.leg₂
   leg₁_ne_zero := smul_ne_zero (ne_of_gt (factor_pos K T hwpos hw)) T.leg₁_ne_zero
   leg₂_ne_zero := smul_ne_zero (ne_of_gt (factor_pos K T hwpos hw)) T.leg₂_ne_zero
-  orthogonal := by simp [inner_smul_left, inner_smul_right, T.orthogonal]
+  orthogonal := by simp [real_inner_smul_left, inner_smul_right, T.orthogonal]
 
 theorem contains (K : ConvexBody) (T : RightTriangle) {w : ℝ}
     (hwpos : 0 < w) (hw : HasConstantWidth K.carrier w) :
@@ -225,7 +225,7 @@ theorem subset_original (K : ConvexBody) (T : RightTriangle) {w : ℝ}
   have hp := (factor_pos K T hwpos hw).le
   apply (T.mem_carrier_iff_dual _).2
   simp only [triangle, inner_sub_left, inner_add_left, inner_add_right,
-    inner_smul_left, T.inner_leg₁_dualLeg₁, T.inner_leg₁_dualLeg₂,
+    real_inner_smul_left, T.inner_leg₁_dualLeg₁, T.inner_leg₁_dualLeg₂,
     T.inner_leg₂_dualLeg₁, T.inner_leg₂_dualLeg₂, mul_zero, mul_one,
     zero_add, add_zero]
   have hprod := mul_le_mul_of_nonneg_right hab hp
@@ -233,7 +233,9 @@ theorem subset_original (K : ConvexBody) (T : RightTriangle) {w : ℝ}
   have hbpos := mul_nonneg hb hp
   rw [inner_add_right] at hN
   dsimp [factor] at hprod
-  exact ⟨by nlinarith, by nlinarith, by nlinarith⟩
+  refine ⟨by nlinarith, by nlinarith, ?_⟩
+  dsimp only [factor]
+  nlinarith
 
 end SupportTightening
 end Linderholm

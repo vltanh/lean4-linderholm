@@ -34,6 +34,7 @@ theorem support_period_four_l (t : ℝ) :
 
 theorem numerator_periodic (a : ℝ) : Function.Periodic (fun t => numerator t a) (4 * heptagonL) := by
   intro t
+  change numerator (t + 4 * heptagonL) a = numerator t a
   rw [numerator_complement, numerator_complement,
     show t + 4 * heptagonL + a = (t + a) + 4 * heptagonL by ring,
     show t + 4 * heptagonL + Real.pi / 2 = (t + Real.pi / 2) + 4 * heptagonL by ring,
@@ -67,6 +68,7 @@ theorem support_vertex_absolute (k : ℤ) {t : ℝ}
     (hl : angle k - heptagonL ≤ t) (hu : t ≤ angle k + heptagonL) :
     angularSupport heptagonBody t = heptagonCircumradius * Real.cos (t - angle k) := by
   have h := support_vertex_cell k (t := t - angle k) (by linarith) (by linarith)
+  change support reuleauxHeptagon (normal t) = _
   simpa only [show angle k + (t - angle k) = t by ring] using h
 
 theorem support_arc_absolute (k : ℤ) {t : ℝ}
@@ -74,6 +76,7 @@ theorem support_arc_absolute (k : ℤ) {t : ℝ}
     angularSupport heptagonBody t =
       1 - heptagonCircumradius * Real.cos (t - angle k - heptagonP) := by
   have h := support_arc_cell k (t := t - angle k) (by linarith) (by linarith)
+  change support reuleauxHeptagon (normal t) = _
   simpa only [show angle k + (t - angle k) = t by ring] using h
 
 theorem angle_zero : angle 0 = 0 := by simp [angle]
@@ -158,7 +161,8 @@ theorem b0_harmonic (a : ℝ) : ∃ A B : ℝ,
   intro t
   unfold b0Value HarmonicCell.value
   rw [show t + a - 4 * heptagonL = t + (a - 4 * heptagonL) by ring,
-    Real.cos_add, Real.cos_sub, Real.cos_sub]
+    Real.cos_add t (a - 4 * heptagonL), Real.cos_sub t (2 * heptagonL),
+    Real.cos_sub t heptagonL]
   ring
 
 theorem c_harmonic (a : ℝ) : ∃ A B : ℝ,
@@ -170,7 +174,8 @@ theorem c_harmonic (a : ℝ) : ∃ A B : ℝ,
   intro t
   unfold cValue HarmonicCell.value
   rw [show t + a - 6 * heptagonL = t + (a - 6 * heptagonL) by ring,
-    Real.cos_add, Real.cos_sub, Real.cos_sub]
+    Real.cos_add t (a - 6 * heptagonL), Real.cos_sub t (2 * heptagonL),
+    Real.cos_sub t (3 * heptagonL)]
   ring
 
 theorem d0_harmonic (a : ℝ) : ∃ A B : ℝ,
@@ -182,7 +187,8 @@ theorem d0_harmonic (a : ℝ) : ∃ A B : ℝ,
   intro t
   unfold d0Value HarmonicCell.value
   rw [show t + a - 8 * heptagonL = t + (a - 8 * heptagonL) by ring,
-    Real.cos_add, Real.cos_sub, Real.cos_sub]
+    Real.cos_add t (a - 8 * heptagonL), Real.cos_sub t (4 * heptagonL),
+    Real.cos_sub t (3 * heptagonL)]
   ring
 
 theorem no_b0_minimum {t a : ℝ}
@@ -195,8 +201,7 @@ theorem no_b0_minimum {t a : ℝ}
     (numerator_differentiable a t) (A := A) (B := B) ?_ (Real.sin_le_one a)
     (numerator_gt_one_in_strip ha t)
   intro u hu
-  rw [b0_formula_closed ha hu]
-  exact hform u
+  exact (b0_formula_closed ha hu).trans (hform u)
 
 theorem no_c_minimum {t a : ℝ}
     (ha : 3 * heptagonL < a ∧ a < 4 * heptagonL)
@@ -208,8 +213,7 @@ theorem no_c_minimum {t a : ℝ}
     (numerator_differentiable a t) (A := A) (B := B) ?_ (le_refl 1)
     (numerator_gt_one_in_strip ha t)
   intro u hu
-  rw [c_formula_closed ha hu]
-  exact hform u
+  exact (c_formula_closed ha hu).trans (hform u)
 
 theorem no_d0_minimum {t a : ℝ}
     (ha : 3 * heptagonL < a ∧ a < 4 * heptagonL)
@@ -221,8 +225,7 @@ theorem no_d0_minimum {t a : ℝ}
     (numerator_differentiable a t) (A := A) (B := B) ?_ (Real.cos_le_one a)
     (numerator_gt_one_in_strip ha t)
   intro u hu
-  rw [d0_formula_closed ha hu]
-  exact hform u
+  exact (d0_formula_closed ha hu).trans (hform u)
 
 theorem numerator_reflection (t a : ℝ) :
     numerator (5 * heptagonL - t) (Real.pi / 2 - a) = numerator t a := by

@@ -7,17 +7,10 @@ public import Linderholm.PolynomialPositivity
 /-!
 # Exact rational arithmetic for the hand proof
 
-Uncompiled draft; no Lean executable has been run.
-
-The finite statements here recompute the twelve near-range rational
-substitutions and all 232 normalized Bernstein coefficients from the printed
-centers. Their proof terms use ordinary kernel decision or exact algebra, never
-an external certificate file or a native evaluator.
-
-These declarations do NOT establish the enclosure of the transcendental
-constants or the true C,D coefficients. The middle-range table is explicitly
-only a table of proposed upper bounds until its analytic enclosure bridge is
-proved. That distinction is part of the formalization boundary.
+The rational substitutions for the near-range exclusion and the Bernstein
+coefficients of the residual polynomials are computed from their defining
+formulas. The interval analysis for transcendental quantities uses the
+resulting rational bounds.
 -/
 
 namespace Linderholm.Certificate
@@ -85,12 +78,12 @@ def nearRationalUpper (N : ℕ) (ε t : ℚ) : ℚ :=
     (nearAreaUpper / nearHLower ^ 2) * ε ^ 2 * (nearKappaUpper - t) ^ 2
 
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 1000000 in
 theorem near_rational_substitutions :
     ∀ row : Fin 4, ∀ column : Fin 3,
       nearRationalUpper (nearCutoff row) (nearEpsilon row) (nearSlope column) <
         nearGapUpper row column := by
-  decide
+  decide +kernel
 
 theorem near_gap_table_negative (row : Fin 4) (column : Fin 3) :
     nearGapUpper row column < 0 := by
@@ -252,29 +245,28 @@ theorem residual_intervals_ordered (piece : Fin 4) :
 
 theorem residual_intervals_overlap :
     ∀ i : Fin 3, residualIntervalLower i.succ ≤ residualIntervalUpper i.castSucc := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 1000000 in
 theorem central_constant_and_linear_zero :
     ∀ h : Fin 4, rawResidualCoefficient h 0 0 = 0 ∧
       rawResidualCoefficient h 0 1 = 0 := by
-  decide
+  decide +kernel
 
-/-- Exactly 4×(13+15+15+15)=232 coefficient inequalities. All coefficients
-are recomputed from the printed centers and interval endpoints above. -/
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 1000000 in
+/-- Each normalized Bernstein coefficient exceeds the tabulated margin. -/
 theorem residual_center_coefficients :
     ∀ h piece : Fin 4, ∀ k : Fin 15,
       k.val ≤ residualDegree piece →
         residualCoefficientLower h piece < residualCenterBernstein h piece k.val := by
-  decide
+  decide +kernel
 
 theorem residual_coefficient_margin :
     ∀ h piece : Fin 4,
       (7 / 5000000 : ℚ) < residualCoefficientLower h piece := by
-  decide
+  decide +kernel
 
 /-! ## Elementary rational estimates for perturbation and spread -/
 
@@ -348,35 +340,41 @@ noncomputable def rawResidualExpression (h piece : Fin 4) (x : ℝ) : ℝ :=
       ((c.imC : ℝ) + (c.imD : ℝ) * x) * imagBinomialValue n x) *
       (1 + x ^ 2) ^ ((13 - n) / 2)
 
-/-- A finite polynomial identity, proved by expansion and ring normalization.
-This is not the later trigonometric identity involving the true coefficients. -/
+open Lean Meta Simp in
+/-- Reduce closed rational coefficients before normalizing the real polynomial. -/
+private meta def reduceRationalProjection (e : Expr) : SimpM DStep := do
+  if e.hasFVar || e.hasLooseBVars || e.hasMVar then return .continue
+  let value ← withTransparency .all (Lean.Meta.reduce e)
+  return if e == value then .continue else .done value
+
+dsimproc_decl reduceRatNumerator (Rat.num _) := reduceRationalProjection
+dsimproc_decl reduceRatDenominator (Rat.den _) := reduceRationalProjection
+
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 1000000 in
+/-- The rational coefficients expand to the real residual expression. -/
 theorem rawResidualPolynomial_eq_expression (h piece : Fin 4) (x : ℝ) :
     rawResidualPolynomial h piece x = rawResidualExpression h piece x := by
   fin_cases h <;> fin_cases piece <;>
     norm_num [rawResidualPolynomial, rawResidualExpression, realBinomialValue,
-      imagBinomialValue, powerSum, rawResidualCoefficient, residualCenter,
-      residualHarmonic, residualAmplitude, coefficientConvolution,
-      realBinomialCoefficient, imagBinomialCoefficient, evenPowerCoefficient,
-      shiftedCoefficient, Finset.sum_range_succ, Nat.choose] <;> ring
+      imagBinomialValue, powerSum, residualCenter,
+      residualHarmonic, residualAmplitude, Rat.cast_def,
+      reduceRatNumerator, reduceRatDenominator, Finset.sum_range_succ, Nat.choose] <;> ring
 
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 1000000 in
 theorem rawResidualPolynomial_factor (h piece : Fin 4) (x : ℝ) :
     rawResidualPolynomial h piece x =
       (if piece = 0 then x ^ 2 else 1) * reducedResidualPolynomial h piece x := by
   fin_cases h <;> fin_cases piece <;>
     norm_num [rawResidualPolynomial, reducedResidualPolynomial, powerSum,
-      residualDegree, reducedResidualCoefficient, rawResidualCoefficient,
-      residualCenter, residualHarmonic, residualAmplitude, coefficientConvolution,
-      realBinomialCoefficient, imagBinomialCoefficient, evenPowerCoefficient,
-      shiftedCoefficient, Finset.sum_range_succ, Nat.choose] <;> ring
+      residualDegree, reducedResidualCoefficient,
+      residualCenter, residualHarmonic, residualAmplitude, Rat.cast_def,
+      reduceRatNumerator, reduceRatDenominator, Finset.sum_range_succ, Nat.choose] <;> ring
 
-/-- The exact finite Bernstein representation. There are sixteen identities,
-with no sampled evaluations of x. -/
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 1000000 in
+/-- The Bernstein expansion equals the power expansion times the interval scale. -/
 theorem residual_bernstein_identity (h piece : Fin 4) (x : ℝ) :
     ((residualIntervalUpper piece : ℝ) - residualIntervalLower piece) ^
         residualDegree piece * reducedResidualPolynomial h piece x =
@@ -385,12 +383,10 @@ theorem residual_bernstein_identity (h piece : Fin 4) (x : ℝ) :
         (fun k => (residualCenterBernstein h piece k : ℝ)) x := by
   fin_cases h <;> fin_cases piece <;>
     norm_num [reducedResidualPolynomial, powerSum, residualDegree,
-      residualIntervalLower, residualIntervalUpper, residualCenterBernstein,
-      normalizedBernsteinCoefficient, bernsteinExpansion, bernsteinWeight,
-      reducedResidualCoefficient, rawResidualCoefficient, residualCenter,
-      residualHarmonic, residualAmplitude, coefficientConvolution,
-      realBinomialCoefficient, imagBinomialCoefficient, evenPowerCoefficient,
-      shiftedCoefficient, Finset.sum_range_succ, Nat.choose] <;> ring
+      residualIntervalLower, residualIntervalUpper, bernsteinExpansion, bernsteinWeight,
+      reducedResidualCoefficient, residualCenter,
+      residualHarmonic, residualAmplitude, Rat.cast_def,
+      reduceRatNumerator, reduceRatDenominator, Finset.sum_range_succ, Nat.choose] <;> ring
 
 theorem residual_center_coefficient_positive (h piece : Fin 4) (k : ℕ)
     (hk : k ≤ residualDegree piece) :
@@ -453,7 +449,10 @@ theorem true_bernstein_coefficient_positive (h piece : Fin 4) (k : ℕ)
   have hb : (residualCoefficientLower h piece : ℝ) <
       (residualCenterBernstein h piece k : ℝ) := by exact_mod_cast hbQ
   have hl : (7 / 5000000 : ℝ) <
-      (residualCoefficientLower h piece : ℝ) := by exact_mod_cast hlQ
+      (residualCoefficientLower h piece : ℝ) := by
+    have h := Rat.cast_lt (K := ℝ).mpr hlQ
+    norm_num only [Rat.cast_div, Rat.cast_ofNat] at h
+    exact h
   exact coefficient_positive_of_abs_error actual
     (residualCenterBernstein h piece k) (7 / 5000000)
     (residualCoefficientLower h piece) hl hb.le hclose

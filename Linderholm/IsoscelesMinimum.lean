@@ -13,7 +13,6 @@ For a genuine body of width one, the global oscillation G of its shifted
 support functional is attained, and the minimum actual triangle area equals
 (beta-G)^2/2. The sharp global bound on this functional is a separate task.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -94,6 +93,9 @@ theorem isoscelesLeg_eq_sqrt_two_numerator (K : ConvexBody) (t : ℝ) :
   rw [SupportTriangles.numerator_eq_supportModel]
   unfold isoscelesLeg SupportModel.leg SupportModel.numerator
   rw [Real.cos_pi_div_four, Real.sin_pi_div_four]
+  change _ = Real.sqrt 2 * (angularSupport K (t + Real.pi / 4) +
+    Real.sqrt 2 / 2 * angularSupport K (t + Real.pi) +
+    Real.sqrt 2 / 2 * angularSupport K (t + 3 * Real.pi / 2))
   have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   nlinarith [congrArg (fun q : ℝ => q * angularSupport K (t + Real.pi)) hs,
     congrArg (fun q : ℝ => q * angularSupport K (t + 3 * Real.pi / 2)) hs]

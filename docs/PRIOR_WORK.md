@@ -10,7 +10,9 @@ is a maximum over bodies of a minimum over enclosures.
 | Source | Result and relation to the enclosure ratios |
 | --- | --- |
 | G. D. Chakerian, *Minimum area of circumscribed polygons*, Corollary 1 (1973). | Every planar convex body is contained in a triangle of at most twice its area. The triangle may have any angles. [Article](https://doi.org/10.5169/seals-29458) |
+| J. N. Lillington, *Geometric inequalities involving the stretch of a set*, Theorem 5 (1977). | Bounds the minimum width of a circumscribed triangle by $\sqrt3$ times the width of the enclosed constant-width body. Equality requires a Reuleaux triangle. The objective is the triangle's width. [Article](https://doi.org/10.1017/S0013091500026341) |
 | Carl E. Linderholm, *Intuitive Geometry*, Siófok 1985, proceedings p. 698 (1987). | Linderholm asks whether a convex body of area one always fits in a right triangle of area two. Scaling gives the factor-two conjecture for arbitrary planar convex bodies. The proceedings reference is corroborated by Thäle, Trenn and Rebel, and Seamons. [Proceedings record](https://katalog.slub-dresden.de/id/0-02741552X), [Seamons, §1](https://doi.org/10.5281/zenodo.24095174) |
+| Victor Klee and Michael C. Laskowski (1985), and Joseph O'Rourke, Alok Aggarwal, Sanjeev Maddila and Michael Baldwin (1986). | For a given convex polygon, the earlier algorithm finds all locally minimum-area enclosing triangles in $O(n\log^2 n)$ time, and the latter gives optimal $\Theta(n)$ time for finding all such minima or one global minimum. The triangles may have any angles. [Klee and Laskowski](https://doi.org/10.1016/0196-6774(85)90005-7), [O'Rourke et al.](https://doi.org/10.1016/0196-6774(86)90007-6) |
 | Werner Mögling, *Über Trapezen umbeschriebene rechtwinklige Dreiecke* (1989). | Proves the factor-two enclosure bound for trapezoids. [Journal volume](https://gdz.sub.uni-goettingen.de/id/PPN301416052_0029), [Thäle’s account](https://doi.org/10.1007/s00022-025-00783-4) |
 | Werner Mögling, *Über ein Problem von Linderholm: Konvexen Vierecken umbeschriebene rechtwinklige Dreiecke* (1991), *Wiss. Z. Pädagog. Hochsch. Erfurt/Mühlhausen*, math.-naturwiss. series 27(1), pp. 7–19. | Extends the bound to arbitrary convex quadrilaterals. The result is documented in the accounts of Thäle, Ozols and Seamons. [Thäle’s account](https://doi.org/10.1007/s00022-025-00783-4), [Ozols, p. 66](https://de.du.lv/lmb2016abstracts.pdf#page=66) |
 | Stephan Trenn and Christian Rebel, *Kürschaksche 2n-Ecke*, parts I and II, *Die Wurzel* (2000). | Give factor-two constructions for convex Kürschák $2n$-gons with $n=2,3,4,8,9$ or $n\ge 10$. They leave $n=5,6,7$ open in this family. The constructions use corner cutting, midpoint contact and, for large $n$, isosceles enclosures of the circumdisk. [Magazine index](https://www.wurzel.org/zeitschrift/inhalt-text.html), [Part I reproduction](https://studylibde.com/doc/3123757/k%C3%BCrschaksche-2n-ecke---research-stephan-trenn), [Part II reproduction](https://studylibde.com/doc/11086421/k%C3%BCrschaksche-2n-ecke--ii-) |
@@ -59,6 +61,20 @@ support-function model that includes a geometric Reuleaux triangle, and
 formalizes the four-vertex theorem under smooth support hypotheses. Its
 results concern perimeter, support and curvature. [Preprint](https://doi.org/10.5281/zenodo.23653270),
 [Lean source](https://github.com/jpbald93/barbier)
+
+Tejasvi Singh Tomar formalizes regular Reuleaux polygons, including the
+heptagon, for Lebesgue's universal covering problem. The proofs bound the
+area of the convex hull of congruent copies of a disk and Reuleaux polygons.
+They give lower bounds of $0.8347$ with the triangle and pentagon, $0.836$
+with the heptagon included, and $0.8366$ with the nonagon included. The
+optimization is over simultaneous placements in a common cover. The triangle
+enclosure problem optimizes a separate right triangle for each body. [Preprint, §5](https://hexagonmath.org/2611.00382v2),
+[Lean source](https://github.com/tejasvi/lebesgue-cover-bound/tree/v9/formal)
+
+Ujjwal Mishra's analysis of the same covering problem gives the bound
+$0.8344$ using the disk and Reuleaux triangle and pentagon. The certificate
+subdivides placement space and bounds the hull area across each box using
+fixed subsets of the moving bodies. [Preprint](https://arxiv.org/abs/2608.30538v2)
 
 The literature search covered both triangle classes, the exact constants,
 regular Reuleaux heptagons, and historical terminology in English and German.

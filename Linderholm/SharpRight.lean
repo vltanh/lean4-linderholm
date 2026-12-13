@@ -14,7 +14,6 @@ Actual rotation removes the phase normalization. Actual similarity removes
 the width normalization. The resulting statement includes all positive-width
 convex bodies, the exact best constant, and all equality cases.
 
-Uncompiled source draft; no kernel verification is claimed.
 -/
 
 @[expose] public section
@@ -28,8 +27,7 @@ theorem right_widthOne_competitor_similar (K : ConvexBody)
   have h := ActualRightRigidity.aligned_competitor_rigidity
     (RotationNormalization.alignedBody K) (RotationNormalization.aligned_width K hw) hz
     (RotationNormalization.aligned_seventh_real K hw) (CompetitiveProximity.aligned_competitor K hcomp)
-  exact ((RotationNormalization.similarity (RotationNormalization.alignmentAngle K)).
-    similarToHeptagon_body_iff K).mp h
+  exact ((RotationNormalization.similarity (RotationNormalization.alignmentAngle K)).similarToHeptagon_body_iff K).mp h
 
 /-- Full uncompiled proof draft: arbitrary acute aspect, unrestricted
 positive constant width, sharp constant, and uniqueness up to similarity. -/

@@ -133,12 +133,12 @@ inductive Expr where
 
 namespace Expr
 
-instance (n : ℕ) : OfNat Expr n := ⟨.const n⟩
-instance : Add Expr := ⟨.add⟩
-instance : Neg Expr := ⟨.neg⟩
-instance : Sub Expr := ⟨fun a b => .add a (.neg b)⟩
-instance : Mul Expr := ⟨.mul⟩
-instance : Div Expr := ⟨fun a b => .mul a (.recip b)⟩
+instance instOfNat (n : ℕ) : OfNat Expr n := ⟨.const n⟩
+instance instAdd : Add Expr := ⟨.add⟩
+instance instNeg : Neg Expr := ⟨.neg⟩
+instance instSub : Sub Expr := ⟨fun a b => .add a (.neg b)⟩
+instance instMul : Mul Expr := ⟨.mul⟩
+instance instDiv : Div Expr := ⟨fun a b => .mul a (.recip b)⟩
 
 def square (e : Expr) : Expr := e * e
 
@@ -149,6 +149,27 @@ noncomputable def value (v : Fin 7 → ℝ) : Expr → ℝ
   | .neg a => -(value v a)
   | .mul a b => value v a * value v b
   | .recip a => 1 / value v a
+
+@[simp] theorem value_nat (v : Fin 7 → ℝ) (n : ℕ) :
+    value v (OfNat.ofNat n) = (n : ℝ) := by
+  change ((n : ℚ) : ℝ) = (n : ℝ)
+  norm_cast
+
+@[simp] theorem value_add (v : Fin 7 → ℝ) (a b : Expr) :
+    value v (a + b) = value v a + value v b := rfl
+
+@[simp] theorem value_sub (v : Fin 7 → ℝ) (a b : Expr) :
+    value v (a - b) = value v a - value v b := by
+  change value v a + (-value v b) = value v a - value v b
+  rw [sub_eq_add_neg]
+
+@[simp] theorem value_mul (v : Fin 7 → ℝ) (a b : Expr) :
+    value v (a * b) = value v a * value v b := rfl
+
+@[simp] theorem value_div (v : Fin 7 → ℝ) (a b : Expr) :
+    value v (a / b) = value v a / value v b := by
+  change value v a * (1 / value v b) = value v a / value v b
+  rw [one_div, div_eq_mul_inv]
 
 def bounds (v : Fin 7 → Interval) : Expr → Interval
   | .const q => Interval.point q
@@ -181,18 +202,18 @@ theorem bounds_sound (boxes : Fin 7 → Interval) (v : Fin 7 → ℝ)
       exact hv i
   | add a b iha ihb =>
       intro hs
-      have hab := Bool.and_eq_true.mp hs
+      have hab := Bool.and_eq_true_iff.mp hs
       exact Interval.add_contains (iha hab.1) (ihb hab.2)
   | neg a iha =>
       intro hs
       exact Interval.neg_contains (iha hs)
   | mul a b iha ihb =>
       intro hs
-      have hab := Bool.and_eq_true.mp hs
+      have hab := Bool.and_eq_true_iff.mp hs
       exact Interval.mul_contains (iha hab.1) (ihb hab.2)
   | recip a iha =>
       intro hs
-      have ha := Bool.and_eq_true.mp hs
+      have ha := Bool.and_eq_true_iff.mp hs
       exact Interval.recip_contains (iha ha.1) (of_decide_eq_true ha.2)
 
 end Expr
@@ -241,9 +262,9 @@ def middleBoxes (vertex : Fin 10) : Fin 7 → Interval :=
     gammaBox vertex, balancedGBox vertex]
 
 theorem middle_boxes_ordered :
-    ∀ vertex : Fin 10, ∀ variable : Fin 7,
-      (middleBoxes vertex variable).lower ≤ (middleBoxes vertex variable).upper := by
-  decide
+    ∀ vertex : Fin 10, ∀ index : Fin 7,
+      (middleBoxes vertex index).lower ≤ (middleBoxes vertex index).upper := by
+  decide +kernel
 
 /-! ## Literal arithmetic expressions from equations (9)--(11) and (2) -/
 
@@ -327,11 +348,11 @@ def incidenceHigh : Fin 17 → Bool :=
   ![false, false, false, false, false, false, false, false, false,
     false, false, false, false, true, true, true, true]
 
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
 /-- These exact rational interval evaluations recover the manuscript's
 printed ten upper bounds for every incident branch, including both envelopes
 at G₀ and H₀. -/
-set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
 theorem middle_interval_checks :
     ∀ i : Fin 17,
       Expr.safe (middleBoxes (incidenceVertex i))
@@ -339,7 +360,7 @@ theorem middle_interval_checks :
       (Expr.bounds (middleBoxes (incidenceVertex i))
         (middleGapExpr (incidenceHigh i) (incidenceCap i))).upper <
         Linderholm.Certificate.middleGapUpper (incidenceVertex i) := by
-  decide
+  decide +kernel
 
 /-- Soundness plus the exact rational check gives a real strict inequality
 for every input in the relevant boxes. -/
@@ -355,7 +376,9 @@ theorem middle_expression_margin (i : Fin 17) (v : Fin 7 → ℝ)
   have huR :
       ((Expr.bounds (middleBoxes (incidenceVertex i))
         (middleGapExpr (incidenceHigh i) (incidenceCap i))).upper : ℝ) <
-          -(1 / 25000 : ℝ) := by exact_mod_cast huQ
+          -(1 / 25000 : ℝ) := by
+    simpa only [Rat.cast_neg, Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
+      (Rat.cast_lt (K := ℝ).mpr huQ)
   exact lt_of_le_of_lt hb.2 huR
 
 /-- Explicit scalar form: the hypotheses are numerical boxes on the true

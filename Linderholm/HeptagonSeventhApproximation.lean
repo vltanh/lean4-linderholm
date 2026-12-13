@@ -18,7 +18,7 @@ It uses neither a Fourier-series tail estimate nor an extremum search.
 
 The polynomial upper bound is cubic. On `[0, 2/125]` a completed square
 proves the bound; thereafter the cubic decreases by an explicit factorization.
-All constants in those calculations are exact rationals. Uncompiled draft.
+All constants in those calculations are exact rationals.
 -/
 
 @[expose] public section
@@ -174,6 +174,7 @@ theorem residual_cell_bound {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ heptagonL
     (by linarith [heptagonL_pos]) ht₁
   simp only [angle, Int.cast_zero, mul_zero, zero_add] at hh
   unfold residual angularSupport
+  change |support reuleauxHeptagon (normal t) - 1 / 2 - amplitude * Real.cos (7 * t)| ≤ error
   rw [hh, polynomial_identity]
   exact polynomial_abs_bound radius_bounds.1 radius_bounds.2 hy₀ hy₁
 
@@ -190,6 +191,7 @@ theorem residual_half_period (t : ℝ) : residual (t + heptagonP) = -residual t 
 
 theorem abs_residual_periodic : Function.Periodic (fun t => |residual t|) heptagonP := by
   intro t
+  change |residual (t + heptagonP)| = |residual t|
   rw [residual_half_period, abs_neg]
 
 /-- Uniform error of the actual support function, with no Fourier premise. -/

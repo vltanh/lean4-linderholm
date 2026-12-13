@@ -92,36 +92,47 @@ theorem envelope_hasDerivAt {x : ℝ} (hx₀ : 0 ≤ x) (hx₁ : x < Real.pi / 4
   have hc := cos_double_pos hx₀ hx₁
   have hr := Real.sqrt_pos.mpr hc
   have hcos : HasDerivAt (fun y : ℝ => Real.cos (2 * y)) (-2 * Real.sin (2 * x)) x := by
-    convert (Real.hasDerivAt_cos (2 * x)).comp x ((hasDerivAt_id x).const_mul 2) using 1 <;> ring
+    convert (Real.hasDerivAt_cos (2 * x)).comp x ((hasDerivAt_id x).const_mul 2) using 1
+    · funext y
+      rfl
+    · ring
   have hsin : HasDerivAt (fun y : ℝ => Real.sin (4 * y)) (4 * Real.cos (4 * x)) x := by
-    convert (Real.hasDerivAt_sin (4 * x)).comp x ((hasDerivAt_id x).const_mul 4) using 1 <;> ring
+    convert (Real.hasDerivAt_sin (4 * x)).comp x ((hasDerivAt_id x).const_mul 4) using 1
+    · funext y
+      rfl
+    · ring
   have hn : HasDerivAt envelopeNumerator
       (-Real.sqrt 2 / 2 * Real.sin x - 8 * HeptagonSeventh.amplitude * Real.cos (4 * x)) x := by
     have h := ((((Real.hasDerivAt_cos x).const_mul (Real.sqrt 2)).const_add 1).div_const 2).sub
       (hsin.const_mul (2 * HeptagonSeventh.amplitude))
-    convert h.sub_const numeratorError using 1 <;> dsimp [envelopeNumerator] <;> ring
+    convert h.sub_const numeratorError using 1 <;> first | rfl | ring
   have hroot := hcos.sqrt (ne_of_gt hc)
   convert hn.div hroot (ne_of_gt hr) using 1
-  have hrsq := Real.sq_sqrt hc.le
-  have hsin2 := Real.sin_two_mul x
-  have hcos2 := Real.cos_two_mul x
-  have hsin4 : Real.sin (4 * x) = 2 * Real.sin (2 * x) * Real.cos (2 * x) := by
-    rw [show 4 * x = 2 * (2 * x) by ring, Real.sin_two_mul]
-  have hcos4 : Real.cos (4 * x) = 2 * Real.cos (2 * x) ^ 2 - 1 := by
-    rw [show 4 * x = 2 * (2 * x) by ring, Real.cos_two_mul]
-  have hid :
-      (-Real.sqrt 2 / 2 * Real.sin x - 8 * HeptagonSeventh.amplitude * Real.cos (4 * x)) *
-          Real.cos (2 * x) + envelopeNumerator x * Real.sin (2 * x) = envelopeSlope x := by
-    have hcircle := Real.sin_sq_add_cos_sq (2 * x)
-    unfold envelopeNumerator envelopeSlope
-    rw [hcos4, hsin4, hsin2]
-    rw [hsin2] at hcircle
-    linear_combination
-      -(Real.sqrt 2 * Real.sin x / 2) * hcos2 -
-        (4 * HeptagonSeventh.amplitude * Real.cos (2 * x)) * hcircle
-  field_simp [ne_of_gt hr]
-  nlinarith [congrArg (fun q : ℝ =>
-    (-Real.sqrt 2 / 2 * Real.sin x - 8 * HeptagonSeventh.amplitude * Real.cos (4 * x)) * q) hrsq]
+  · rfl
+  · have hsin2 := Real.sin_two_mul x
+    have hcos2 := Real.cos_two_mul x
+    have hsin4 : Real.sin (4 * x) = 2 * Real.sin (2 * x) * Real.cos (2 * x) := by
+      rw [show 4 * x = 2 * (2 * x) by ring, Real.sin_two_mul]
+    have hcos4 : Real.cos (4 * x) = 2 * Real.cos (2 * x) ^ 2 - 1 := by
+      rw [show 4 * x = 2 * (2 * x) by ring, Real.cos_two_mul]
+    have hid :
+        (-Real.sqrt 2 / 2 * Real.sin x - 8 * HeptagonSeventh.amplitude * Real.cos (4 * x)) *
+            Real.cos (2 * x) + envelopeNumerator x * Real.sin (2 * x) = envelopeSlope x := by
+      have hcircle := Real.sin_sq_add_cos_sq (2 * x)
+      unfold envelopeNumerator envelopeSlope
+      rw [hcos4, hsin4, hsin2]
+      rw [hsin2] at hcircle
+      linear_combination
+        -(Real.sqrt 2 * Real.sin x / 2) * hcos2 -
+          (4 * HeptagonSeventh.amplitude * Real.cos (2 * x)) * hcircle
+    let r := Real.sqrt (Real.cos (2 * x))
+    have hr_ne : r ≠ 0 := ne_of_gt hr
+    have hrsq : r ^ 2 = Real.cos (2 * x) := Real.sq_sqrt hc.le
+    change envelopeSlope x / r ^ 3 =
+      ((-Real.sqrt 2 / 2 * Real.sin x - 8 * HeptagonSeventh.amplitude * Real.cos (4 * x)) *
+        r - envelopeNumerator x * (-2 * Real.sin (2 * x) / (2 * r))) / r ^ 2
+    rw [← hid, ← hrsq]
+    field_simp [hr_ne] <;> ring
 
 theorem envelope_strictMono : StrictMonoOn envelope (Ico cutoff (Real.pi / 4)) := by
   apply strictMonoOn_of_deriv_pos (convex_Ico _ _) ?_ ?_
@@ -198,12 +209,14 @@ theorem deviation_identities {a : ℝ} (ha : a ∈ Ioo 0 (Real.pi / 2)) :
   · have hs : 0 ≤ Real.sin (4 * |a - Real.pi / 4|) :=
       Real.sin_nonneg_of_nonneg_of_le_pi (by positivity) (by linarith)
     rcases le_total (Real.pi / 4) a with h | h
-    · rw [abs_of_nonneg (by linarith)] at hs ⊢
+    · have ha' : 0 ≤ a - Real.pi / 4 := sub_nonneg.mpr h
+      rw [abs_of_nonneg ha'] at hs ⊢
       have he : Real.sin (4 * a) = -Real.sin (4 * (a - Real.pi / 4)) := by
         conv_lhs => rw [show 4 * a = 4 * (a - Real.pi / 4) + Real.pi by ring]
         rw [Real.sin_add_pi]
       rw [he, abs_neg, abs_of_nonneg hs]
-    · rw [abs_of_nonpos (by linarith)] at hs ⊢
+    · have ha' : a - Real.pi / 4 ≤ 0 := sub_nonpos.mpr h
+      rw [abs_of_nonpos ha'] at hs ⊢
       have he : Real.sin (4 * a) = Real.sin (4 * -(a - Real.pi / 4)) := by
         conv_lhs => rw [show 4 * a = Real.pi - 4 * -(a - Real.pi / 4) by ring]
         rw [Real.sin_pi_sub]
@@ -220,7 +233,8 @@ theorem area_outside_gt {a : ℝ} (ha : a ∈ Ioo 0 (Real.pi / 2)) (t : ℝ)
   have hs : 0 < Real.sin a := Real.sin_pos_of_pos_of_lt_pi ha.1
     (by linarith [ha.2, Real.pi_pos])
   have hnum := HeptagonSeventh.numerator_lower_bound t a hc.le hs.le
-  rw [hsum, hsin] at hnum
+  rw [show 1 + Real.cos a + Real.sin a = 1 + (Real.cos a + Real.sin a) by ring,
+    hsum, hsin] at hnum
   change envelopeNumerator |a - Real.pi / 4| ≤ numerator t a at hnum
   have hcos := cos_double_pos hx₀ hx₁
   have hroot := Real.sqrt_pos.mpr hcos

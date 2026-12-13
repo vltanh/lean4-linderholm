@@ -13,7 +13,7 @@ Finite root-of-unity cancellation is applied to the absolutely convergent
 support series. Antipodality reduces the selected frequencies from a class
 modulo seven to its odd class modulo fourteen. The actual weak support ODE
 then identifies the resulting series with the proved Bloch Green integral.
-Uncompiled source draft.
+
 -/
 
 @[expose] public section
@@ -113,8 +113,7 @@ theorem support_projection_filtered_hasSum (K : ConvexBody)
         phase (-(n : ℝ) * sampleShift j))
       (∑ j : Fin 7, (centeredSupport K 1 (t + sampleShift j) : ℂ) *
         phase (-(n : ℝ) * sampleShift j)) :=
-    hasSum_sum (fun j _ => (support_hasSum K hw (t + sampleShift j)).
-      mul_right (phase (-(n : ℝ) * sampleShift j)))
+    hasSum_sum (fun j _ => (support_hasSum K hw (t + sampleShift j)).mul_right (phase (-(n : ℝ) * sampleShift j)))
   convert hs.mul_left (2 / 7 : ℂ) using 1
   funext m
   have he (j : Fin 7) :
@@ -257,8 +256,7 @@ theorem curvature_green_intervalIntegrable (K : ConvexBody)
       (Complex.continuous_ofReal.measurable.comp (centeredCurvature_measurable K 1))
     intro x
     simpa only [Complex.norm_real, Real.norm_eq_abs] using centeredCurvature_abs_le K hw x
-  exact hr.mul_continuousOn ((BlochGreen.green_continuous n hgap).
-    comp (continuous_const.sub continuous_id)).continuousOn
+  exact hr.mul_continuousOn ((BlochGreen.green_continuous n hgap).comp (continuous_const.sub continuous_id)).continuousOn
 
 /-- The actual supporting-triangle array equals the projected curvature
 kernel used in the reflected residual argument. -/

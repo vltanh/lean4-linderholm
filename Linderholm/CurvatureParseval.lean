@@ -13,7 +13,7 @@ The body itself supplies the measurable bounded function used in Mathlib's
 Fourier theorem. All integer frequencies occur in the HasSum statement;
 there is no finite-support assumption. Coefficients in this module have the
 standard complex normalization 1/(2*pi), whereas CurvatureFourier's real
-sine and cosine coefficients use 1/pi. Uncompiled source draft.
+sine and cosine coefficients use 1/pi.
 -/
 
 @[expose] public section
@@ -52,7 +52,7 @@ theorem centeredCurvature_sq_le (K : ConvexBody) {w : ℝ}
   nlinarith
 
 theorem centeredCurvature_memLp (K : ConvexBody) {w : ℝ}
-    (hw : HasConstantWidth K.carrier w) (p : ℝ≥0∞) (a b : ℝ) :
+    (hw : HasConstantWidth K.carrier w) (p : ENNReal) (a b : ℝ) :
     MemLp (centeredCurvature K w) p (volume.restrict (Ioc a b)) := by
   apply MemLp.of_bound (centeredCurvature_measurable K w).aestronglyMeasurable (w / 2)
   exact Filter.Eventually.of_forall fun t => by
@@ -64,8 +64,9 @@ theorem centeredCurvature_sq_intervalIntegrable (K : ConvexBody) {w : ℝ}
   apply IntervalIntegrable.mono_fun' (g := fun _ => w ^ 2 / 4) (by simp)
     ((centeredCurvature_measurable K w).pow_const 2).aestronglyMeasurable
   exact Filter.Eventually.of_forall fun t => by
-    simpa only [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)] using
-      centeredCurvature_sq_le K hw t
+    change ‖centeredCurvature K w t ^ 2‖ ≤ w ^ 2 / 4
+    rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+    exact centeredCurvature_sq_le K hw t
 
 def complexCenteredCurvature (K : ConvexBody) (w t : ℝ) : ℂ :=
   (centeredCurvature K w t : ℂ)
@@ -75,7 +76,7 @@ theorem complexCenteredCurvature_measurable (K : ConvexBody) (w : ℝ) :
   Complex.continuous_ofReal.measurable.comp (centeredCurvature_measurable K w)
 
 theorem complexCenteredCurvature_memLp (K : ConvexBody) {w : ℝ}
-    (hw : HasConstantWidth K.carrier w) (p : ℝ≥0∞) (a b : ℝ) :
+    (hw : HasConstantWidth K.carrier w) (p : ENNReal) (a b : ℝ) :
     MemLp (complexCenteredCurvature K w) p (volume.restrict (Ioc a b)) := by
   apply MemLp.of_bound (complexCenteredCurvature_measurable K w).aestronglyMeasurable (w / 2)
   exact Filter.Eventually.of_forall fun t => by
@@ -119,7 +120,8 @@ theorem curvature_complex_energy_le (K : ConvexBody) {w : ℝ}
   have hvalue : (2 * Real.pi)⁻¹ * (∫ _ in (0 : ℝ)..2 * Real.pi, w ^ 2 / 4) =
       w ^ 2 / 4 := by
     rw [intervalIntegral.integral_const]
-    simp [smul_eq_mul, ne_of_gt Real.pi_pos]
+    simp only [sub_zero, smul_eq_mul]
+    field_simp [ne_of_gt Real.pi_pos]
   exact hbound.trans_eq hvalue
 
 /-- Every finite projection is controlled by the same true infinite energy.

@@ -10,7 +10,7 @@ public import Linderholm.SupportTriangles
 /-!
 # Lebesgue area of a genuine right triangle
 
-Uncompiled proof draft. This module derives the actual Lebesgue-area formula
+This module derives the actual Lebesgue-area formula
 from product measure, a one-dimensional integral, measure-preserving coordinate
 equivalences, and the determinant change-of-variables theorem.
 
@@ -52,17 +52,21 @@ theorem parameterSimplex_volume_eq_open_region :
       {p : ℝ × ℝ | p.1 ∈ Icc (0 : ℝ) 1 ∧ p.2 ∈ Icc 0 (1 - p.1)} =
     (volume : Measure ℝ).prod volume
       (regionBetween (fun _ : ℝ => 0) (fun x : ℝ => 1 - x) (Icc 0 1))
-  rw [Measure.prod_apply
-      (measurableSet_region_between_cc measurable_const
-        (measurable_const.sub measurable_id) measurableSet_Icc),
-    Measure.prod_apply
-      (measurableSet_regionBetween measurable_const
-        (measurable_const.sub measurable_id) measurableSet_Icc)]
+  have hclosed : MeasurableSet
+      {p : ℝ × ℝ | p.1 ∈ Icc (0 : ℝ) 1 ∧ p.2 ∈ Icc 0 (1 - p.1)} :=
+    measurableSet_region_between_cc measurable_const
+      (measurable_const.sub measurable_id) measurableSet_Icc
+  have hopen : MeasurableSet (regionBetween (fun _ : ℝ => 0) (fun x : ℝ => 1 - x)
+      (Icc (0 : ℝ) 1)) := measurableSet_regionBetween measurable_const
+    (measurable_const.sub measurable_id) measurableSet_Icc
+  rw [Measure.prod_apply hclosed, Measure.prod_apply hopen]
   apply lintegral_congr
   intro x
+  change volume {y : ℝ | x ∈ Icc (0 : ℝ) 1 ∧ y ∈ Icc 0 (1 - x)} =
+    volume {y : ℝ | x ∈ Icc (0 : ℝ) 1 ∧ y ∈ Ioo 0 (1 - x)}
   by_cases hx : x ∈ Icc (0 : ℝ) 1
-  · simp [Set.preimage, regionBetween, hx, Real.volume_Icc, Real.volume_Ioo]
-  · simp [Set.preimage, regionBetween, hx]
+  · simp only [hx, true_and, setOf_mem_eq, Real.volume_Icc, Real.volume_Ioo]
+  · simp only [hx, false_and, setOf_false, measure_empty]
 
 theorem integral_affine_height :
     (∫ x in Icc (0 : ℝ) 1, (1 - x : ℝ)) = (1 / 2 : ℝ) := by
@@ -72,9 +76,10 @@ theorem integral_affine_height :
       rw [intervalIntegral.integral_of_le (by norm_num),
         integral_Icc_eq_integral_Ioc]
     _ = (1 / 2 : ℝ) := by
-      rw [intervalIntegral.integral_sub
-        continuous_const.intervalIntegrable continuous_id.intervalIntegrable,
-        intervalIntegral.integral_const, _root_.integral_id]
+      have hsub := intervalIntegral.integral_sub
+        (μ := volume) (f := fun _ : ℝ => (1 : ℝ)) (g := fun x : ℝ => x)
+        (continuous_const.intervalIntegrable 0 1) (continuous_id.intervalIntegrable 0 1)
+      rw [hsub, intervalIntegral.integral_const, _root_.integral_id]
       norm_num
 
 /-- The reference simplex has actual product Lebesgue measure one half. -/
@@ -108,8 +113,7 @@ theorem mem_coordinateSimplex (x : Coordinates) :
 
 theorem coordinateSimplex_volume :
     volume coordinateSimplex = ENNReal.ofReal (1 / 2 : ℝ) := by
-  have h := (volume_preserving_piFinTwo (fun _ : Fin 2 => ℝ)).
-    measure_preimage_equiv parameterSimplex
+  have h := (volume_preserving_piFinTwo (fun _ : Fin 2 => ℝ)).measure_preimage_equiv parameterSimplex
   change volume coordinateSimplex = volume parameterSimplex at h
   exact h.trans parameterSimplex_volume
 
@@ -117,8 +121,7 @@ theorem coordinateSimplex_volume :
 assumption is needed because translation is a measurable equivalence. -/
 theorem coordinate_translation_volume (v : Coordinates) (s : Set Coordinates) :
     volume ((fun x : Coordinates => v + x) '' s) = volume s := by
-  have h := (measurePreserving_add_left (volume : Measure Coordinates) v).
-    measure_preimage_emb (measurableEmbedding_addLeft v)
+  have h := (measurePreserving_add_left (volume : Measure Coordinates) v).measure_preimage_emb (measurableEmbedding_addLeft v)
       ((fun x : Coordinates => v + x) '' s)
   have hset :
       (fun x : Coordinates => v + x) ⁻¹'
@@ -184,20 +187,20 @@ theorem carrier_eq_coordinate_preimage (T : RightTriangle) :
     · refine ⟨![a, b], ?_, rfl⟩
       simpa using (show 0 ≤ a ∧ 0 ≤ b ∧ a + b ≤ 1 from ⟨ha, hb, hab⟩)
     · ext i
-      simp [legMatrix_apply, hx, add_assoc]
+      fin_cases i <;> simp [legMatrix, hx, add_assoc, mul_comm]
   · rintro ⟨y, ⟨a, ha, rfl⟩, himage⟩
     obtain ⟨ha₀, ha₁, ha₂⟩ := (mem_coordinateSimplex a).mp ha
     refine ⟨a 0, a 1, ha₀, ha₁, ha₂, ?_⟩
     ext i
     have hi := congrArg (fun y : Coordinates => y i) himage
-    simpa [legMatrix_apply, add_assoc] using hi.symm
+    fin_cases i <;>
+      simpa [legMatrix, Matrix.vecHead, Matrix.vecTail, add_assoc, mul_comm] using hi.symm
 
 /-- Actual Lebesgue volume of the triangle, before conversion to a real area. -/
 theorem triangle_volume (T : RightTriangle) :
     volume T.carrier = ENNReal.ofReal (‖T.leg₁‖ * ‖T.leg₂‖ / 2) := by
   rw [carrier_eq_coordinate_preimage]
-  have hp := (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 2)).
-    measure_preimage_equiv (translatedCoordinateImage T)
+  have hp := (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 2)).measure_preimage_equiv (translatedCoordinateImage T)
   change volume (WithLp.ofLp ⁻¹' translatedCoordinateImage T) =
     volume (translatedCoordinateImage T) at hp
   rw [hp]

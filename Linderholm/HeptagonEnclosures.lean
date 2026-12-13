@@ -10,7 +10,7 @@ public import Linderholm.MiddleCertificates
 /-!
 # Genuine transcendental enclosures for the heptagon
 
-Uncompiled draft. These are enclosures of the actual sine, cosine, and
+These are enclosures of the actual sine, cosine, and
 stationarity root, not assumptions about their rounded approximations.
 The only finite computations are rational inequalities proved with ordinary
 `decide`. The complex exponential Taylor estimate proves their connection
@@ -130,7 +130,7 @@ theorem pi_values_contained : ∀ i, (piBoxes i).Contains (piValues i) := by
   intro i
   fin_cases i
   · exact pi_contains
-  all_goals exact Interval.point_contains 0
+  all_goals norm_num [piBoxes, piValues, Interval.point, Interval.Contains]
 
 theorem sinExpr_value : Expr.value piValues sinExpr = sinPoly heptagonL := by
   norm_num [Expr.value, sinExpr, angleExpr, piValues, sinPoly, heptagonL]
@@ -148,7 +148,7 @@ theorem trig_checks :
     (Expr.bounds piBoxes sinExpr).upper + error ≤ sinBox.upper ∧
     cosBox.lower + error ≤ (Expr.bounds piBoxes cosExpr).lower ∧
     (Expr.bounds piBoxes cosExpr).upper + error ≤ cosBox.upper := by
-  decide
+  decide +kernel
 
 theorem sin_contains : sinBox.Contains (Real.sin heptagonL) := by
   have h := Expr.bounds_sound piBoxes piValues pi_values_contained sinExpr trig_checks.1
@@ -221,7 +221,7 @@ theorem small_values_contained (i : Fin 2) :
   · exact sin_contains
   · exact cos_contains
   · exact Interval.point_contains _
-  all_goals exact Interval.point_contains 0
+  all_goals norm_num [smallBoxes, smallValues, Interval.point, Interval.Contains]
 
 theorem uSquared_value (i : Fin 2) :
     Expr.value (smallValues i) uSquaredExpr = 1 + (endpoint i : ℝ) ^ 2 := by
@@ -243,7 +243,7 @@ theorem radical_checks : ∀ i : Fin 2,
     0 ≤ (vBox i).lower ∧ 0 ≤ (vBox i).upper ∧
     (vBox i).lower ^ 2 ≤ (Expr.bounds (smallBoxes i) vSquaredExpr).lower ∧
     (Expr.bounds (smallBoxes i) vSquaredExpr).upper ≤ (vBox i).upper ^ 2 := by
-  decide
+  decide +kernel
 
 theorem u_contains (i : Fin 2) :
     (uBox i).Contains (HeptagonRoot.U (endpoint i)) := by
@@ -277,7 +277,7 @@ theorem full_values_contained (i : Fin 2) :
   · exact Interval.point_contains _
   · exact u_contains i
   · exact v_contains i
-  · exact Interval.point_contains 0
+  · norm_num [fullBoxes, fullValues, Interval.point, Interval.Contains]
 
 theorem stationarity_value (i : Fin 2) :
     Expr.value (fullValues i) stationarityExpr = aspectStationarity (endpoint i) := by
@@ -289,7 +289,7 @@ theorem stationarity_checks :
     (∀ i : Fin 2, Expr.safe (fullBoxes i) stationarityExpr = true) ∧
       (Expr.bounds (fullBoxes 0) stationarityExpr).upper < 0 ∧
       0 < (Expr.bounds (fullBoxes 1) stationarityExpr).lower := by
-  decide
+  decide +kernel
 
 theorem stationarity_contains (i : Fin 2) :
     (Expr.bounds (fullBoxes i) stationarityExpr).Contains (aspectStationarity (endpoint i)) := by

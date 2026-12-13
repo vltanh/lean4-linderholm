@@ -15,7 +15,7 @@ orthonormal frame.  Balancing the hypotenuse angle against the leg lengths
 then gives a member of SupportTriangles with no larger area.  The isosceles
 case uses exactly pi/4.  Consequently lower bounds on the support family
 are lower bounds for every enclosing triangle, with no orientation or aspect
-exception.  Uncompiled source draft.
+exception.
 -/
 
 @[expose] public section
@@ -56,9 +56,9 @@ theorem oriented_frame (T : RightTriangle) :
       ne_of_gt T.leg₂_norm_pos]
   obtain ⟨t, ht⟩ := exists_normal_eq heunit
   have horth : inner ℝ f (normal t) = 0 := by
+    have h : inner ℝ T.leg₂ T.leg₁ = 0 := (real_inner_comm _ _).trans T.orthogonal
     rw [ht]
-    simp [e, f, inner_smul_left, inner_smul_right,
-      real_inner_comm T.leg₂ T.leg₁, T.orthogonal]
+    simp [e, f, real_inner_smul_left, real_inner_smul_right, h]
   have hf : f = inner ℝ f (tangent t) • tangent t := by
     simpa only [horth, zero_smul, zero_add] using frame_reconstruct t f
   have habs : |inner ℝ f (tangent t)| = 1 := by
@@ -71,7 +71,7 @@ theorem oriented_frame (T : RightTriangle) :
     simp [f, smul_smul, ne_of_gt T.leg₂_norm_pos]
   rcases (abs_eq (show (0 : ℝ) ≤ 1 by norm_num)).mp habs with hk | hk
   · refine ⟨T, t, rfl, rfl, Iff.rfl, he, ?_⟩
-    rw [hfl, hf, hk, one_smul]
+    conv_lhs => rw [hfl, hf, hk, one_smul]
   · have hfneg : f = -tangent t := by simpa only [hk, neg_one_smul] using hf
     refine ⟨T.swap, t - Real.pi / 2, T.swap_carrier, ?_, ?_, ?_, ?_⟩
     · unfold RightTriangle.area
@@ -79,7 +79,8 @@ theorem oriented_frame (T : RightTriangle) :
     · change (‖T.leg₂‖ = ‖T.leg₁‖) ↔ (‖T.leg₁‖ = ‖T.leg₂‖)
       exact eq_comm
     · change T.leg₂ = ‖T.leg₂‖ • normal (t - Real.pi / 2)
-      rw [normal_sub_pi_div_two, hfl, hfneg]
+      rw [normal_sub_pi_div_two]
+      conv_lhs => rw [hfl, hfneg]
     · change T.leg₁ = ‖T.leg₁‖ • tangent (t - Real.pi / 2)
       rw [tangent_sub_pi_div_two]
       exact he
@@ -93,21 +94,21 @@ theorem numerator_le_balanced (K : ConvexBody) (T : RightTriangle)
     numerator K t a ≤ Real.cos a * ‖T.leg₁‖ := by
   have hn₁ : inner ℝ T.leg₁ (normal t) = ‖T.leg₁‖ := by
     conv_lhs => rw [h₁]
-    simp [inner_smul_left, normal_inner_self]
+    simp [real_inner_smul_left, normal_norm]
   have hn₂ : inner ℝ T.leg₂ (normal t) = 0 := by
     rw [h₂]
-    simp [inner_smul_left, tangent_inner_normal]
+    simp [real_inner_smul_left, tangent_inner_normal]
   have ht₁ : inner ℝ T.leg₁ (tangent t) = 0 := by
     rw [h₁]
-    simp [inner_smul_left, normal_inner_tangent]
+    simp [real_inner_smul_left, normal_inner_tangent]
   have ht₂ : inner ℝ T.leg₂ (tangent t) = ‖T.leg₂‖ := by
     conv_lhs => rw [h₂]
-    simp [inner_smul_left, tangent_inner_self]
+    simp [real_inner_smul_left, tangent_norm]
   have hfirst : support K.carrier (-normal t) ≤ -inner ℝ T.vertex (normal t) := by
     apply (support_le_iff K _ _).2
     intro x hx
     obtain ⟨p, q, hp, hq, hpq, rfl⟩ := hcontains hx
-    simp only [inner_neg_right, inner_add_left, inner_smul_left, hn₁, hn₂,
+    simp only [inner_neg_right, inner_add_left, real_inner_smul_left, hn₁, hn₂,
       mul_zero, add_zero]
     have h := mul_nonneg hp T.leg₁_norm_pos.le
     linarith
@@ -115,7 +116,7 @@ theorem numerator_le_balanced (K : ConvexBody) (T : RightTriangle)
     apply (support_le_iff K _ _).2
     intro x hx
     obtain ⟨p, q, hp, hq, hpq, rfl⟩ := hcontains hx
-    simp only [inner_neg_right, inner_add_left, inner_smul_left, ht₁, ht₂,
+    simp only [inner_neg_right, inner_add_left, real_inner_smul_left, ht₁, ht₂,
       mul_zero, add_zero, zero_add]
     have h := mul_nonneg hq T.leg₂_norm_pos.le
     linarith
@@ -125,7 +126,7 @@ theorem numerator_le_balanced (K : ConvexBody) (T : RightTriangle)
     intro x hx
     obtain ⟨p, q, hp, hq, hpq, rfl⟩ := hcontains hx
     rw [inner_normal_add, inner_normal_add]
-    simp only [inner_add_left, inner_smul_left, hn₁, hn₂, ht₁, ht₂,
+    simp only [inner_add_left, real_inner_smul_left, hn₁, hn₂, ht₁, ht₂,
       mul_zero, mul_one, zero_add, add_zero]
     have h := mul_le_mul_of_nonneg_left hpq (mul_pos hc T.leg₁_norm_pos).le
     have hbq := congrArg (fun y : ℝ => q * y) hbalance

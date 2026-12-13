@@ -164,7 +164,7 @@ theorem norm_supportPoint_sub_le (K : ConvexBody) {w : ℝ}
     exact mul_nonneg (constantWidth_nonneg K hw) (norm_nonneg _)
   · have hp : 0 < ‖K.supportPoint u - K.supportPoint v‖ :=
       lt_of_le_of_ne (norm_nonneg _) (Ne.symm hz)
-    apply (mul_le_mul_left hp).mp
+    apply le_of_mul_le_mul_right _ hp
     nlinarith
 
 /-- Exact first-order support remainder, with a quadratic upper bound. -/
@@ -213,7 +213,7 @@ theorem normal_lipschitz : LipschitzWith 1 normal := by
     (fun t => (normal_hasDerivAt t).differentiableAt)
   intro t
   apply NNReal.coe_le_coe.mp
-  simp only [coe_nnnorm, NNReal.coe_one, (normal_hasDerivAt t).deriv, tangent_norm]
+  simp only [coe_nnnorm, NNReal.coe_one, (normal_hasDerivAt t).deriv, tangent_norm, le_rfl]
 
 theorem tangent_lipschitz : LipschitzWith 1 tangent := by
   apply lipschitzWith_of_nnnorm_deriv_le
@@ -221,7 +221,7 @@ theorem tangent_lipschitz : LipschitzWith 1 tangent := by
   intro t
   apply NNReal.coe_le_coe.mp
   simp only [coe_nnnorm, NNReal.coe_one, (tangent_hasDerivAt t).deriv,
-    norm_neg, normal_norm]
+    norm_neg, normal_norm, le_rfl]
 
 /-- The body's actual boundary point selected by its outward normal angle. -/
 def angularSupportPoint (K : ConvexBody) (t : ℝ) : Plane :=
@@ -243,7 +243,7 @@ theorem angularSupportPoint_lipschitz (K : ConvexBody) {w : ℝ}
       norm_supportPoint_sub_le K hw (normal_norm s) (normal_norm t)
     _ ≤ w * |s - t| := by
       apply mul_le_mul_of_nonneg_left _ (constantWidth_nonneg K hw)
-      simpa only [dist_eq_norm, Real.dist_eq, NNReal.coe_one, one_mul] using
+      simpa only [dist_eq_norm, Real.norm_eq_abs, NNReal.coe_one, one_mul] using
         normal_lipschitz.dist_le_mul s t
 
 theorem angularSupportPoint_continuous (K : ConvexBody) {w : ℝ}
@@ -277,7 +277,7 @@ theorem angularSupport_hasDerivAt (K : ConvexBody) {w : ℝ}
   have hE : HasDerivAt E 0 t := by
     apply hasDerivAt_iff_tendsto.mpr
     simp only [hEt, sub_zero, smul_zero]
-    apply squeeze_zero
+    apply squeeze_zero (g := fun s : ℝ => w * ‖s - t‖)
     · intro s
       positivity
     · intro s
@@ -287,15 +287,14 @@ theorem angularSupport_hasDerivAt (K : ConvexBody) {w : ℝ}
         exact hb.2
       by_cases hst : s = t
       · subst s
-        simp
+        simp [hEt]
       · have hne : ‖s - t‖ ≠ 0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr hst)
         calc
           ‖s - t‖⁻¹ * ‖E s‖ ≤ ‖s - t‖⁻¹ * (w * ‖s - t‖ ^ 2) :=
             mul_le_mul_of_nonneg_left hnorm (inv_nonneg.mpr (norm_nonneg _))
-          _ = w * ‖s - t‖ := by field_simp; ring
-    · simpa using
-        ((continuous_const.mul ((continuous_id.sub continuous_const).norm)).tendsto t :
-          Tendsto (fun s : ℝ => w * ‖s - t‖) (𝓝 t) (𝓝 (w * ‖t - t‖)))
+          _ = w * ‖s - t‖ := by field_simp
+    · have hcont : Continuous (fun s : ℝ => w * ‖s - t‖) := by fun_prop
+      simpa only [sub_self, norm_zero, mul_zero] using hcont.tendsto t
   have hf := (hasDerivAt_const t (angularSupportPoint K t)).inner ℝ
     (normal_hasDerivAt t)
   have hsum := hf.add hE
@@ -347,7 +346,7 @@ theorem angularSupportPoint_norm_le (K : ConvexBody) {w : ℝ}
         ‖angularSupportPoint K t - angularSupportPoint K 0‖ +
           ‖angularSupportPoint K 0‖ := norm_add_le _ _
     _ ≤ w + ‖angularSupportPoint K 0‖ := by
-      apply add_le_add_right
+      apply add_le_add_left
       exact diameter_le_width K hw (K.supportPoint_mem _) (K.supportPoint_mem _)
 
 theorem angularSupport_deriv_lipschitz (K : ConvexBody) {w : ℝ}
@@ -366,10 +365,11 @@ theorem angularSupport_deriv_lipschitz (K : ConvexBody) {w : ℝ}
     simp only [inner_sub_left, inner_sub_right]
     ring
   have hx : ‖angularSupportPoint K s - angularSupportPoint K t‖ ≤ w * |s - t| := by
-    simpa only [dist_eq_norm, Real.dist_eq] using
-      (angularSupportPoint_lipschitz K hw).dist_le_mul s t
+    have h := (angularSupportPoint_lipschitz K hw).dist_le_mul s t
+    change dist (angularSupportPoint K s) (angularSupportPoint K t) ≤ w * dist s t at h
+    simpa only [dist_eq_norm, Real.norm_eq_abs] using h
   have hv : ‖tangent s - tangent t‖ ≤ |s - t| := by
-    simpa only [dist_eq_norm, Real.dist_eq, NNReal.coe_one, one_mul] using
+    simpa only [dist_eq_norm, Real.norm_eq_abs, NNReal.coe_one, one_mul] using
       tangent_lipschitz.dist_le_mul s t
   have hX₀ := angularSupportPoint_norm_le K hw t
   rw [hdecomp]
@@ -428,7 +428,7 @@ theorem angularSupportPoint_velocity_bound (K : ConvexBody) {w : ℝ}
   have h := supportPoint_cocoercive K hw (normal_norm s) (normal_norm t)
   have hm := mul_le_mul_of_nonneg_left h (sq_nonneg ((s - t)⁻¹))
   convert hm using 1 <;>
-    simp only [slope, angularSupportPoint, norm_smul, Real.norm_eq_abs,
+    simp only [slope, angularSupportPoint, vsub_eq_sub, norm_smul, Real.norm_eq_abs,
       mul_pow, sq_abs, real_inner_smul_left, real_inner_smul_right] <;> ring
 
 /-- The curvature box is a theorem about arbitrary actual constant-width
@@ -484,7 +484,10 @@ theorem angularSupportPoint_antipodal (K : ConvexBody) {w : ℝ}
       angularSupportPoint K t - w • normal t := by
   have h := supportPoint_antipodal K hw (normal_norm t)
   simp only [angularSupportPoint, normal_add_pi]
-  module
+  calc
+    _ = K.supportPoint (normal t) -
+        (K.supportPoint (normal t) - K.supportPoint (-normal t)) := by abel
+    _ = _ := by rw [h]
 
 theorem tangent_add_pi (t : ℝ) : tangent (t + Real.pi) = -tangent t := by
   ext i
@@ -502,12 +505,14 @@ theorem angularSupportPoint_hasDerivAt_antipodal (K : ConvexBody) {w : ℝ}
     simpa only [add_sub_cancel_right] using ht.hasDerivAt
   have hu₀ : HasDerivAt normal (tangent t) ((t + Real.pi) - Real.pi) := by
     simpa only [add_sub_cancel_right] using normal_hasDerivAt t
-  have hx := hx₀.comp (t + Real.pi) hs
-  have hu := hu₀.comp (t + Real.pi) hs
+  have hx := hx₀.scomp (t + Real.pi) hs
+  have hu := hu₀.scomp (t + Real.pi) hs
   have hsub := hx.sub (hu.const_smul w)
   convert hsub using 1
   · funext s
     have h := angularSupportPoint_antipodal K hw (s - Real.pi)
+    change angularSupportPoint K s =
+      angularSupportPoint K (s - Real.pi) - w • normal (s - Real.pi)
     simpa only [sub_add_cancel] using h
   · simp
 

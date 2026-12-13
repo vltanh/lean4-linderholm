@@ -11,7 +11,7 @@ public import Linderholm.CurvatureParseval
 
 These lemmas expose the normalization used when converting Mathlib's complex
 Parseval theorem to the manuscript's real sine/cosine coefficients. All
-integrals are over the full interval [0,2*pi]. Uncompiled source draft.
+integrals are over the full interval [0,2*pi].
 -/
 
 @[expose] public section
@@ -41,14 +41,12 @@ theorem kernel_explicit (n : ℤ) (t : ℝ) :
   ring
 
 theorem kernel_norm (n : ℤ) (t : ℝ) : ‖kernel n t‖ = 1 := by
-  have hs : ‖kernel n t‖ ^ 2 = 1 := by
-    rw [← Complex.normSq_eq_norm_sq, kernel_explicit]
-    simpa [Complex.normSq_apply, pow_two] using Real.cos_sq_add_sin_sq ((n : ℝ) * t)
-  nlinarith [norm_nonneg (kernel n t)]
+  simp [kernel, Complex.norm_exp, Complex.mul_re]
 
 theorem kernel_neg (n : ℤ) (t : ℝ) : kernel (-n) t = conj (kernel n t) := by
-  rw [kernel_explicit, kernel_explicit]
-  simp [neg_mul, map_sub, map_mul]
+  simp only [kernel_explicit, Int.cast_neg, neg_mul, Real.cos_neg, Real.sin_neg,
+    Complex.ofReal_neg, map_sub, map_mul, Complex.conj_ofReal, Complex.conj_I]
+  ring
 
 theorem kernel_add (n : ℤ) (t s : ℝ) : kernel n (t + s) = kernel n t * kernel n s := by
   unfold kernel
@@ -81,14 +79,15 @@ theorem complexCoefficient_integral (f : ℝ → ℝ) (n : ℤ) :
   congr 1
   apply intervalIntegral.integral_congr
   intro t _
+  dsimp only
   rw [smul_eq_mul, fourier_coe_apply]
   congr 1
   unfold kernel
   congr 1
-  have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast (ne_of_gt Real.pi_pos)
+  have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  simp only [sub_zero]
   push_cast
   field_simp [hp]
-  <;> ring
 
 theorem complexCoefficient_norm_le {f : ℝ → ℝ} {C : ℝ}
     (hC : ∀ t, |f t| ≤ C) (n : ℤ) : ‖complexCoefficient f n‖ ≤ C := by
@@ -120,7 +119,7 @@ theorem bounded_intervalIntegrable {f : ℝ → ℝ} {C : ℝ}
 theorem kernel_product_intervalIntegrable {f : ℝ → ℝ} {C : ℝ}
     (hf : Measurable f) (hC : ∀ t, |f t| ≤ C) (n : ℤ) :
     IntervalIntegrable (fun t => kernel n t * (f t : ℂ)) volume 0 (2 * Real.pi) := by
-  apply complexBounded_intervalIntegrable
+  apply complexBounded_intervalIntegrable (f := fun t => kernel n t * (f t : ℂ)) (C := C)
     ((kernel_continuous n).measurable.mul (Complex.continuous_ofReal.measurable.comp hf))
   intro t
   simpa only [norm_mul, kernel_norm, one_mul, Complex.norm_real, Real.norm_eq_abs] using hC t
@@ -147,10 +146,12 @@ theorem complexCoefficient_sub_of_continuous {f g : ℝ → ℝ}
     (hf : Continuous f) (hg : Continuous g) (n : ℤ) :
     complexCoefficient (fun t => f t - g t) n =
       complexCoefficient f n - complexCoefficient g n := by
+  have hf' : Continuous (fun t => kernel n t * (f t : ℂ)) :=
+    (kernel_continuous n).mul (Complex.continuous_ofReal.comp hf)
+  have hg' : Continuous (fun t => kernel n t * (g t : ℂ)) :=
+    (kernel_continuous n).mul (Complex.continuous_ofReal.comp hg)
   simp only [complexCoefficient_integral, Complex.ofReal_sub, mul_sub]
-  rw [intervalIntegral.integral_sub
-    (((kernel_continuous n).mul (Complex.continuous_ofReal.comp hf)).intervalIntegrable 0 _)
-    (((kernel_continuous n).mul (Complex.continuous_ofReal.comp hg)).intervalIntegrable 0 _),
+  rw [intervalIntegral.integral_sub (hf'.intervalIntegrable 0 _) (hg'.intervalIntegrable 0 _),
     smul_sub]
 
 theorem periodic_integral_shift {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -172,6 +173,7 @@ theorem complexCoefficient_shift (f : ℝ → ℝ)
       kernel n (-a) * complexCoefficient f n := by
   have hprod : Function.Periodic (fun t => kernel n t * (f t : ℂ)) (2 * Real.pi) := by
     intro t
+    change kernel n (t + 2 * Real.pi) * (f (t + 2 * Real.pi) : ℂ) = kernel n t * (f t : ℂ)
     rw [kernel_periodic n t, hp t]
   have he (t : ℝ) : kernel n t * (f (t + a) : ℂ) =
       kernel n (-a) * (kernel n (t + a) * (f (t + a) : ℂ)) := by
@@ -179,10 +181,11 @@ theorem complexCoefficient_shift (f : ℝ → ℝ)
     congr 2
     ring
   simp only [complexCoefficient_integral, he]
-  rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_comp_add_right]
-  simp only [zero_add]
-  rw [add_comm (2 * Real.pi) a, hprod.intervalIntegral_add_eq a 0]
-  simp only [zero_add, Complex.real_smul]
+  have hshift := periodic_integral_shift hprod a
+  change (∫ t in (0 : ℝ)..2 * Real.pi, kernel n (t + a) * (f (t + a) : ℂ)) =
+    ∫ t in (0 : ℝ)..2 * Real.pi, kernel n t * (f t : ℂ) at hshift
+  rw [intervalIntegral.integral_const_mul, hshift]
+  simp only [Complex.real_smul]
   ring
 
 theorem complexCoefficient_neg_index (f : ℝ → ℝ) (n : ℤ) :
@@ -192,16 +195,15 @@ theorem complexCoefficient_neg_index (f : ℝ → ℝ) (n : ℤ) :
     simp
   simp_rw [he]
   rw [intervalIntegral.intervalIntegral_conj]
-  simp
+  simp only [Complex.real_smul, map_mul, Complex.conj_ofReal]
 
 theorem complexCoefficient_const (c : ℝ) (n : ℤ) :
     complexCoefficient (fun _ => c) n = if n = 0 then (c : ℂ) else 0 := by
-  letI : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
+  letI : Fact (0 < 2 * Real.pi - 0) := ⟨by simpa using (show 0 < 2 * Real.pi by positivity)⟩
   change fourierCoeff
     (AddCircle.liftIoc (2 * Real.pi - 0) 0 (fun _ : ℝ => (c : ℂ))) n = _
-  simp only [sub_zero]
-  have he : AddCircle.liftIoc (2 * Real.pi) 0 (fun _ : ℝ => (c : ℂ)) =
-      fun t : AddCircle (2 * Real.pi) => (c : ℂ) * fourier 0 t := by
+  have he : AddCircle.liftIoc (2 * Real.pi - 0) 0 (fun _ : ℝ => (c : ℂ)) =
+      fun t : AddCircle (2 * Real.pi - 0) => (c : ℂ) * fourier 0 t := by
     funext t
     simp [AddCircle.liftIoc, fourier_zero]
   rw [he, fourierCoeff.const_mul, fourierCoeff_fourier]
@@ -290,12 +292,14 @@ theorem complexCoefficient_nat {f : ℝ → ℝ} {C : ℝ}
   have hs := (sinWave_contDiff n).continuous.measurable
   have hic : IntervalIntegrable (fun t => ((f t * cosWave n t : ℝ) : ℂ))
       volume 0 (2 * Real.pi) := by
-    apply complexBounded_intervalIntegrable (Complex.continuous_ofReal.measurable.comp (hf.mul hc))
+    apply complexBounded_intervalIntegrable (f := fun t => ((f t * cosWave n t : ℝ) : ℂ))
+      (C := C) (Complex.continuous_ofReal.measurable.comp (hf.mul hc))
     intro t
     simpa only [Complex.norm_real, Real.norm_eq_abs] using real_cos_product_bounded hC n t
   have his : IntervalIntegrable (fun t => ((f t * sinWave n t : ℝ) : ℂ))
       volume 0 (2 * Real.pi) := by
-    apply complexBounded_intervalIntegrable (Complex.continuous_ofReal.measurable.comp (hf.mul hs))
+    apply complexBounded_intervalIntegrable (f := fun t => ((f t * sinWave n t : ℝ) : ℂ))
+      (C := C) (Complex.continuous_ofReal.measurable.comp (hf.mul hs))
     intro t
     simpa only [Complex.norm_real, Real.norm_eq_abs] using real_sin_product_bounded hC n t
   have hk : (fun t : ℝ => kernel (n : ℤ) t * (f t : ℂ)) =
@@ -329,7 +333,7 @@ theorem bounded_parseval {f : ℝ → ℝ} {C : ℝ}
   have hmem : MemLp (fun t => (f t : ℂ)) 2 (volume.restrict (Ioc 0 (2 * Real.pi))) := by
     apply MemLp.of_bound (Complex.continuous_ofReal.measurable.comp hf).aestronglyMeasurable C
     exact Filter.Eventually.of_forall fun t => by
-      simpa only [Complex.norm_real, Real.norm_eq_abs] using hC t
+      simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using hC t
   have h := hasSum_sq_fourierCoeffOn (show (0 : ℝ) < 2 * Real.pi by positivity) hmem
   simpa only [complexCoefficient, Complex.norm_real, Real.norm_eq_abs, sq_abs,
     sub_zero, smul_eq_mul] using h
@@ -364,15 +368,20 @@ theorem bounded_parseval_product {f g : ℝ → ℝ} {C D : ℝ}
     nlinarith [sq_abs (f t - g t), abs_nonneg (f t - g t)]
   have hi := bounded_intervalIntegrable ((hf.add hg).pow_const 2) hibound 0 (2 * Real.pi)
   have hj := bounded_intervalIntegrable ((hf.sub hg).pow_const 2) hjbound 0 (2 * Real.pi)
-  have hint : (∫ t in (0 : ℝ)..2 * Real.pi, (f t + g t) ^ 2) -
-        (∫ t in (0 : ℝ)..2 * Real.pi, (f t - g t) ^ 2) =
+  have hint : (∫ t in (0 : ℝ)..2 * Real.pi, (f + g) t ^ 2) -
+        (∫ t in (0 : ℝ)..2 * Real.pi, (f - g) t ^ 2) =
       4 * ∫ t in (0 : ℝ)..2 * Real.pi, f t * g t := by
     rw [← intervalIntegral.integral_sub hi hj]
-    have he : (fun t => (f t + g t) ^ 2 - (f t - g t) ^ 2) =
-        fun t => 4 * (f t * g t) := by funext t; ring
+    have he : (fun t => (f + g) t ^ 2 - (f - g) t ^ 2) =
+        fun t => 4 * (f t * g t) := by
+      funext t
+      simp only [Pi.add_apply, Pi.sub_apply]
+      ring
     rw [he, intervalIntegral.integral_const_mul]
   convert hs using 1
   · funext n
+    change _ = 1 / 4 * (‖complexCoefficient (fun t => f t + g t) n‖ ^ 2 -
+      ‖complexCoefficient (fun t => f t - g t) n‖ ^ 2)
     rw [complexCoefficient_add hf hC hg hD, complexCoefficient_sub hf hC hg hD,
       norm_add_sq_real, norm_sub_sq_real]
     ring

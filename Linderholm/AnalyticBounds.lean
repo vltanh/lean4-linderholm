@@ -118,7 +118,7 @@ theorem finite_tail_relaxation {ι : Type*} [Fintype ι]
     exact mul_le_mul_of_nonneg_left (hamplitudes i) (sub_nonneg.mpr (hweights i))
   calc
     (∑ i, w i * q i) + tailContribution
-        ≤ (∑ i, w i * q i) + c * tailMass := add_le_add_left htail _
+        ≤ (∑ i, w i * q i) + c * tailMass := add_le_add le_rfl htail
     _ = c * ((∑ i, q i) + tailMass) + ∑ i, (w i - c) * q i := by
       simp_rw [sub_mul]
       rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
@@ -126,23 +126,23 @@ theorem finite_tail_relaxation {ι : Type*} [Fintype ι]
     _ ≤ c * E + ∑ i, (w i - c) * (b i) ^ 2 :=
       add_le_add (mul_le_mul_of_nonneg_left henergy hc) hcap
 
-def requiredDeficit (δ₇ λ μ κ ε Γ : ℝ) : ℝ :=
-  δ₇ + λ * (Γ - κ * ε) - μ * (Γ - κ * ε) ^ 2
+def requiredDeficit (δ₇ lam μ κ ε Γ : ℝ) : ℝ :=
+  δ₇ + lam * (Γ - κ * ε) - μ * (Γ - κ * ε) ^ 2
 
-theorem requiredDeficit_difference (δ₇ λ μ κ ε u v : ℝ) :
-    requiredDeficit δ₇ λ μ κ ε v - requiredDeficit δ₇ λ μ κ ε u =
-      (v - u) * (λ - μ * (u + v - 2 * κ * ε)) := by
+theorem requiredDeficit_difference (δ₇ lam μ κ ε u v : ℝ) :
+    requiredDeficit δ₇ lam μ κ ε v - requiredDeficit δ₇ lam μ κ ε u =
+      (v - u) * (lam - μ * (u + v - 2 * κ * ε)) := by
   unfold requiredDeficit
   ring
 
 /-- A secant form of the derivative comparison, avoiding differentiation APIs. -/
-theorem requiredDeficit_secant_lower {δ₇ λ μ κ ε u v U c : ℝ}
+theorem requiredDeficit_secant_lower {δ₇ lam μ κ ε u v U c : ℝ}
     (hμ : 0 ≤ μ) (huv : u ≤ v) (hvU : v ≤ U)
-    (hslope : c ≤ λ - 2 * μ * (U - κ * ε)) :
+    (hslope : c ≤ lam - 2 * μ * (U - κ * ε)) :
     c * (v - u) ≤
-      requiredDeficit δ₇ λ μ κ ε v - requiredDeficit δ₇ λ μ κ ε u := by
+      requiredDeficit δ₇ lam μ κ ε v - requiredDeficit δ₇ lam μ κ ε u := by
   rw [requiredDeficit_difference]
-  have hcoefficient : c ≤ λ - μ * (u + v - 2 * κ * ε) := by
+  have hcoefficient : c ≤ lam - μ * (u + v - 2 * κ * ε) := by
     have hprod : 0 ≤ μ * (2 * U - u - v) :=
       mul_nonneg hμ (by linarith)
     nlinarith
@@ -239,9 +239,9 @@ theorem weighted_sum_neg {ι : Type*} [Fintype ι]
     intro i
     exact mul_nonpos_of_nonneg_of_nonpos (hw i) (le_of_lt (hf i))
   have hsumle : (∑ i, w i * f i) ≤ w j * f j := by
-    exact Finset.sum_le_single j
-      (fun i _ _ => hnonpositive i)
-      (by simp)
+    classical
+    rw [← Finset.sum_erase_add _ _ (Finset.mem_univ j)]
+    exact add_le_of_nonpos_left (Finset.sum_nonpos fun i _ => hnonpositive i)
   exact lt_of_le_of_lt hsumle hnegative
 
 end Linderholm.Analytic

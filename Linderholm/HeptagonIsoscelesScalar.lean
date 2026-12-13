@@ -10,7 +10,7 @@ public import Linderholm.HeptagonEnclosures
 
 The handful of strict comparisons used in the two-piece maximization are
 proved from genuine trigonometric inputs, using rational square comparisons.
-Uncompiled draft.
+
 -/
 
 @[expose] public section
@@ -69,7 +69,7 @@ theorem half_checks :
     bBox.lower ^ 2 ≤ halfMinusBox.lower ∧ halfMinusBox.upper ≤ bBox.upper ^ 2 ∧
     0 ≤ cBox.lower ∧ 0 ≤ cBox.upper ∧
     cBox.lower ^ 2 ≤ halfPlusBox.lower ∧ halfPlusBox.upper ≤ cBox.upper ^ 2 := by
-  decide
+  decide +kernel
 
 theorem b_contains : bBox.Contains b := by
   have hc := HeptagonEnclosures.cos_contains
@@ -149,14 +149,14 @@ theorem basic_contained : ∀ i, (basicBoxes i).Contains (basicValues i) := by
   · exact b_contains
   · exact c_contains
   · exact s_contains
-  all_goals exact Interval.point_contains 0
+  all_goals simpa [basicBoxes, basicValues] using Interval.point_contains 0
 
 theorem amplitude_checks :
     Expr.safe basicBoxes radExpr = true ∧ 0 ≤ amplitudeBox.lower ∧
     0 ≤ amplitudeBox.upper ∧
     amplitudeBox.lower ^ 2 ≤ (Expr.bounds basicBoxes radExpr).lower ∧
     (Expr.bounds basicBoxes radExpr).upper ≤ amplitudeBox.upper ^ 2 := by
-  decide
+  decide +kernel
 
 theorem amplitude_contains : amplitudeBox.Contains amplitude := by
   have h := Expr.bounds_sound basicBoxes basicValues basic_contained radExpr amplitude_checks.1
@@ -185,7 +185,7 @@ theorem scalar_contained : ∀ i, (scalarBoxes i).Contains (scalarValues i) := b
   · exact c_contains
   · exact s_contains
   · exact amplitude_contains
-  · exact Interval.point_contains 0
+  · simpa [scalarBoxes, scalarValues] using Interval.point_contains 0
 
 theorem scalar_values (i : Fin 5) :
     Expr.value scalarValues (scalarExprs i) = scalarResults i := by
@@ -202,7 +202,7 @@ theorem scalar_checks :
     (Expr.bounds scalarBoxes zeroExpr).upper < 0 ∧
     (3 / 2000 : ℚ) < (Expr.bounds scalarBoxes peakExpr).lower ∧
     (7 / 10000 : ℚ) < (Expr.bounds scalarBoxes junctionExpr).lower := by
-  decide
+  decide +kernel
 
 theorem scalar_bounds (i : Fin 5) :
     (Expr.bounds scalarBoxes (scalarExprs i)).Contains (scalarResults i) := by
@@ -225,7 +225,8 @@ theorem v_pos : 0 < v := by
 theorem zero_bounds : -(11 / 10000 : ℝ) < d₀ ∧ d₀ < 0 := by
   have h := scalar_bounds 2
   have hl : -(11 / 10000 : ℝ) < (Expr.bounds scalarBoxes zeroExpr).lower := by
-    exact_mod_cast scalar_checks.2.2.2.1
+    simpa only [Rat.cast_neg, Rat.cast_div, Rat.cast_ofNat] using
+      (Rat.cast_lt (K := ℝ)).mpr scalar_checks.2.2.2.1
   have hu : ((Expr.bounds scalarBoxes zeroExpr).upper : ℝ) < 0 := by
     exact_mod_cast scalar_checks.2.2.2.2.1
   exact ⟨hl.trans_le h.1, h.2.trans_lt hu⟩
@@ -233,13 +234,15 @@ theorem zero_bounds : -(11 / 10000 : ℝ) < d₀ ∧ d₀ < 0 := by
 theorem peak_lower : (3 / 2000 : ℝ) < peak := by
   have h := (scalar_bounds 3).1
   have hc : (3 / 2000 : ℝ) < (Expr.bounds scalarBoxes peakExpr).lower := by
-    exact_mod_cast scalar_checks.2.2.2.2.2.1
+    simpa only [Rat.cast_div, Rat.cast_ofNat] using
+      (Rat.cast_lt (K := ℝ)).mpr scalar_checks.2.2.2.2.2.1
   exact hc.trans_le h
 
 theorem junction_pos : 0 < junction := by
   have h := (scalar_bounds 4).1
   have hc : (7 / 10000 : ℝ) < (Expr.bounds scalarBoxes junctionExpr).lower := by
-    exact_mod_cast scalar_checks.2.2.2.2.2.2
+    simpa only [Rat.cast_div, Rat.cast_ofNat] using
+      (Rat.cast_lt (K := ℝ)).mpr scalar_checks.2.2.2.2.2.2
   exact (by norm_num : (0 : ℝ) < 7 / 10000).trans (hc.trans_le h)
 
 theorem zero_gt_neg_peak : -peak < d₀ := by linarith [zero_bounds.1, peak_lower]

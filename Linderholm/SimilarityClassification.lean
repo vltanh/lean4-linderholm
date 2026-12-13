@@ -14,7 +14,7 @@ public import Linderholm.RotationNormalization
 
 Both exact reference optima are transported to every actual similar body.
 Normalized zero-defect rigidity then refers to the original body.
-Uncompiled source draft.
+
 -/
 
 @[expose] public section
@@ -109,7 +109,6 @@ theorem similarToHeptagon_of_aligned_zero (K : ConvexBody) (hw : HasConstantWidt
     SimilarToHeptagon K := by
   have h := ZeroDefect.similar_to_heptagon_of_zero (RotationNormalization.alignedBody K)
     (RotationNormalization.aligned_width K hw) hzero
-  exact ((RotationNormalization.similarity (RotationNormalization.alignmentAngle K)).
-    similarToHeptagon_body_iff K).mp h
+  exact ((RotationNormalization.similarity (RotationNormalization.alignmentAngle K)).similarToHeptagon_body_iff K).mp h
 
 end Linderholm

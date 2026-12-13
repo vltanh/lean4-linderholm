@@ -7,16 +7,9 @@ public import Linderholm.MiddleCertificates
 /-!
 # True residual polynomials on the complete component boxes
 
-Uncompiled draft. This module closes the finite algebraic transfer from the
-printed component enclosures to positivity of the TRUE residual polynomials.
-It does not assume that a Bernstein coefficient is positive or that its
-perturbation from a center is small. Every such inequality is recomputed by
-the proved rational interval evaluator.
-
-The geometric definitions of C,D and their component enclosures are proved
-in the manuscript appendix. Their trigonometric identification in Lean is a
-separate obligation. The conclusion here is uniform over every real C,D in
-the entire component boxes, not merely over their rational centers.
+The rational interval evaluator bounds the Bernstein coefficients of the
+residual polynomial throughout the component enclosures for C and D.
+The resulting positivity holds uniformly over those enclosures.
 -/
 
 namespace Linderholm.TrueResidual
@@ -140,17 +133,17 @@ theorem componentBoxes_contains (h piece : Fin 4) (cr ci dr di : ℝ)
     · simp [componentBoxes, componentValues, h0, Interval.point, Interval.Contains]
     · simp [componentBoxes, componentValues, h0, Interval.point, Interval.Contains]
 
-/-- Exact checks for all 232 TRUE coefficient boxes, computed from the eight
-rational quadratic coefficients. This is stronger than a center sign check. -/
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
+/-- Each coefficient interval lies above the required Bernstein margin. -/
 theorem true_coefficient_interval_checks :
     ∀ h piece : Fin 4, ∀ k : Fin 15,
       k.val ≤ residualDegree piece →
         residualCoefficientLower h piece <
           (Expr.bounds (componentBoxes h piece)
             (quadraticExpr (bernsteinBasis h piece k.val))).lower := by
-  decide
+  intro h piece
+  fin_cases h <;> fin_cases piece <;> decide +kernel
 
 theorem true_bernstein_coefficient_margin (h piece : Fin 4)
     (cr ci dr di : ℝ) (k : ℕ) (hk : k ≤ residualDegree piece)
@@ -206,21 +199,20 @@ noncomputable def residualExpression (h : Fin 4) (cr ci dr di x : ℝ) : ℝ :=
       (ci + di * x) * imagBinomialValue n x) *
       (1 + x ^ 2) ^ ((13 - n) / 2)
 
-/-- Four polynomial identities with arbitrary real C,D components. -/
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 2000000 in
+/-- Four polynomial identities with arbitrary real C,D components. -/
 theorem rawPolynomial_eq_residualExpression (h : Fin 4) (cr ci dr di x : ℝ) :
     rawPolynomial h cr ci dr di x = residualExpression h cr ci dr di x := by
   fin_cases h <;>
-    norm_num [rawPolynomial, residualExpression, quadraticValue, rawBasis,
+    norm_num [rawPolynomial, residualExpression, quadraticValue,
       realBinomialValue, imagBinomialValue, powerSum, residualHarmonic,
-      residualAmplitude, coefficientConvolution, realBinomialCoefficient,
-      imagBinomialCoefficient, evenPowerCoefficient, shiftedCoefficient,
+      residualAmplitude, Rat.cast_def, reduceRatNumerator, reduceRatDenominator,
       Finset.sum_range_succ, Nat.choose] <;> ring
 
-/-- The central factor is used only when the exact central equalities hold. -/
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 2000000 in
+/-- The central factor is used only when the exact central equalities hold. -/
 theorem rawPolynomial_factor (h piece : Fin 4) (cr ci dr di x : ℝ)
     (hcentral : piece = 0 → cr = 1 ∧ ci = 0 ∧ dr = 0) :
     rawPolynomial h cr ci dr di x =
@@ -231,17 +223,16 @@ theorem rawPolynomial_factor (h piece : Fin 4) (cr ci dr di x : ℝ)
     subst piece
     rw [hc, hi, hd]
     fin_cases h <;>
-      norm_num [rawPolynomial, reducedPolynomial, quadraticValue, rawBasis,
+      norm_num [rawPolynomial, reducedPolynomial, quadraticValue,
         reducedBasis, residualDegree, powerSum, residualHarmonic,
-        residualAmplitude, coefficientConvolution, realBinomialCoefficient,
-        imagBinomialCoefficient, evenPowerCoefficient, shiftedCoefficient,
+        residualAmplitude, Rat.cast_def, reduceRatNumerator, reduceRatDenominator,
         Finset.sum_range_succ, Nat.choose] <;> ring
   · simp [rawPolynomial, reducedPolynomial, reducedBasis, residualDegree, h0]
 
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 2000000 in
 /-- The Bernstein identity is checked as a polynomial identity in all five
 real variables, including the four arbitrary components of C,D. -/
-set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
 theorem true_bernstein_identity (h piece : Fin 4) (cr ci dr di x : ℝ) :
     ((residualIntervalUpper piece : ℝ) - residualIntervalLower piece) ^
         residualDegree piece * reducedPolynomial h piece cr ci dr di x =
@@ -250,12 +241,10 @@ theorem true_bernstein_identity (h piece : Fin 4) (cr ci dr di x : ℝ) :
         (fun k => quadraticValue (bernsteinBasis h piece k) cr ci dr di) x := by
   fin_cases h <;> fin_cases piece <;>
     norm_num [reducedPolynomial, bernsteinExpansion, bernsteinWeight,
-      bernsteinBasis, normalizedBernsteinCoefficient, reducedBasis, rawBasis,
+      reducedBasis, Rat.cast_def, reduceRatNumerator, reduceRatDenominator,
       quadraticValue, residualDegree, residualIntervalLower,
       residualIntervalUpper, powerSum, residualHarmonic, residualAmplitude,
-      coefficientConvolution, realBinomialCoefficient, imagBinomialCoefficient,
-      evenPowerCoefficient, shiftedCoefficient, Finset.sum_range_succ,
-      Nat.choose] <;> ring
+      Finset.sum_range_succ, Nat.choose] <;> ring
 
 theorem reducedPolynomial_pos (h piece : Fin 4) (cr ci dr di x : ℝ)
     (hv : ∀ j, (componentBoxes h piece j).Contains

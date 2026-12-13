@@ -64,6 +64,7 @@ theorem ChordConvex.mul_nonneg {F : Point → ℝ}
 theorem Affine.square {L : Point → ℝ} (hL : Affine L) :
     ChordConvex (fun p => L p ^ 2) := by
   intro p q t ht0 ht1
+  change L (blend t p q) ^ 2 ≤ (1 - t) * L p ^ 2 + t * L q ^ 2
   rw [hL]
   exact Analytic.square_chord (L p) (L q) t ht0 ht1
 

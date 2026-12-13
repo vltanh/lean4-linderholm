@@ -14,7 +14,6 @@ Each actual cell mass is moved to its own switch. The transportation cost
 is exactly the full switch moment, without a regularity assumption on the
 curvature density. The test function may be complex valued.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -104,7 +103,7 @@ theorem cell_error (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
   rfl
 
 theorem cell_error_bound (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
-    {F : ℝ → ℂ} {C : ℝ≥0} (hF : LipschitzWith C F) (j : ℕ) :
+    {F : ℝ → ℂ} {C : NNReal} (hF : LipschitzWith C F) (j : ℕ) :
     ‖∫ t in (j : ℝ) * heptagonP..((j + 1 : ℕ) : ℝ) * heptagonP,
       (ActualRecovery.deviation K t : ℂ) * (F t - F (switch j))‖ ≤ (C : ℝ) * cellMoment K j := by
   have hab : (j : ℝ) * heptagonP ≤ ((j + 1 : ℕ) : ℝ) * heptagonP := by
@@ -142,7 +141,7 @@ theorem error_eq_cell_sum (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
 /-- A complete actual-body switch quadrature estimate, for arbitrary
 complex Lipschitz test functions. -/
 theorem error_bound (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
-    {F : ℝ → ℂ} {C : ℝ≥0} (hF : LipschitzWith C F) :
+    {F : ℝ → ℂ} {C : NNReal} (hF : LipschitzWith C F) :
     ‖error K F‖ ≤ (C : ℝ) * localMoment K := by
   rw [error_eq_cell_sum K hw hF.continuous]
   calc
@@ -159,7 +158,7 @@ theorem real_error_bound (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (hF : ∀ x y, |F x - F y| ≤ C * |x - y|) :
     |(∫ t in (0 : ℝ)..2 * Real.pi, ActualRecovery.deviation K t * F t) -
       ∑ j ∈ Finset.range 14, mass K j * F (switch j)| ≤ C * localMoment K := by
-  let c : ℝ≥0 := ⟨C, hC⟩
+  let c : NNReal := ⟨C, hC⟩
   have hf : LipschitzWith c F := by
     apply LipschitzWith.of_dist_le_mul
     intro x y

@@ -15,7 +15,7 @@ The global oscillation reduces by proved symmetries to two harmonic pieces.
 Their global maximum is bounded by Cauchy--Schwarz and attained at an
 interior stationary orientation. The reference body's minimum is then
 transferred to all containing isosceles right triangles by the cofinal
-support-family theorem. Uncompiled draft.
+support-family theorem.
 -/
 
 @[expose] public section
@@ -39,7 +39,7 @@ theorem f_half_period (t : ℝ) : f (t + heptagonP) = -f t := by
   ring
 theorem f_periodic : Function.Periodic f (2 * heptagonP) := by
   intro t
-  simp only [f, support_periodic]
+  rw [two_mul, ← add_assoc, f_half_period, f_half_period, neg_neg]
 
 theorem g_even (t : ℝ) : g (-t) = g t := by
   unfold g
@@ -57,6 +57,7 @@ theorem g_half_period (t : ℝ) : g (t + heptagonP) = -g t := by
 
 theorem abs_g_periodic : Function.Periodic (fun t => |g t|) heptagonP := by
   intro t
+  change |g (t + heptagonP)| = |g t|
   rw [g_half_period, abs_neg]
 
 theorem first_piece {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ heptagonL / 2) :
@@ -69,6 +70,9 @@ theorem first_piece {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ heptagonL / 2) :
     (by linarith [heptagonL_pos]) (by linarith)
   simp only [angle, Int.cast_zero, mul_zero, zero_add] at h₀ h₁ h₂
   unfold g f angularSupport
+  change s * (support reuleauxHeptagon (normal t) - 1 / 2) -
+    (support reuleauxHeptagon (normal (t - heptagonL / 2)) - 1 / 2) -
+    (support reuleauxHeptagon (normal (t + heptagonL / 2)) - 1 / 2) = _
   rw [h₀, h₁, h₂, Real.cos_sub, Real.cos_add, inv_s]
   dsimp [c]
   ring
@@ -96,6 +100,9 @@ theorem second_piece {t : ℝ} (ht₀ : heptagonL / 2 ≤ t) (ht₁ : t ≤ hept
     (by linarith) (by linarith [heptagonL_pos])
   simp only [angle, Int.cast_zero, mul_zero, zero_add] at h₀ h₁ h₂
   unfold g f angularSupport
+  change s * (support reuleauxHeptagon (normal t) - 1 / 2) -
+    (support reuleauxHeptagon (normal (t - heptagonL / 2)) - 1 / 2) -
+    (support reuleauxHeptagon (normal (t + heptagonL / 2)) - 1 / 2) = _
   rw [h₀, h₁, h₂, inv_s]
   calc
     _ = heptagonCircumradius *

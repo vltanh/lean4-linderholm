@@ -15,7 +15,6 @@ masses, or its explicit primitive.  A rational Young inequality supplies
 the coarse energy estimate without an abstract Hilbert-space premise.
 The sharper bounds retain the actual common triangle spread.
 
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -237,7 +236,7 @@ theorem competitive_spread_le_half (K : ConvexBody) (hw : HasConstantWidth K.car
     (hTu : localMoment K ≤ 1 / 225) : ActualRecovery.spread K z ≤ localMoment K / 2 := by
   have hc := LocalCompetitor.right_competitor K hw hz hcomp
   have he := actual_energy_coarse K hw hTu
-  have hλ := mul_le_mul_of_nonneg_right (HeptagonCalibration.lambda_lower hz).le
+  have hLambda := mul_le_mul_of_nonneg_right (HeptagonCalibration.lambda_lower hz).le
     (ActualRecovery.spread_nonneg K hw z)
   nlinarith [localMoment_nonneg K hw]
 

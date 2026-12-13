@@ -10,7 +10,7 @@ public import Linderholm.SupportContinuity
 /-!
 # Exact support of the seven-disk body
 
-Uncompiled draft. All membership and support assertions here concern the
+All membership and support assertions here concern the
 actual intersection of seven unit disks from `Definitions`. Integer-indexed
 vertices are only a periodic parametrization of its seven named centers.
 -/
@@ -118,10 +118,10 @@ theorem cos_step_nonneg (k : ℤ) (h₀ : 0 ≤ k) (h₆ : k ≤ 6) :
       simpa [Real.cos_sub] using
         (cos_small_step (t := 2 * heptagonP) (by positivity) (by nlinarith [p_pos]))
 
-theorem cos_step (k : ℤ) (h₋ : -6 ≤ k) (h₊ : k ≤ 6) :
+theorem cos_step (k : ℤ) (hLower : -6 ≤ k) (hUpper : k ≤ 6) :
     -Real.cos heptagonP ≤ Real.cos (2 * heptagonP * k) := by
   by_cases hk : 0 ≤ k
-  · exact cos_step_nonneg k hk h₊
+  · exact cos_step_nonneg k hk hUpper
   · have h := cos_step_nonneg (-k) (by omega) (by omega)
     simpa only [Int.cast_neg, mul_neg, Real.cos_neg] using h
 
@@ -339,7 +339,7 @@ theorem support_vertex_cell (k : ℤ) {t : ℝ}
     linarith
   · have h := inner_le_support heptagonBody (normal (angle k + t))
       (vertex k) (vertex_mem k)
-    simpa only [vertex_inner] using h
+    simpa only [vertex_inner, heptagonBody] using h
 
 theorem arc_left_endpoint (k : ℤ) :
     vertex (k + 4) + normal (angle k + heptagonL) = vertex k := by
@@ -405,7 +405,7 @@ theorem support_arc_cell (k : ℤ) {t : ℝ}
     have hi := inner_le_support heptagonBody (normal (angle k + t))
       (vertex (k + 4) + normal (angle k + t)) hx
     rw [inner_add_left, arc_center_inner, real_inner_self_eq_norm_sq, normal_norm] at hi
-    nlinarith
+    simpa only [heptagonBody, one_pow, neg_mul, neg_add_eq_sub] using hi
 
 /-- The finitely repeated closed support pieces cover every real angle. -/
 theorem angle_cell (θ : ℝ) : ∃ k : ℤ, ∃ t : ℝ,

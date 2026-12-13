@@ -12,7 +12,7 @@ public import Linderholm.BlochGreen
 The two first harmonics are omitted explicitly. The remaining coefficients
 are evaluated from an elementary cell and summed by the ordinary Fourier
 inversion theorem. Both endpoints and both resonant integrals are included.
-No summation identity is assumed. Uncompiled source draft.
+No summation identity is assumed.
 -/
 
 @[expose] public section
@@ -73,13 +73,13 @@ theorem character_endpoint (k : ℤ) : phase (-frequency k * Real.pi) = -1 := by
   rw [phase_neg, phase_pi]
   simp
 
-theorem denominator_ne_zero {k : ℤ} (h₀ : k ≠ 0) (h₋₁ : k ≠ -1) :
+theorem denominator_ne_zero {k : ℤ} (h₀ : k ≠ 0) (hNegOne : k ≠ -1) :
     denominator k ≠ 0 := by
   have h₀' : (k : ℝ) ≠ 0 := by exact_mod_cast h₀
   have h₁' : (k : ℝ) + 1 ≠ 0 := by
     intro h
     have : (k : ℝ) = -1 := by linarith
-    exact h₋₁ (by exact_mod_cast this)
+    exact hNegOne (by exact_mod_cast this)
   have he : denominator k = 4 * (k : ℝ) * ((k : ℝ) + 1) := by
     unfold denominator frequency
     ring
@@ -129,10 +129,10 @@ theorem cellPrimitive_hasDerivAt (m x : ℝ) (hm : m ^ 2 - 1 ≠ 0) :
     push_cast
     field_simp [hm]
 
-theorem integral_nonresonant (k : ℤ) (h₀ : k ≠ 0) (h₋₁ : k ≠ -1) :
+theorem integral_nonresonant (k : ℤ) (h₀ : k ≠ 0) (hNegOne : k ≠ -1) :
     (∫ x in (0 : ℝ)..Real.pi, phase (-frequency k * x) * (cell x : ℂ)) =
       (Real.pi : ℂ) / (2 * (denominator k : ℂ)) := by
-  have hd := denominator_ne_zero h₀ h₋₁
+  have hd := denominator_ne_zero h₀ hNegOne
   change frequency k ^ 2 - 1 ≠ 0 at hd
   have hI : IntervalIntegrable
       (fun x : ℝ => phase (-frequency k * x) * (cell x : ℂ)) volume 0 Real.pi := by
