@@ -148,3 +148,10 @@ Additional searches for Linderholm, right-triangle enclosures, `12/5`, and
 `2.4` did not locate a primary source with this bound. That negative search
 result does not establish priority or exclude a stronger bound under other
 terminology. No best-known or novelty claim is made on this basis.
+
+The subsequent [single-cap square-factor proof](sharp-two-cap-bound.md)
+improves the upper result to `R(K)<9/4` and, by the proved attainment theorem,
+`C_right<9/4`. It also identifies `9/4` as the exact diameter-frame constant.
+Searches for Linderholm/right-triangle enclosure together with `9/4` and
+`2.25` did not locate a primary source asserting this result. This remains
+a limited literature search, not an exhaustive priority or best-known claim.

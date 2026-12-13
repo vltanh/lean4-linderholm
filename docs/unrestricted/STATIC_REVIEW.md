@@ -144,3 +144,27 @@ all local imports resolve without cycles. JSON/YAML/TOML metadata and the
 research Python files parse as data/source. The original 14 and unrestricted
 6 deliberate Challenge stubs remain the only intentional proof holes.
 These checks do not establish Lean elaboration or kernel acceptance.
+
+## Pen-and-paper 9/4 continuation
+
+The new proof was independently read by the root and three research agents.
+The review checked the three-point cap construction, the all-baseline
+coefficient comparison, the exact square at the threshold, the final area
+square, and the paired fourth-power identity. Each identity was also checked
+symbolically; its sign and geometric use are justified in the written
+argument, so no symbolic checker is a proof premise.
+
+The equality audit distinguishes the normalized diamond from the original
+rhombus after undoing unequal coordinate scalings. Both cap areas, the
+threshold product, and centered peaks are forced. An explicit right triangle
+of area `2A` then excludes unrestricted equality. The strict statement
+`C_*<9/4` additionally invokes the earlier attainment theorem; it is not
+inferred merely from pointwise strictness.
+
+The frame-obstruction note was checked by exact radical arithmetic for all
+projection widths, every edge-interior product, and the explicit tilted
+triangle. That pentagon is explicitly shown to admit ratio below `2` and is
+not presented as a new unrestricted lower witness.
+
+No Lean files were edited or added for this continuation. No Lean/Lake,
+build, compilation, Comparator, kernel replay, or CI was run.

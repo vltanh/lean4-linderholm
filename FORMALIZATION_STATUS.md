@@ -115,3 +115,17 @@ area. It also proves a nonsmooth curvature obstacle for every unrestricted
 local maximizer and removes that obstacle for strictly convex maximizers.
 These geometric and variational theorems remain written proofs. The fixed
 class has not been shown to contain an unrestricted maximizer.
+
+### Pen-and-paper continuation: sharp diameter-frame bound
+
+The later written proof improves the universal bound to `R(K)<9/4` and,
+using the prior attainment theorem, `C_*<9/4`. The constant `9/4` is sharp
+when the legs must follow a diameter frame. The proof uses a single cap
+inequality, exact square and fourth-power identities, and an equality
+classification forcing a rhombus, whose better orientation is explicit.
+It replaces the earlier four-region calculation at the mathematical level.
+
+As requested, this continuation supplies the pen-and-paper argument first.
+No Lean files were edited or added. The existing supporting cap module
+still concerns the earlier `12/5` argument; it is not a formalization of the
+new theorem. The sharp unrestricted constant remains undetermined.

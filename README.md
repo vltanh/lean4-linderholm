@@ -7,9 +7,12 @@ Full written research proof and a **complete uncompiled Lean proof draft** of th
 The [unrestricted research extension](docs/unrestricted/README.md) credits the
 November 2026 preprint disproving the original factor-two assertion and proves
 a stronger continuum lower bound and a universal upper bound:
-**2.02648738 < C_* ≤ 12/5 = 2.4**. The
-[new upper-bound hand proof](docs/unrestricted/universal-upper-continuation.md)
-applies to every planar convex body. The continuum construction's complete
+**2.02648738 < C_* < 9/4 = 2.25**. The
+[new pen-and-paper proof](docs/unrestricted/sharp-two-cap-bound.md)
+applies to every planar convex body and establishes the sharp constant
+`9/4` when the triangle's legs must follow a diameter frame. The strict
+unrestricted inequality also uses the proved attainment theorem.
+The continuum construction's complete
 hand proof covers every triangle orientation and gives an exact minimum for
 the stated body. Global results include attainment of the unrestricted supremum, a
 quantitative thin-body bound, necessary contact conditions, and finite

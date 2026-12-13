@@ -11,13 +11,17 @@ R(K)=m(K)/A(K),\qquad C_* = \sup_K R(K).
 current proved bracket is
 
 \[
-\boxed{2.02648738<C_*\le\frac{12}{5}=2.4.}
+\boxed{2.02648738<C_*<\frac94=2.25.}
 \]
 
 The lower endpoint comes from the exact continuum construction. The new
 upper endpoint has a complete hand proof for every planar convex body,
-using a diameter, four corner-product triangles, and two concave caps.
-It improves the previously recorded composite bound of about 2.828426389;
+using a diameter, four corner-product triangles, and one cap inequality
+proved entirely by squares and factorizations. Equality in the diameter-frame
+bound forces a rhombus, which has a better triangle in another orientation;
+the proved attainment of `C_*` then gives the strict upper inequality.
+This improves the earlier `12/5` bound and the previously recorded composite
+bound of about 2.828426389;
 no claim to the best bound in the literature is made. A numerical roof-family candidate has ratio approximately
 2.02648739024; that value is not asserted to equal C_*.
 
@@ -66,16 +70,42 @@ witness. Its 311 rational rows and the original source draft are preserved.
 
 ## 2. Global results beyond a single construction
 
-The [universal upper-bound proof](universal-upper-continuation.md), with its
-[complete scalar argument](cap-inequality-audit.md), proves that every planar
-convex body has a containing right triangle of area at most `12/5` times its
-own area. A diameter-aligned bounding rectangle normalizes to the unit square
-with a full horizontal chord. The minimum of the four corner product maxima
-is denoted by `M`; it supplies an actual right triangle of area `2M`.
-The two concave caps have total area at least `1/2`, and at least `5M/6`
-when `M≥3/5`. Both cases give `2M/A≤12/5`. The scalar argument covers four
-explicit regions and uses rational quadratic bounds, with no numerical
-minimization or finite-contact assumption.
+The [complete `9/4` pen-and-paper proof](sharp-two-cap-bound.md) normalizes
+a diameter-aligned bounding rectangle to the unit square with a full
+horizontal chord. The minimum `M` of its four corner-product maxima supplies
+an actual right triangle of area `2M`. For a concave cap of baseline height
+`c`, area `I`, and both product maxima at least `M`, the proof establishes
+
+\[
+I\ge M\Phi(c),\qquad \Phi(c)=\frac{4(1-c)^2}{(2-c)^2}.
+\]
+
+The two cap estimates and the exact identity
+
+\[
+\Phi(c)+\Phi(1-c)-\frac89
+=\frac{4(2c-1)^4}{9(2-c)^2(1+c)^2}
+\]
+
+give `A≥8M/9` and hence the `9/4` enclosure. This constant is sharp for
+triangles whose legs follow a diameter frame: a square realizes equality.
+The equality analysis also shows why this is **not** the sharp unrestricted
+constant: the original equality bodies are rhombi and admit enclosures of
+area at most twice their area in other orientations. No angle mesh,
+numerical minimization, or finite-contact assumption enters the proof.
+
+The [frame-obstruction note](frame-obstructions.md) shows that selecting a
+globally minimum-area bounding rectangle also cannot settle the sharp
+problem: an explicit pentagon requires ratio `(4+8√2)/7≈2.18767` in that
+frame while admitting an oblique right triangle of ratio below `2`.
+An accompanying thin-body argument rules out a fixed positive averaging
+shortcut. These are limitations of the methods, not stronger unrestricted
+lower constructions.
+
+The earlier [12/5 geometric proof](universal-upper-continuation.md) and
+[four-region scalar proof](cap-inequality-audit.md) are retained, together
+with their existing supporting Lean draft. The new `9/4` result is supplied
+as a pen-and-paper proof first; no Lean source was added for it.
 
 The [prescribed-side and thin-body proof](prescribed-side-and-flat-limit.md)
 establishes the following.
@@ -181,7 +211,8 @@ continuum rational endpoint/interval inequalities, thin-body algebra, and
 scalar identities and inequalities from the two-cap upper bound.
 
 The new continuum body's construction and area integration, the
-prescribed-side geometric theorem, the body-level `12/5` upper bound, fixed-cage
+prescribed-side geometric theorem, the `9/4` upper bound and equality analysis,
+the earlier body-level `12/5` bound, fixed-cage
 optimality, curvature obstacle, and the global attainment/contact/finite
 approximation theorems remain written proofs. The polygon's shoelace value
 also still needs identification with its actual convex-hull Lebesgue measure
@@ -210,13 +241,13 @@ The earlier upper bound follows from combining Fodor–Grundbacher's
 Mögling's factor-two theorem for quadrilaterals, as reported by
 [Thäle](https://doi.org/10.1007/s00022-025-00783-4). We did not newly prove
 either input or establish that this composite bound is the best available
-in the literature. The new `12/5` hand proof is independent of both inputs.
+in the literature. Both the `12/5` and `9/4` hand proofs are independent of
+those inputs.
 
 ## Reading order
 
 1. [Exact continuum witness and complete hand proof](continuum-sharp-candidate.md).
-2. [Universal `12/5` upper bound](universal-upper-continuation.md) and
-   [complete two-cap scalar proof](cap-inequality-audit.md).
+2. [Complete `9/4` pen-and-paper proof and equality classification](sharp-two-cap-bound.md).
 3. [Prescribed side, thin bodies, attainment, and finite grid error](prescribed-side-and-flat-limit.md).
 4. [Global contact conditions and polygon approximation](sharp-global-analysis.md).
 5. [Fixed-cage optimum and nonsmooth curvature condition](extremal-stationarity.md).
