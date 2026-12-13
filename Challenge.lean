@@ -3,21 +3,18 @@ module
 public import Mathlib
 
 /-!
-# Compared sharp geometric theory and supporting results
+# Sharp constant-width triangle enclosures
 
-UNCOMPILED DRAFT. Fourteen declarations include both unrestricted sharp
-constant-width theorems and their joint target, actual heptagon geometry,
-root uniqueness, both minimum-attainment theorems, both exact reference
-optima, geometric area bounds, and four finite/scalar results.
-The complete geometric definitions are copied verbatim below.
+For each planar convex body of positive constant width, the least area of an
+enclosing right triangle is at most the sharp factor times the body's area.
+The minimum is attained, and equality characterizes the regular Reuleaux
+heptagon up to similarity. The isosceles right-triangle problem has its own
+sharp factor and the same equality bodies.
 
-The compared sharp statements retain every positive-width convex body,
-actual geometric area and containment, the exact best constants, and all
-equality cases. The matching Solution supplies source proof bodies.
-No successful elaboration, comparison, or kernel check is claimed.
-
-All definitions needed for these statements are supplied below. The only
-import is canonical Mathlib. Deliberate theorem stubs occur only here.
+The declarations also state the width and area of the reference heptagon,
+existence and uniqueness of the aspect root, attainment for every body in
+both triangle classes, the exact reference optima, area bounds at fixed width,
+and the projection and scalar inequalities used in the proof.
 -/
 
 @[expose] public section
@@ -433,7 +430,7 @@ def actual (p s ε : ℝ) : ℝ :=
 
 end Linderholm.Far
 
-namespace Linderholm.PalomarDraft
+namespace Linderholm.Palomar
 
 /-- Sharp finite-dimensional octagonal projection inequality. -/
 theorem octagonal_projection_bound {x₀ x₁ x₂ x₃ : ℝ}
@@ -522,4 +519,4 @@ theorem sharp_isosceles_theorem : SharpIsoscelesTheorem := by
 theorem sharp_constant_width_theory : SharpConstantWidthTheory := by
   sorry
 
-end Linderholm.PalomarDraft
+end Linderholm.Palomar

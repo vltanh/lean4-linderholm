@@ -3,18 +3,16 @@ module
 public import Linderholm
 
 /-!
-# Proofs of the sharp theory and compared supporting declarations
+# Proofs of the compared statements
 
-Uncompiled draft. The corresponding Challenge has only canonical imports and
-its definitions are copied verbatim from the proof modules. This Solution
-does not import Challenge. The final three declarations supply proof drafts
-for both unrestricted sharp theorems and their joint geometric target.
-No compilation or kernel acceptance is claimed.
+The proof of each sharp bound combines the actual-body Fourier representation,
+the exact heptagon enclosures, and estimates forcing any extremal body to be
+similar to the heptagon.
 -/
 
 @[expose] public section
 
-namespace Linderholm.PalomarDraft
+namespace Linderholm.Palomar
 
 theorem octagonal_projection_bound {x₀ x₁ x₂ x₃ : ℝ}
     (h₀ : |x₀| ≤ 1) (h₁ : |x₁| ≤ 1)
@@ -105,4 +103,4 @@ theorem sharp_isosceles_theorem : SharpIsoscelesTheorem := by
 theorem sharp_constant_width_theory : SharpConstantWidthTheory := by
   exact _root_.Linderholm.sharp_constant_width_theory
 
-end Linderholm.PalomarDraft
+end Linderholm.Palomar

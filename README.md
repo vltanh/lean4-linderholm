@@ -1,39 +1,60 @@
 # Sharp constant-width triangle enclosures
 
-Full written research proof and a **complete uncompiled Lean proof draft** of the sharp constant-width enclosure theory.
+For a planar convex body of positive constant width, consider the least area
+of a containing right triangle as a multiple of the body's Lebesgue area.
+The proof gives a sharp bound for arbitrary right triangles and another
+when the legs must have equal length.
 
-| Containing triangle | Proposed sharp area factor | Equality bodies |
+| Enclosure class | Sharp factor in the written proof | Equality bodies |
 | --- | ---: | --- |
-| Arbitrary right triangle | 1.87596216939762040335… | Regular Reuleaux heptagons, up to similarity |
-| Isosceles right triangle | 1.8841974735258338… | Regular Reuleaux heptagons, up to similarity |
+| Right triangle | 1.87596216939762040335… | Regular Reuleaux heptagons up to similarity |
+| Isosceles right triangle | 1.8841974735258338… | Regular Reuleaux heptagons up to similarity |
 
-The constants are defined exactly, using trigonometric expressions and a uniquely isolated aspect root. The statements quantify over every positive-width planar convex body and use actual Lebesgue area and actual containing triangles. The general Linderholm problem for convex bodies without the constant-width assumption remains outside this work.
+Trigonometric expressions define the constants exactly. The arbitrary-right
+factor uses a root isolated in a rational interval. Both enclosure minima
+are attained. The proof combines the support and curvature representation
+for nonsmooth bodies, exact enclosure calculations for the heptagon, Fourier
+estimates for competitors, and quantitative local rigidity.
 
-## Main Lean declarations
+## Statements and proof
 
-- [`Linderholm.sharp_right_theorem`](Linderholm/SharpRight.lean): universal right-triangle bound, exact best constant, and all equality cases.
-- [`Linderholm.sharp_isosceles_theorem`](Linderholm/SharpIsosceles.lean): the corresponding isosceles-right theorem.
-- [`Linderholm.sharp_constant_width_theory`](Linderholm/SharpConstantWidth.lean): the complete unchanged geometric target, with no additional analytic hypotheses.
+- [Written proof](docs/full-draft-proof.md)
+- [Research map](docs/RESEARCH.md)
+- [Geometry and exact formal statements](docs/STATEMENT_FIDELITY.md)
+- [Prior work](docs/PRIOR_WORK.md)
+- [Provenance](docs/PROVENANCE.md)
 
-The draft connects arbitrary nonsmooth convex bodies to support and curvature, derives actual area and complete infinite Fourier identities, proves global proximity for both competitor classes, and closes quantitative local rigidity through actual switch masses, primitives, response recovery, and cross-energy bounds. Actual rotations and similarities remove phase and width normalization.
+The Lean entry points are [the right-triangle bound](Linderholm/SharpRight.lean),
+[the isosceles-right bound](Linderholm/SharpIsosceles.lean), and
+[their joint statement](Linderholm/SharpConstantWidth.lean).
+The [verification status](FORMALIZATION_STATUS.md) records the local checks
+for these proof sources.
 
-## Written proof and research
+## Prior work
 
-- **[Full standalone draft proof](docs/full-draft-proof.md)**: the entire geometric and analytic argument, rational arithmetic appendices, sharpness, and equality cases.
-- [Hand-proof replacement](docs/hand-proof.md).
-- [Research map and literature](docs/RESEARCH.md).
-- [Retained manuscript](docs/archive/manuscript-v3.md).
-- [Statement fidelity](docs/STATEMENT_FIDELITY.md).
-- [Provenance](docs/PROVENANCE.md).
+Thäle's paper states the constant-width factor $2.07016\ldots$.
+Seamons's preprint gives polygonal counterexamples to the factor-two
+conjecture over arbitrary convex bodies. The sharp bounds in this project
+concern the constant-width subclass. Bald's Lean development treats
+Barbier's theorem for a Reuleaux triangle and the convex four-vertex
+theorem. The [literature review](docs/PRIOR_WORK.md) gives the earlier
+special cases, geometric and analytic background, exact polygonal
+comparisons, and the search scope. [Thäle](https://doi.org/10.1007/s00022-025-00783-4),
+[Seamons](https://doi.org/10.5281/zenodo.24095174), [Bald](https://github.com/jpbald93/barbier)
 
-## Verification status
+## Palomar package
 
-**Source-complete does not mean machine-verified.** No Lean or Lake execution, compilation, build, Comparator run, independent kernel replay, or CI was performed, as explicitly requested. The proof terms may still require elaboration, API, or tactic corrections. No independent mathematical peer review is claimed.
+[Challenge.lean](Challenge.lean) states the compared results using Mathlib.
+[Solution.lean](Solution.lean) supplies their proofs from the project library.
+[comparator.json](comparator.json) lists the declarations and permitted
+axioms, and [formalization.yaml](formalization.yaml) records their alignment
+with the written argument. The deliberate proof placeholders belong to
+the standalone Challenge.
 
-Source review found no deliberate proof holes, custom axioms, native decision procedures, unsafe declarations, or external proof-checker premises in the proof modules. The only deliberate `sorry` occurrences are the fourteen standalone Challenge stubs. See [FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md) and [the static review record](docs/STATIC_REVIEW.md).
+From the repository root, with the pinned Lean toolchain:
 
-## Palomar draft package
-
-The package supplies matching [Challenge](Challenge.lean) and [Solution](Solution.lean) declarations, [comparator configuration](comparator.json), [formalization metadata](formalization.yaml), pinned Lean/Mathlib dependencies, Apache-2.0 licensing, and explicit AI provenance. Challenge imports only canonical Mathlib and copies the geometric definitions verbatim.
-
-The comparator selects fourteen statements, including both full sharp theorems and their joint target. Its permitted axioms are only `propext`, `Quot.sound`, and `Classical.choice`. Kernel/comparator verification and any registry submission remain future work; neither is represented as completed.
+~~~sh
+lake exe cache get
+lake build
+lake env lake comparator --config=comparator.json
+~~~

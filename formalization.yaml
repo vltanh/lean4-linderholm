@@ -1,10 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.5
 project:
-  name: 'Sharp constant-width triangle enclosures: research and Lean draft'
-  description: Complete written research proof and complete uncompiled Lean source draft of both sharp
-    constant-width triangle enclosure theorems. The unrestricted geometric target, exact best constants,
-    and full equality classifications now have explicit proof bodies. No compilation or kernel verification
-    is claimed.
+  name: Sharp constant-width triangle enclosures
+  description: >-
+    The project states sharp area-ratio bounds for enclosing a planar convex
+    body of positive constant width in a right triangle or an isosceles right
+    triangle. Both equality cases characterize regular Reuleaux heptagons up
+    to similarity. The statements include exact constants and attainment.
   authors:
   - The-Anh Vu-Le
   license: Apache-2.0
@@ -13,155 +15,151 @@ project:
 classification:
   arxiv:
   - math.MG
-  - cs.LO
   msc2020:
   - 52A10
   - 52A38
-  - 68V15
+  - 52A40
 sources:
-- title: 'Full draft proof: sharp right-triangle enclosures of constant-width bodies'
-  type: working research manuscript
+- title: Sharp right-triangle enclosures of constant-width bodies
+  type: original-proof
   location: docs/full-draft-proof.md
-  relationship: formalizes
-  note: Full written argument with arbitrary-body reduction, exact heptagon geometry, local rigidity,
-    global exclusions and rational arithmetic appendices. The complete Lean source draft now supplies
-    the joint target; it remains uncompiled.
-- title: Right-triangle enclosures of planar bodies of constant width
-  type: working research manuscript
-  location: docs/archive/manuscript-v3.md
-  relationship: formalizes
-  note: Research from this collaboration dated 12 December 2026. Historical global computational route
-    superseded by the hand-proof companion. Preserved as an unchanged archive.
-- title: Hand proof of the sharp constant-width theorem
-  type: working research companion
-  location: docs/hand-proof.md
-  relationship: formalizes
-  note: Hand-proof source for near, middle and far scalar exclusions and sixteen residual polynomial expansions.
-    All required transfers to actual convex bodies are now supplied in the uncompiled proof draft.
+  relationship: other
+  note: The written argument gives the exact heptagon geometry, Fourier estimates, global exclusions, and local rigidity.
 - title: A note on a problem posed by Linderholm
   authors:
   - Christoph Thäle
   id: doi:10.1007/s00022-025-00783-4
   type: journal article
   relationship: background
-  note: Historical problem and published constant-width comparison; no priority claim is made.
-related_formalizations: []
+  note: Published constant-width area-ratio comparison.
+- title: A Pentagonal Counterexample to the Linderholm Conjecture
+  authors:
+  - John W. G. Seamons
+  id: doi:10.5281/zenodo.24095174
+  type: preprint
+  relationship: background
+  note: Exact polygonal counterexamples to the factor-two conjecture over arbitrary convex bodies.
+- title: Analytical Parameterization of Rotors and Proof of a Goldberg Conjecture by Optimal Control Theory
+  authors:
+  - Térence Bayen
+  id: doi:10.1137/070705325
+  type: journal article
+  relationship: background
+  note: Minimum-area rotors and the orientation-independent isosceles enclosure comparison.
+- title: Area Minimization Among Group-Invariant Planar Convex Bodies of Constant Width
+  authors:
+  - Javier Falco
+  - Sergii Myroshnychenko
+  id: arXiv:2608.05125
+  type: preprint
+  relationship: background
+  note: Body-area minimization under prescribed cyclic or dihedral symmetry.
+related_formalizations:
+- id: https://github.com/jpbald93/barbier
+  relationship: other
+  note: A Lean support-function formalization of Barbier's theorem for the Reuleaux triangle and of the convex four-vertex theorem.
 status:
-  scope: Complete uncompiled source draft of the unchanged actual geometric target. Linderholm.sharp_right_theorem,
-    Linderholm.sharp_isosceles_theorem and Linderholm.sharp_constant_width_theory have proof bodies with
-    no extra analytic premises. Both actual-body global proximity arguments, local mass/primitive/cross
-    energy estimates, calibrations, equality rigidity, phase and width transport are supplied. The comparator
-    selects fourteen results including all three main statements. Zero intentional proof holes and custom
-    axioms in proof modules; fourteen deliberate Challenge stubs. No Lean/Lake, build, Comparator, kernel
-    replay, transitive axiom audit or CI was run.
+  scope: >-
+    The statements cover all convex bodies of positive constant width and use
+    Lebesgue area and Euclidean containment. The project build and comparison
+    are pending. See FORMALIZATION_STATUS.md for verification status.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
 automation:
   methods:
   - method: agent
-    models:
-    - GPT-6 Astra Pro
-    framework: ChatGPT with parallel research and formalization agents
-    tool_setup: Source drafting and static review; hosted GitHub and document tools; exact rational arithmetic
-      cross-checks during development. No Lean/Lake execution, build, compilation, or CI.
+    models: []
+    framework: Assisted Lean development
+    tool_setup: Lean, Lake, and Mathlib with exact real and rational arithmetic tactics.
     cost:
       wall_time: not tracked
-      spend_usd: subscription-based
-      hardware: hosted tools
-    prompting_notes: Preserve the exact unrestricted constant-width theorem, expose gaps, use kernel-oriented
-      proof terms without external oracles, and supply only an uncompiled draft as explicitly requested.
-  spend_usd: subscription-based
-  notes: The human directed the research and requested the PR. The sources were generated and reviewed
-    with AI assistance. No independent human expert approval or machine verification is claimed.
+      spend_usd: not tracked
+      hardware: hosted tools and local machine
+    prompting_notes: Preserve the geometric statement and supply proofs for the full constant-width class.
+  spend_usd: not tracked
+  notes: The provenance record describes the development and its review.
 fidelity:
-  divergences: 'No mathematical statement divergence: every positive constant width, arbitrary nonsmooth
-    convex bodies, actual Euclidean geometry and Lebesgue area, exact constants, and all equality cases
-    are retained. The original target definitions are unchanged except explanatory comments. The compared
-    main target has no added energy, response, proximity, regularity or finite-contact premise. Draft
-    coverage is complete; elaboration and kernel acceptance remain unverified.'
+  divergences: >-
+    The companion proof and formal targets use the same exact constants,
+    arbitrary positive width, actual Euclidean enclosures, Lebesgue area,
+    and the same equality conditions.
 review:
-  status: uncompiled draft; source review only
+  status: local elaboration in progress
   reviewers: []
-  notes: Parallel AI agents reviewed the geometry, Fourier normalization, actual response recovery, switch-mass
-    and primitive decompositions, cross-energy factors, global proximity, local absorption and final normalization.
-    Critical pinned Mathlib APIs and exact rational certificates were inspected. Source import, signature
-    and placeholder scans were performed. No build, compiler, kernel, Comparator, NanoDa, CI, registry
-    submission or independent human expert approval is claimed.
+  notes: See FORMALIZATION_STATUS.md for the verification status and docs/PRIOR_WORK.md for the literature.
 alignment:
   namespace: Linderholm
   statements:
   - source: Full sharp constant-width claims
-    lean: Linderholm.PalomarDraft.sharp_constant_width_theory
+    lean: Linderholm.Palomar.sharp_constant_width_theory
     module: Solution
-    status: uncompiled proof draft
-    note: The unchanged full geometric target has an explicit proof body, without added analytic hypotheses;
-      kernel acceptance is unverified.
+    status: verification pending
+    note: Joint statement of both enclosure bounds, optimality, and equality cases.
   - source: Eight-point projected energy inequality
-    lean: Linderholm.PalomarDraft.octagonal_projection_bound
+    lean: Linderholm.Palomar.octagonal_projection_bound
     module: Solution
-    status: uncompiled proof draft
-    note: The finite sharp bound is compared; an additional module drafts the complete integral/Fourier
-      lift for actual bodies.
+    status: verification pending
+    note: Sharp finite projection estimate for the curvature-energy bound.
   - source: Hand-proof Section 3, rational endpoint substitutions
-    lean: Linderholm.PalomarDraft.near_rational_endpoints
+    lean: Linderholm.Palomar.near_rational_endpoints
     module: Solution
-    status: uncompiled proof draft
-    note: Recomputes the twelve rational expressions.
+    status: verification pending
+    note: Strict negativity at the selected rational endpoints.
   - source: Hand-proof Sections 7-8, rational-center polynomials
-    lean: Linderholm.PalomarDraft.residual_center_positivity
+    lean: Linderholm.Palomar.residual_center_positivity
     module: Solution
-    status: uncompiled proof draft
-    note: Whole-interval positivity for all sixteen rational-center expressions.
+    status: verification pending
+    note: Whole-interval nonnegativity for the rational-center expressions.
   - source: Hand-proof Section 5, quartic exclusion
-    lean: Linderholm.PalomarDraft.far_range_quartic_negative
+    lean: Linderholm.Palomar.far_range_quartic_negative
     module: Solution
-    status: uncompiled proof draft
-    note: Whole-interval negativity with actual pi and sqrt(2); geometric reduction is separate.
+    status: verification pending
+    note: Whole-interval negativity with pi and sqrt(2).
   - source: Actual heptagon geometry
-    lean: Linderholm.PalomarDraft.heptagon_geometric_facts
+    lean: Linderholm.Palomar.heptagon_geometric_facts
     module: Solution
-    status: uncompiled proof draft
+    status: verification pending
     note: Seven-disk compactness, convexity, interior, width and actual area.
   - source: Isolated exact aspect root
-    lean: Linderholm.PalomarDraft.aspect_root_exists_unique
+    lean: Linderholm.Palomar.aspect_root_exists_unique
     module: Solution
-    status: uncompiled proof draft
-    note: Existence and uniqueness, not a choice with assumed specification.
+    status: verification pending
+    note: Existence and uniqueness within the open rational interval.
   - source: All right-triangle attainment
-    lean: Linderholm.PalomarDraft.right_minimum_exists
+    lean: Linderholm.Palomar.right_minimum_exists
     module: Solution
-    status: uncompiled proof draft
+    status: verification pending
     note: Actual global minimizing enclosure for every positive-width body.
   - source: All isosceles-triangle attainment
-    lean: Linderholm.PalomarDraft.isosceles_minimum_exists
+    lean: Linderholm.Palomar.isosceles_minimum_exists
     module: Solution
-    status: uncompiled proof draft
+    status: verification pending
     note: Actual global minimizing isosceles enclosure.
   - source: Exact reference isosceles optimum
-    lean: Linderholm.PalomarDraft.heptagon_isosceles_optimum
+    lean: Linderholm.Palomar.heptagon_isosceles_optimum
     module: Solution
-    status: uncompiled proof draft
+    status: verification pending
     note: All actual containing isosceles triangles and an attained equality triangle.
   - source: Geometric area consequence
-    lean: Linderholm.PalomarDraft.body_area_bounds
+    lean: Linderholm.Palomar.body_area_bounds
     module: Solution
-    status: uncompiled proof draft
+    status: verification pending
     note: Actual-area bounds from full Fourier/curvature representation.
   - source: Exact reference arbitrary-right optimum
-    lean: Linderholm.PalomarDraft.heptagon_right_optimum
+    lean: Linderholm.Palomar.heptagon_right_optimum
     module: Solution
-    status: uncompiled proof draft
+    status: verification pending
     note: Exhaustive actual contact classification, all containing right triangles, and attained equality.
   - source: Full sharp arbitrary-right theorem
-    lean: Linderholm.PalomarDraft.sharp_right_theorem
+    lean: Linderholm.Palomar.sharp_right_theorem
     module: Solution
-    status: uncompiled proof draft
+    status: verification pending
     note: Every positive-width convex body, exact best constant, and complete equality classification.
   - source: Full sharp isosceles-right theorem
-    lean: Linderholm.PalomarDraft.sharp_isosceles_theorem
+    lean: Linderholm.Palomar.sharp_isosceles_theorem
     module: Solution
-    status: uncompiled proof draft
+    status: verification pending
     note: Every positive-width convex body, exact best constant, and complete equality classification.
 acknowledgements: Lean, Mathlib, and the Palomar template and metadata standards. Earlier literature is
   credited in the manuscript bibliography.

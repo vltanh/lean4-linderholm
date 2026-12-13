@@ -2,25 +2,26 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Linderholm.PalomarDraft.octagonal_projection_bound",
-    "Linderholm.PalomarDraft.near_rational_endpoints",
-    "Linderholm.PalomarDraft.residual_center_positivity",
-    "Linderholm.PalomarDraft.far_range_quartic_negative",
-    "Linderholm.PalomarDraft.heptagon_geometric_facts",
-    "Linderholm.PalomarDraft.aspect_root_exists_unique",
-    "Linderholm.PalomarDraft.right_minimum_exists",
-    "Linderholm.PalomarDraft.isosceles_minimum_exists",
-    "Linderholm.PalomarDraft.heptagon_isosceles_optimum",
-    "Linderholm.PalomarDraft.body_area_bounds",
-    "Linderholm.PalomarDraft.heptagon_right_optimum",
-    "Linderholm.PalomarDraft.sharp_right_theorem",
-    "Linderholm.PalomarDraft.sharp_isosceles_theorem",
-    "Linderholm.PalomarDraft.sharp_constant_width_theory"
+    "Linderholm.Palomar.octagonal_projection_bound",
+    "Linderholm.Palomar.near_rational_endpoints",
+    "Linderholm.Palomar.residual_center_positivity",
+    "Linderholm.Palomar.far_range_quartic_negative",
+    "Linderholm.Palomar.heptagon_geometric_facts",
+    "Linderholm.Palomar.aspect_root_exists_unique",
+    "Linderholm.Palomar.right_minimum_exists",
+    "Linderholm.Palomar.isosceles_minimum_exists",
+    "Linderholm.Palomar.heptagon_isosceles_optimum",
+    "Linderholm.Palomar.body_area_bounds",
+    "Linderholm.Palomar.heptagon_right_optimum",
+    "Linderholm.Palomar.sharp_right_theorem",
+    "Linderholm.Palomar.sharp_isosceles_theorem",
+    "Linderholm.Palomar.sharp_constant_width_theory"
   ],
   "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
     "Classical.choice"
-  ]
+  ],
+  "enable_nanoda": true
 }

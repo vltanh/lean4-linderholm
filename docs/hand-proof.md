@@ -1,6 +1,8 @@
 # Hand proof of the sharp constant-width theorem
 
-This companion replaces the 190-box global certificate and the residual interval meshes in the constant-width right-triangle manuscript. The replacement uses convexity, monotonicity, and explicitly positive polynomial expansions. All arithmetic data needed for the new finite checks are printed below; no optimizer, parameter mesh, or external program is a premise.
+The global right-triangle exclusion uses convexity, monotonicity, and
+positive polynomial expansions. The rational arithmetic data for the
+exclusion and residual estimates are given below.
 
 **Theorem.** For every planar convex body of positive constant width, the minimum area of a containing right triangle is at most the body's area multiplied by
 
@@ -8,9 +10,9 @@ $$
 C_7=1.87596216939762040335\ldots.
 $$
 
-The constant is sharp. Equality holds precisely for regular Reuleaux heptagons, up to similarity. Together with the already analytic isosceles theorem, whose sharp constant is 1.8841974735258338…, this gives a hand-checkable proof of both sharp constant-width results.
-
-This is a mathematical research proof, not a Lean formalization or an externally reviewed publication. The unrestricted Linderholm problem for convex bodies without constant width is outside its scope.
+The constant is sharp. Equality holds precisely for regular Reuleaux heptagons,
+up to similarity. The [written proof](full-draft-proof.md) also gives the
+isosceles-right factor 1.8841974735258338… and its equality classification.
 
 # 1. Exact constants and notation
 

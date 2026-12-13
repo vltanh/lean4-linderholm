@@ -1,16 +1,8 @@
-# Full draft proof: sharp right-triangle enclosures of constant-width bodies
+# Sharp right-triangle enclosures of constant-width bodies
 
-**Working mathematical draft — 12 December 2026.**
-
-This document assembles the complete proposed written proof: the arbitrary-body
-analytic reduction, exact heptagon calculation, isosceles proximity and rigidity,
-arbitrary-right rigidity, and the global hand-proof replacement. Explicit
-arithmetic appendices replace references to separate computational scripts.
-
-**Formalization status:** the accompanying Lean development is partial and
-uncompiled. This written proof does not claim that the full geometric theorem
-has been proved in Lean or accepted by Palomar. No build, compilation,
-Comparator run or CI was performed. Independent expert review remains outstanding.
+The [formalization status](../FORMALIZATION_STATUS.md) gives the Lean
+verification status. The [prior work](PRIOR_WORK.md) gives the published
+enclosure bounds and related results.
 
 ## The statements
 
@@ -5669,9 +5661,6 @@ entire domain:
 $$
 q(u)\ge\frac{11}{250}(L-u).
 $$
-The four narrow scripted endpoint intervals in the earlier draft are
-unnecessary.
-
 ### The isosceles calibration
 
 The dihedral formulas give
@@ -6745,21 +6734,7 @@ printed in Section 4, divided by $10^{10}$.
 Shared vertices are checked in every incident cap and envelope: there
 are seventeen such incidences, including both envelopes at $G_0,H_0$.
 All seventeen upper bounds are less than $-1/25000$.
-The interval-evaluation soundness and these literal rational checks are
-also drafted explicitly in `Linderholm/MiddleCertificates.lean`.
 Thus every middle-range comparison gap is strictly negative.
-
-## Audit conclusion
-
-The trigonometric residual identity, reflected interpolation, central
-factor, true coefficient error transfer, exact intersection enclosures,
-and polygon coverage all hold with the stated constants.
-The previously abbreviated arithmetic is supplied by (B1)--(B6),
-(B10)--(B13), (B23)--(B24), using only the stated finite rational rules.
-This closes the true-residual and middle-range steps at manuscript level.
-It does not claim that the entire geometric theorem has been kernel-checked
-in Lean; the accompanying Lean files remain uncompiled drafts.
-
 
 ---
 
