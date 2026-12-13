@@ -1,6 +1,6 @@
 name = "Linderholm"
 version = "0.1.0"
-defaultTargets = ["Linderholm", "Challenge", "Solution"]
+defaultTargets = ["Linderholm", "Challenge", "Solution", "Unrestricted", "UnrestrictedChallenge", "UnrestrictedSolution"]
 
 [[require]]
 name = "mathlib"
@@ -17,3 +17,15 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "Unrestricted"
+roots = ["Unrestricted"]
+
+[[lean_lib]]
+name = "UnrestrictedChallenge"
+roots = ["UnrestrictedChallenge"]
+
+[[lean_lib]]
+name = "UnrestrictedSolution"
+roots = ["UnrestrictedSolution"]

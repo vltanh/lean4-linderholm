@@ -1,4 +1,4 @@
-version: v0.5
+version: v0.6
 project:
   name: 'Sharp constant-width triangle enclosures: research and Lean draft'
   description: Complete written research proof and complete uncompiled Lean source draft of both sharp
@@ -165,3 +165,56 @@ alignment:
     note: Every positive-width convex body, exact best constant, and complete equality classification.
 acknowledgements: Lean, Mathlib, and the Palomar template and metadata standards. Earlier literature is
   credited in the manuscript bibliography.
+unrestricted_extension:
+  name: Exact unrestricted obstruction and analytic smoothing
+  literature_correction: >-
+    The factor-two conjecture was already disproved in John W. G. Seamons's
+    unrefereed 10 November 2026 preprint, DOI 10.5281/zenodo.24095174. The
+    original disproof and point-product method are credited to that source.
+  mathematical_results:
+    - New explicit integer 64-gon with 2.0264864 < R < 2.0264865, exceeding the cited 32-gon's upper bound.
+    - Explicit real-analytic positively curved convex counterexample with R > 2.02.
+    - Quantitative ratio continuity and equality of the supremum over all bodies with that over analytic positively curved bodies.
+    - Exact rational/quartic candidate reduction for every fixed rational polygon.
+    - Central quartic and outer parabolic envelope identities, without global extremality claims.
+  source_status: partial uncompiled formalization of supporting results
+  source_aggregate: Unrestricted
+  comparator: unrestricted-comparator.json
+  compared_namespace: Linderholm.UnrestrictedPalomarDraft
+  compared_statements:
+    - refined_all_containing_triangles
+    - refined_actual_upper_triangle
+    - refined_strict_comparison
+    - smooth_set_sandwich
+    - smooth_quadratic_form_positive
+    - hypotenuse_stationarity
+  proof_holes: 0
+  deliberate_challenge_stubs: 6
+  new_axioms: []
+  supplied: >-
+    Embedded 64 vertices and 311 exact arithmetic row proofs; two-chart and
+    reflection coverage; actual convex-hull witness membership; absolute
+    area lower bound for every actual containing right triangle; actual
+    upper triangle and its Lebesgue area; smoothing set inclusions,
+    symmetry, Hessian-form positivity, and actual-body sandwich transfer.
+  remaining_formalization:
+    - Identify the polygon shoelace area with actual convex-hull Lebesgue measure and package the ratio theorem.
+    - Identify the smoothing Hessian and formalize analytic-boundary and curvature conclusions.
+    - Complete formal geometric contact-cell and Hausdorff/density developments beyond the drafted algebra.
+    - Elaborate, compile, inspect transitive axioms, and run the comparator when authorized.
+  verification: >-
+    Exact rational and symbolic development checks and source review only.
+    No Lean/Lake execution, compilation, build, Comparator, kernel replay,
+    or CI. No Palomar acceptance, registry submission, or independent human
+    peer review is claimed.
+  provenance: >-
+    AI-assisted numerical exploration generated the refined witness; exact
+    rational certificates provide its mathematical evidence. The Lean
+    source embeds all row data and does not invoke an external checker.
+    Constant-width target definitions and prior proof modules are preserved.
+  documents:
+    - docs/unrestricted/README.md
+    - docs/unrestricted/refined-roof.md
+    - docs/unrestricted/geometry-reduction.md
+    - docs/unrestricted/smooth-counterexamples.md
+    - docs/unrestricted/STATUS.md

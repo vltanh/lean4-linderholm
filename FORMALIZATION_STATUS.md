@@ -1,4 +1,4 @@
-# Formalization status
+# Formalization status: constant-width draft
 
 **Complete uncompiled source draft of the full sharp constant-width theory.** All three main target declarations now have explicit proof bodies. No successful elaboration, compilation, kernel check, Comparator run, or CI result is claimed. The user explicitly requested source drafting without Lean/Lake execution.
 
@@ -55,3 +55,23 @@ The requested source-drafting scope is complete: the full target has a proof bod
 **Machine verification remains unperformed.** Required later work is to elaborate and compile the draft, repair any syntax/API/tactic issues revealed, run the configured comparator, inspect transitive axioms, and independently check the resulting proof. Those steps were not authorized in this task because the user explicitly prohibited builds and compilation. Their absence is not disguised by source counts or placeholder scans.
 
 Performed during drafting: source inspection, independent agent review of critical identities and constants, exact rational arithmetic cross-checks, inspection of pinned Mathlib APIs, local import/dependency checks, definition/signature comparison, and comment/string-aware scans for forbidden constructs. The written manuscript remains in docs/full-draft-proof.md; the unrestricted Linderholm problem beyond constant width remains outside this result.
+
+## Separate unrestricted extension
+
+The separate unrestricted research PR adds an exact 64-gon obstruction,
+explicit analytic smoothing, and a finite polygon reduction. Its Lean source
+is **partial and uncompiled**, independently of the complete source coverage
+claimed above for the constant-width target.
+
+The new draft supplies all 311 certificate rows, complete angular coverage,
+actual convex-hull edge witnesses, an absolute area lower bound for every
+containing right triangle, and an actual upper triangle with its Lebesgue
+area. The polygon's shoelace-to-Lebesgue-area identification and the analytic
+boundary/curvature conclusions remain formalization obligations. See
+[the unrestricted status record](docs/unrestricted/STATUS.md).
+
+The new `UnrestrictedChallenge`/`UnrestrictedSolution` comparator selects six
+matching supporting statements. Those statements do not assert a complete
+formal unrestricted ratio theorem or an exact universal sharp constant. The
+original geometric definitions, fourteen compared constant-width statements,
+and no-build restriction remain unchanged.

@@ -2,6 +2,22 @@
 
 Full written research proof and a **complete uncompiled Lean proof draft** of the sharp constant-width enclosure theory.
 
+## Separate unrestricted research
+
+The [unrestricted research extension](docs/unrestricted/README.md) records the
+November 2026 preprint disproving the original factor-two assertion, credits
+its author, and develops a stronger explicit 64-gon with
+**2.0264864 < R(P64) < 2.0264865**. It also gives explicit analytic strictly
+convex counterexamples, an exact polygon reduction, and quartic/parabolic roof
+identities. The best unrestricted constant remains undetermined.
+
+This extension has its own [Lean aggregate](Unrestricted.lean),
+[Challenge](UnrestrictedChallenge.lean), [Solution](UnrestrictedSolution.lean),
+and [status record](docs/unrestricted/STATUS.md). Its source formalization is
+partial and uncompiled; the complete constant-width draft below is preserved.
+
+## Constant-width results
+
 | Containing triangle | Proposed sharp area factor | Equality bodies |
 | --- | ---: | --- |
 | Arbitrary right triangle | 1.87596216939762040335… | Regular Reuleaux heptagons, up to similarity |

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "UnrestrictedChallenge",
+  "solution_module": "UnrestrictedSolution",
+  "theorem_names": [
+    "Linderholm.UnrestrictedPalomarDraft.refined_all_containing_triangles",
+    "Linderholm.UnrestrictedPalomarDraft.refined_actual_upper_triangle",
+    "Linderholm.UnrestrictedPalomarDraft.refined_strict_comparison",
+    "Linderholm.UnrestrictedPalomarDraft.smooth_set_sandwich",
+    "Linderholm.UnrestrictedPalomarDraft.smooth_quadratic_form_positive",
+    "Linderholm.UnrestrictedPalomarDraft.hypotenuse_stationarity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
