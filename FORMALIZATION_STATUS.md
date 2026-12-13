@@ -146,3 +146,15 @@ cage, but retains its area-level and contact restrictions. The latter does
 not exclude every smooth extremizer. Neither determines the unrestricted
 sharp constant. All existing Lean files, targets, comparators, and dependency
 pins are unchanged. No build, compilation, kernel replay, or CI was run.
+
+A further written consequence of the strict-convex curvature balance bounds
+the enclosure ratio in terms of active-triangle leg aspects. At aspect
+`33/20` the bound is below `2.025`, so a global maximizer must have a flat
+face or an active triangle with larger aspect. This necessary condition
+has no new Lean source and does not resolve either alternative.
+
+The adaptive enclosure for a specified asymmetric pentagon family is also
+a written proof only. It handles all stated physical aspects but does not
+change the universal bound. An exact finite-difference area identity records
+the unresolved global inequality needed to control arbitrary face motions;
+the inequality itself is not asserted as proved.

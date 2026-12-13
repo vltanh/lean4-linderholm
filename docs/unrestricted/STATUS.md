@@ -21,6 +21,8 @@
 | Continuum candidate uniquely maximizes R over every P₄⊆L⊆Q | Complete forced-envelope and area-change hand proof; includes asymmetric and smaller-triangle-area competitors; anchors and five cage supports are fixed |
 | Unique optimum over an explicit union of moving cages | Complete written first/second variation proof, algebraic isolation, and uniform transfer to every convex competitor in the stated class; no unrestricted reduction |
 | Smooth local maximizers require intervals of active frames | Complete contact-hull/regularity argument; analytic positive curvature forces all frames active; constant aspect then forces a disk, explicitly shown nonmaximal |
+| A global maximizer has a flat face or an active triangle with leg aspect greater than 33/20 | Complete perimeter/isoperimetry consequence of the strict-convex curvature balance; neither alternative is excluded |
+| An explicit asymmetric pentagon family has ratio below 11/5 for every allowed physical aspect | Three explicit Euclidean enclosures, complete parameter coverage, and printed polynomial sign bounds; no transfer to nearby arbitrary bodies |
 | Nonsmooth curvature obstacle and strictly convex measure balance | Complete written necessary conditions, including bodies with corners; no sufficient/global optimality claim |
 | Global finite-accuracy reductions | Explicit polygon and rational-grid error bounds; fixed-N algebraicity in principle; optimizations not executed |
 | Exact unrestricted sharp constant and extremizers | Still undetermined in this work |

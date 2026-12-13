@@ -220,6 +220,35 @@ deformation shows that a disk is not locally maximal. The remaining analytic
 case has varying aspect; no exclusion of that case or all smooth maximizers
 is claimed.
 
+The [aspect condition](aspect-dispersion.md) applies without smoothness or a
+cage assumption. A strictly convex local maximizer whose active right
+triangles all have leg aspect at most `r` satisfies
+
+\[
+R(K)\le\frac{(1+r+\sqrt{1+r^2})^2}{2\pi r}.
+\]
+
+At `r=33/20` this is below `2.025`, less than the proved lower witness.
+Thus a global maximizer must either have a nontrivial flat face or have
+an active right triangle with leg aspect greater than `33/20`. The proof
+takes total masses in the curvature balance and applies isoperimetry;
+it does not eliminate the elongated-triangle alternative.
+
+The [adaptive pentagon enclosure](pentagon-aspect-enclosure.md) handles an
+explicit five-vertex family suggested by the cap relaxation. Three actual
+Euclidean triangle constructions give ratio below `11/5` for all its bottom
+vertex positions and every vertical physical aspect in `(0,1]`. Thus these
+particular pentagons do not attain the current universal upper bound. No
+stability estimate transferring this result to nearby arbitrary bodies is
+supplied, so the unrestricted bracket is unchanged.
+
+The final section of the [deformation note](global-deformation-continuation.md)
+isolates a different global obstruction. The exact area difference is the
+sum of active-triangle slack, nonnegative obstacle cost, and a signed
+quadratic area term. Rotating a single face can make that last term negative
+to first order. Controlling it for every normalized competitor remains an
+unproved sufficient global inequality.
+
 ## 4. Earlier geometric tools retained
 
 For every fixed rational polygon, a minimum enclosing right triangle has a

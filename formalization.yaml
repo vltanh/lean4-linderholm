@@ -1,10 +1,10 @@
-version: v0.10
+version: v0.11
 project:
   name: 'Sharp constant-width triangle enclosures: research and Lean draft'
   description: Complete written research proof and complete uncompiled Lean source draft of both sharp
-    constant-width triangle enclosure theorems. The unrestricted geometric target, exact best constants,
-    and full equality classifications now have explicit proof bodies. No compilation or kernel verification
-    is claimed.
+    constant-width triangle enclosure theorems. Those targets quantify over all positive-width constant-width
+    bodies, with exact best constants and full equality classifications. The separate unrestricted-body
+    extension remains partial. No compilation or kernel verification is claimed.
   authors:
   - The-Anh Vu-Le
   license: Apache-2.0
@@ -175,6 +175,8 @@ unrestricted_extension:
     - Every planar convex body has R(K) <= 10000/4497 < 2.224 by an adaptive quadrilateral and cap hand proof; Mögling's classical quadrilateral theorem is an explicitly cited input.
     - A unique algebraically specified optimizer maximizes R over an explicit union of moving contact cages; the common area level and contact geometry remain restrictions.
     - A positively curved C2 local maximizer has an interval of active frames; analyticity forces every frame active, and constant aspect then forces a disk, which is not locally maximal.
+    - Every global maximizer has a nontrivial flat face or a minimum enclosing right triangle with leg aspect greater than 33/20; the strictly convex case follows from curvature balance and isoperimetry.
+    - Every pentagon in an explicitly specified asymmetric cap family has a right-triangle enclosure ratio below 11/5 for every allowed physical aspect; no stability transfer to arbitrary bodies is proved.
     - Every planar convex body has R(K) < 9/4 by a complete pen-and-paper proof; prior attainment gives C_* < 9/4.
     - The enclosure constant is exactly 9/4 if the triangle legs must follow a diameter frame; equality classification gives rhombi.
     - An explicit pentagon shows that the minimum-area-rectangle frame alone requires ratio at least (4+8 sqrt(2))/7, while that pentagon has an oblique cover of ratio below 2.
@@ -224,6 +226,10 @@ unrestricted_extension:
     supplied as pen-and-paper proofs only, with no additional Lean source.
     The adaptive bound below 2.224, moving-cage optimum, and smooth-extremizer
     restrictions likewise remain written proofs with no new Lean code.
+    The active-aspect necessary condition also remains a written proof.
+    The adaptive pentagon enclosure and finite-difference area identity
+    likewise have no new Lean source; the global coercivity inequality
+    identified by the latter remains unproved.
   remaining_formalization:
     - Identify the polygon shoelace area with actual convex-hull Lebesgue measure and package the ratio theorem.
     - Identify the smoothing Hessian and formalize analytic-boundary and curvature conclusions.
@@ -233,6 +239,8 @@ unrestricted_extension:
     - Formalize the later single-cap square-factor proof, sharp 9/4 diameter-frame bound, and equality analysis; these remain written proofs.
     - Formalize the fixed-cage optimality theorem and nonsmooth curvature-obstacle theorem, currently supplied as written proofs.
     - Formalize the adaptive quadrilateral/mixed-area bound below 2.224, the moving-contact optimum, and smooth-extremizer restrictions.
+    - Formalize the perimeter/isoperimetry consequence of strict-convex curvature balance and its exact active-aspect threshold.
+    - Formalize the adaptive pentagon enclosure and exact finite-difference area identity; do not treat the remaining global inequality as proved.
     - Elaborate, compile, inspect transitive axioms, and run the comparator when authorized.
   verification: >-
     Exact rational and symbolic development checks and source review only.
@@ -248,6 +256,8 @@ unrestricted_extension:
     - docs/unrestricted/adaptive-direction-bound.md
     - docs/unrestricted/free-contact-continuation.md
     - docs/unrestricted/global-deformation-continuation.md
+    - docs/unrestricted/aspect-dispersion.md
+    - docs/unrestricted/pentagon-aspect-enclosure.md
     - docs/unrestricted/README.md
     - docs/unrestricted/continuum-sharp-candidate.md
     - docs/unrestricted/sharp-two-cap-bound.md

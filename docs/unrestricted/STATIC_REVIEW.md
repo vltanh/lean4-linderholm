@@ -213,3 +213,27 @@ Only manuscripts and research/status metadata changed. No Lean files were
 added or edited, and no Lean/Lake execution, build, compilation, Comparator,
 kernel replay, or CI was run. Exact and symbolic development checks are not
 premises of the printed hand proofs or evidence of Lean verification.
+
+The aspect condition received independent root and second-agent review.
+The review checked the normalized triangle's area and perimeter, the
+identification of its aspect with that of the actual containing triangle,
+the direction of the isoperimetric inequality after substituting curvature
+balance, monotonicity under reciprocal aspects, and the exact rational
+comparison at `33/20`. Strict convexity is used precisely through the
+earlier obstacle-free measure balance; no extra smoothness is assumed.
+
+The adaptive pentagon enclosure received independent geometric review of
+all three physical coordinate frames, perpendicularity, determinants,
+supporting edges, containment inequalities, area formulas, monotonicity,
+and exhaustive parameter coverage. Both the root and a second reviewer
+independently replayed all eight endpoint polynomial identities and all
+printed Taylor coefficient and tail bounds with exact arithmetic. The
+finite rational sign argument is printed in full and uses no external
+program as a premise. The result is limited to its explicitly defined
+pentagon family and is not used to change the universal bound.
+
+The finite-difference identity was checked directly by expanding the area
+quadratic form and using obstacle complementarity. The single-face
+rectangle example was independently verified from its four support values
+and mixed area. The identified sufficient global inequality remains
+unproved, and the example is not claimed to preserve minimum triangle area.

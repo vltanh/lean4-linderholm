@@ -326,3 +326,150 @@ above.
 
 No Lean source, compilation, build, numerical optimization, or external
 certificate is used in these proofs.
+
+## 6. The exact finite-difference inequality still needed
+
+The curvature obstacle isolates the unresolved term in a finite change
+of shape. This section gives an identity for arbitrary competitors and
+an elementary example showing why face rotations require more than a
+quadratic perturbation estimate.
+
+Let `K` be an unrestricted local maximizer, put `f=sqrt(m(K))`, and use
+the notation of the [curvature-obstacle theorem](extremal-stationarity.md#6-a-curvature-obstacle-for-unrestricted-extremizers):
+
+\[
+\overline\mu=\frac{2A(K)}f\int_{\mathcal M(K)}\mu_\tau\,d\lambda(\tau),
+\qquad
+\rho_K=\overline\mu+g''+g,
+\]
+
+\[
+g\ge0,\qquad \int g\,d\rho_K=0,
+\qquad L_\tau(h_K)=f\quad(\tau\in\mathcal M(K)).
+\tag{12}
+\]
+
+Here `λ` is a probability measure on the active triangle parameters and
+`L_τ(h)=∫h dμ_τ` is the support-linear square-root-area functional.
+For any convex body `L`, write `q=h_L−h_K` and define its signed area
+quadratic form by
+
+\[
+A(q)=\frac12\int_0^{2\pi}(q^2-(q')^2)\,d\phi
+=A(K)+A(L)-2V(K,L),
+\tag{13}
+\]
+
+where `V` denotes mixed area. The function `q` need not be the support
+function of a convex body, and `A(q)` can be negative.
+
+### Exact identity
+
+For every such `L`,
+
+\[
+\boxed{
+\begin{aligned}
+A(L)-A(K)
+={}&\frac{2A(K)}f\int_{\mathcal M(K)}
+       [L_\tau(h_L)-f]\,d\lambda(\tau)\\
+&+\int g\,d\rho_L+A(q).
+\end{aligned}}
+\tag{14}
+\]
+
+To prove it, expand the area quadratic form:
+
+\[
+A(L)-A(K)=\int q\,d\rho_K+A(q).
+\]
+
+Insert (12). The active-measure part is
+
+\[
+\int q\,d\overline\mu
+=\frac{2A(K)}f\int[L_\tau(h_L)-f]\,d\lambda(\tau).
+\]
+
+For the other part, `q''+q=ρ_L−ρ_K`. Periodic integration by parts and
+obstacle complementarity give
+
+\[
+\int q\,d(g''+g)
+=\int g\,d(\rho_L-\rho_K)=\int g\,d\rho_L.
+\]
+
+These identities are valid for differences of support functions and
+finite curvature measures, either directly in the weak formulation or
+by smooth approximation. Combining them proves (14).
+
+If `m(L)≥m(K)`, then `L_τ(h_L)≥sqrt(m(L))≥f` for every active `τ`.
+Thus the first two terms on the right of (14) are nonnegative. The
+unproved sufficient global inequality is
+
+\[
+\boxed{
+\frac{2A(K)}f\int[L_\tau(h_L)-f]\,d\lambda(\tau)
++\int g\,d\rho_L\ \ge\ -A(h_L-h_K).
+}
+\tag{15}
+\]
+
+If (15) held for every competitor normalized to `m(L)=m(K)`, it would
+prove global optimality of `K`: equation (14) would give `A(L)≥A(K)`.
+Every nondegenerate competitor can be scaled to that normalization
+without changing its ratio. First-order complementarity alone does not
+establish (15).
+
+### A single rotated supporting line produces a first-order negative term
+
+Take the rectangle `K=[0,a]×[0,b]`, with `a,b>0`. For
+`|ε|<2b/a`, keep its bottom and two vertical supporting lines fixed and
+replace its top by
+
+\[
+y=b+\varepsilon(x-a/2).
+\]
+
+The resulting convex quadrilateral is
+
+\[
+L_\varepsilon=\{0\le x\le a,\ 0\le y\le b+\varepsilon(x-a/2)\}.
+\]
+
+Its area is still `ab`, because the added signed triangular areas cancel.
+The surface-area measure of the original rectangle has masses `b` at
+`±e₁` and `a` at `±e₂`. Moreover
+
+\[
+h_{L_\varepsilon}(e_1)=a,\quad
+h_{L_\varepsilon}(-e_1)=h_{L_\varepsilon}(-e_2)=0,\quad
+h_{L_\varepsilon}(e_2)=b+\frac a2|\varepsilon|.
+\]
+
+Consequently
+
+\[
+V(K,L_\varepsilon)
+=\frac12\int h_{L_\varepsilon}\,d\rho_K
+=ab+\frac{a^2}{4}|\varepsilon|,
+\]
+
+and (13) gives the exact formula
+
+\[
+\boxed{\qquad
+A(h_{L_\varepsilon}-h_K)=-\frac{a^2}{2}|\varepsilon|.
+\qquad}
+\tag{16}
+\]
+
+Thus the negative term is first order even when only one supporting-line
+direction changes. This example concerns the signed area term; it is not
+asserted to satisfy the triangle-area normalization in (15).
+
+A cage reduction would need a finite-difference estimate controlling
+(16) and its analogues by active-triangle slack and obstacle cost when
+arbitrary structural faces move. The identity identifies that missing
+estimate. It does not prove (15), global optimality, a bound on the number
+of structural faces, or a reduction to the four-anchor cage.
