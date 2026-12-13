@@ -14,7 +14,6 @@ The proof needs no pointwise derivative of the primitive. In particular it
 applies to primitives with the jumps produced by collapsing switch masses.
 The derivative is represented by its genuine Fourier multiplier.
 
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -48,8 +47,9 @@ theorem reciprocal_identity (k : ℕ) :
     1 / denominator k = (1 / 4 : ℝ) * (1 / ((k : ℝ) + 1) - 1 / ((k : ℝ) + 2)) := by
   have h1 : (k : ℝ) + 1 ≠ 0 := by positivity
   have h2 : (k : ℝ) + 2 ≠ 0 := by positivity
-  unfold denominator
-  field_simp [h1, h2, ne_of_gt (denominator_pos k)]
+  have hd := (denominator_pos k).ne'
+  unfold denominator at hd ⊢
+  field_simp [h1, h2, hd]
   <;> ring
 
 theorem reciprocal_partial_sum (N : ℕ) :
@@ -75,12 +75,13 @@ theorem l1_nonneg (P : ℝ → ℝ) : 0 ≤ l1 P :=
 theorem harmonic_norm_le_l1 (P : ℝ → ℝ) (n : ℤ) :
     ‖harmonic P n‖ ≤ l1 P / Real.pi := by
   have hi := intervalIntegral.norm_integral_le_integral_norm
-    (f := fun t => kernel n t * (P t : ℂ)) (a := (0 : ℝ)) (b := 2 * Real.pi)
+    (μ := volume) (f := fun t => kernel n t * (P t : ℂ)) (a := (0 : ℝ)) (b := 2 * Real.pi)
     (by positivity)
   have he : (∫ t in (0 : ℝ)..2 * Real.pi, ‖kernel n t * (P t : ℂ)‖) = l1 P := by
+    unfold l1
     apply intervalIntegral.integral_congr
     intro t _
-    simp [l1, norm_mul, kernel_norm, Complex.norm_real, Real.norm_eq_abs]
+    simp [norm_mul, kernel_norm, Complex.norm_real, Real.norm_eq_abs]
   rw [he] at hi
   rw [SupportFourier.kernel_integral_eq, norm_mul] at hi
   have hπ : ‖(2 * Real.pi : ℂ)‖ = 2 * Real.pi := by
@@ -97,7 +98,7 @@ theorem squares_summable {P : ℝ → ℝ} {C : ℝ}
     (hP : Measurable P) (hC : ∀ t, |P t| ≤ C) : Summable (square P) := by
   have hinj : Function.Injective (fun k : ℕ => ((frequency k : ℕ) : ℤ)) := by
     intro i j hij
-    unfold frequency at hij
+    change (((2 * i + 3 : ℕ) : ℤ)) = ((2 * j + 3 : ℕ) : ℤ) at hij
     omega
   have hs := (bounded_parseval hP hC).summable.comp_injective hinj
   convert hs.mul_left 4 using 1
@@ -121,6 +122,7 @@ theorem square_sum_le_l2 {P : ℝ → ℝ} {C : ℝ}
   simp only [Finset.sum_range_one, Nat.cast_zero] at hs
   have hinj : Function.Injective (fun k : ℕ => 2 * k + 2) := by
     intro i j hij
+    change 2 * i + 2 = 2 * j + 2 at hij
     omega
   have hsub := hs.summable.comp_injective hinj
   have hle := hsub.tsum_le_tsum_of_inj (fun k : ℕ => 2 * k + 2) hinj
@@ -129,7 +131,9 @@ theorem square_sum_le_l2 {P : ℝ → ℝ} {C : ℝ}
   have he : (fun k : ℕ => 2 * ‖complexCoefficient P (((2 * k + 2) + 1 : ℕ) : ℤ)‖ ^ 2) =
       fun k => square P k / 2 := by
     funext k
+    rw [show 2 * k + 2 + 1 = 2 * k + 3 by omega]
     norm_num [square, harmonic, frequency, norm_mul, mul_pow]
+    ring
   change (∑' k : ℕ, 2 * ‖complexCoefficient P (((2 * k + 2) + 1 : ℕ) : ℤ)‖ ^ 2) ≤ _ at hle
   rw [he, tsum_div_const] at hle
   have hmul := mul_le_mul_of_nonneg_left hle Real.pi_pos.le
@@ -188,7 +192,7 @@ theorem derivativeEnergy_le {P : ℝ → ℝ} {C : ℝ}
   have hw := energy_le_l1_squared P
   unfold derivativeEnergy
   simp_rw [derivative_term_identity]
-  rw [tsum_add (squares_summable hP hC) (weighted_squares_summable P), mul_add]
+  rw [Summable.tsum_add (squares_summable hP hC) (weighted_squares_summable P), mul_add]
   change (Real.pi / 2) * (∑' k : ℕ, square P k) +
     CurvaturePerturbationEnergy.energy P ≤ _
   exact add_le_add hsq hw

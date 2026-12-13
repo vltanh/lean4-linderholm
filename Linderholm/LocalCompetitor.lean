@@ -14,7 +14,7 @@ public import Linderholm.SwitchMomentFold
 
 The area expansion and calibrated fourteen-sample mean are combined with
 the actual containing-triangle comparison. All perturbation terms refer
-to the original body's support and curvature. Uncompiled source draft.
+to the original body's support and curvature.
 -/
 
 @[expose] public section
@@ -99,7 +99,8 @@ theorem right_competitor (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
   rw [HeptagonAmplitude.reference_reflected_amplitude hz] at hresponse
   change (ActualRecovery.globalMaximum K z - MiddleConstants.referenceAmplitude z) ^ 2 ≤
     (heptagonS z / 2) * actualEnergy K at hresponse
-  have hc : 0 ≤ heptagonArea / heptagonH z ^ 2 := by positivity
+  have hc : 0 ≤ heptagonArea / heptagonH z ^ 2 :=
+    div_nonneg heptagonArea_pos.le (sq_nonneg _)
   have hquad := mul_le_mul_of_nonneg_left hresponse hc
   have hcoef := mul_le_mul_of_nonneg_right (right_quadratic_coefficient_le hz)
     (actualEnergy_nonneg K)

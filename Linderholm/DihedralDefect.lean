@@ -10,9 +10,7 @@ public import Linderholm.DihedralSupportAverage
 # The seventh defect is the weighted mass of the actual sector density
 
 Finite averaging preserves the full-period integral. Almost-everywhere
-antipodality is sufficient for folding it into twenty-eight equal sectors;
-no pointwise curvature identity at exceptional directions is assumed.
-Uncompiled source draft.
+antipodality and reflection reduce the integral to a single sector.
 -/
 
 @[expose] public section
@@ -34,25 +32,32 @@ theorem orbit_intervalIntegrable {f : ℝ → ℝ}
     (hf : ∀ a b, IntervalIntegrable f volume a b) (a b : ℝ) :
     IntervalIntegrable (orbit f) volume a b := by
   have hj (j : Fin 7) : IntervalIntegrable (fun t => f (t + sampleShift j)) volume a b :=
-    IntervalIntegrable.comp_add_right_iff.mpr (hf _ _)
+    (IntervalIntegrable.comp_add_right_iff (c := sampleShift j) (by finiteness)).mpr (hf _ _)
   have hs : IntervalIntegrable (fun t => ∑ j : Fin 7, f (t + sampleShift j)) volume a b := by
-    simpa only [Finset.sum_apply] using IntervalIntegrable.sum Finset.univ (fun j _ => hj j)
-  simpa only [orbit, div_eq_mul_inv, mul_comm] using hs.const_mul (1 / 7 : ℝ)
+    convert IntervalIntegrable.sum Finset.univ (fun j _ => hj j) using 1
+    funext t
+    rw [Finset.sum_apply]
+  convert hs.const_mul (1 / 7 : ℝ) using 1
+  funext t
+  unfold orbit
+  ring
 
 theorem even_intervalIntegrable {f : ℝ → ℝ}
     (hf : ∀ a b, IntervalIntegrable f volume a b) (a b : ℝ) :
     IntervalIntegrable (even f) volume a b := by
   have hm : IntervalIntegrable (fun t => orbit f (-t)) volume a b := by
     simpa only [neg_neg] using
-      (IntervalIntegrable.iff_comp_neg.mp (orbit_intervalIntegrable hf (-a) (-b)))
-  simpa only [even, div_eq_mul_inv, mul_comm] using
-    ((orbit_intervalIntegrable hf a b).add hm).const_mul (1 / 2 : ℝ)
+      ((IntervalIntegrable.iff_comp_neg (by finiteness)).mp (orbit_intervalIntegrable hf (-a) (-b)))
+  convert ((orbit_intervalIntegrable hf a b).add hm).const_mul (1 / 2 : ℝ) using 1
+  funext t
+  unfold even
+  ring
 
 theorem orbit_full_periodic {f : ℝ → ℝ} (hf : Function.Periodic f (2 * Real.pi)) :
     Function.Periodic (orbit f) (2 * Real.pi) := by
   have hp := (orbit_periodic hf).nat_mul 7
   have he : (7 : ℝ) * (2 * heptagonP) = 2 * Real.pi := by unfold heptagonP; ring
-  simpa only [he] using hp
+  simpa only [Nat.cast_ofNat, he] using hp
 
 theorem orbit_integral {f : ℝ → ℝ} (hp : Function.Periodic f (2 * Real.pi))
     (hi : ∀ a b, IntervalIntegrable f volume a b) :
@@ -62,7 +67,7 @@ theorem orbit_integral {f : ℝ → ℝ} (hp : Function.Periodic f (2 * Real.pi)
   · simp_rw [RealFourier.periodic_integral_shift hp]
     simp
   · intro j _
-    exact IntervalIntegrable.comp_add_right_iff.mpr (hi _ _)
+    exact (IntervalIntegrable.comp_add_right_iff (c := sampleShift j) (by finiteness)).mpr (hi _ _)
 
 theorem even_integral {f : ℝ → ℝ} (hp : Function.Periodic f (2 * Real.pi))
     (hi : ∀ a b, IntervalIntegrable f volume a b) :
@@ -73,7 +78,7 @@ theorem even_integral {f : ℝ → ℝ} (hp : Function.Periodic f (2 * Real.pi))
     have h := (orbit_full_periodic hp).intervalIntegral_add_eq (-(2 * Real.pi)) 0
     simpa only [neg_add_cancel, zero_add] using h
   have hm : IntervalIntegrable (fun t => orbit f (-t)) volume 0 (2 * Real.pi) := by
-    simpa using (IntervalIntegrable.iff_comp_neg.mp
+    simpa using ((IntervalIntegrable.iff_comp_neg (by finiteness)).mp
       (orbit_intervalIntegrable hi 0 (-(2 * Real.pi))))
   unfold even
   rw [intervalIntegral.integral_div,
@@ -109,7 +114,7 @@ theorem even_ae_half_period {f : ℝ → ℝ}
   have he : t + heptagonP + (3 : ℝ) * (2 * heptagonP) = t + Real.pi := by
     unfold heptagonP
     ring
-  rw [he, ht] at h
+  rw [Nat.cast_ofNat, he, ht] at h
   exact h.symm
 
 theorem ae_periodic_nat_mul {f : ℝ → ℝ} {P : ℝ}
@@ -170,12 +175,13 @@ theorem folded_even_integral {f : ℝ → ℝ}
       28 * ∫ t in (0 : ℝ)..heptagonL, even f t := by
   have hper := even_ae_half_period hp ha
   have hfull := ae_periodic_integral_nat_mul hper (even_intervalIntegrable hi) 14
+  have hL : 2 * heptagonL = heptagonP := by unfold heptagonL heptagonP; ring
+  have hper' : ∀ᵐ t : ℝ, even f (t + 2 * heptagonL) = even f t := hL ▸ hper
   have hhalf := even_half_integral (even_neg f)
-    (by simpa only [show 2 * heptagonL = heptagonP by unfold heptagonL heptagonP; ring] using hper)
+    hper'
     (even_intervalIntegrable hi)
   have hP : (14 : ℝ) * heptagonP = 2 * Real.pi := by unfold heptagonP; ring
-  have hL : 2 * heptagonL = heptagonP := by unfold heptagonL heptagonP; ring
-  rw [hP, even_integral hp hi] at hfull
+  rw [Nat.cast_ofNat, hP, even_integral hp hi] at hfull
   rw [hL] at hhalf
   linarith
 
@@ -195,8 +201,8 @@ theorem cosine_seven_reflected_shift (t : ℝ) (j : Fin 7) :
 
 theorem cosine_seven_antipodal (t : ℝ) :
     Real.cos (7 * (t + Real.pi)) = -Real.cos (7 * t) := by
-  rw [mul_add, Real.cos_add]
-  norm_num [Real.cos_nat_mul_pi, Real.sin_nat_mul_pi]
+  rw [show 7 * (t + Real.pi) = (7 * t + Real.pi) + (3 : ℕ) * (2 * Real.pi) by
+    push_cast; ring, Real.cos_add_nat_mul_two_pi, Real.cos_add_pi]
 
 theorem cosine_seven_nonneg {u : ℝ} (hu : u ∈ Icc 0 heptagonL) :
     0 ≤ Real.cos (7 * u) := by
@@ -213,7 +219,7 @@ theorem defectWeight_periodic (K : ConvexBody) :
   intro t
   have he : 7 * (t + 2 * Real.pi) = 7 * t + (7 : ℕ) * (2 * Real.pi) := by norm_num; ring
   simp only [defectWeight, ActualRecovery.deviation, centeredCurvature_periodic K 1 t,
-    ActualRecovery.referenceStep_full_periodic, he, Real.cos_add_nat_mul_two_pi]
+    ActualRecovery.referenceStep_full_periodic t, he, Real.cos_add_nat_mul_two_pi]
 
 theorem defectWeight_antipodal_ae (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     ∀ᵐ t : ℝ, defectWeight K (t + Real.pi) = defectWeight K t := by
@@ -224,10 +230,11 @@ theorem defectWeight_antipodal_ae (K : ConvexBody) (hw : HasConstantWidth K.carr
 
 theorem defectWeight_intervalIntegrable (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (a b : ℝ) : IntervalIntegrable (defectWeight K) volume a b := by
-  apply RealFourier.bounded_intervalIntegrable
+  apply RealFourier.bounded_intervalIntegrable (C := 1)
     ((ActualRecovery.deviation_measurable K).abs.mul (by fun_prop))
   intro t
-  rw [defectWeight, abs_mul, abs_abs, abs_abs]
+  change |(|ActualRecovery.deviation K t| * |Real.cos (7 * t)|)| ≤ _
+  rw [abs_mul, abs_abs, abs_abs]
   exact (mul_le_mul (ActualRecovery.deviation_abs_le K hw t) (Real.abs_cos_le_one _)
     (abs_nonneg _) (by norm_num)).trans_eq (by norm_num)
 

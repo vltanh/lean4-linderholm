@@ -13,7 +13,6 @@ The two area envelopes meet exactly at their common threshold. Their
 secants have slope at most 4/5, while the isosceles required deficit has
 slope at least 9/10. These rational margins replace all derivative checks.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -249,8 +248,8 @@ theorem gap_at_balance (ε : ℝ) :
     unfold required
     ring
   rw [hreq]
-  unfold low balanceAmplitude xValue slope invisibleCap amplitudeSlope
-    Far.actual Far.actualBase Far.actualQ₂ Far.actualX Far.actualInner Far.q₄ mean
+  simp only [low, balanceAmplitude, xValue, FarSpectral.slope, invisibleCap, amplitudeSlope,
+    Far.actual, Far.actualBase, Far.actualQ₂, Far.actualX, Far.actualInner, Far.q₄, mean]
   field_simp [Real.pi_ne_zero, hs, hc]
   ring_nf
   simp only [hs2, hs3, hs4]

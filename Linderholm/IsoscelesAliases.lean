@@ -16,7 +16,6 @@ inequality yields the sharp corrections 5 epsilon and 7 epsilon at
 frequencies 49 and 63. All other entries follow from the genuine positive
 moment relation, repeatedly, and the visible coefficient bound.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -48,14 +47,16 @@ theorem integral_phase_forty_nine :
   rw [integral_phase_cell 49 (by norm_num),
     show -49 * heptagonL = -(49 * heptagonL) by ring,
     phase_neg, phase_at_forty_nine]
-  norm_num [Complex.div_re, Complex.div_im]
+  apply Complex.ext <;> norm_num [Complex.div_re, Complex.div_im, Complex.normSq_apply,
+    Complex.mul_re, Complex.mul_im]
 
 theorem integral_phase_sixty_three :
     (∫ t in -heptagonL..heptagonL, phase (-63 * t)) = (2 / 63 : ℂ) := by
   rw [integral_phase_cell 63 (by norm_num),
     show -63 * heptagonL = -(63 * heptagonL) by ring,
     phase_neg, phase_at_sixty_three]
-  norm_num [Complex.div_re, Complex.div_im]
+  apply Complex.ext <;> norm_num [Complex.div_re, Complex.div_im, Complex.normSq_apply,
+    Complex.mul_re, Complex.mul_im]
 
 theorem abs_seventh_coefficient_forty_two :
     coefficient (fun x => |realCharacter 7 x|) 42 = (2 / (35 * Real.pi) : ℂ) := by
@@ -161,16 +162,16 @@ theorem exceptional_higher_aliases (K : ConvexBody) (hw : HasConstantWidth K.car
   · rw [h49]
     have hn := norm_add_le (((2 / (7 * Real.pi) - e : ℝ) : ℂ)) (2 * ((r - q) + p))
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr he7), norm_mul] at hn
-    norm_num at hn
-    dsimp [e] at *
-    linarith
+    norm_num only [Complex.norm_ofNat] at hn
+    linarith only [hn, hrqp]
   · rw [h63]
     have hn := norm_add_le (((-2 / (9 * Real.pi) + e : ℝ) : ℂ)) (2 * ((s - r) + (q - p)))
-    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos (by linarith : -2 / (9 * Real.pi) + e ≤ 0),
+    have hn₀ : -2 / (9 * Real.pi) + e ≤ 0 := by rw [neg_div]; linarith
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos hn₀,
       norm_mul] at hn
-    norm_num at hn
-    dsimp [e] at *
-    linarith
+    norm_num only [Complex.norm_ofNat, neg_div, neg_neg] at hn
+    rw [neg_div]
+    linarith only [hn, hsrqp]
 
 def amplitudeBase : ℕ → ℚ
   | 7 => 1
@@ -275,7 +276,7 @@ theorem actual_amplitudes69 (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
   have a60 := actual_alias K hw 60 (by norm_num)
   have a62 := actual_alias K hw 62 (by norm_num)
   norm_num at a2 a4 a6 a8 a10 a12 a16 a18 a20 a22 a24 a26 a30 a32 a34
-    a36 a38 a40 a44 a46 a48 a50 a52 a54 a58 a60 a62
+  norm_num at a36 a38 a40 a44 a46 a48 a50 a52 a54 a58 a60 a62
   rw [hneg 5] at a2
   rw [hneg 3] at a4
   rw [hneg 1, hfirst, zero_add] at a6

@@ -13,7 +13,7 @@ public import Linderholm.SwitchPotentialBounds
 The coefficients are the finite Fourier sums of the actual switch locations.
 Signed aliasing, conjugacy, the imaginary seventh coefficient, and finite
 Fourier inversion are proved directly. These statements apply to every
-real seven-vector, including the actual cell integrals. Uncompiled draft.
+real seven-vector, including the actual cell integrals.
 -/
 
 @[expose] public section
@@ -44,7 +44,7 @@ theorem phase_fourteen_switch (j : Fin 7) : phase (14 * switch j.val) = -1 := by
   have hi := phase_int_period (j.val : ℤ)
   norm_cast at hi
   rw [hi, one_mul]
-  ext <;> simp [phase]
+  apply Complex.ext <;> simp [phase]
 
 theorem phase_neg_fourteen_switch (j : Fin 7) : phase (-14 * switch j.val) = -1 := by
   rw [show -14 * switch j.val = -(14 * switch j.val) by ring, phase_neg, phase_fourteen_switch]
@@ -55,17 +55,12 @@ theorem coefficient_add_fourteen (m : Fin 7 → ℝ) (n : ℤ) :
   have he (j : Fin 7) : -((n + 14 : ℤ) : ℝ) * switch j.val =
       -(n : ℝ) * switch j.val + -14 * switch j.val := by push_cast; ring
   simp only [coefficient, he, ResidualTrig.phase_add, phase_neg_fourteen_switch,
-    mul_neg_one, mul_neg, Finset.sum_neg_distrib]
+    mul_one, mul_neg, Finset.sum_neg_distrib]
 
 theorem coefficient_neg (m : Fin 7 → ℝ) (n : ℤ) : coefficient m (-n) = star (coefficient m n) := by
-  simp only [coefficient, Int.cast_neg, neg_neg, map_mul, map_sum, star_div₀,
-    Complex.star_def, Complex.conj_ofReal, Complex.conj_ofNat, ← phase_neg]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro j _
-  congr 1
-  congr 1
-  ring
+  simp only [coefficient, Int.cast_neg, neg_neg, Complex.star_def, map_mul, map_sum,
+    map_div₀, Complex.conj_ofReal, Complex.conj_ofNat]
+  simp only [neg_mul, phase_neg, Complex.star_def, Complex.conj_conj]
 
 theorem coefficient_fourteen_sub (m : Fin 7 → ℝ) (n : ℤ) :
     coefficient m (14 - n) = -star (coefficient m n) := by
@@ -76,7 +71,9 @@ theorem amplitude_add_fourteen (m : Fin 7 → ℝ) (n : ℤ) : amplitude m (n + 
 
 theorem amplitude_alias (m : Fin 7 → ℝ) (n k : ℤ) : amplitude m (n + 14 * k) = amplitude m n := by
   have hp : Function.Periodic (amplitude m) 14 := amplitude_add_fourteen m
-  simpa only [zsmul_eq_mul, mul_comm k (14 : ℤ)] using hp.int_mul k n
+  have h := hp.int_mul k n
+  change amplitude m (n + k * 14) = amplitude m n at h
+  simpa only [mul_comm k (14 : ℤ)] using h
 
 theorem amplitude_neg (m : Fin 7 → ℝ) (n : ℤ) : amplitude m (-n) = amplitude m n := by
   simp only [amplitude, coefficient_neg, norm_star]
@@ -159,7 +156,10 @@ theorem inversion_complex (m : Fin 7 → ℝ) (j : Fin 7) :
       congr 1
       apply Finset.sum_congr rfl
       intro k _
-      rw [mul_assoc, he]
+      rw [mul_assoc]
+      have hk := he r k
+      push_cast at hk
+      exact congrArg ((m k : ℂ) * ·) hk
     simp_rw [hr]
     rw [← Finset.mul_sum, Finset.sum_comm]
     simp only [← Finset.mul_sum]
@@ -167,7 +167,7 @@ theorem inversion_complex (m : Fin 7 → ℝ) (j : Fin 7) :
   simp_rw [odd_character_orthogonality]
   have hdiag : (∑ k : Fin 7, (m k : ℂ) * if j = k then (7 : ℂ) else 0) = 7 * (m j : ℂ) := by
     rw [Finset.sum_eq_single j]
-    · simp
+    · simp [mul_comm]
     · intro k _ hkj
       simp [Ne.symm hkj]
     · simp
@@ -182,7 +182,7 @@ theorem paired_mode (m : Fin 7 → ℝ) (n : ℤ) (j : Fin 7) :
   have he : (((14 - n : ℤ) : ℝ) * switch j.val) =
       14 * switch j.val + -((n : ℝ) * switch j.val) := by push_cast; ring
   rw [coefficient_fourteen_sub, he, ResidualTrig.phase_add, phase_fourteen_switch, phase_neg]
-  simp only [map_mul]
+  rw [Complex.star_def, map_mul]
   ring
 
 /-- The self-conjugate seventh class has exactly half the ordinary modal
@@ -215,7 +215,7 @@ theorem mass_abs_le_amplitudes (m : Fin 7 → ℝ) (j : Fin 7) :
     exact (Complex.abs_re_le_norm _).trans_eq (by
       rw [norm_mul, SwitchPotential.norm_phase, mul_one]
       rfl)
-  rw [inversion_real]
+  rw [inversion_real m j]
   have hsum := abs_add_le
     ((Real.pi / 7) * ((coefficient m 1 * phase (switch j.val)).re +
       (coefficient m 3 * phase (3 * switch j.val)).re + (coefficient m 5 * phase (5 * switch j.val)).re))

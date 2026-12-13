@@ -12,7 +12,7 @@ public import Linderholm.IsoscelesProximityConstants
 
 The sharp response bound, exact area variation, genuine isosceles Green
 calibration, and actual switch moment yield the local comparison used by
-the scalar absorption theorem. Uncompiled source draft.
+the scalar absorption theorem.
 -/
 
 @[expose] public section
@@ -41,8 +41,8 @@ theorem iso_factor_lower : (91 / 2000 : ℝ) < HeptagonIsoCalibration.factor := 
   rw [HeptagonIsoCalibration.scalarExpr_value] at h
   have hc : (91 / 2000 : ℚ) <
       (IntervalCertificate.Expr.bounds HeptagonIsoCalibration.boxes
-        (HeptagonIsoCalibration.scalarExpr 2)).lower := by decide
-  exact lt_of_lt_of_le (by exact_mod_cast hc) h.1
+        (HeptagonIsoCalibration.scalarExpr 2)).lower := by decide +kernel
+  exact lt_of_lt_of_le (by simpa using (Rat.cast_lt (K := ℝ)).2 hc) h.1
 
 theorem isosceles_lambda_lower : (9 / 10 : ℝ) ≤ 2 * heptagonArea / referenceLeg := by
   have hs := Real.sqrt_pos.mpr (show (0 : ℝ) < 2 by norm_num)
@@ -95,7 +95,7 @@ theorem isosceles_competitor (K : ConvexBody) (hw : HasConstantWidth K.carrier 1
   have harea := isosceles_area_comparison K hw hcomp
   have hresponse := QuadraticTriangleResponse.isosceles_amplitude_sq_le K hw
   have hquad := mul_le_mul_of_nonneg_left hresponse
-    (show 0 ≤ heptagonArea / referenceLeg ^ 2 by positivity)
+    (div_nonneg heptagonArea_pos.le (sq_nonneg referenceLeg))
   have hcoef := mul_le_mul_of_nonneg_right isosceles_quadratic_coefficient_le
     (actualEnergy_nonneg K)
   have hlam := mul_le_mul_of_nonneg_right isosceles_lambda_lower

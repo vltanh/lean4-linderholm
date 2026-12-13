@@ -13,7 +13,6 @@ The infinite positive-frequency energy is first identified with the actual
 finite potential pairing. Its diagonalization is then a seven-point Fourier
 calculation. In particular the small first-class coefficient is enclosed from
 the explicit full Green kernel, without a floating-point or tail oracle.
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -45,7 +44,8 @@ theorem coefficient_phase_re (m : Fin 7 → ℝ) (n : ℤ) (x : ℝ) :
   rw [mul_assoc, Finset.sum_mul]
   simp only [mul_assoc, he]
   rw [Finset.mul_sum]
-  simp only [map_sum]
+  rw [← Complex.reCLM_apply, map_sum]
+  simp only [Complex.reCLM_apply]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
@@ -68,7 +68,12 @@ theorem potential_hasSum (m : Fin 7 → ℝ) (x : ℝ) :
       (2 * m j / Real.pi))
   convert hs using 1
   · funext k
-    rw [coefficient_phase_re]
+    have hn : ((2 * k + 3 : ℕ) : ℤ) = 2 * (k : ℤ) + 3 := by
+      push_cast <;> rfl
+    rw [← hn]
+    have hk := coefficient_phase_re m ((2 * k + 3 : ℕ) : ℤ) x
+    rw [Int.cast_natCast] at hk
+    rw [hk]
     push_cast
     rw [Finset.mul_sum, Finset.sum_div]
     apply Finset.sum_congr rfl
@@ -103,7 +108,8 @@ theorem mode_mass_pairing (m : Fin 7 → ℝ) (n : ℤ) :
       (coefficient m n * phase ((n : ℝ) * switch j.val)).re) =
       (coefficient m n * ∑ j : Fin 7, (m j : ℂ) * phase ((n : ℝ) * switch j.val)).re := by
     rw [Finset.mul_sum]
-    simp only [map_sum]
+    rw [← Complex.reCLM_apply, map_sum]
+    simp only [Complex.reCLM_apply]
     apply Finset.sum_congr rfl
     intro j _
     simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
@@ -131,7 +137,7 @@ theorem finite_parseval (m : Fin 7 → ℝ) :
       (Real.pi / 14) * m j * (coefficient m 7 * phase (7 * switch j.val)).re := by
     calc
       _ = m j * m j := by ring
-      _ = _ := by nth_rw 2 [inversion_real]; ring
+      _ = _ := by nth_rw 2 [inversion_real m j]; ring
   simp_rw [hj]
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum, mul_assoc]
   have h1 := mode_mass_pairing m 1
@@ -156,10 +162,12 @@ theorem energy_hasSum (m : Fin 7 → ℝ) :
   funext k
   simp_rw [← mul_div_assoc]
   rw [← Finset.sum_div]
-  have hp := mode_mass_pairing m (2 * k + 3)
-  push_cast at hp
+  have hn : ((2 * k + 3 : ℕ) : ℤ) = 2 * (k : ℤ) + 3 := by
+    push_cast <;> rfl
+  rw [← hn]
+  have hp := mode_mass_pairing m ((2 * k + 3 : ℕ) : ℤ)
+  rw [Int.cast_natCast] at hp
   rw [hp]
-  ring
 
 theorem energy_eq_pairing (m : Fin 7 → ℝ) :
     energy m = ∑ j : Fin 7, m j * potential m (switch j.val) := by
@@ -208,7 +216,7 @@ theorem diagonal_complex_hasSum (r : ℕ) :
         show -((2 * r + 1 : ℕ) : ℝ) * heptagonL =
           -(((2 * r + 1 : ℕ) : ℝ) * heptagonL) by ring,
         BlochGreen.phase_neg_mul]
-    push_cast
+    simp only [Complex.ofReal_mul, Complex.ofReal_ofNat]
     calc
       _ = (2 * OddGreen.coefficient k : ℂ) * 1 := by ring
       _ = _ := by rw [← hp]; ring
@@ -293,7 +301,8 @@ theorem diagonal_first : diagonal 0 =
   norm_num only [Nat.cast_zero, Nat.cast_one, zero_mul, mul_zero, zero_add, one_mul, neg_one_mul]
   simp_rw [hval]
   rw [← mul_assoc, Finset.mul_sum]
-  simp only [map_sum]
+  rw [← Complex.reCLM_apply, map_sum]
+  simp only [Complex.reCLM_apply]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
@@ -338,9 +347,10 @@ theorem firstEnergyExpr_value (z : ℝ) :
       push_cast
       ring
     rw [hangle] at hc hs
-    simp only [firstTermExpr, IntervalCertificate.Expr.value]
+    simp only [firstTermExpr, IntervalCertificate.Expr.value_add, IntervalCertificate.Expr.value_sub,
+      IntervalCertificate.Expr.value_mul, IntervalCertificate.Expr.value_div]
     rw [hc, hs]
-    simp only [ResidualCoefficients.inputValues, Matrix.cons_val_zero]
+    norm_num [IntervalCertificate.Expr.value, ResidualCoefficients.inputValues]
     unfold OddGreen.cell
     push_cast
     have hp : 2 * (j : ℝ) * Real.pi / 7 = 2 * ((j : ℝ) * heptagonP) := by
@@ -349,14 +359,15 @@ theorem firstEnergyExpr_value (z : ℝ) :
     rw [hp]
     ring
   rw [diagonal_first]
-  simp only [firstEnergyExpr, IntervalCertificate.Expr.value, ht]
-  norm_num [ResidualCoefficients.inputValues, Fin.sum_univ_succ]
+  simp only [firstEnergyExpr, IntervalCertificate.Expr.value_add, IntervalCertificate.Expr.value_mul,
+    IntervalCertificate.Expr.value_div, ht]
+  norm_num [IntervalCertificate.Expr.value, ResidualCoefficients.inputValues, Fin.sum_univ_succ]
   <;> ring
 
 theorem firstEnergyExpr_check :
     IntervalCertificate.Expr.safe ResidualCoefficients.inputBoxes firstEnergyExpr = true ∧
       (IntervalCertificate.Expr.bounds ResidualCoefficients.inputBoxes firstEnergyExpr).upper < 27 / 1000 := by
-  decide
+  decide +kernel
 
 theorem first_energy_bound : (Real.pi / 2) * diagonal 0 < 27 / 1000 := by
   obtain ⟨z, hz, _⟩ := existsUnique_rootSpecification
@@ -364,7 +375,7 @@ theorem first_energy_bound : (Real.pi / 2) * diagonal 0 < 27 / 1000 := by
     (ResidualCoefficients.inputValues z) (ResidualCoefficients.input_values_contained hz)
       firstEnergyExpr firstEnergyExpr_check.1
   rw [firstEnergyExpr_value] at h
-  exact h.2.trans_lt (by exact_mod_cast firstEnergyExpr_check.2)
+  exact h.2.trans_lt (by simpa using (Rat.cast_lt (K := ℝ)).2 firstEnergyExpr_check.2)
 
 theorem energy_diagonal (m : Fin 7 → ℝ) :
     energy m = (Real.pi / 2) *
@@ -388,8 +399,13 @@ theorem energy_diagonal (m : Fin 7 → ℝ) :
     apply Finset.sum_congr rfl
     intro j _
     ring
-  norm_num only [Int.cast_ofNat, one_mul] at hsum
-  rw [hsum 1, hsum 3, hsum 5, hsum 7]
+  have h₁ := hsum 1 (diagonal 0)
+  have h₃ := hsum 3 (diagonal 1)
+  have h₅ := hsum 5 (diagonal 2)
+  have h₇ := hsum 7 (diagonal 3 / 2)
+  norm_num only [Int.cast_one, Int.cast_ofNat, one_mul] at h₁ h₃ h₅ h₇
+  simp_rw [show ∀ v : ℝ, diagonal 3 * (v / 2) = (diagonal 3 / 2) * v by intro v; ring]
+  rw [h₁, h₃, h₅, h₇]
   ring
 
 /-- Equation (A5), for every real antipodal switch mass vector. -/

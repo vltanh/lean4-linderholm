@@ -49,6 +49,7 @@ theorem cellMoment_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     have he : ((j : ℝ) * heptagonP + u) - switch j = u - heptagonL := by
       unfold switch
       ring
+    dsimp only
     rw [distanceDensity, he, abs_of_nonpos (by linarith [hu.2]), leftDensity_value]
     ring
   have hr : (∫ u in (0 : ℝ)..heptagonL, (heptagonL - u) * rightDensity K j u) =
@@ -60,6 +61,7 @@ theorem cellMoment_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
       unfold switch heptagonL heptagonP
       push_cast
       ring
+    dsimp only
     rw [distanceDensity, he, abs_of_nonneg (by linarith [hu.2]), rightDensity_value]
     ring
   rw [cellMoment_eq_distanceIntegral K hw]
@@ -80,9 +82,10 @@ theorem cellMoment_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
 
 theorem deviation_integrable (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (a b : ℝ) : IntervalIntegrable (fun t => (ActualRecovery.deviation K t : ℂ)) volume a b := by
-  apply complexBounded_intervalIntegrable
+  apply complexBounded_intervalIntegrable (C := 1)
     (Complex.continuous_ofReal.measurable.comp (ActualRecovery.deviation_measurable K))
   intro t
+  change ‖(ActualRecovery.deviation K t : ℂ)‖ ≤ 1
   simpa only [Complex.norm_real, Real.norm_eq_abs] using ActualRecovery.deviation_abs_le K hw t
 
 theorem tested_deviation_integrable (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
@@ -132,7 +135,7 @@ theorem error_eq_cell_sum (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
         (ActualRecovery.deviation K t : ℂ) * (F t - F (switch j)) := by
   simp_rw [← cell_error K hw hF]
   rw [Finset.sum_sub_distrib, intervalIntegral.sum_integral_adjacent_intervals]
-  · simp only [Nat.cast_zero, zero_mul]
+  · simp only [Nat.cast_zero, Nat.cast_ofNat, zero_mul]
     rw [show (14 : ℝ) * heptagonP = 2 * Real.pi by unfold heptagonP; ring]
     rfl
   · intro j hj
@@ -162,9 +165,11 @@ theorem real_error_bound (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
   have hf : LipschitzWith c F := by
     apply LipschitzWith.of_dist_le_mul
     intro x y
+    change dist (F x) (F y) ≤ C * dist x y
     simpa only [Real.dist_eq] using hF x y
   have hfc : LipschitzWith c (fun t => (F t : ℂ)) := by
-    simpa only [one_mul, Function.comp_apply] using Complex.isometry_ofReal.lipschitz.comp hf
+    change LipschitzWith c (Complex.ofReal ∘ F)
+    simpa only [one_mul] using Complex.isometry_ofReal.lipschitzWith.comp hf
   have h := error_bound K hw hfc
   have he : error K (fun t => (F t : ℂ)) =
       (((∫ t in (0 : ℝ)..2 * Real.pi, ActualRecovery.deviation K t * F t) -

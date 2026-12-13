@@ -13,7 +13,7 @@ public import Linderholm.MiddleConstants
 The reflected sample family is reduced by finite orbit periodicity. Its
 mean is a three-point functional of the true dihedral support average.
 The actual mixed Green formula then identifies its deficit with the proved
-kernel calibration and gives the global spread bound. Uncompiled draft.
+kernel calibration and gives the global spread bound.
 -/
 
 @[expose] public section
@@ -85,9 +85,9 @@ theorem reflected_negativeTriangle {f : ℝ → ℝ}
   have he₃ : -t + (2 : ℝ) * (2 * heptagonP) = heptagonL - t + Real.pi / 2 := by
     unfold heptagonL heptagonP
     ring
-  rw [he₁] at h₁
-  rw [he₂] at h₂
-  rw [he₃] at h₃
+  rw [Nat.cast_ofNat, he₁] at h₁
+  rw [Nat.cast_ofNat, he₂] at h₂
+  rw [Nat.cast_ofNat, he₃] at h₃
   rw [negativeTriangle, h₁, h₂, h₃, Real.cos_pi_div_two_sub, Real.sin_pi_div_two_sub]
 
 theorem reflected_pair_average {f : ℝ → ℝ}
@@ -133,19 +133,19 @@ theorem folded_triangle {f : ℝ → ℝ}
   have h₁ := ha (-HeptagonCalibration.knot z 0)
   rw [he] at h₁
   have e₁ : -HeptagonCalibration.knot z 0 + heptagonP = HeptagonRight.orientation z := by
-    unfold HeptagonCalibration.knot
+    simp only [HeptagonCalibration.knot, Matrix.cons_val_zero]
     ring
   rw [e₁] at h₁
   have h₂ := hp.nat_mul 2 (HeptagonCalibration.knot z 1)
   have e₂ : HeptagonCalibration.knot z 1 + (2 : ℝ) * (2 * heptagonP) =
       HeptagonRight.orientation z + Real.pi / 2 := by
-    unfold HeptagonCalibration.knot heptagonL heptagonP
+    simp [HeptagonCalibration.knot, heptagonL, heptagonP]
     ring
-  rw [e₂] at h₂
+  rw [Nat.cast_ofNat, e₂] at h₂
   have h₃ := hp (-HeptagonCalibration.knot z 2 + heptagonP)
   have e₃ : (-HeptagonCalibration.knot z 2 + heptagonP) + 2 * heptagonP =
       HeptagonRight.orientation z + heptagonAlpha z := by
-    unfold HeptagonCalibration.knot
+    simp [HeptagonCalibration.knot]
     ring
   rw [e₃, ha, he] at h₃
   rw [negativeTriangle, h₁, h₂, h₃]
@@ -170,8 +170,9 @@ theorem reference_centered_on_sector {u : ℝ} (hu : u ∈ Icc 0 heptagonL) :
   have h := HeptagonSupport.support_vertex_cell 0 (t := u)
     (by linarith [hu.1, heptagonL_pos]) hu.2
   simp only [HeptagonSupport.angle, Int.cast_zero, mul_zero, zero_add] at h
-  simpa only [HeptagonIsosceles.f, angularSupport, HeptagonCalibration.reference] using
-    congrArg (fun y : ℝ => y - 1 / 2) h
+  change Linderholm.support reuleauxHeptagon (normal u) - 1 / 2 =
+    heptagonCircumradius * Real.cos u - 1 / 2
+  exact congrArg (fun y : ℝ => y - 1 / 2) h
 
 theorem reference_folded {z : ℝ} (hz : RootSpecification z) :
     -Real.cos (heptagonAlpha z) * HeptagonCalibration.reference (HeptagonCalibration.knot z 0) +
@@ -186,7 +187,7 @@ theorem reference_folded {z : ℝ} (hz : RootSpecification z) :
   rw [← hfold]
   change negativeTriangle (centeredSupport heptagonBody 1) _ _ = _
   rw [negativeTriangle_eq heptagonBody reuleauxHeptagon_constantWidth]
-  unfold SupportModel.numeratorOscillation MiddleConstants.referenceAmplitude
+  unfold SupportModel.numeratorOscillation MiddleConstants.referenceAmplitude angularSupport
   rw [← SupportTriangles.numerator_eq_supportModel,
     show SupportTriangles.numerator heptagonBody (HeptagonRight.orientation z) (heptagonAlpha z) =
       heptagonH z from HeptagonRight.numerator_at_orientation hz.1.le hz.2.1.le,

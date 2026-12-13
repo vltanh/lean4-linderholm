@@ -14,7 +14,7 @@ The potential is the finite convolution with the proved full odd Green
 kernel. Finite Fourier inversion and root-of-unity cancellation identify its
 three nonresonant components with the proved Bloch kernels. The exceptional
 first component is bounded using the global full-kernel estimate. Thus the
-derivative estimate is about the actual mass potential. Uncompiled draft.
+derivative estimate is about the actual mass potential.
 -/
 
 @[expose] public section
@@ -79,7 +79,7 @@ theorem projectedKernel_filtered_hasSum (r : ℕ) (x : ℝ) :
         OddGreen.complexValue (x - switch j.val)) :=
     hasSum_sum (fun j _ => (OddGreen.complexValue_hasSum (x - switch j.val)).mul_left
       (phase (((2 * r + 1 : ℕ) : ℝ) * switch j.val)))
-  convert hs.mul_left (2 / 7 : ℂ) using 1
+  convert hs.mul_left (2 / 7 : ℂ) using 1 <;> try rfl
   funext k
   have he (j : Fin 7) :
       phase (((2 * r + 1 : ℕ) : ℝ) * switch j.val) *
@@ -149,11 +149,14 @@ theorem projectedKernel_eq_bloch {r : ℕ} (hlo : 1 ≤ r) (hhi : r ≤ 5)
     have hd := BlochGreen.denominator_pos (n := 2 * r + 1) (by omega) (by omega) k
     have hd' : (BlochGreen.denominator (2 * r + 1) k : ℂ) ≠ 0 := by
       exact_mod_cast hd.ne'
-    push_cast
+    simp only [Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
     calc
       _ = (phase (BlochGreen.frequency (2 * r + 1) k * x) *
           phase (2 * (((r : ℤ) - a k : ℤ) : ℝ) * heptagonL)) /
-            (BlochGreen.denominator (2 * r + 1) k : ℂ) := by field_simp [hd']; ring
+            (BlochGreen.denominator (2 * r + 1) k : ℂ) := by
+              field_simp [hd']
+              push_cast
+              ring
       _ = _ := by rw [← ResidualTrig.phase_add, hphase, ResidualTrig.phase_add]; ring
   have hs' : HasSum (fun k : ℤ =>
       phase (((2 * r + 1 : ℕ) : ℝ) * heptagonL) *
@@ -177,7 +180,7 @@ theorem potential_decomposition (m : Fin 7 → ℝ) (x : ℝ) :
          (coefficient m 5 * phase (5 * switch j.val)).re) * OddGreen.value (x - switch j.val) +
       (1 / 7 : ℝ) * (coefficient m 7 * phase (7 * switch j.val)).re *
         OddGreen.value (x - switch j.val) := by
-    rw [inversion_real]
+    rw [inversion_real m j]
     unfold OddGreen.kernel
     field_simp [Real.pi_ne_zero]
     <;> ring
@@ -187,7 +190,9 @@ theorem potential_decomposition (m : Fin 7 → ℝ) (x : ℝ) :
           OddGreen.value (x - switch j.val) := by
     simp only [projectedKernel, complexValue_real]
     rw [← mul_assoc, Finset.mul_sum]
-    simp only [map_sum, Finset.mul_sum]
+    simp only [Finset.mul_sum]
+    rw [← Complex.reCLM_apply, map_sum]
+    simp only [Complex.reCLM_apply]
     apply Finset.sum_congr rfl
     intro j _
     simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
@@ -200,7 +205,9 @@ theorem potential_decomposition (m : Fin 7 → ℝ) (x : ℝ) :
   unfold potential
   rw [Finset.mul_sum]
   simp only [← mul_assoc, hlocal]
-  simp only [Finset.sum_add_distrib, Finset.mul_sum, add_mul]
+  simp only [div_eq_mul_inv, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
   ring
 
 theorem first_projected_difference (x y : ℝ) :
@@ -211,7 +218,7 @@ theorem first_projected_difference (x y : ℝ) :
     rw [norm_mul, SwitchPotential.norm_phase, one_mul]
     have h := OddGreen.complexValue_lipschitz.dist_le_mul (x - switch j.val) (y - switch j.val)
     simpa only [dist_eq_norm, Real.norm_eq_abs, sub_sub_sub_cancel_right,
-      Real.toNNReal_of_nonneg (by positivity)] using h
+      Real.toNNReal_of_nonneg (by positivity : 0 ≤ Real.pi / 4), NNReal.coe_mk] using h
   have hsum := (norm_sum_le (s := Finset.univ)
     (f := fun j : Fin 7 => phase (switch j.val) *
       (OddGreen.complexValue (x - switch j.val) - OddGreen.complexValue (y - switch j.val)))).trans
@@ -240,7 +247,7 @@ theorem projected_difference (j : Fin 3) (x y : ℝ) :
     norm_mul, SwitchPotential.norm_phase, one_mul]
   have h := (SwitchPotential.green_lipschitz j).dist_le_mul (x - heptagonL) (y - heptagonL)
   rw [Real.toNNReal_of_nonneg (by fin_cases j <;> norm_num [SwitchPotential.derivativeBound])] at h
-  simpa only [hn, dist_eq_norm, Real.norm_eq_abs, sub_sub_sub_cancel_right] using h
+  simpa only [hn, dist_eq_norm, Real.norm_eq_abs, sub_sub_sub_cancel_right, NNReal.coe_mk] using h
 
 /-- Equation (A7), in a form usable for every Lipschitz test and every
 primitive pairing, including points at the switch seams. -/
@@ -253,7 +260,8 @@ theorem potential_difference_le (m : Fin 7 → ℝ) (x y : ℝ) :
         (coefficient m n * projectedKernel r y).re| ≤
           amplitude m n * ‖projectedKernel r x - projectedKernel r y‖ := by
     have h := Complex.abs_re_le_norm (coefficient m n * (projectedKernel r x - projectedKernel r y))
-    simpa only [mul_sub, Complex.sub_re, norm_mul, amplitude] using h
+    rw [norm_mul, mul_sub, Complex.sub_re] at h
+    exact h
   have h1 := (hre 1 0).trans (mul_le_mul_of_nonneg_left (first_projected_difference x y)
     (amplitude_nonneg m 1))
   have h3 := (hre 3 1).trans (mul_le_mul_of_nonneg_left (projected_difference 0 x y)
@@ -262,20 +270,30 @@ theorem potential_difference_le (m : Fin 7 → ℝ) (x y : ℝ) :
     (amplitude_nonneg m 5))
   have h7 := (hre 7 3).trans (mul_le_mul_of_nonneg_left (projected_difference 2 x y)
     (amplitude_nonneg m 7))
-  norm_num [SwitchPotential.derivativeBound] at h3 h5 h7
+  rw [show (SwitchPotential.derivativeBound 0 : ℝ) = 21 / 50 by
+    norm_num [SwitchPotential.derivativeBound]] at h3
+  rw [show (SwitchPotential.derivativeBound 1 : ℝ) = 27 / 100 by
+    norm_num [SwitchPotential.derivativeBound]] at h5
+  rw [show (SwitchPotential.derivativeBound 2 : ℝ) = 6 / 25 by
+    norm_num [SwitchPotential.derivativeBound]] at h7
   rw [potential_decomposition, potential_decomposition]
   have htri (a b c d : ℝ) : |a + b + c + d / 2| ≤ |a| + |b| + |c| + |d| / 2 := by
     calc
       _ ≤ |a + b + c| + |d / 2| := abs_add_le _ _
       _ ≤ (|a| + |b| + |c|) + |d| / 2 := by
         rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-        exact add_le_add_right ((abs_add_le _ _).trans
-          (add_le_add_right (abs_add_le _ _) _)) _
+        exact add_le_add (abs_add_le (a + b) c |>.trans
+          (add_le_add (abs_add_le a b) le_rfl)) le_rfl
   have ht := htri
     ((coefficient m 1 * projectedKernel 0 x).re - (coefficient m 1 * projectedKernel 0 y).re)
     ((coefficient m 3 * projectedKernel 1 x).re - (coefficient m 3 * projectedKernel 1 y).re)
     ((coefficient m 5 * projectedKernel 2 x).re - (coefficient m 5 * projectedKernel 2 y).re)
     ((coefficient m 7 * projectedKernel 3 x).re - (coefficient m 7 * projectedKernel 3 y).re)
-  convert ht.trans (show _ ≤ _ by nlinarith only [h1, h3, h5, h7]) using 1 <;> ring
+  calc
+    _ = _ := by
+      congr 1
+      ring
+    _ ≤ _ := ht
+    _ ≤ _ := by nlinarith only [h1, h3, h5, h7]
 
 end Linderholm.SwitchMass

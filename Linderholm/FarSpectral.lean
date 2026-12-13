@@ -13,7 +13,7 @@ public import Linderholm.AspectBounds
 The ninth coefficient is bounded from the true positive curvature moment
 and the sharp visible coefficients. Retaining modes seven and nine and
 bounding every remaining invisible denominator by 224 yields the two
-global envelopes used below. Uncompiled source draft.
+global envelopes used below.
 -/
 
 @[expose] public section
@@ -166,7 +166,7 @@ theorem high_energy_bound (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     linarith [energy_split_le K hw, visibleEnergy_nonneg K]
   have hy : y ^ 2 = d * (1 / 2 - invisibleEnergy K) := Real.sq_sqrt (mul_nonneg hd.le hrem)
   have hsq := mul_nonneg Real.pi_pos.le (sq_nonneg (y - 56 * d * isoscelesAmplitude K))
-  apply (mul_le_mul_left hd).mp
+  apply le_of_mul_le_mul_left _ hd
   change d * (Real.pi * invisibleEnergy K / 448 + (Real.pi * isoscelesAmplitude K / 4) * y) ≤
     d * (Real.pi / 896 + 7 * Real.pi * d * isoscelesAmplitude K ^ 2)
   have hid : Real.pi * (y - 56 * d * isoscelesAmplitude K) ^ 2 =

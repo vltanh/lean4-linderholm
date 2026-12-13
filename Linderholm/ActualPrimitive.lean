@@ -44,8 +44,12 @@ def primitive (K : ConvexBody) (θ : ℝ) : ℝ := ∑ i : Piece, piece K i θ
 
 theorem pieceIndex_injective : Function.Injective pieceIndex := by
   rintro ⟨i, a⟩ ⟨j, b⟩ h
+  change 2 * i.val + a.val = 2 * j.val + b.val at h
   apply Prod.ext <;> apply Fin.ext
-  all_goals dsimp [pieceIndex] at h; omega
+  · change i.val = j.val
+    omega
+  · change a.val = b.val
+    omega
 
 theorem pieceIndex_lt (i : Piece) : pieceIndex i < 28 := by
   unfold pieceIndex
@@ -57,7 +61,8 @@ theorem pieceInterval_subset (i : Piece) : pieceInterval i ⊆ Ioc 0 (2 * Real.p
   have hi : ((pieceIndex i + 1 : ℕ) : ℝ) ≤ 28 := by
     exact_mod_cast Nat.succ_le_of_lt (pieceIndex_lt i)
   have hmul := mul_le_mul_of_nonneg_right hi heptagonL_pos.le
-  have hzero : 0 ≤ (pieceIndex i : ℝ) * heptagonL := by positivity
+  have hzero : 0 ≤ (pieceIndex i : ℝ) * heptagonL :=
+    mul_nonneg (Nat.cast_nonneg _) heptagonL_pos.le
   have hperiod : (28 : ℝ) * heptagonL = 2 * Real.pi := by unfold heptagonL; ring
   exact ⟨hzero.trans_lt hlo, hhi.trans (hmul.trans_eq hperiod)⟩
 
@@ -103,19 +108,19 @@ theorem pieceValue_abs_le (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
         add_zero, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, mem_Ioc] at hθ
       unfold heptagonP heptagonL at *
       constructor <;> linarith [hθ.1, hθ.2]
-    simp only [pieceValue, if_pos rfl, abs_mul, cellSign_abs, one_mul]
+    simp [pieceValue, abs_mul, cellSign_abs]
     exact (ramp_abs_le (leftDensity_isDensity K hw j.val) _).trans
-      (by simpa only [abs_of_nonneg hu.1] using hu.2)
+      ((abs_of_nonneg hu.1).trans_le hu.2)
   · have hu : ((j.val + 1 : ℕ) : ℝ) * heptagonP - θ ∈ Icc 0 heptagonL := by
       simp only [pieceInterval, pieceIndex, Prod.fst, Prod.snd, Fin.val_one,
         Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, mem_Ioc] at hθ
       push_cast
       unfold heptagonP heptagonL at *
       constructor <;> linarith [hθ.1, hθ.2]
-    simp only [pieceValue, show (1 : Fin 2) ≠ 0 by decide, if_false,
-      abs_mul, cellSign_abs, one_mul]
+    simp [pieceValue, abs_mul, cellSign_abs]
+    push_cast at hu
     exact (ramp_abs_le (rightDensity_isDensity K hw j.val) _).trans
-      (by simpa only [abs_of_nonneg hu.1] using hu.2)
+      ((abs_of_nonneg hu.1).trans_le hu.2)
 
 theorem piece_abs_le (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (i : Piece) (θ : ℝ) : |piece K i θ| ≤ heptagonL := by
@@ -168,11 +173,12 @@ theorem integral_piece_function (K : ConvexBody) (i : Piece) (F : ℝ → ℝ) :
       ∫ θ in (pieceIndex i : ℝ) * heptagonL..((pieceIndex i + 1 : ℕ) : ℝ) * heptagonL,
         F (pieceValue K i θ) := by
   rw [intervalIntegral.integral_of_le (by positivity),
-    MeasureTheory.integral_indicator measurableSet_Ioc,
+    MeasureTheory.integral_indicator (show MeasurableSet (pieceInterval i) from measurableSet_Ioc),
     Measure.restrict_restrict_of_subset (pieceInterval_subset i),
     intervalIntegral.integral_of_le (by
       have h : (pieceIndex i : ℝ) ≤ ((pieceIndex i + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.le_succ _
       exact mul_le_mul_of_nonneg_right h heptagonL_pos.le)]
+  rfl
 
 theorem integral_primitive_composition (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (F : ℝ → ℝ) (hF : Continuous F) (hF0 : F 0 = 0) :
@@ -215,8 +221,8 @@ theorem left_piece_firstMoment (K : ConvexBody) (hw : HasConstantWidth K.carrier
     apply intervalIntegral.integral_congr
     intro θ hθ
     rw [uIcc_of_le (by unfold switch; linarith [heptagonL_pos])] at hθ
-    simp only [pieceValue, if_pos rfl, abs_mul, cellSign_abs, one_mul]
-    exact abs_of_nonneg (ramp_nonneg (leftDensity_isDensity K hw j.val) (by linarith [hθ.1]))
+    simp [pieceValue, abs_mul, cellSign_abs]
+    exact ramp_nonneg (leftDensity_isDensity K hw j.val) (sub_nonneg.mpr hθ.1)
   rw [he, intervalIntegral.integral_comp_sub_right, sub_self]
   have hend : switch j.val - (j.val : ℝ) * heptagonP = heptagonL := by unfold switch; ring
   rw [hend]
@@ -255,8 +261,9 @@ theorem left_piece_squareMoment (K : ConvexBody) (j : Fin 14) :
       ((pieceIndex (j, 0) + 1 : ℕ) : ℝ) * heptagonL, (pieceValue K (j, 0) θ) ^ 2) =
       squareMoment (leftDensity K j.val) heptagonL := by
   rw [(left_piece_interval j).1, (left_piece_interval j).2]
-  simp only [pieceValue, if_pos rfl, mul_pow, cellSign_sq, one_mul]
-  rw [intervalIntegral.integral_comp_sub_right, sub_self]
+  simp [pieceValue, mul_pow, cellSign_sq]
+  rw [intervalIntegral.integral_comp_sub_right (f := fun u => ramp (leftDensity K j.val) u ^ 2),
+    sub_self]
   have hend : switch j.val - (j.val : ℝ) * heptagonP = heptagonL := by unfold switch; ring
   rw [hend]
   rfl
@@ -268,7 +275,8 @@ theorem right_piece_squareMoment (K : ConvexBody) (j : Fin 14) :
   rw [(right_piece_interval j).1, (right_piece_interval j).2]
   simp only [pieceValue, show (1 : Fin 2) ≠ 0 by decide, if_false,
     mul_pow, cellSign_sq, one_mul]
-  rw [intervalIntegral.integral_comp_sub_left, sub_self]
+  rw [intervalIntegral.integral_comp_sub_left (f := fun u => ramp (rightDensity K j.val) u ^ 2),
+    sub_self]
   have hend : ((j.val + 1 : ℕ) : ℝ) * heptagonP - switch j.val = heptagonL := by
     unfold switch heptagonP heptagonL
     push_cast
@@ -281,6 +289,7 @@ theorem primitive_l1 (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
   have h := integral_primitive_composition K hw abs continuous_abs (abs_zero : |(0 : ℝ)| = 0)
   rw [Fintype.sum_prod_type] at h
   simp only [Fin.sum_univ_two, left_piece_firstMoment K hw, right_piece_firstMoment K hw] at h
+  change FourierPrimitiveEnergy.l1 (primitive K) = ∑ j : Fin 14, cellMoment K j.val at h
   rw [Fin.sum_univ_eq_sum_range] at h
   exact h
 
@@ -289,6 +298,7 @@ theorem primitive_l2 (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
   have h := integral_primitive_composition K hw (fun x => x ^ 2) (by fun_prop) (by norm_num)
   rw [Fintype.sum_prod_type] at h
   simp only [Fin.sum_univ_two, left_piece_squareMoment, right_piece_squareMoment] at h
+  change FourierPrimitiveEnergy.l2Squared (primitive K) = ∑ j : Fin 14, cellSquare K j.val at h
   rw [Fin.sum_univ_eq_sum_range] at h
   exact h
 
@@ -314,6 +324,12 @@ theorem residualEnergy_mass_linear (K : ConvexBody) (hw : HasConstantWidth K.car
   rw [primitive_l1 K hw, primitive_l2 K hw] at h
   have hp := primitiveSquare_mass_linear K hw
   change FourierPrimitiveEnergy.derivativeEnergy (primitive K) ≤ _
-  nlinarith
+  have hs := div_le_div_of_nonneg_right hp (show 0 ≤ (2 : ℝ) by norm_num)
+  have he : ((2 / (3 * Real.sqrt 2)) * localMoment K * Real.sqrt (localMoment K) +
+      maxMass K * localMoment K / 2) / 2 =
+      localMoment K * Real.sqrt (localMoment K) / (3 * Real.sqrt 2) +
+        maxMass K * localMoment K / 4 := by ring
+  rw [he] at hs
+  exact h.trans (add_le_add hs le_rfl)
 
 end Linderholm.SwitchPrimitive

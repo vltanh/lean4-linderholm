@@ -13,7 +13,6 @@ Every Fourier, aspect-descent, and comparison-family premise is discharged
 for the body. The only normalization is the explicit seventh phase,
 supplied for arbitrary bodies by `RotationNormalization`.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -52,9 +51,9 @@ theorem derivative_gain_at_balance (K : ConvexBody) (hw : HasConstantWidth K.car
   change 0 ≤ x ∧ x ≤ 47 / 100 at hx
   have hj0 : 0 ≤ guaranteedDerivative K := le_max_right _ _
   have hbase : alphaZero * x - kappa * isoscelesAmplitude K ≤ guaranteedDerivative K := by
-    have h := le_max_left (alphaZero * seventhAmplitude K - kappa * isoscelesAmplitude K) 0
-    rw [aligned_amplitude K hw hphase] at h
-    exact h
+    unfold guaranteedDerivative
+    rw [aligned_amplitude K hw hphase]
+    exact le_max_left _ _
   have hkg := mul_le_mul_of_nonneg_left hG AspectBounds.kappa_nonneg
   have hmargin := mul_le_mul_of_nonneg_right (AspectBounds.far_derivative_margin hx.1 hx.2) hx.1
   have hj : (7 / 50 : ℝ) * x ≤ guaranteedDerivative K := by

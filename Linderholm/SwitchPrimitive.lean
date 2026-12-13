@@ -14,7 +14,6 @@ Antipodality is proved almost everywhere, so exceptional support directions
 and the values chosen at the reference switches do not affect the argument.
 The full-circle estimates retain the indispensable antipodal factor.
 
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -262,7 +261,9 @@ theorem cellWeight_eq_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier
     apply intervalIntegral.integral_congr
     intro u hu
     rw [uIcc_of_le heptagonL_pos.le] at hu
-    rw [DihedralAverage.defectWeight, abs_cosine_left j hu, leftDensity_value]
+    dsimp only
+    unfold DihedralAverage.defectWeight
+    rw [abs_cosine_left j hu, leftDensity_value]
     unfold density
     ring
   have hright : (∫ u in (0 : ℝ)..heptagonL, Real.cos (7 * u) * rightDensity K j u) =
@@ -271,7 +272,9 @@ theorem cellWeight_eq_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier
     apply intervalIntegral.integral_congr
     intro u hu
     rw [uIcc_of_le heptagonL_pos.le] at hu
-    rw [DihedralAverage.defectWeight, abs_cosine_right j hu, rightDensity_value]
+    dsimp only
+    unfold DihedralAverage.defectWeight
+    rw [abs_cosine_right j hu, rightDensity_value]
     unfold density
     ring
   unfold cellWeight
@@ -291,7 +294,7 @@ theorem sum_cellWeight (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     (∑ j ∈ Finset.range 14, cellWeight K j) = Real.pi * ActualRecovery.seventhDefect K := by
   simp_rw [cellWeight_eq_integral K hw]
   rw [intervalIntegral.sum_integral_adjacent_intervals]
-  · simp only [Nat.cast_zero, zero_mul]
+  · simp only [Nat.cast_zero, Nat.cast_ofNat, zero_mul]
     rw [show (14 : ℝ) * heptagonP = 2 * Real.pi by unfold heptagonP; ring]
     unfold ActualRecovery.seventhDefect DihedralAverage.defectWeight
     field_simp [Real.pi_ne_zero]

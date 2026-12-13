@@ -17,7 +17,6 @@ consequences of the actual trigonometric constants. The square root in the
 heptagon oscillation is enclosed by rational square comparisons. The
 calibration lower bound comes from the genuine support average.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -78,7 +77,7 @@ theorem amplitude_checks :
       (Expr.bounds HeptagonIsosceles.basicBoxes HeptagonIsosceles.radExpr).lower ∧
     (Expr.bounds HeptagonIsosceles.basicBoxes HeptagonIsosceles.radExpr).upper ≤
       tightAmplitudeBox.upper ^ 2 := by
-  decide
+  decide +kernel
 
 theorem amplitude_contained : tightAmplitudeBox.Contains HeptagonIsosceles.amplitude := by
   have h := Expr.bounds_sound HeptagonIsosceles.basicBoxes
@@ -120,7 +119,7 @@ theorem geometry_checks :
     (Expr.bounds geometricBoxes HeptagonIsosceles.peakExpr).upper ≤
       (15304868 / 10 ^ 10 : ℚ) ∧
     (Expr.bounds geometricBoxes areaExpr).upper ≤ (771944167 / 10 ^ 9 : ℚ) := by
-  decide
+  decide +kernel
 
 theorem heptagon_oscillation_bounds :
     gLo ≤ heptagonIsoscelesOscillation ∧ heptagonIsoscelesOscillation ≤ gHi := by
@@ -134,9 +133,9 @@ theorem heptagon_oscillation_bounds :
     <;> ring
   rw [he] at h
   have hlo : gLo ≤ (Expr.bounds geometricBoxes HeptagonIsosceles.peakExpr).lower := by
-    exact_mod_cast geometry_checks.2.2.1
+    simpa [gLo] using (Rat.cast_le (K := ℝ)).2 geometry_checks.2.2.1
   have hhi : ((Expr.bounds geometricBoxes HeptagonIsosceles.peakExpr).upper : ℝ) ≤ gHi := by
-    exact_mod_cast geometry_checks.2.2.2.1
+    simpa [gHi] using (Rat.cast_le (K := ℝ)).2 geometry_checks.2.2.2.1
   exact ⟨hlo.trans h.1, h.2.trans hhi⟩
 
 theorem heptagon_area_upper : heptagonArea ≤ (771944167 / 10 ^ 9 : ℝ) := by
@@ -146,7 +145,7 @@ theorem heptagon_area_upper : heptagonArea ≤ (771944167 / 10 ^ 9 : ℝ) := by
     simp [areaExpr, Expr.value, geometricValues, heptagonArea, Real.tan_eq_sin_div_cos]
     <;> ring
   rw [he] at h
-  exact h.2.trans (by exact_mod_cast geometry_checks.2.2.2.2)
+  exact h.2.trans (by simpa using (Rat.cast_le (K := ℝ)).2 geometry_checks.2.2.2.2)
 
 theorem ratioFloor_pos : 0 < ratioFloor := by norm_num [ratioFloor]
 
@@ -157,7 +156,7 @@ theorem reference_ratio_gt : ratioFloor < isoscelesConstant := by
   have hsq := Analytic.square_monotone
     (by norm_num [betaLo, sLo, gHi] : 0 ≤ betaLo - gHi) hleg
   have harea := mul_le_mul_of_nonneg_left heptagon_area_upper
-    (show 0 ≤ 2 * ratioFloor by positivity)
+    (mul_nonneg (show 0 ≤ (2 : ℝ) by norm_num) ratioFloor_pos.le)
   have hstrict : 2 * ratioFloor * (771944167 / 10 ^ 9) < (betaLo - gHi) ^ 2 := by
     norm_num [ratioFloor, betaLo, sLo, gHi]
   unfold isoscelesConstant
@@ -201,6 +200,7 @@ theorem calibrationZero_bounds : (7 / 1000 : ℝ) < calibrationZero ∧ calibrat
 theorem calibrationLine_zero : calibrationLine calibrationZero = 0 := by
   unfold calibrationLine calibrationZero
   field_simp [show kappaHi ≠ 0 by norm_num [kappaHi]]
+  ring
 
 theorem calibrationLine_nonneg {e : ℝ} (he : e ≤ calibrationZero) : 0 ≤ calibrationLine e := by
   have h := mul_le_mul_of_nonneg_left he (show 0 ≤ kappaHi by norm_num [kappaHi])

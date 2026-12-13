@@ -13,7 +13,7 @@ public import Linderholm.OuterRange
 
 The arbitrary-right amplitude is identified from the actual sharp enclosure
 minimum and the explicit attaining orientation. This is a supremum over
-every orientation in both reflected families. Uncompiled source draft.
+every orientation in both reflected families.
 -/
 
 @[expose] public section
@@ -32,6 +32,9 @@ theorem reference_reflected_amplitude {z : ℝ} (hz : RootSpecification z) :
   have hH := heptagonH_pos hz.pos
   have hcomp := AspectComparison.reflected_comparison heptagonBody
     reuleauxHeptagon_constantWidth hα (heptagon_right_exact hz).1
+  change rightConstantAt z * planarArea reuleauxHeptagon ≤
+    (SupportModel.numeratorMean (heptagonAlpha z) -
+      AspectComparison.reflectedAmplitude heptagonBody (heptagonAlpha z)) ^ 2 / heptagonS z at hcomp
   rw [reuleauxHeptagon_area] at hcomp
   have hscaled := (le_div_iff₀ hS).mp hcomp
   have he : rightConstantAt z * heptagonArea * heptagonS z = heptagonH z ^ 2 := by
@@ -49,9 +52,10 @@ theorem reference_reflected_amplitude {z : ℝ} (hz : RootSpecification z) :
     linarith only [hHle]
   have hvalue : AspectComparison.oscillation heptagonBody (heptagonAlpha z)
       (HeptagonRight.orientation z) = -MiddleConstants.referenceAmplitude z := by
-    unfold AspectComparison.oscillation SupportModel.numeratorOscillation
+    unfold AspectComparison.oscillation SupportModel.numeratorOscillation angularSupport
     rw [← SupportTriangles.numerator_eq_supportModel,
-      HeptagonRight.numerator_at_orientation hz.1.le hz.2.1.le,
+      show SupportTriangles.numerator heptagonBody (HeptagonRight.orientation z) (heptagonAlpha z) =
+        heptagonH z from HeptagonRight.numerator_at_orientation hz.1.le hz.2.1.le,
       OuterRange.reference_mean_eq]
     unfold MiddleConstants.referenceAmplitude
     ring

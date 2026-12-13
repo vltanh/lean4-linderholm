@@ -10,7 +10,7 @@ public import Linderholm.SwitchPrimitive
 The twenty-eight ramp moments fold into the nonnegative sector density used
 by the geometric calibration.  The proof uses only the actual curvature
 antipodality almost everywhere; no values at exceptional directions are
-prescribed.  Uncompiled source draft.
+prescribed.
 -/
 
 noncomputable section
@@ -26,7 +26,7 @@ theorem density_full_periodic (K : ConvexBody) :
     Function.Periodic (density K) (2 * Real.pi) := by
   intro t
   simp only [density, ActualRecovery.deviation, centeredCurvature_periodic K 1 t,
-    ActualRecovery.referenceStep_full_periodic]
+    ActualRecovery.referenceStep_full_periodic t]
 
 theorem sum_fourteen_eq_twice_even (f : ℕ → ℝ)
     (hf : ∀ j < 7, f (j + 7) = f j) :
@@ -72,7 +72,7 @@ theorem density_sector (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
 
 theorem sum_cell_densities (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     ∀ᵐ u : ℝ, u ∈ Icc 0 heptagonL →
-      (∑ j ∈ Finset.range 14, leftDensity K j u + rightDensity K j u) =
+      (∑ j ∈ Finset.range 14, (leftDensity K j u + rightDensity K j u)) =
         28 * DihedralAverage.density K u := by
   have hplus : ∀ᵐ u : ℝ, ∀ j : ℕ,
       density K (((j + 7 : ℕ) : ℝ) * heptagonP + u) =
@@ -96,7 +96,8 @@ theorem sum_cell_densities (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) 
   have hsplus := sum_fourteen_eq_twice_even
     (fun j => density K ((j : ℝ) * heptagonP + u)) (fun j _ => hp j)
   have hsminus := sum_fourteen_succ_eq_twice_even
-    (fun j => density K ((j : ℝ) * heptagonP - u)) (fun j _ => hm j) h14
+    (fun j => density K ((j : ℝ) * heptagonP - u)) (fun j _ => hm j)
+    (by simpa only [Nat.cast_ofNat, Nat.cast_zero] using h14)
   simp_rw [leftDensity_value, rightDensity_value]
   rw [Finset.sum_add_distrib, hsplus, hsminus]
   have hP : (∑ j ∈ Finset.range 7, density K (((2 * j : ℕ) : ℝ) * heptagonP + u)) =

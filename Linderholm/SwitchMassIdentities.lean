@@ -12,7 +12,6 @@ the physical cell mass is the signed difference of the two primitive heights.
 This proves the full-circle squared-mass bound and the sharp mass-linear
 primitive estimate for arbitrary width-one bodies.
 
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -94,14 +93,14 @@ theorem mass_eq_signed_tent (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
   have hleft : (∫ u in (0 : ℝ)..heptagonL,
       ActualRecovery.deviation K ((j : ℝ) * heptagonP + u)) =
       cellSign j * ramp (leftDensity K j) heptagonL := by
-    rw [← intervalIntegral.integral_const_mul]
+    rw [ramp, ← intervalIntegral.integral_const_mul]
     apply intervalIntegral.integral_congr_Ioo_of_le heptagonL_pos.le
     intro u hu
     exact deviation_left K hw j hu
   have hright : (∫ u in (0 : ℝ)..heptagonL,
       ActualRecovery.deviation K (((j + 1 : ℕ) : ℝ) * heptagonP - u)) =
       -cellSign j * ramp (rightDensity K j) heptagonL := by
-    rw [← intervalIntegral.integral_const_mul]
+    rw [ramp, ← intervalIntegral.integral_const_mul]
     apply intervalIntegral.integral_congr_Ioo_of_le heptagonL_pos.le
     intro u hu
     exact deviation_right K hw j hu

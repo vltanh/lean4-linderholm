@@ -13,7 +13,6 @@ public import Linderholm.ActualActiveAverage
 
 The linear term in the exact area expansion is identified with the true
 dihedral curvature average. No symmetry of the perturbed body is assumed.
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -72,7 +71,6 @@ theorem heptagon_centered_sector {u : ℝ} (hu : u ∈ Icc (-heptagonL) heptagon
   change angularSupport heptagonBody (HeptagonSupport.angle (j.val : ℤ) + u) = _ at h
   unfold centeredSupport HeptagonCalibration.reference
   rw [ha, add_comm u, h]
-  norm_num
 
 theorem deviation_sector (K : ConvexBody) {u : ℝ} (hu : u ∈ Icc 0 heptagonL) (j : Fin 7) :
     ActualRecovery.deviation K (u + sampleShift j) = curvatureDensity K (u + sampleShift j) ∧
@@ -91,7 +89,7 @@ theorem averaged_linearDensity (K : ConvexBody) {u : ℝ} (hu : u ∈ Icc 0 hept
       HeptagonCalibration.reference u * DihedralAverage.density K u := by
   have hp (j : Fin 7) : linearDensity K (u + sampleShift j) =
       HeptagonCalibration.reference u * curvatureDensity K (u + sampleShift j) := by
-    rw [linearDensity, heptagon_centered_sector ⟨by linarith [heptagonL_pos], hu.2⟩,
+    rw [linearDensity, heptagon_centered_sector ⟨by linarith [hu.1, heptagonL_pos], hu.2⟩,
       (deviation_sector K hu j).1]
   have hm (j : Fin 7) : linearDensity K (-u + sampleShift j) =
       HeptagonCalibration.reference u * curvatureDensity K (-u + sampleShift j) := by

@@ -14,7 +14,6 @@ G = 373/10^6. A fixed rational split there leaves a margin greater than
 1/100000 on each side. Monotonicity is proved by secants; no search over
 angles or parameter grid is part of the proof.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -111,7 +110,7 @@ theorem smallGap_monotone {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) : smallGap 
   have hb := meanHi_nonneg
   have hnumdiv := div_le_div_of_nonneg_right hnum hc.le
   have hincscale := mul_le_mul_of_nonneg_left hinc
-    (show 0 ≤ meanHi / (lengthHi * Far.c₀) by positivity)
+    (div_nonneg hb (mul_nonneg lengthHi_pos.le hc.le))
   change meanHi / (lengthHi * Far.c₀) * (v ^ 2 - u ^ 2) ≤
     meanHi / (lengthHi * Far.c₀) * (alphaLo ^ 2 * (y ^ 2 - x ^ 2)) at hincscale
   have hcoef : meanHi * alphaLo ^ 2 / (lengthHi * Far.c₀) ≤ xiCeiling := by
@@ -120,9 +119,14 @@ theorem smallGap_monotone {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) : smallGap 
   have he : (meanHi / lengthHi * (v ^ 2 - u ^ 2)) / Far.c₀ =
       meanHi / (lengthHi * Far.c₀) * (v ^ 2 - u ^ 2) := by ring
   rw [he] at hnumdiv
+  rw [sub_div] at hnumdiv
   change v ^ 2 - u ^ 2 ≤ alphaLo ^ 2 * (y ^ 2 - x ^ 2) at hinc
+  have hchange : meanHi / (lengthHi * Far.c₀) * (alphaLo ^ 2 * (y ^ 2 - x ^ 2)) =
+      meanHi * alphaLo ^ 2 / (lengthHi * Far.c₀) * (y ^ 2 - x ^ 2) := by ring
+  rw [hchange] at hincscale
+  have hbound := hnumdiv.trans (hincscale.trans hxscale)
   unfold smallGap
-  linarith
+  linarith only [hbound]
 
 theorem small_endpoint : smallGap xCeiling < -(1 / 100000 : ℝ) := by
   norm_num [smallGap, numeratorCeiling, positivePart, xCeiling, aCeiling,

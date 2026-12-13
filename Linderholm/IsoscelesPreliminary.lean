@@ -14,7 +14,6 @@ The coarse full-spectrum estimate first gives G < 1/200. The sharper
 projected estimate then gives G < 1/500 and seventh defect < 1/10.
 The argument compares quadratic deficits directly and uses exact secants.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -124,7 +123,7 @@ theorem actual_old_upper (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     areaDeficit K 1 ≤ aHi + pHi * actualAmplitude K ^ 2 / 240 + etaHi * isoscelesAmplitude K := by
   have h := area_envelope K hw hG
   have he : seventhEnergy K = actualAmplitude K ^ 2 := by
-    simp [seventhEnergy, actualAmplitude, curvatureCoefficient,
+    norm_num [seventhEnergy, actualAmplitude, curvatureCoefficient,
       RealFourier.curvatureComplexCoefficient_eq, mul_pow]
   rw [he] at h
   have hp := mul_le_mul_of_nonneg_right pi_bounds.2 (sq_nonneg (actualAmplitude K))

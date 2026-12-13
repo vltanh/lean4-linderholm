@@ -11,10 +11,8 @@ public import Linderholm.FarCertificates
 /-!
 # Rational bounds for the actual descent constants
 
-Only square comparisons and rational arithmetic are used. These modest
-precision bounds suffice for the far and tail exclusions.
-
-Uncompiled source draft.
+Square comparisons and rational arithmetic bound the constants used in
+the far and tail exclusions.
 -/
 
 @[expose] public section
@@ -109,8 +107,7 @@ theorem far_derivative_margin {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 47 / 100) :
 theorem far_derivative_square :
     2 * length ≤ (160 * Real.sqrt 2) * (7 / 50 : ℝ) ^ 2 := by
   have hslo := Far.sqrt_two_enclosure.1
-  have hshi := Far.sqrt_two_enclosure.2
-  unfold Far.sLo Far.sHi at hslo hshi
+  norm_num [Far.sLo] at hslo
   unfold length mean
   nlinarith
 

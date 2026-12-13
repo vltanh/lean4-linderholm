@@ -13,7 +13,6 @@ The jumps give precisely the actual cell masses.  The resulting identity
 identifies the residual Fourier energy with the derivative energy of the
 explicit primitive, including the first and seventh modes.
 
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -58,16 +57,18 @@ theorem ramp_complex_integration_by_parts {v : ℝ → ℝ} (hv : IsDensity v)
     (∫ x in (0 : ℝ)..l, (v x : ℂ) * G x) =
       (ramp v l : ℂ) * G l - ∫ x in (0 : ℝ)..l, (ramp v x : ℂ) * G' x := by
   have hvC : IntervalIntegrable (fun x => (v x : ℂ)) volume 0 l := by
-    apply RealFourier.complexBounded_intervalIntegrable (by fun_prop)
+    apply RealFourier.complexBounded_intervalIntegrable (C := 1)
+      (Complex.continuous_ofReal.measurable.comp hv.1)
     intro x
+    change ‖(v x : ℂ)‖ ≤ 1
     simpa only [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hv.2 x).1]
       using (hv.2 x).2
   have hi := hvC.mul_continuousOn hG.continuous.continuousOn
   have hp : Continuous (fun x => (ramp v x : ℂ) * G' x) := by
     have hc := (ramp_lipschitz hv).continuous
     fun_prop
-  have hre : ContDiff ℝ 1 (fun x => (G x).re) := by fun_prop
-  have him : ContDiff ℝ 1 (fun x => (G x).im) := by fun_prop
+  have hre : ContDiff ℝ 1 (fun x => (G x).re) := Complex.reCLM.contDiff.comp hG
+  have him : ContDiff ℝ 1 (fun x => (G x).im) := Complex.imCLM.contDiff.comp hG
   have hrd (x : ℝ) : deriv (fun x => (G x).re) x = (G' x).re := by
     exact ((Complex.reCLM.hasFDerivAt).comp_hasDerivAt x (hd x)).deriv
   have hid (x : ℝ) : deriv (fun x => (G x).im) x = (G' x).im := by
@@ -96,9 +97,14 @@ open ResidualTrig (phase)
 theorem phase_contDiff : ContDiff ℝ 1 phase := by
   have he : phase = fun x : ℝ => (Real.cos x : ℂ) + Complex.I * (Real.sin x : ℂ) := by
     funext x
-    ext <;> simp [phase]
+    apply Complex.ext <;> simp [phase, Complex.mul_re, Complex.mul_im,
+      Complex.cos_ofReal_re, Complex.sin_ofReal_re]
   rw [he]
-  fun_prop
+  have hc : ContDiff ℝ 1 (fun x : ℝ => (Real.cos x : ℂ)) :=
+    Complex.ofRealCLM.contDiff.comp Real.contDiff_cos
+  have hs : ContDiff ℝ 1 (fun x : ℝ => (Real.sin x : ℂ)) :=
+    Complex.ofRealCLM.contDiff.comp Real.contDiff_sin
+  exact hc.add (contDiff_const.mul hs)
 
 theorem primitive_test_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (G : ℝ → ℂ) (hG : Continuous G) :
@@ -117,12 +123,13 @@ theorem primitive_test_integral (K : ConvexBody) (hw : HasConstantWidth K.carrie
   · apply Finset.sum_congr rfl
     intro i _
     rw [intervalIntegral.integral_of_le (by positivity),
-      MeasureTheory.integral_indicator measurableSet_Ioc,
+      MeasureTheory.integral_indicator (show MeasurableSet (pieceInterval i) from measurableSet_Ioc),
       Measure.restrict_restrict_of_subset (pieceInterval_subset i),
       intervalIntegral.integral_of_le (by
         have h : (pieceIndex i : ℝ) ≤ ((pieceIndex i + 1 : ℕ) : ℝ) := by
           exact_mod_cast Nat.le_succ _
         exact mul_le_mul_of_nonneg_right h heptagonL_pos.le)]
+    rfl
   · intro i _
     have hc : Continuous (fun θ => (pieceValue K i θ : ℂ) * G θ) := by
       have hp := pieceValue_continuous K hw i
@@ -162,7 +169,7 @@ theorem primitive_test_sum (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     rw [← hs, ← intervalIntegral.integral_const_mul]
     apply intervalIntegral.integral_congr
     intro u _
-    simp only [pieceValue, if_pos rfl, add_sub_cancel_left, Complex.ofReal_mul]
+    simp only [pieceValue, ite_true, add_sub_cancel_left, Complex.ofReal_mul]
     ring
   have hright : (∫ θ in switch j.val..((j.val + 1 : ℕ) : ℝ) * heptagonP,
       (pieceValue K (j, 1) θ : ℂ) * G θ) = (cellSign j.val : ℂ) *
@@ -207,19 +214,23 @@ theorem cell_phase_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (G' := fun u => -Complex.I * (n : ℂ) * G ((j : ℝ) * heptagonP + u))
     (hGc.comp (by fun_prop)) (by fun_prop)
     (fun u => by
+      have hu : HasDerivAt (fun y : ℝ => (j : ℝ) * heptagonP + y) 1 u :=
+        (hasDerivAt_id u).const_add _
       convert (BlochGreen.phase_scaled_hasDerivAt (n : ℝ)
-        ((j : ℝ) * heptagonP + u)).comp u
-        ((hasDerivAt_id u).const_add ((j : ℝ) * heptagonP)) using 1 <;> simp [G])
+        ((j : ℝ) * heptagonP + u)).scomp u hu using 1 <;>
+        first | rfl | simp [G, smul_eq_mul])
   have hR := ramp_complex_integration_by_parts (rightDensity_isDensity K hw j)
     (l := heptagonL)
     (G := fun u => G (((j + 1 : ℕ) : ℝ) * heptagonP - u))
     (G' := fun u => Complex.I * (n : ℂ) * G (((j + 1 : ℕ) : ℝ) * heptagonP - u))
     (hGc.comp (by fun_prop)) (by fun_prop)
     (fun u => by
+      have hu : HasDerivAt (fun y : ℝ => ((j + 1 : ℕ) : ℝ) * heptagonP - y) (-1) u :=
+        (hasDerivAt_id u).const_sub _
       convert (BlochGreen.phase_scaled_hasDerivAt (n : ℝ)
-        (((j + 1 : ℕ) : ℝ) * heptagonP - u)).comp u
-        ((hasDerivAt_id u).const_sub (((j + 1 : ℕ) : ℝ) * heptagonP)) using 1
-      <;> simp only [G, neg_mul, mul_neg, neg_neg, mul_one] <;> ring)
+        (((j + 1 : ℕ) : ℝ) * heptagonP - u)).scomp u hu using 1
+      <;> first | rfl | simp only [G, smul_eq_mul, Complex.real_smul, Complex.ofReal_neg,
+        Complex.ofReal_one, Complex.ofReal_intCast, neg_mul, mul_neg, neg_neg, mul_one] <;> ring)
   have hend : ((j + 1 : ℕ) : ℝ) * heptagonP - heptagonL = switch j := by
     unfold switch heptagonP heptagonL
     push_cast
@@ -244,6 +255,7 @@ theorem cell_phase_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
       rw [← hleft, ← intervalIntegral.integral_const_mul]
       apply intervalIntegral.integral_congr_Ioo_of_le heptagonL_pos.le
       intro u hu
+      dsimp only
       rw [deviation_left K hw j hu]
       push_cast
       ring
@@ -254,6 +266,7 @@ theorem cell_phase_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
       rw [← hright, ← intervalIntegral.integral_const_mul]
       apply intervalIntegral.integral_congr_Ioo_of_le heptagonL_pos.le
       intro u hu
+      dsimp only
       rw [deviation_right K hw j hu]
       push_cast
       ring
@@ -297,11 +310,13 @@ theorem weak_phase_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
   have hs := intervalIntegral.sum_integral_adjacent_intervals
     (a := fun j : ℕ => (j : ℝ) * heptagonP) (n := 14) (fun j _ => hi _ _)
   have hp : (14 : ℝ) * heptagonP = 2 * Real.pi := by unfold heptagonP; ring
-  rw [Nat.cast_zero, zero_mul, hp] at hs
+  rw [Nat.cast_zero, zero_mul, Nat.cast_ofNat, hp] at hs
   rw [← hs]
   simp_rw [cell_phase_integral K hw]
+  have hphase : Continuous (fun θ : ℝ => phase (-(n : ℝ) * θ)) :=
+    BlochGreen.phase_continuous.comp (by fun_prop)
   rw [Finset.sum_add_distrib, ← Finset.mul_sum,
-    ← primitive_test_sum K hw _ (BlochGreen.phase_continuous.comp (by fun_prop))]
+    ← primitive_test_sum K hw _ hphase]
 
 theorem phase_odd_pi (n : ℤ) (hn : Odd n) : phase (-(n : ℝ) * Real.pi) = -1 := by
   obtain ⟨k, hk⟩ := hn
@@ -313,7 +328,7 @@ theorem phase_odd_pi (n : ℤ) (hn : Odd n) : phase (-(n : ℝ) * Real.pi) = -1 
   have hp := BlochGreen.phase_int_period (-k)
   simp only [Int.cast_neg] at hp
   rw [hp, one_mul]
-  ext <;> simp [phase]
+  apply Complex.ext <;> simp [phase]
 
 theorem switch_atoms_odd (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (n : ℤ) (hn : Odd n) :

@@ -15,7 +15,6 @@ aspect descent. The low-amplitude case uses the seventh coefficient and
 its paired twenty-first test; the remaining cases use actual isosceles
 triangles. Every scalar bound is outward and proved exactly.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -90,7 +89,8 @@ theorem descent_numerator_le (K : ConvexBody) (hw : HasConstantWidth K.carrier 1
     apply (div_le_div_iff₀ (mul_pos (by norm_num) lengthHi_pos) (mul_pos (by norm_num) length_pos)).mpr
     have h₁ := mul_le_mul_of_nonneg_left (show 2 * length ≤ 2 * lengthHi by linarith [length_bounds.2])
       (sq_nonneg (positivePart (xValue (ActualRecovery.seventhDefect K))))
-    have h₂ := mul_le_mul_of_nonneg_right hjsq (show 0 ≤ 2 * lengthHi by positivity)
+    have h₂ := mul_le_mul_of_nonneg_right hjsq
+      (mul_nonneg (show 0 ≤ (2 : ℝ) by norm_num) lengthHi_pos.le)
     nlinarith
   unfold numeratorCeiling
   linarith [mean_bounds.2]
