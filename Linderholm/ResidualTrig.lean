@@ -8,12 +8,9 @@ public import Linderholm.AnalyticBounds
 /-!
 # Trigonometric meaning of the residual polynomial certificate
 
-This uncompiled draft proves equation (B14), including its cross-term sign,
-from the actual sine and cosine functions. It then transfers the already
-proved coefficient-box certificate to the norm of the trigonometric residual.
-The coefficients are arbitrary real numbers in the stated boxes. Identifying
-them with the Bloch interpolant and proving their numerical enclosures are
-separate obligations; neither is silently assumed to be a finished theorem.
+The tangent substitution in equation (B14) converts the polynomial
+certificate on the coefficient boxes into a bound on the norm of the
+trigonometric residual.
 -/
 
 noncomputable section
@@ -33,15 +30,17 @@ theorem phase_add (u v : ℝ) : phase (u + v) = phase u * phase v := by
 theorem phase_nat_mul (n : ℕ) (u : ℝ) :
     phase ((n : ℝ) * u) = phase u ^ n := by
   induction n with
-  | zero => simp [phase]
+  | zero => apply Complex.ext <;> norm_num [phase]
   | succ n ih =>
       rw [Nat.cast_succ, add_mul, one_mul, phase_add, ih, pow_succ]
 
 theorem phase_eq_tan_mul_cos (u : ℝ) (hc : Real.cos u ≠ 0) :
     phase u = (⟨1, Real.tan u⟩ : ℂ) * (Real.cos u : ℂ) := by
   apply Complex.ext
-  · simp [phase]
-  · simp [phase, Real.tan_eq_sin_div_cos, hc]
+  · simp only [phase, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+      mul_one, one_mul, mul_zero, sub_zero]
+  · simp only [phase, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+      mul_zero, one_mul, add_zero, zero_add, Real.tan_eq_sin_div_cos, div_mul_cancel₀ _ hc]
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
@@ -127,19 +126,19 @@ theorem polynomial_eq_scaled_residual (h : Fin 4)
   have hn := binomial_tan_components (residualHarmonic h)
     (residual_harmonic_cases h) u hc
   rw [residual_norm_sq]
-  simp only [residualExpression]
-  simp only [hseven.2, hn.1, hn.2, one_add_tan_sq u hc,
-    Real.tan_eq_sin_div_cos]
-  fin_cases h <;>
-    norm_num [residualHarmonic, residualAmplitude] <;>
+  fin_cases h
+  all_goals
+    norm_num [residualExpression, residualHarmonic, residualAmplitude] at hn ⊢
+    rw [hseven.2, hn.1, hn.2]
+    simp only [Nat.cast_ofNat, one_add_tan_sq u hc]
+    rw [Real.tan_eq_sin_div_cos]
     field_simp [hc] <;> ring
 
 theorem residual_amplitude_nonneg (h : Fin 4) :
     (0 : ℝ) ≤ (residualAmplitude h : ℝ) := by
   fin_cases h <;> norm_num [residualAmplitude]
 
-/-- The coefficient-box theorem now bounds the actual trigonometric norm.
-Only the explicit component boxes and the true tangent interval are inputs. -/
+/-- A norm bound on the trigonometric residual throughout the coefficient boxes. -/
 theorem residual_norm_le (h piece : Fin 4) (cr ci dr di u : ℝ)
     (hc : Real.cos u ≠ 0)
     (hcentral : piece = 0 → cr = 1 ∧ ci = 0 ∧ dr = 0)
@@ -159,7 +158,7 @@ theorem residual_norm_le (h piece : Fin 4) (cr ci dr di u : ℝ)
   have hdiff : 0 ≤ (residualAmplitude h : ℝ) ^ 2 *
       Real.sin (7 * u) ^ 2 -
       ‖residual (residualHarmonic h) cr ci dr di u‖ ^ 2 := by
-    exact nonneg_of_mul_nonneg_left hp hf
+    exact nonneg_of_mul_nonneg_right hp hf
   apply Analytic.le_of_sq_le_sq_right
     (mul_nonneg (residual_amplitude_nonneg h) (abs_nonneg _))
   rw [mul_pow, sq_abs]

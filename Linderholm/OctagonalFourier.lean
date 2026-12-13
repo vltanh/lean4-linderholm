@@ -9,12 +9,10 @@ public import Linderholm.CurvatureParseval
 /-!
 # The integrated octagonal projection, including all Fourier modes
 
-This uncompiled draft proves the subgroup-projection multiplier identity,
-applies infinite Parseval, and obtains the sharp bound for the entire residue
-class 1 modulo 8. For real curvature the positive and negative indices in
-this class correspond exactly to the positive-frequency residue pair
-1,7 modulo 8. The coefficient normalization is Mathlib's complex mean
-normalization, hence the factor four in the final sum.
+The subgroup-projection multiplier and Parseval give the sharp energy
+bound for the full residue class 1 modulo 8. For real curvature, taking
+positive frequencies pairs the residue classes 1 and 7 modulo 8.
+Mathlib's complex mean normalization gives the factor four in the sum.
 -/
 
 noncomputable section
@@ -60,6 +58,7 @@ theorem coefficient_shift (f : Circle → ℂ) (n : ℤ) (t : Circle) :
         fourier n t * (fourier (-n) x * f x) ∂haarAddCircle := by
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun x => by
+        change fourier (-n) (x - t) * f x = fourier n t * (fourier (-n) x * f x)
         rw [sub_eq_add_neg, character_add, character_neg_argument]
         ring
     _ = _ := integral_const_mul _ _
@@ -92,14 +91,20 @@ theorem projection_coefficient (f : Circle → ℝ)
       2 * fourierCoeff (fun x => (f x : ℂ)) (8 * m + 1) := by
   unfold projection
   rw [fourierCoeff.const_mul]
+  have he : (fun x : Circle => ∑ j : Fin 8,
+      fourier (-1) (j.val • step) * (f (x + j.val • step) : ℂ)) =
+      ∑ j : Fin 8, fun x : Circle =>
+        fourier (-1) (j.val • step) * (f (x + j.val • step) : ℂ) := by
+    funext x
+    rw [Finset.sum_apply]
   have hsum := fourierCoeff.sum Finset.univ
     (fun j : Fin 8 => fun x : Circle =>
       fourier (-1) (j.val • step) * (f (x + j.val • step) : ℂ))
     (fun j _ => (hf.comp_add_right (j.val • step)).const_mul _)
   have heval := congrFun hsum (8 * m + 1)
   simp only [Finset.sum_apply] at heval
-  rw [heval]
-  simp_rw [fourierCoeff.const_mul, coefficient_shift,
+  rw [he, heval]
+  simp_rw [fourierCoeff.const_mul, coefficient_shift (fun x : Circle => (f x : ℂ)),
     selected_character, ← mul_assoc, ← fourier_add]
   norm_num [fourier_zero] <;> ring
 
@@ -114,6 +119,7 @@ theorem step_character :
     fourier (-1) step = (⟨Real.sqrt 2 / 2, -Real.sqrt 2 / 2⟩ : ℂ) := by
   unfold step
   rw [fourier_coe_apply]
+  simp only [Int.cast_neg, Int.cast_one]
   have he : (2 * (Real.pi : ℂ) * Complex.I * (-1) *
       ((Real.pi / 4 : ℝ) : ℂ) / ((2 * Real.pi : ℝ) : ℂ)) =
       ((-(Real.pi / 4) : ℝ) : ℂ) * Complex.I := by
@@ -121,8 +127,8 @@ theorem step_character :
     field_simp [Real.pi_ne_zero] <;> ring
   rw [he]
   apply Complex.ext <;>
-    simp [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
-      Real.cos_pi_div_four, Real.sin_pi_div_four]
+    simp only [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
+      Real.cos_neg, Real.sin_neg, Real.cos_pi_div_four, Real.sin_pi_div_four] <;> ring
 
 theorem weight_formula (j : Fin 8) :
     fourier (-1) (j.val • step) = (⟨weightRe j, weightIm j⟩ : ℂ) := by
@@ -212,12 +218,14 @@ theorem projection_parseval (f : Circle → ℝ) (hf : Measurable f)
     HasSum (fun n : ℤ => ‖fourierCoeff (projection f) n‖ ^ 2)
       (∫ x : Circle, ‖projection f x‖ ^ 2 ∂haarAddCircle) := by
   let hLp := projection_memLp f hf ha hb
-  have h := hasSum_sq_fourierCoeff hLp.toLp
-  have hc := fourierCoeff_congr_ae hLp.coeFn_toLp
-  have hi : (∫ x : Circle, ‖hLp.toLp x‖ ^ 2 ∂haarAddCircle) =
+  let g := hLp.toLp (projection f)
+  have h := hasSum_sq_fourierCoeff g
+  have hcoe : (g : Circle → ℂ) =ᵐ[haarAddCircle] projection f := MemLp.coeFn_toLp hLp
+  have hc := fourierCoeff_congr_ae hcoe
+  have hi : (∫ x : Circle, ‖g x‖ ^ 2 ∂haarAddCircle) =
       ∫ x : Circle, ‖projection f x‖ ^ 2 ∂haarAddCircle := by
     apply integral_congr_ae
-    filter_upwards [hLp.coeFn_toLp] with x hx
+    filter_upwards [hcoe] with x hx
     rw [hx]
   rw [hc, hi] at h
   exact h
@@ -248,10 +256,11 @@ theorem residue_class_energy_le (f : Circle → ℝ) (hf : Measurable f)
     apply Integrable.of_bound
       (Complex.continuous_ofReal.measurable.comp hf).aestronglyMeasurable (1 / 2)
     exact Filter.Eventually.of_forall fun x => by
-      simpa only [Complex.norm_real, Real.norm_eq_abs] using hb x
+      simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using hb x
   have hsum := (projection_parseval f hf ha hb).summable
   have hinj : Function.Injective (fun m : ℤ => 8 * m + 1) := by
     intro m n hmn
+    change 8 * m + 1 = 8 * n + 1 at hmn
     omega
   have hcomp := hsum.comp_injective hinj
   have hle := hcomp.tsum_le_tsum_of_inj (fun m : ℤ => 8 * m + 1) hinj
@@ -272,7 +281,8 @@ def oddPart (f : Circle → ℝ) (x : Circle) : ℝ :=
   (f x - f (x + (4 : ℕ) • step)) / 2
 
 theorem eight_step_nat : (8 : ℕ) • step = 0 := by
-  simpa only [natCast_zsmul] using eight_step
+  have h : ((8 : ℕ) : ℤ) • step = 0 := eight_step
+  simpa only [natCast_zsmul] using h
 
 theorem oddPart_antipodal (f : Circle → ℝ) (x : Circle) :
     oddPart f (x + (4 : ℕ) • step) = -oddPart f x := by
@@ -290,7 +300,7 @@ theorem oddPart_measurable (f : Circle → ℝ) (hf : Measurable f) :
 theorem oddPart_abs_le (f : Circle → ℝ)
     (hb : ∀ x, |f x| ≤ (1 / 2 : ℝ)) (x : Circle) :
     |oddPart f x| ≤ (1 / 2 : ℝ) := by
-  have hs := abs_sub_le (f x) (f (x + (4 : ℕ) • step))
+  have hs := abs_sub (f x) (f (x + (4 : ℕ) • step))
   unfold oddPart
   rw [abs_div]
   norm_num
@@ -305,8 +315,13 @@ theorem coefficient_sub (f g : Circle → ℂ)
     (by simpa only [smul_eq_mul] using hg.fourier_smul (-n))
 
 theorem halfturn_character : fourier 1 ((4 : ℕ) • step) = (-1 : ℂ) := by
-  have h : fourier (-1) ((4 : ℕ) • step) = (-1 : ℂ) := weight_formula (4 : Fin 8)
+  have h : fourier (-1) ((4 : ℕ) • step) = (-1 : ℂ) := by
+    have h := weight_formula (4 : Fin 8)
+    apply Complex.ext
+    · simpa [weightRe, weightIm] using congrArg Complex.re h
+    · simpa [weightRe, weightIm] using congrArg Complex.im h
   rw [fourier_neg] at h
+  change star (fourier 1 ((4 : ℕ) • step)) = (-1 : ℂ) at h
   have hc := congrArg star h
   simpa only [star_star, star_neg, star_one] using hc
 
@@ -322,7 +337,7 @@ theorem oddPart_coefficient (f : Circle → ℝ)
     simp [oddPart, div_eq_mul_inv] <;> ring
   rw [he, fourierCoeff.const_mul,
     coefficient_sub _ _ hf (hf.comp_add_right ((4 : ℕ) • step)),
-    coefficient_shift, selected_character, halfturn_character]
+    coefficient_shift (fun x : Circle => (f x : ℂ)), selected_character, halfturn_character]
   ring
 
 /-- This sharp infinite energy bound holds for every measurable bounded real
@@ -335,7 +350,7 @@ theorem residue_class_energy_le_of_bound (f : Circle → ℝ) (hf : Measurable f
     apply Integrable.of_bound
       (Complex.continuous_ofReal.measurable.comp hf).aestronglyMeasurable (1 / 2)
     exact Filter.Eventually.of_forall fun x => by
-      simpa only [Complex.norm_real, Real.norm_eq_abs] using hb x
+      simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using hb x
   have h := residue_class_energy_le (oddPart f) (oddPart_measurable f hf)
     (oddPart_antipodal f) (oddPart_abs_le f hb)
   simpa only [oddPart_coefficient f hI] using h

@@ -15,7 +15,6 @@ The constant and coordinate boxes in `MiddleCertificates` are discharged
 from `RootSpecification`, rather than assumed. Ordinary rational decision
 checks are connected to the real expressions by structural soundness.
 
-Uncompiled source draft; no build, compilation or external oracle is used.
 -/
 
 @[expose] public section
@@ -74,7 +73,7 @@ theorem geometry_checks : ∀ i : Fin 4,
         (Expr.bounds ResidualCoefficients.inputBoxes (geometryExpr i)).lower ∧
       (Expr.bounds ResidualCoefficients.inputBoxes (geometryExpr i)).upper ≤
         (geometryBox i).upper := by
-  decide
+  decide +kernel
 
 theorem geometry_contained {z : ℝ} (hz : RootSpecification z) (i : Fin 4) :
     (geometryBox i).Contains (geometryValue z i) := by
@@ -96,7 +95,7 @@ theorem scale_checks :
       (Expr.bounds ResidualCoefficients.inputBoxes baseScaleSquaredExpr).lower ∧
     (Expr.bounds ResidualCoefficients.inputBoxes baseScaleSquaredExpr).upper ≤
       scaleBox.upper ^ 2 := by
-  decide
+  decide +kernel
 
 theorem scale_contained {z : ℝ} (hz : RootSpecification z) :
     scaleBox.Contains (aspectScale z) := by
@@ -128,11 +127,11 @@ theorem values_contained {z : ℝ} (hz : RootSpecification z) :
   fin_cases i
   · exact HeptagonEnclosures.pi_contains
   · exact sqrtTwo_contained
-  · simpa [geometryBox, geometryValue] using geometry_contained hz 0
-  · simpa [geometryBox, geometryValue] using geometry_contained hz 1
+  · simpa [boxes, values, geometryBox, geometryValue] using geometry_contained hz 0
+  · simpa [boxes, values, geometryBox, geometryValue] using geometry_contained hz 1
   · exact scale_contained hz
-  · simpa [geometryBox, geometryValue] using geometry_contained hz 3
-  · simpa [geometryBox, geometryValue] using geometry_contained hz 2
+  · simpa [boxes, values, geometryBox, geometryValue] using geometry_contained hz 3
+  · simpa [boxes, values, geometryBox, geometryValue] using geometry_contained hz 2
 
 def kExpr : Expr := 4 * (Expr.var 1 - 1) / (Expr.var 0 * Expr.var 1)
 def kappaExpr : Expr := 81 * Expr.var 0 / 14000
@@ -184,7 +183,7 @@ theorem vertex_checks : ∀ v : Fin 10,
     Expr.safe boxes (balancedExpr v) = true ∧
     (IntervalCertificate.balancedGBox v).lower ≤ (Expr.bounds boxes (balancedExpr v)).lower ∧
     (Expr.bounds boxes (balancedExpr v)).upper ≤ (IntervalCertificate.balancedGBox v).upper := by
-  decide
+  decide +kernel
 
 theorem enclosed_by {z : ℝ} (hz : RootSpecification z) (e : Expr) (I : Interval)
     (hs : Expr.safe boxes e = true)
@@ -213,7 +212,7 @@ theorem constant_narrowing_checks :
     tightAreaBox.upper ≤ IntervalCertificate.areaBox.upper ∧
     IntervalCertificate.hBox.lower ≤ tightHBox.lower ∧
     tightHBox.upper ≤ IntervalCertificate.hBox.upper := by
-  decide
+  decide +kernel
 
 theorem constant_boxes {z : ℝ} (hz : RootSpecification z) :
     IntervalCertificate.piBox.Contains Real.pi ∧
@@ -227,13 +226,13 @@ theorem constant_boxes {z : ℝ} (hz : RootSpecification z) :
   have hH := values_contained hz 3
   dsimp [boxes, values] at hp hs hA hH
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · exact (by exact_mod_cast hpl).trans hp.1
+  · exact ((Rat.cast_le (K := ℝ)).mpr hpl).trans hp.1
   · exact hp.2.trans (by exact_mod_cast hpu)
-  · exact (by exact_mod_cast hsl).trans hs.1
+  · exact ((Rat.cast_le (K := ℝ)).mpr hsl).trans hs.1
   · exact hs.2.trans (by exact_mod_cast hsu)
-  · exact (by exact_mod_cast hal).trans hA.1
+  · exact ((Rat.cast_le (K := ℝ)).mpr hal).trans hA.1
   · exact hA.2.trans (by exact_mod_cast hau)
-  · exact (by exact_mod_cast hhl).trans hH.1
+  · exact ((Rat.cast_le (K := ℝ)).mpr hhl).trans hH.1
   · exact hH.2.trans (by exact_mod_cast hhu)
 
 /-- All seventeen true polygon/branch incidences have a strict margin.

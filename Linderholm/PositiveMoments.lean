@@ -15,7 +15,6 @@ space, then applied to square-root-weighted characters in L². Thus the
 Toeplitz inequality is a consequence of a nonnegative density, rather than
 an additional hypothesis on its Fourier coefficients.
 
-This is an uncompiled source draft.
 -/
 
 @[expose] public section
@@ -42,6 +41,7 @@ theorem three_vectors {E : Type*} [NormedAddCommGroup E]
     dsimp [w, q, a, b]
     rw [inner_add_left, inner_smul_left, inner_smul_left]
     simp only [RCLike.conj_mul, Complex.ofReal_add, Complex.ofReal_pow]
+    rfl
   have hcross : (conj a * b * inner ℂ u v).re ≤
       ‖a‖ * ‖b‖ * ‖inner ℂ u v‖ := by
     simpa only [norm_mul, Complex.norm_conj] using
@@ -54,9 +54,9 @@ theorem three_vectors {E : Type*} [NormedAddCommGroup E]
     have hformula : ‖w‖ ^ 2 =
         e * q + 2 * (conj a * b * inner ℂ u v).re := by
       dsimp [w, q]
-      rw [norm_add_sq, norm_smul, norm_smul, mul_pow, mul_pow,
+      rw [norm_add_sq (𝕜 := ℂ), norm_smul, norm_smul, mul_pow, mul_pow,
         inner_smul_left, inner_smul_right, hu, hv]
-      simp only [mul_assoc]
+      simp only [mul_assoc, RCLike.re_eq_complex_re]
       ring
     rw [hformula]
     nlinarith
@@ -73,7 +73,7 @@ theorem three_vectors {E : Type*} [NormedAddCommGroup E]
     positivity
   · have hpos : 0 < q := lt_of_le_of_ne hq (Ne.symm hzero)
     change q ≤ e * (e + ‖inner ℂ u v‖)
-    apply (mul_le_mul_right hpos).mp
+    apply (le_of_mul_le_mul_right _ hpos)
     nlinarith [hsq, hupper]
 
 abbrev Circle := OctagonalFourier.Circle
@@ -151,8 +151,8 @@ theorem vector_norm_sq {a : Circle → ℝ} {C : ℝ}
     (ha : Measurable a) (h0 : ∀ x, 0 ≤ a x) (hC : ∀ x, a x ≤ C) (i : ℤ) :
     ‖vector ha hC i‖ ^ 2 = mass a := by
   have h := congrArg Complex.re (vector_inner ha h0 hC i i)
-  simpa only [sub_self, coefficient_zero, Complex.ofReal_re,
-    inner_self_eq_norm_sq] using h.symm
+  rw [← RCLike.re_eq_complex_re, inner_self_eq_norm_sq, sub_self, coefficient_zero] at h
+  exact h
 
 /-- Every nonnegative bounded measurable density satisfies the three-moment
 Toeplitz constraint, including the zero-mass case. -/
@@ -214,8 +214,8 @@ theorem curvatureWeight_bounds (K : ConvexBody)
     rw [abs_mul]
     nlinarith [mul_le_mul_of_nonneg_right hr (abs_nonneg (fourier 7 x).re)]
   have hp' := abs_le.mp hp
-  dsimp [curvatureWeight]
-  constructor <;> linarith
+  unfold curvatureWeight
+  constructor <;> linarith [hp'.1, hp'.2]
 
 /-- An actual-body positive-moment constraint, with all measure and Gram
 hypotheses discharged from constant width. -/

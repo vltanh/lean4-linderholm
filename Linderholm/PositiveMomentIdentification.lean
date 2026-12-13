@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Linderholm.PositiveMoments
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # Identification of the positive moments with curvature harmonics
@@ -14,7 +15,6 @@ and eleventh curvature coefficients. The vanishing low modes of |cos 7t|
 follow from its short period, with an exact character multiplier argument.
 No prescribed Fourier table or matrix-positivity hypothesis is used.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -45,7 +45,10 @@ theorem fourier_real (n : ℤ) (t : ℝ) :
 
 theorem realCharacter_coe (n : ℤ) (t : ℝ) :
     realCharacter n (t : Circle) = Real.cos ((n : ℝ) * t) := by
-  simp [realCharacter, fourier_real]
+  unfold realCharacter
+  rw [fourier_real]
+  simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, add_zero]
 
 theorem realCharacter_measurable (n : ℤ) : Measurable (realCharacter n) :=
   Complex.continuous_re.measurable.comp (fourier n).continuous.measurable
@@ -69,7 +72,8 @@ theorem coefficient_add {a b : Circle → ℝ}
     (ha : Integrable (fun x => (a x : ℂ)) haarAddCircle)
     (hb : Integrable (fun x => (b x : ℂ)) haarAddCircle) (n : ℤ) :
     coefficient (fun x => a x + b x) n = coefficient a n + coefficient b n := by
-  simpa [coefficient, Complex.ofReal_add] using congrFun (fourierCoeff.add ha hb) n
+  simp only [coefficient, Complex.ofReal_add]
+  exact congrFun (fourierCoeff.add ha hb) n
 
 theorem coefficient_const_mul (a : Circle → ℝ) (c : ℝ) (n : ℤ) :
     coefficient (fun x => c * a x) n = (c : ℂ) * coefficient a n := by
@@ -81,6 +85,7 @@ theorem coefficient_character_mul (f : Circle → ℂ) (m n : ℤ) :
   simp only [fourierCoeff, smul_eq_mul]
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x => by
+    change fourier (-n) x * (fourier m x * f x) = fourier (-(n - m)) x * f x
     rw [← mul_assoc, ← fourier_add]
     have hi : -n + m = -(n - m) := by ring
     rw [hi]
@@ -102,7 +107,9 @@ theorem coefficient_realCharacter_mul {r : Circle → ℝ}
       hr.fourier_smul m)
     (show Integrable (fun x => fourier (-m) x * (r x : ℂ)) haarAddCircle from
       hr.fourier_smul (-m))) n
-  simp only [Pi.add_apply] at hsum
+  change fourierCoeff (fun x => fourier m x * (r x : ℂ) + fourier (-m) x * (r x : ℂ)) n =
+    fourierCoeff (fun x => fourier m x * (r x : ℂ)) n +
+      fourierCoeff (fun x => fourier (-m) x * (r x : ℂ)) n at hsum
   rw [hsum, coefficient_character_mul, coefficient_character_mul]
   simp only [sub_neg_eq_add, coefficient]
   ring
@@ -135,17 +142,18 @@ theorem character_step_ne_one (n : ℤ) (hn0 : 0 < n) (hn7 : n < 7) :
 /-- Short-period invariance kills all the relevant low even harmonics. -/
 theorem abs_seventh_low_coefficient (n : ℤ) (hn0 : 0 < n) (hn7 : n < 7) :
     coefficient (fun x => |realCharacter 7 x|) n = 0 := by
-  have hshift : (fun x : Circle => (|realCharacter 7 (x + heptagonStep)| : ℂ)) =
-      fun x : Circle => (|realCharacter 7 x| : ℂ) := by
+  have hshift : (fun x : Circle => ((|realCharacter 7 (x + heptagonStep)| : ℝ) : ℂ)) =
+      fun x : Circle => ((|realCharacter 7 x| : ℝ) : ℂ) := by
     funext x
     rw [abs_seventh_period]
   have h := OctagonalFourier.coefficient_shift
-    (fun x => (|realCharacter 7 x| : ℂ)) n heptagonStep
+    (fun x => ((|realCharacter 7 x| : ℝ) : ℂ)) n heptagonStep
   rw [hshift] at h
   have he : (fourier n heptagonStep - 1) *
       coefficient (fun x => |realCharacter 7 x|) n = 0 := by
-    dsimp [coefficient]
-    linear_combination h
+    change coefficient (fun x => |realCharacter 7 x|) n =
+      fourier n heptagonStep * coefficient (fun x => |realCharacter 7 x|) n at h
+    linear_combination -h
   exact (mul_eq_zero.mp he).resolve_left
     (sub_ne_zero.mpr (character_step_ne_one n hn0 hn7))
 
@@ -161,10 +169,10 @@ theorem integral_abs_cos :
         ∫ t in -(Real.pi / 2)..Real.pi / 2, Real.cos t := by
       apply intervalIntegral.integral_congr
       intro t ht
-      rw [uIcc_of_le (by positivity)] at ht
+      rw [uIcc_of_le (show -(Real.pi / 2) ≤ Real.pi / 2 by linarith [Real.pi_pos])] at ht
       exact abs_of_nonneg (Real.cos_nonneg_of_mem_Icc ⟨ht.1, ht.2⟩)
-    rw [he, intervalIntegral.integral_cos]
-    simp
+    rw [he, integral_cos]
+    norm_num
   have hperiod := hp.intervalIntegral_add_eq (-(Real.pi / 2)) 0
   have hsingle : (∫ t in (0 : ℝ)..Real.pi, |Real.cos t|) = 2 := by
     calc
@@ -189,18 +197,19 @@ theorem integral_abs_cos_seven :
     (a := (0 : ℝ)) (b := 2 * Real.pi) (c := 7)
     (fun t : ℝ => |Real.cos t|) (by norm_num : (7 : ℝ) ≠ 0)
   have he : (∫ t in (0 : ℝ)..7 * (2 * Real.pi), |Real.cos t|) = 28 := by
-    simpa [zsmul_eq_mul, integral_abs_cos] using hperiod
+    simpa [zsmul_eq_mul, integral_abs_cos, show (7 : ℝ) * 4 = 28 by norm_num]
+      using hperiod
   norm_num [he, smul_eq_mul] at hscale
   exact hscale
 
 theorem abs_seventh_mass : mass (fun x => |realCharacter 7 x|) = 2 / Real.pi := by
   have h := fourierCoeff_eq_intervalIntegral
-    (fun x : Circle => (|realCharacter 7 x| : ℂ)) 0 0
+    (fun x : Circle => ((|realCharacter 7 x| : ℝ) : ℂ)) 0 0
   change coefficient (fun x => |realCharacter 7 x|) 0 = _ at h
   rw [coefficient_zero] at h
   simp only [zero_add, neg_zero, fourier_zero, one_smul] at h
   have hint : (∫ t in (0 : ℝ)..2 * Real.pi,
-      (|realCharacter 7 (t : Circle)| : ℂ)) = (4 : ℂ) := by
+      ((|realCharacter 7 (t : Circle)| : ℝ) : ℂ)) = (4 : ℂ) := by
     simp_rw [realCharacter_coe]
     norm_num only [Int.cast_ofNat]
     rw [intervalIntegral.integral_ofReal, integral_abs_cos_seven]
@@ -224,31 +233,32 @@ theorem curvatureWeight_coefficient (K : ConvexBody)
         coefficient (fun x => |realCharacter 7 x|) n / 2 := by
   let r := OctagonalFourier.liftedCurvature K
   have hr : Integrable (fun x => (r x : ℂ)) haarAddCircle := by
-    apply bounded_integrable
+    apply bounded_integrable (C := 1 / 2)
       (Complex.continuous_ofReal.measurable.comp
         (OctagonalFourier.liftedCurvature_measurable K))
     intro x
-    simpa only [Complex.norm_real, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using
       OctagonalFourier.liftedCurvature_abs_le K hw x
   have hprod : Integrable (fun x => ((r x * realCharacter 7 x : ℝ) : ℂ))
       haarAddCircle := by
-    apply bounded_integrable
+    apply bounded_integrable (C := 1 / 2)
       (Complex.continuous_ofReal.measurable.comp
         ((OctagonalFourier.liftedCurvature_measurable K).mul
           (realCharacter_measurable 7)))
     intro x
-    simp only [Complex.norm_real, Real.norm_eq_abs, abs_mul]
+    simp only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs, Pi.mul_apply, abs_mul]
     exact (mul_le_mul (OctagonalFourier.liftedCurvature_abs_le K hw x)
       (realCharacter_abs_le_one 7 x) (abs_nonneg _) (by norm_num)).trans_eq
       (mul_one _)
   have habs : Integrable (fun x => ((|realCharacter 7 x| / 2 : ℝ) : ℂ))
       haarAddCircle := by
-    apply bounded_integrable
+    apply bounded_integrable (C := 1 / 2)
       (Complex.continuous_ofReal.measurable.comp
         ((realCharacter_measurable 7).abs.div_const 2))
     intro x
-    simpa only [Complex.norm_real, Real.norm_eq_abs, abs_div, abs_abs,
-      abs_ofNat] using div_le_div_of_nonneg_right (realCharacter_abs_le_one 7 x)
+    simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs, abs_div, abs_abs,
+      abs_of_nonneg (show (0 : ℝ) ≤ 2 by norm_num)] using
+        div_le_div_of_nonneg_right (realCharacter_abs_le_one 7 x)
         (by norm_num : (0 : ℝ) ≤ 2)
   change coefficient
     (fun x => r x * realCharacter 7 x + |realCharacter 7 x| / 2) n = _
@@ -273,7 +283,7 @@ theorem curvatureHarmonic_neg (K : ConvexBody) (n : ℤ) :
     curvatureHarmonic K (-n) = conj (curvatureHarmonic K n) := by
   have h := coefficient_neg (OctagonalFourier.liftedCurvature K) n
   simp only [coefficient, OctagonalFourier.liftedCurvature_coefficient] at h
-  simp [curvatureHarmonic, h]
+  simp only [curvatureHarmonic, h, map_mul, map_ofNat]
 
 /-- The mass is exactly the signed seventh-harmonic deficit. After rotating
 the seventh coefficient to the negative real axis this becomes 2/pi−|r₇|. -/
@@ -288,6 +298,10 @@ theorem curvatureWeight_epsilon (K : ConvexBody)
   rw [hn] at h
   have hr := congrArg Complex.re h
   simp [curvatureHarmonic, epsilon, Complex.add_re, Complex.div_re] at hr ⊢
+  have hdiv : 2 * Real.pi / (Real.pi * Real.pi) / 2 = 1 / Real.pi := by
+    field_simp [Real.pi_ne_zero]
+  rw [hdiv] at hr
+  rw [show (2 : ℝ) / Real.pi = 2 * (1 / Real.pi) by ring]
   linarith
 
 /-- RM5, for the actual curvature of every width-one convex body. The
@@ -309,17 +323,18 @@ theorem actual_curvature_ninth_constraint (K : ConvexBody)
     show (2 + 7 : ℤ) = 9 by norm_num] at htwo
   norm_num only [show (4 - 7 : ℤ) = -3 by norm_num,
     show (4 + 7 : ℤ) = 11 by norm_num] at hfour
+  have hcancel (r : ℝ) : 2 * (r / 2) = r := by ring
   have hreverse : |‖curvatureHarmonic K 9‖ - ‖curvatureHarmonic K 5‖| ≤
       2 * ‖moment (curvatureWeight K) 2‖ := by
     rw [htwo, curvatureHarmonic_neg]
     have h := abs_norm_sub_norm_le (curvatureHarmonic K 9)
       (-conj (curvatureHarmonic K 5))
-    simpa [norm_div, norm_neg, Complex.norm_conj, sub_neg_eq_add, add_comm] using h
+    simpa [norm_div, norm_neg, Complex.norm_conj, sub_neg_eq_add, add_comm, hcancel] using h
   have htriangle : 2 * ‖moment (curvatureWeight K) 4‖ ≤
       ‖curvatureHarmonic K 3‖ + ‖curvatureHarmonic K 11‖ := by
     rw [hfour, curvatureHarmonic_neg, norm_div]
     norm_num
-    simpa only [Complex.norm_conj] using norm_add_le
+    simpa only [Complex.norm_conj, hcancel] using norm_add_le
       (conj (curvatureHarmonic K 3)) (curvatureHarmonic K 11)
   have hs := mul_le_mul hreverse hreverse (abs_nonneg _)
     (mul_nonneg (by norm_num) (norm_nonneg _))

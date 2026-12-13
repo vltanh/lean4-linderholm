@@ -229,22 +229,131 @@ theorem rawPolynomial_factor (h piece : Fin 4) (cr ci dr di x : ℝ)
         Finset.sum_range_succ, Nat.choose] <;> ring
   · simp [rawPolynomial, reducedPolynomial, reducedBasis, residualDegree, h0]
 
-set_option maxRecDepth 65536 in
-set_option maxHeartbeats 2000000 in
-/-- The Bernstein identity is checked as a polynomial identity in all five
-real variables, including the four arbitrary components of C,D. -/
+open Finset
+
+private theorem choose_ratio_sum (d j : ℕ) (hj : j ≤ d) (y z : ℝ) :
+    (∑ k ∈ range (d + 1), ((d.choose k : ℝ) * (k.choose j : ℝ) / (d.choose j : ℝ)) *
+      y ^ k * z ^ (d - k)) = y ^ j * (y + z) ^ (d - j) := by
+  let f := fun k => ((d.choose k : ℝ) * (k.choose j : ℝ) / (d.choose j : ℝ)) *
+    y ^ k * z ^ (d - k)
+  change (∑ k ∈ range (d + 1), f k) = _
+  rw [← sum_range_add_sum_Ico f (by omega : j ≤ d + 1)]
+  have hzero : ∑ k ∈ range j, f k = 0 := by
+    apply sum_eq_zero
+    intro k hk
+    simp [f, Nat.choose_eq_zero_of_lt (mem_range.mp hk)]
+  rw [hzero, zero_add]
+  have htranslate := sum_Ico_add' f 0 (d - j + 1) j
+  rw [zero_add, show d - j + 1 + j = d + 1 by omega] at htranslate
+  rw [← htranslate]
+  rw [Nat.Ico_zero_eq_range, add_pow, mul_sum]
+  apply sum_congr rfl
+  intro k hk
+  have hkj : j ≤ k + j := by omega
+  have hchoose := congrArg (fun a : ℕ => (a : ℝ)) (Nat.choose_mul (n := d) hkj)
+  push_cast at hchoose
+  simp only [f, hchoose, Nat.add_sub_cancel, show d - (k + j) = d - j - k by omega, pow_add]
+  have hpos : (0 : ℝ) < d.choose j := by exact_mod_cast Nat.choose_pos hj
+  field_simp [hpos.ne']
+
+open Linderholm.Certificate
+
+private noncomputable def realBernsteinCoefficient (d : ℕ) (A B : ℝ)
+    (p : ℕ → ℝ) (k : ℕ) : ℝ :=
+  ∑ j ∈ range (k + 1), ((k.choose j : ℝ) / (d.choose j : ℝ)) * (B - A) ^ j *
+    (∑ i ∈ range (d + 1), p i * (i.choose j : ℝ) * A ^ (i - j))
+
+private theorem bernsteinExpansion_eq_powerSum (d : ℕ) (A B x : ℝ) (p : ℕ → ℝ) :
+    bernsteinExpansion d A B (realBernsteinCoefficient d A B p) x =
+      (B - A) ^ d * powerSum d p x := by
+  let y := x - A
+  let z := B - x
+  have hyz : y + z = B - A := by dsimp [y, z]; ring
+  have hy : y + A = x := by dsimp [y]; ring
+  let q := fun j => ∑ i ∈ range (d + 1), p i * (i.choose j : ℝ) * A ^ (i - j)
+  let a := fun j => (B - A) ^ j * q j
+  let w := fun k j => ((d.choose k : ℝ) * (k.choose j : ℝ) / (d.choose j : ℝ)) *
+    y ^ k * z ^ (d - k)
+  calc
+    _ = ∑ k ∈ range (d + 1), ∑ j ∈ range (d + 1), a j * w k j := by
+      unfold bernsteinExpansion
+      apply sum_congr rfl
+      intro k hk
+      rw [realBernsteinCoefficient, sum_mul]
+      have hk' : k ≤ d := by have := mem_range.mp hk; omega
+      trans ∑ j ∈ range (k + 1), a j * w k j
+      · apply sum_congr rfl
+        intro j _
+        unfold bernsteinWeight
+        dsimp [a, w, q, y, z]
+        ring
+      · apply sum_subset (range_mono (by omega : k + 1 ≤ d + 1))
+        intro j _ hj
+        have hkj : k < j := by have := not_lt.mp (mt mem_range.mpr hj); omega
+        simp [w, Nat.choose_eq_zero_of_lt hkj]
+    _ = ∑ j ∈ range (d + 1), a j * (y ^ j * (y + z) ^ (d - j)) := by
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro j hj
+      rw [← mul_sum]
+      exact congrArg (a j * ·) (choose_ratio_sum d j (by have := mem_range.mp hj; omega) y z)
+    _ = (B - A) ^ d * ∑ j ∈ range (d + 1), q j * y ^ j := by
+      rw [mul_sum]
+      apply sum_congr rfl
+      intro j hj
+      have hpow : (B - A) ^ j * (B - A) ^ (d - j) = (B - A) ^ d := by
+        rw [← pow_add, show j + (d - j) = d by have := mem_range.mp hj; omega]
+      rw [hyz]
+      dsimp [a]
+      linear_combination (q j * y ^ j) * hpow
+    _ = _ := by
+      congr 1
+      unfold powerSum
+      simp only [q, sum_mul]
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro i hi
+      rw [← hy, add_pow, mul_sum]
+      have hi' : i ≤ d := by have := mem_range.mp hi; omega
+      trans ∑ j ∈ range (i + 1), p i * (i.choose j : ℝ) * A ^ (i - j) * y ^ j
+      · symm
+        apply sum_subset (range_mono (by omega : i + 1 ≤ d + 1))
+        intro j _ hj
+        have hij : i < j := by have := not_lt.mp (mt mem_range.mpr hj); omega
+        simp [Nat.choose_eq_zero_of_lt hij]
+      · apply sum_congr rfl
+        intro j _
+        ring
+
+private theorem quadraticValue_bernsteinBasis (h piece : Fin 4) (k : ℕ) (cr ci dr di : ℝ) :
+    quadraticValue (bernsteinBasis h piece k) cr ci dr di =
+      realBernsteinCoefficient (residualDegree piece) (residualIntervalLower piece)
+        (residualIntervalUpper piece) (fun i => quadraticValue (reducedBasis h piece i) cr ci dr di)
+        k := by
+  let m : Fin 8 → ℝ := ![1, cr, ci, dr, di, cr ^ 2 + ci ^ 2, cr * dr + ci * di, dr ^ 2 + di ^ 2]
+  have hq (b : Fin 8 → ℚ) : quadraticValue b cr ci dr di = ∑ r, (b r : ℝ) * m r := by
+    simp [quadraticValue, m, Fin.sum_univ_succ, add_assoc]
+  simp only [hq, bernsteinBasis, realBernsteinCoefficient, normalizedBernsteinCoefficient]
+  push_cast
+  simp only [Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro r hr
+  ring
+
+/-- The Bernstein expansion of the residual polynomial on its interval. -/
 theorem true_bernstein_identity (h piece : Fin 4) (cr ci dr di x : ℝ) :
     ((residualIntervalUpper piece : ℝ) - residualIntervalLower piece) ^
         residualDegree piece * reducedPolynomial h piece cr ci dr di x =
       bernsteinExpansion (residualDegree piece)
         (residualIntervalLower piece) (residualIntervalUpper piece)
         (fun k => quadraticValue (bernsteinBasis h piece k) cr ci dr di) x := by
-  fin_cases h <;> fin_cases piece <;>
-    norm_num [reducedPolynomial, bernsteinExpansion, bernsteinWeight,
-      reducedBasis, Rat.cast_def, reduceRatNumerator, reduceRatDenominator,
-      quadraticValue, residualDegree, residualIntervalLower,
-      residualIntervalUpper, powerSum, residualHarmonic, residualAmplitude,
-      Finset.sum_range_succ, Nat.choose] <;> ring
+  simp only [quadraticValue_bernsteinBasis, bernsteinExpansion_eq_powerSum, reducedPolynomial]
 
 theorem reducedPolynomial_pos (h piece : Fin 4) (cr ci dr di x : ℝ)
     (hv : ∀ j, (componentBoxes h piece j).Contains

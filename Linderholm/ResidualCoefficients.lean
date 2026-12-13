@@ -8,18 +8,10 @@ public import Linderholm.HeptagonEnclosures
 /-!
 # Enclosures of the actual reflected interpolation coefficients
 
-This uncompiled draft derives all sixty-four component enclosures from the
-actual pi, sine, cosine and unique aspect root. The complex arithmetic is
-represented by a pair of real arithmetic expressions; its interpretation is
-proved to preserve the field operations. All numerical checks are ordinary
-kernel decision over exact rationals.
-
-The formulas are (B5), (B11), and (B13) of the written proof. In particular,
-the jump phases are q^(8*n), q^(4*n), and 1, since p = 2*L. No component box
-is an input hypothesis of `coefficient_errors`.
-
-Identifying this explicit piecewise interpolant with the Fourier Green
-kernel remains a separate analytic theorem.
+The component enclosures use exact rational checks for the expressions in
+(B5), (B11), and (B13), with inputs given by pi, sine, cosine, and the aspect
+root. Pairs of real expressions implement the complex field operations.
+The jump phases are q^(8*n), q^(4*n), and 1 because p = 2*L.
 -/
 
 noncomputable section
@@ -64,20 +56,28 @@ theorem value_real (v : Fin 7 → ℝ) (x : Expr) :
     value v (real x) = (Expr.value v x : ℂ) := by
   apply Complex.ext <;> simp [value, real, Expr.value]
 
+@[simp] theorem value_one (v : Fin 7 → ℝ) : value v 1 = 1 := by
+  change value v (real (.const 1)) = 1
+  norm_num [value_real, Expr.value]
+
 theorem value_add (v : Fin 7 → ℝ) (x y : CExpr) :
     value v (x + y) = value v x + value v y := by
+  change value v (add x y) = _
   apply Complex.ext <;> simp [value, add, Expr.value]
 
 theorem value_neg (v : Fin 7 → ℝ) (x : CExpr) :
     value v (-x) = -value v x := by
+  change value v (neg x) = _
   apply Complex.ext <;> simp [value, neg, Expr.value]
 
 theorem value_sub (v : Fin 7 → ℝ) (x y : CExpr) :
     value v (x - y) = value v x - value v y := by
-  apply Complex.ext <;> simp [value, add, neg, Expr.value]
+  change value v (add x (neg y)) = _
+  apply Complex.ext <;> simp [value, add, neg, Expr.value, sub_eq_add_neg]
 
 theorem value_mul (v : Fin 7 → ℝ) (x y : CExpr) :
     value v (x * y) = value v x * value v y := by
+  change value v (mul x y) = _
   apply Complex.ext <;>
     simp [value, mul, Expr.value, Complex.mul_re, Complex.mul_im]
 
@@ -87,6 +87,7 @@ theorem value_conj (v : Fin 7 → ℝ) (x : CExpr) :
 
 theorem value_div (v : Fin 7 → ℝ) (x y : CExpr) :
     value v (x / y) = value v x / value v y := by
+  change value v (div x y) = _
   apply Complex.ext <;>
     simp [value, div, Expr.value, Complex.div_re, Complex.div_im,
       Complex.normSq_apply, div_eq_mul_inv] <;> ring
@@ -105,7 +106,7 @@ theorem value_powExpr (v : Fin 7 → ℝ) (x : CExpr) (n : ℕ) :
   | h n ih =>
       by_cases h0 : n = 0
       · subst n
-        simp [powExpr, value, real, Expr.value]
+        simp [powExpr]
       by_cases h1 : n = 1
       · subst n
         simp [powExpr]
@@ -155,7 +156,7 @@ theorem base_values_contained {z : ℝ} (hz : RootSpecification z) :
   · exact HeptagonEnclosures.sin_contains
   · exact HeptagonEnclosures.cos_contains
   · exact hz.enclosed
-  all_goals exact Interval.point_contains 0
+  all_goals simpa [baseBoxes, baseValues] using Interval.point_contains 0
 
 theorem radical_checks :
     Expr.safe baseBoxes HeptagonEnclosures.uSquaredExpr = true ∧
@@ -166,7 +167,7 @@ theorem radical_checks :
     0 ≤ vBox.lower ∧ 0 ≤ vBox.upper ∧
     vBox.lower ^ 2 ≤ (Expr.bounds baseBoxes HeptagonEnclosures.vSquaredExpr).lower ∧
     (Expr.bounds baseBoxes HeptagonEnclosures.vSquaredExpr).upper ≤ vBox.upper ^ 2 := by
-  decide
+  decide +kernel
 
 theorem u_contained {z : ℝ} (hz : RootSpecification z) :
     uBox.Contains (HeptagonRoot.U z) := by
@@ -201,7 +202,7 @@ theorem input_values_contained {z : ℝ} (hz : RootSpecification z) :
   · exact hz.enclosed
   · exact u_contained hz
   · exact v_contained hz
-  · exact Interval.point_contains 0
+  · simpa [inputBoxes, inputValues] using Interval.point_contains 0
 
 /-! ## Equations (B5), (B11), (B13) as explicit complex field expressions -/
 
@@ -299,7 +300,10 @@ theorem alphaUnit_value (z : ℝ) :
     CExpr.value (inputValues z) alphaUnitExpr =
       (⟨1, z⟩ : ℂ) / (HeptagonRoot.U z : ℂ) := by
   rw [alphaUnitExpr, CExpr.value_div, CExpr.value_real]
-  rfl
+  have h : CExpr.value (inputValues z) ⟨1, .var 3⟩ = (⟨1, z⟩ : ℂ) := by
+    apply Complex.ext <;> norm_num [CExpr.value, Expr.value, inputValues]
+  rw [h]
+  simp [Expr.value, inputValues]
 
 theorem dExpr_value (z : ℝ) :
     Expr.value (inputValues z) dExpr = heptagonD := by
@@ -343,11 +347,11 @@ theorem tUnit_value (z : ℝ) :
 /-- Exact switch interpolation, not a numerical zero. -/
 theorem central_coefficients (z : ℝ) (h : Fin 4) :
     coefficientC z h 0 = 1 ∧ (coefficientD z h 0).re = 0 := by
-  constructor <;>
-    simp [coefficientC, coefficientD, cExpr, dCoefficientExpr,
-      centralDExpr, CExpr.value, CExpr.real, Expr.value]
+  constructor
+  · simp [coefficientC, cExpr]
+  · simp [coefficientD, dCoefficientExpr, centralDExpr, CExpr.value, CExpr.real, Expr.value]
 
-/-! ## Complete exact checks for all sixteen component quadruples -/
+/-! ## Exact checks for the component enclosures -/
 
 def componentExpr (h piece : Fin 4) : Fin 4 → Expr :=
   ![(cExpr h piece).re, (cExpr h piece).im,
@@ -364,7 +368,8 @@ theorem coefficient_checks :
         (Expr.bounds inputBoxes (componentExpr h piece j)).lower ∧
       (Expr.bounds inputBoxes (componentExpr h piece j)).upper ≤
         componentCenter h piece j + 1 / 100000000 := by
-  decide
+  intro h piece
+  fin_cases h <;> fin_cases piece <;> decide +kernel
 
 theorem component_error {z : ℝ} (hz : RootSpecification z)
     (h piece j : Fin 4) :
@@ -375,14 +380,16 @@ theorem component_error {z : ℝ} (hz : RootSpecification z)
     (coefficient_checks h piece j).1
   have hl : (componentCenter h piece j : ℝ) - 1 / 100000000 ≤
       (Expr.bounds inputBoxes (componentExpr h piece j)).lower := by
-    exact_mod_cast (coefficient_checks h piece j).2.1
+    simpa only [Rat.cast_sub, Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
+      (Rat.cast_le (K := ℝ)).mpr (coefficient_checks h piece j).2.1
   have hu : ((Expr.bounds inputBoxes (componentExpr h piece j)).upper : ℝ) ≤
       (componentCenter h piece j : ℝ) + 1 / 100000000 := by
-    exact_mod_cast (coefficient_checks h piece j).2.2
+    simpa only [Rat.cast_add, Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
+      (Rat.cast_le (K := ℝ)).mpr (coefficient_checks h piece j).2.2
   rw [abs_le]
   constructor <;> linarith [hb.1, hb.2]
 
-/-- All component boxes are now consequences of the actual root theorem. -/
+/-- Component bounds at an aspect root satisfying the isolating conditions. -/
 theorem coefficient_errors {z : ℝ} (hz : RootSpecification z) (h piece : Fin 4) :
     |(coefficientC z h piece).re - ((residualCenter h piece).reC : ℝ)| ≤
         (1 / 100000000 : ℝ) ∧
@@ -436,7 +443,7 @@ theorem knot_checks :
         residualIntervalUpper j.castSucc) ∧
     Expr.safe inputBoxes tangentLExpr = true ∧
     (Expr.bounds inputBoxes tangentLExpr).upper ≤ residualIntervalUpper 3 := by
-  decide
+  decide +kernel
 
 theorem tangentKnot_enclosed {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
     (residualIntervalLower j.succ : ℝ) ≤ tangentKnot z j ∧

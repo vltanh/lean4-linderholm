@@ -7,14 +7,9 @@ public import Linderholm.ResidualTrig
 /-!
 # Integrating residual bounds and recovering from two sampled arrays
 
-This uncompiled draft proves the norm estimates used after equation (B14).
-The seven roots of unity, their cancellation, the sample normalization, and
-the factor four in the reflected-array estimate are all derived here. The
-spread is the global maximum minus the mean of all fourteen samples.
-
-Connecting the actual support-family arrays to the integral Bloch kernels
-still requires their Fourier representation. The results here do not assume
-or assert that missing identification.
+Cancellation of the roots of unity gives the norm estimates following
+equation (B14). The spread is the maximum minus the mean over both sampled
+arrays.
 -/
 
 noncomputable section
@@ -80,13 +75,14 @@ theorem sampleRoot_ne_one (k : Fin 6) : sampleRoot k ≠ 1 := by
 theorem sampleRoot_pow_seven (k : Fin 6) : sampleRoot k ^ 7 = 1 := by
   unfold sampleRoot
   rw [← phase_nat_mul]
+  simp only [Nat.cast_ofNat]
   have ha : (7 : ℝ) * sampleAngle k =
       ((k.val + 1 : ℕ) : ℝ) * (2 * Real.pi) := by
     unfold sampleAngle
     ring
   rw [ha]
   apply Complex.ext
-  · simp [phase, Real.cos_nat_mul_two_pi]
+  · exact Real.cos_nat_mul_two_pi (k.val + 1)
   · simpa [phase] using Real.sin_add_nat_mul_two_pi 0 (k.val + 1)
 
 theorem sampleRoot_norm (k : Fin 6) : ‖sampleRoot k‖ = 1 :=

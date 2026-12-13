@@ -42,13 +42,12 @@ theorem octagon_radius {a b G : ℝ} (hG : 0 ≤ G)
       · simpa only [abs_of_nonneg ha0, abs_of_nonneg hb0,
           abs_of_nonneg (add_nonneg ha0 hb0)] using hab
       · have hb0' : b ≤ 0 := le_of_not_ge hb0
-        simpa only [abs_of_nonneg ha0, abs_of_nonpos hb0',
-          abs_of_nonneg (sub_nonneg.mpr (hb0'.trans ha0)), sub_eq_add_neg] using hsub
+        rw [abs_of_nonneg (sub_nonneg.mpr (hb0'.trans ha0))] at hsub
+        simpa only [abs_of_nonneg ha0, abs_of_nonpos hb0', sub_eq_add_neg] using hsub
     · have ha0' : a ≤ 0 := le_of_not_ge ha0
       by_cases hb0 : 0 ≤ b
-      · simpa only [abs_of_nonpos ha0', abs_of_nonneg hb0,
-          abs_of_nonpos (sub_nonpos.mpr (ha0'.trans hb0)), neg_sub, sub_eq_add_neg,
-          add_comm] using hsub
+      · rw [abs_of_nonpos (sub_nonpos.mpr (ha0'.trans hb0)), neg_sub] at hsub
+        simpa only [abs_of_nonpos ha0', abs_of_nonneg hb0, sub_eq_add_neg, add_comm] using hsub
       · have hb0' : b ≤ 0 := le_of_not_ge hb0
         simpa only [abs_of_nonpos ha0', abs_of_nonpos hb0',
           abs_of_nonpos (add_nonpos ha0' hb0'), neg_add] using hab
@@ -119,10 +118,13 @@ theorem oscillation_mean_square_le (K : ConvexBody)
   have hc := isoscelesOscillation_continuous K
   have hp : Function.Periodic (fun t => isoscelesOscillation K t ^ 2) (2 * Real.pi) := by
     intro t
+    change isoscelesOscillation K (t + 2 * Real.pi) ^ 2 = isoscelesOscillation K t ^ 2
     rw [isoscelesOscillation_periodic K hw t]
-  have hi := (hc.pow 2).intervalIntegrable 0 (2 * Real.pi)
-  have hj := ((hc.comp (continuous_id.add
-    (continuous_const : Continuous (fun _ : ℝ => Real.pi / 2)))).pow 2).intervalIntegrable 0 (2 * Real.pi)
+  have hi : IntervalIntegrable (fun t => isoscelesOscillation K t ^ 2) volume 0
+      (2 * Real.pi) := (hc.pow 2).intervalIntegrable _ _
+  have hj : IntervalIntegrable (fun t => isoscelesOscillation K (t + Real.pi / 2) ^ 2)
+      volume 0 (2 * Real.pi) :=
+    ((hc.comp (continuous_id.add continuous_const)).pow 2).intervalIntegrable _ _
   have hbound := intervalIntegral.integral_mono
     (show (0 : ℝ) ≤ 2 * Real.pi by positivity) (hi.add hj)
     (show IntervalIntegrable (fun _ : ℝ =>
@@ -139,13 +141,16 @@ theorem shiftDifference_coefficient {f : ℝ → ℝ} (hf : Continuous f)
     complexCoefficient (shiftDifference f) n =
       ((Real.sqrt 2 : ℂ) * kernel n (-(Real.pi / 4)) - 1 -
         kernel n (-(Real.pi / 2))) * complexCoefficient f n := by
-  have h₁ := hf.comp (continuous_id.add
-    (continuous_const : Continuous (fun _ : ℝ => Real.pi / 4)))
-  have h₂ := hf.comp (continuous_id.add
-    (continuous_const : Continuous (fun _ : ℝ => Real.pi / 2)))
+  have h₁ : Continuous (fun t => f (t + Real.pi / 4)) :=
+    hf.comp (continuous_id.add continuous_const)
+  have h₂ : Continuous (fun t => f (t + Real.pi / 2)) :=
+    hf.comp (continuous_id.add continuous_const)
+  have h₃ : Continuous (fun t => Real.sqrt 2 * f (t + Real.pi / 4)) :=
+    continuous_const.mul h₁
+  have h₄ : Continuous (fun t => Real.sqrt 2 * f (t + Real.pi / 4) - f t) := h₃.sub hf
   unfold shiftDifference
-  rw [complexCoefficient_sub_of_continuous ((continuous_const.mul h₁).sub hf) h₂,
-    complexCoefficient_sub_of_continuous (continuous_const.mul h₁) hf,
+  rw [complexCoefficient_sub_of_continuous h₄ h₂,
+    complexCoefficient_sub_of_continuous h₃ hf,
     complexCoefficient_const_mul, complexCoefficient_shift f hp,
     complexCoefficient_shift f hp]
   simp only [Complex.real_smul]
@@ -173,11 +178,18 @@ theorem class_three_character (m : ℤ) :
     simp only [fourier_apply, add_zsmul, hzero, zero_add]
   rw [hreduce]
   have hw := congrArg conj (OctagonalFourier.weight_formula (3 : Fin 8))
+  change conj (fourier (-1) ((3 : ℕ) • OctagonalFourier.step)) = _ at hw
   have he : conj (fourier (-1) ((3 : ℕ) • OctagonalFourier.step)) =
       fourier 3 OctagonalFourier.step := by
     rw [fourier_neg]
-    simp [fourier_apply, natCast_zsmul]
-  simpa [he, OctagonalFourier.weightRe, OctagonalFourier.weightIm] using hw
+    change star (star (fourier 1 ((3 : ℕ) • OctagonalFourier.step))) = _
+    rw [star_star]
+    simp only [fourier_apply, one_zsmul]
+    rfl
+  rw [he] at hw
+  exact hw.trans (by
+    apply Complex.ext <;>
+      simp [OctagonalFourier.weightRe, OctagonalFourier.weightIm] <;> ring)
 
 theorem oscillation_visible_coefficient_norm_sq (K : ConvexBody)
     (hw : HasConstantWidth K.carrier 1) (m : ℤ) :
@@ -218,7 +230,11 @@ theorem supportEnergy_le (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
         (isoscelesAmplitude_spec K hw).1
         (Filter.Eventually.of_forall (isoscelesOscillation_antipodal K hw)) k
     cases n with
-    | ofNat k => simpa [a] using congrArg (fun z : ℂ => ‖z‖ ^ 2) (hnat k)
+    | ofNat k =>
+        change ‖complexCoefficient (isoscelesOscillation K) (2 * (k : ℤ))‖ ^ 2 = 0
+        have h : complexCoefficient (isoscelesOscillation K) (2 * (k : ℤ)) = 0 := by
+          simpa only [Nat.cast_mul, Nat.cast_ofNat] using hnat k
+        simp [h]
     | negSucc k =>
         have he : 2 * Int.negSucc k = -((2 * (k + 1) : ℕ) : ℤ) := by omega
         simp only [a, he, complexCoefficient_neg_index, Complex.norm_conj, hnat,
