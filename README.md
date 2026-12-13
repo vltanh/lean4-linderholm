@@ -4,17 +4,20 @@ Full written research proof and a **complete uncompiled Lean proof draft** of th
 
 ## Separate unrestricted research
 
-The [unrestricted research extension](docs/unrestricted/README.md) records the
-November 2026 preprint disproving the original factor-two assertion, credits
-its author, and develops a stronger explicit 64-gon with
-**2.0264864 < R(P64) < 2.0264865**. It also gives explicit analytic strictly
-convex counterexamples, an exact polygon reduction, and quartic/parabolic roof
-identities. The best unrestricted constant remains undetermined.
+The [unrestricted research extension](docs/unrestricted/README.md) credits the
+November 2026 preprint disproving the original factor-two assertion and proves
+a stronger continuum lower bound **C_* > 2.02648738**. Its complete hand proof
+covers every triangle orientation and gives an exact minimum for the stated
+body. Global results include attainment of the unrestricted supremum, a
+quantitative thin-body bound, necessary contact conditions, and finite
+approximations with explicit error. **The sharp unrestricted constant remains
+undetermined**; the numerical roof-family value near 2.02648739024 is a
+candidate only.
 
 This extension has its own [Lean aggregate](Unrestricted.lean),
 [Challenge](UnrestrictedChallenge.lean), [Solution](UnrestrictedSolution.lean),
 and [status record](docs/unrestricted/STATUS.md). Its source formalization is
-partial and uncompiled; the complete constant-width draft below is preserved.
+partial and uncompiled; the constant-width draft below is preserved.
 
 ## Constant-width results
 
@@ -46,7 +49,7 @@ The draft connects arbitrary nonsmooth convex bodies to support and curvature, d
 
 **Source-complete does not mean machine-verified.** No Lean or Lake execution, compilation, build, Comparator run, independent kernel replay, or CI was performed, as explicitly requested. The proof terms may still require elaboration, API, or tactic corrections. No independent mathematical peer review is claimed.
 
-Source review found no deliberate proof holes, custom axioms, native decision procedures, unsafe declarations, or external proof-checker premises in the proof modules. The only deliberate `sorry` occurrences are the fourteen standalone Challenge stubs. See [FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md) and [the static review record](docs/STATIC_REVIEW.md).
+Source review found no deliberate proof holes, custom axioms, native decision procedures, unsafe declarations, or external proof-checker premises in the proof modules. The constant-width package has fourteen deliberate standalone Challenge stubs; the separate unrestricted package has six. See [FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md) and [the static review record](docs/STATIC_REVIEW.md).
 
 ## Palomar draft package
 

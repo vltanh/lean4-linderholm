@@ -75,3 +75,22 @@ matching supporting statements. Those statements do not assert a complete
 formal unrestricted ratio theorem or an exact universal sharp constant. The
 original geometric definitions, fourteen compared constant-width statements,
 and no-build restriction remain unchanged.
+
+
+### Unrestricted sharp-constant attack: additional written results
+
+The continuation gives a continuum body with exact minimum `2M` and a proved
+ratio above `2.02648738`. It proves that the unrestricted supremum is attained,
+a quantitative thin-body estimate, necessary active-contact conditions, and
+finite approximations of the global constant with explicit error. These are
+written mathematical results. **The sharp unrestricted constant remains
+undetermined.** The numerical roof-family candidate near `2.02648739024` is
+not a proved universal bound.
+
+`UnrestrictedFlatAlgebra` and `UnrestrictedContinuumAlgebra` add uncompiled
+proof bodies for supporting scalar inequalities and exact rational checks.
+They do not formalize the continuum body's area integral or the global
+compactness and extremality theorems. The six selected unrestricted
+Challenge/Solution statements are unchanged. All prior proof modules and the
+constant-width geometric target are preserved; only the unrestricted
+aggregate adds the two imports. No compiler, build, or CI was run.

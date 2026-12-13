@@ -1,4 +1,4 @@
-version: v0.6
+version: v0.7
 project:
   name: 'Sharp constant-width triangle enclosures: research and Lean draft'
   description: Complete written research proof and complete uncompiled Lean source draft of both sharp
@@ -166,17 +166,23 @@ alignment:
 acknowledgements: Lean, Mathlib, and the Palomar template and metadata standards. Earlier literature is
   credited in the manuscript bibliography.
 unrestricted_extension:
-  name: Exact unrestricted obstruction and analytic smoothing
+  name: Continuum unrestricted obstruction and global finite-accuracy reductions
   literature_correction: >-
     The factor-two conjecture was already disproved in John W. G. Seamons's
     unrefereed 10 November 2026 preprint, DOI 10.5281/zenodo.24095174. The
     original disproof and point-product method are credited to that source.
   mathematical_results:
+    - Explicit continuum convex body with exact minimum right-triangle area 2M and R > 2.02648738, proved by all-orientation envelopes and rational area bounds.
     - New explicit integer 64-gon with 2.0264864 < R < 2.0264865, exceeding the cited 32-gon's upper bound.
     - Explicit real-analytic positively curved convex counterexample with R > 2.02.
     - Quantitative ratio continuity and equality of the supremum over all bodies with that over analytic positively curved bodies.
     - Exact rational/quartic candidate reduction for every fixed rational polygon.
-    - Central quartic and outer parabolic envelope identities, without global extremality claims.
+    - Central quartic and outer parabolic envelope identities and complete convex joining for the stated rational body.
+    - Prescribed-side product inequality and quantitative thin-body estimate R <= 2(1+4 epsilon^2).
+    - Attainment of the unrestricted supremum by a nondegenerate convex body.
+    - Necessary contact-hull and smooth measure-balance conditions for global maximizers.
+    - Uniform finite polygon and rational-grid approximations with explicit error; fixed-N constants algebraic in principle.
+    - The exact sharp unrestricted constant remains undetermined; the numerical roof-family candidate is not a universal upper bound.
   source_status: partial uncompiled formalization of supporting results
   source_aggregate: Unrestricted
   comparator: unrestricted-comparator.json
@@ -197,10 +203,13 @@ unrestricted_extension:
     area lower bound for every actual containing right triangle; actual
     upper triangle and its Lebesgue area; smoothing set inclusions,
     symmetry, Hessian-form positivity, and actual-body sandwich transfer.
+    Additional modules supply thin-body algebra and exact continuum rational
+    endpoint, interval, root-bracket, and area-cap comparison inequalities.
   remaining_formalization:
     - Identify the polygon shoelace area with actual convex-hull Lebesgue measure and package the ratio theorem.
     - Identify the smoothing Hessian and formalize analytic-boundary and curvature conclusions.
     - Complete formal geometric contact-cell and Hausdorff/density developments beyond the drafted algebra.
+    - Formalize the continuum body and area integral, prescribed-side geometry, thin-body bound, global attainment, contact conditions, and finite-accuracy theorems.
     - Elaborate, compile, inspect transitive axioms, and run the comparator when authorized.
   verification: >-
     Exact rational and symbolic development checks and source review only.
@@ -214,6 +223,10 @@ unrestricted_extension:
     Constant-width target definitions and prior proof modules are preserved.
   documents:
     - docs/unrestricted/README.md
+    - docs/unrestricted/continuum-sharp-candidate.md
+    - docs/unrestricted/prescribed-side-and-flat-limit.md
+    - docs/unrestricted/sharp-global-analysis.md
+    - docs/unrestricted/global-search-notes.md
     - docs/unrestricted/refined-roof.md
     - docs/unrestricted/geometry-reduction.md
     - docs/unrestricted/smooth-counterexamples.md

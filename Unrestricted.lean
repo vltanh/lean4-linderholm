@@ -11,6 +11,8 @@ public import Linderholm.UnrestrictedRefinedCertificates
 public import Linderholm.UnrestrictedRefinedGeometry
 public import Linderholm.UnrestrictedGeometryReduction
 public import Linderholm.UnrestrictedGeometrySmoothing
+public import Linderholm.UnrestrictedFlatAlgebra
+public import Linderholm.UnrestrictedContinuumAlgebra
 
 /-!
 # Unrestricted enclosure research: uncompiled supporting formalization
@@ -18,7 +20,10 @@ public import Linderholm.UnrestrictedGeometrySmoothing
 The written research proves a refined polygonal obstruction and explicit
 analytic strictly convex counterexamples. The Lean source supplies the exact
 certificates, complete orientation-to-triangle transfer, actual upper triangle,
-and smoothing inclusions. The polygon's shoelace-to-Lebesgue-area identification
+and smoothing inclusions. A separate scalar module supports the new
+prescribed-side and thin-body hand proofs; the continuum algebra module
+supplies rational endpoint and interval inequalities. The continuum geometry
+and new global theorems remain written proofs. The polygon's shoelace-to-Lebesgue-area identification
 and analytic-boundary regularity remain explicit formalization obligations.
 No complete formal ratio theorem or kernel verification is claimed here.
 -/
