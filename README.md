@@ -1,5 +1,7 @@
 # Sharp constant-width triangle enclosures
 
+[![Lean CI](https://github.com/vltanh/lean4-linderholm/actions/workflows/lean.yml/badge.svg)](https://github.com/vltanh/lean4-linderholm/actions/workflows/lean.yml)
+
 For a planar convex body of positive constant width, consider the least area
 of a containing right triangle as a multiple of the body's Lebesgue area.
 The proof gives a sharp bound for arbitrary right triangles and another
