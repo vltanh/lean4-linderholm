@@ -82,4 +82,62 @@ theorem not_global_minimum_of_constant_le_one {f : ℝ → ℝ} {u v x C A B : �
     (hC : C ≤ 1) (hvalue : 1 < f x) : ¬ (∀ y : ℝ, f x ≤ f y) :=
   not_global_minimum huv hlength hx hf hcell (lt_of_le_of_lt hC hvalue)
 
+/-- On a region where the harmonic part is nonnegative, its second
+derivative is nonpositive. In particular this includes C=-1/2 and q>-1/2. -/
+theorem concaveOn_of_constant_le {C A B l r : ℝ}
+    (hpos : ∀ t ∈ Icc l r, C ≤ value C A B t) :
+    ConcaveOn ℝ (Icc l r) (value C A B) := by
+  apply concaveOn_of_hasDerivWithinAt2_nonpos (convex_Icc l r)
+    (f' := fun t => -A * Real.sin t + B * Real.cos t)
+    (f'' := fun t => -A * Real.cos t - B * Real.sin t)
+  · unfold value
+    fun_prop
+  · intro t _
+    exact (hasDerivAt_value C A B t).hasDerivWithinAt
+  · intro t _
+    have h : HasDerivAt (fun t => -A * Real.sin t + B * Real.cos t)
+        (-A * Real.cos t - B * Real.sin t) t := by
+      convert ((Real.hasDerivAt_sin t).const_mul (-A)).add
+        ((Real.hasDerivAt_cos t).const_mul B) using 1 <;> ring
+    exact h.hasDerivWithinAt
+  · intro t ht
+    have h := hpos t (interior_subset ht)
+    dsimp [value] at h
+    linarith
+
+/-- Two endpoint calibrations imply the entire affine lower calibration.
+This is used separately on the natural four harmonic pieces of W. -/
+theorem affine_lower_of_endpoints {C A B l r L k t : ℝ}
+    (hlr : l < r) (ht : t ∈ Icc l r)
+    (hpos : ∀ u ∈ Icc l r, C ≤ value C A B u)
+    (hl : k * (L - l) ≤ value C A B l)
+    (hr : k * (L - r) ≤ value C A B r) :
+    k * (L - t) ≤ value C A B t := by
+  let a := (r - t) / (r - l)
+  let b := (t - l) / (r - l)
+  have hd : 0 < r - l := sub_pos.mpr hlr
+  have ha : 0 ≤ a := div_nonneg (by linarith [ht.2]) hd.le
+  have hb : 0 ≤ b := div_nonneg (by linarith [ht.1]) hd.le
+  have hab : a + b = 1 := by
+    dsimp [a, b]
+    field_simp [ne_of_gt hd]
+    <;> ring
+  have hpoint : a * l + b * r = t := by
+    dsimp [a, b]
+    field_simp [ne_of_gt hd]
+    <;> ring
+  have hconcave := (concaveOn_of_constant_le hpos).2
+    (show l ∈ Icc l r from ⟨le_rfl, hlr.le⟩)
+    (show r ∈ Icc l r from ⟨hlr.le, le_rfl⟩) ha hb hab
+  change a * value C A B l + b * value C A B r ≤
+    value C A B (a * l + b * r) at hconcave
+  rw [hpoint] at hconcave
+  have hla := mul_le_mul_of_nonneg_left hl ha
+  have hra := mul_le_mul_of_nonneg_left hr hb
+  have hlinear : a * (k * (L - l)) + b * (k * (L - r)) = k * (L - t) := by
+    calc
+      _ = k * (L * (a + b) - (a * l + b * r)) := by ring
+      _ = _ := by rw [hab, hpoint, mul_one]
+  linarith
+
 end Linderholm.HarmonicCell

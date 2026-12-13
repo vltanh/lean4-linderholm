@@ -3,17 +3,18 @@ module
 public import Mathlib
 
 /-!
-# Compared geometric and supporting results
+# Compared sharp geometric theory and supporting results
 
-UNCOMPILED DRAFT. Eleven declarations compare actual heptagon geometry, aspect
-root uniqueness, both minimum-attainment theorems, the exact isosceles
-heptagon optimum, geometric area bounds, and four finite/scalar results.
+UNCOMPILED DRAFT. Fourteen declarations include both unrestricted sharp
+constant-width theorems and their joint target, actual heptagon geometry,
+root uniqueness, both minimum-attainment theorems, both exact reference
+optima, geometric area bounds, and four finite/scalar results.
 The complete geometric definitions are copied verbatim below.
 
-This Challenge does not assert the full sharp constant-width theory. Its
-remaining proof obligations are disclosed in FORMALIZATION_STATUS.md.
-Successful comparison of these declarations would not prove that larger
-unproved target.
+The compared sharp statements retain every positive-width convex body,
+actual geometric area and containment, the exact best constants, and all
+equality cases. The matching Solution supplies source proof bodies.
+No successful elaboration, comparison, or kernel check is claimed.
 
 All definitions needed for these statements are supplied below. The only
 import is canonical Mathlib. Deliberate theorem stubs occur only here.
@@ -224,7 +225,7 @@ def SharpIsoscelesTheorem : Prop :=
   ∀ K : ConvexBody, PositiveConstantWidth K →
     (IsoscelesExtremal K isoscelesConstant ↔ SimilarToHeptagon K)
 
-/-- The intended joint theorem. No declaration in this draft asserts it. -/
+/-- The exact joint target, including both sharp bounds and equality cases. -/
 def SharpConstantWidthTheory : Prop :=
   HeptagonGeometricFacts ∧ SharpRightTheorem ∧ SharpIsoscelesTheorem
 
@@ -505,6 +506,20 @@ theorem heptagon_right_optimum {z : ℝ} (hz : RootSpecification z) :
       rightConstantAt z * heptagonArea ≤ T.area) ∧
     ∃ T : RightTriangle, T.Contains reuleauxHeptagon ∧
       T.area = rightConstantAt z * heptagonArea := by
+  sorry
+
+/-- Every positive-width convex body, the exact best arbitrary-right
+constant, and all equality cases. -/
+theorem sharp_right_theorem : SharpRightTheorem := by
+  sorry
+
+/-- Every positive-width convex body, the exact best isosceles-right
+constant, and all equality cases. -/
+theorem sharp_isosceles_theorem : SharpIsoscelesTheorem := by
+  sorry
+
+/-- The unchanged complete geometric target, with no additional premises. -/
+theorem sharp_constant_width_theory : SharpConstantWidthTheory := by
   sorry
 
 end Linderholm.PalomarDraft

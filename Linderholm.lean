@@ -1,58 +1,123 @@
 module
 
+public import Linderholm.ActualActiveAverage
+public import Linderholm.ActualFarExclusion
+public import Linderholm.ActualIsoscelesAverage
+public import Linderholm.ActualIsoscelesRigidity
+public import Linderholm.ActualNearMiddleExclusion
+public import Linderholm.ActualPrimitive
+public import Linderholm.ActualRecovery
+public import Linderholm.ActualRightRigidity
+public import Linderholm.ActualTailExclusion
 public import Linderholm.AnalyticBounds
+public import Linderholm.AspectBounds
+public import Linderholm.AspectComparison
+public import Linderholm.AspectCosineTest
+public import Linderholm.AspectDescent
+public import Linderholm.AspectFourier
 public import Linderholm.AspectGeometry
 public import Linderholm.BlochGreen
 public import Linderholm.BlochResidualIdentification
 public import Linderholm.BodyGraphs
 public import Linderholm.BodySupport
+public import Linderholm.CandidateDeficit
+public import Linderholm.CircleRealTools
+public import Linderholm.CoarseEnvelope
+public import Linderholm.CompetitiveProximity
 public import Linderholm.ConstantWidthRegularity
 public import Linderholm.ConvexStrips
 public import Linderholm.CurvatureFourier
 public import Linderholm.CurvatureParseval
+public import Linderholm.CurvaturePerturbationEnergy
 public import Linderholm.CurvatureRepresentation
 public import Linderholm.CurvatureRigidity
 public import Linderholm.Definitions
+public import Linderholm.DihedralDefect
+public import Linderholm.DihedralSupportAverage
 public import Linderholm.EnclosureAttainment
 public import Linderholm.FarCertificates
+public import Linderholm.FarScalars
+public import Linderholm.FarSpectral
+public import Linderholm.FiniteEnergyCutoff
 public import Linderholm.FourierDeficit
+public import Linderholm.FourierPrimitiveEnergy
 public import Linderholm.Geometry
 public import Linderholm.GlobalAssembly
 public import Linderholm.HarmonicCellMinima
 public import Linderholm.HeptagonA
+public import Linderholm.HeptagonAmplitude
 public import Linderholm.HeptagonAreaIntegral
 public import Linderholm.HeptagonAspectExclusion
 public import Linderholm.HeptagonB1
+public import Linderholm.HeptagonCalibration
+public import Linderholm.HeptagonCalibrationData
 public import Linderholm.HeptagonContactCells
 public import Linderholm.HeptagonEnclosures
+public import Linderholm.HeptagonGreen
 public import Linderholm.HeptagonIsosceles
+public import Linderholm.HeptagonIsoscelesCalibration
+public import Linderholm.HeptagonIsoscelesCalibrationData
 public import Linderholm.HeptagonIsoscelesScalar
 public import Linderholm.HeptagonRightMinimum
 public import Linderholm.HeptagonRoot
 public import Linderholm.HeptagonSeventhApproximation
 public import Linderholm.HeptagonSupport
 public import Linderholm.IntegerResidues
+public import Linderholm.IsoscelesAliases
+public import Linderholm.IsoscelesFirstExclusion
+public import Linderholm.IsoscelesFourMode
+public import Linderholm.IsoscelesLocalCompetitor
+public import Linderholm.IsoscelesLocalEnergy
 public import Linderholm.IsoscelesMinimum
+public import Linderholm.IsoscelesPreliminary
+public import Linderholm.IsoscelesProximityConstants
+public import Linderholm.IsoscelesResponseConstants
+public import Linderholm.IsoscelesSampleResponse
+public import Linderholm.IsoscelesSecondExclusion
 public import Linderholm.JointHarmonicIntegration
 public import Linderholm.JointHarmonicPolynomial
 public import Linderholm.LocalAbsorption
+public import Linderholm.LocalCompetitor
+public import Linderholm.LocalEnergyBounds
+public import Linderholm.LocalMassBounds
+public import Linderholm.LocalMassResponse
+public import Linderholm.LocalResponseKernels
+public import Linderholm.MiddleBalance
 public import Linderholm.MiddleCertificates
 public import Linderholm.MiddleConstants
 public import Linderholm.MiddleRange
+public import Linderholm.MiddleSpectral
+public import Linderholm.MixedGreenRepresentation
+public import Linderholm.MomentRigidity
 public import Linderholm.NearCertificates
+public import Linderholm.NearConstants
+public import Linderholm.NearMomentAliases
 public import Linderholm.OctagonalFourier
 public import Linderholm.OctagonalProjection
+public import Linderholm.OddGreen
+public import Linderholm.OddGreenLipschitz
+public import Linderholm.OuterRange
+public import Linderholm.PerturbationArea
 public import Linderholm.PolynomialPositivity
 public import Linderholm.PositiveMomentIdentification
 public import Linderholm.PositiveMoments
+public import Linderholm.PrimitiveRamp
+public import Linderholm.PrimitiveWeakDerivative
+public import Linderholm.QuadraticTriangleResponse
 public import Linderholm.RationalChecks
 public import Linderholm.RealFourierTools
 public import Linderholm.ResidualCoefficients
 public import Linderholm.ResidualRecovery
 public import Linderholm.ResidualTrig
+public import Linderholm.RotationNormalization
 public import Linderholm.SevenPointConvolution
 public import Linderholm.SeventhHarmonicBound
+public import Linderholm.SharpAssembly
+public import Linderholm.SharpConstantWidth
+public import Linderholm.SharpIsosceles
+public import Linderholm.SharpRight
 public import Linderholm.Similarity
+public import Linderholm.SimilarityClassification
 public import Linderholm.SpectralEnvelope
 public import Linderholm.SupportArea
 public import Linderholm.SupportContinuity
@@ -61,17 +126,29 @@ public import Linderholm.SupportFourier
 public import Linderholm.SupportModel
 public import Linderholm.SupportTightening
 public import Linderholm.SupportTriangles
+public import Linderholm.SwitchMassEnergy
+public import Linderholm.SwitchMassFourier
+public import Linderholm.SwitchMassIdentities
+public import Linderholm.SwitchMassPotential
+public import Linderholm.SwitchMomentFold
+public import Linderholm.SwitchPotentialBounds
+public import Linderholm.SwitchPotentialPairing
+public import Linderholm.SwitchPrimitive
+public import Linderholm.SwitchQuadrature
+public import Linderholm.TailScalars
 public import Linderholm.TriangleArea
 public import Linderholm.TriangleCoordinates
 public import Linderholm.TrueResidualBounds
 public import Linderholm.VerticalArea
+public import Linderholm.VisibleCoefficients
 public import Linderholm.VisibleSupport
 public import Linderholm.WeightedRigidity
+public import Linderholm.ZeroDefectRigidity
 
 /-!
-# Linderholm research draft
+# Sharp constant-width triangle enclosures
 
-Uncompiled source development. The unchanged actual geometric sharp target
-remains unproved; FORMALIZATION_STATUS.md distinguishes the drafted bridges
-from the remaining universal rigidity and analytic assembly.
+Complete uncompiled source draft of the unchanged actual geometric target.
+FORMALIZATION_STATUS.md records coverage and the verification boundary.
+No Lean, Lake, Comparator, kernel replay, or CI was run.
 -/

@@ -74,7 +74,8 @@ def circleSupport (K : ConvexBody) : C(AddCircle (2 * Real.pi), ℂ) where
     (by congr 1; simpa only [zero_add] using (centeredSupport_periodic K 1 0).symm)
     (Complex.continuous_ofReal.comp (centeredSupport_continuous K 1)).continuousOn
 
-theorem liftIoc_of_periodic {f : ℝ → ℂ} (hp : Function.Periodic f (2 * Real.pi)) (t : ℝ) :
+theorem liftIoc_of_periodic {E : Type*} {f : ℝ → E}
+    (hp : Function.Periodic f (2 * Real.pi)) (t : ℝ) :
     AddCircle.liftIoc (2 * Real.pi) 0 f (t : AddCircle (2 * Real.pi)) = f t := by
   have he : AddCircle.liftIoc (2 * Real.pi) 0 f = hp.lift := by
     funext x

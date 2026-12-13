@@ -12,7 +12,10 @@
     "Linderholm.PalomarDraft.isosceles_minimum_exists",
     "Linderholm.PalomarDraft.heptagon_isosceles_optimum",
     "Linderholm.PalomarDraft.body_area_bounds",
-    "Linderholm.PalomarDraft.heptagon_right_optimum"
+    "Linderholm.PalomarDraft.heptagon_right_optimum",
+    "Linderholm.PalomarDraft.sharp_right_theorem",
+    "Linderholm.PalomarDraft.sharp_isosceles_theorem",
+    "Linderholm.PalomarDraft.sharp_constant_width_theory"
   ],
   "definition_names": [],
   "permitted_axioms": [

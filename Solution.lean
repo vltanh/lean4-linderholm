@@ -3,12 +3,13 @@ module
 public import Linderholm
 
 /-!
-# Proofs of the compared supporting declarations
+# Proofs of the sharp theory and compared supporting declarations
 
 Uncompiled draft. The corresponding Challenge has only canonical imports and
 its definitions are copied verbatim from the proof modules. This Solution
-does not import Challenge. No assertion of SharpConstantWidthTheory occurs
-here; see FORMALIZATION_STATUS.md for the missing geometric development.
+does not import Challenge. The final three declarations supply proof drafts
+for both unrestricted sharp theorems and their joint geometric target.
+No compilation or kernel acceptance is claimed.
 -/
 
 @[expose] public section
@@ -45,7 +46,7 @@ theorem heptagon_geometric_facts : HeptagonGeometricFacts := by
 
 /-- Root existence and uniqueness are proved, rather than encoded by choice. -/
 theorem aspect_root_exists_unique : ∃! z : ℝ, RootSpecification z := by
-  exact HeptagonRoot.existsUnique_rootSpecification
+  exact _root_.Linderholm.existsUnique_rootSpecification
 
 /-- An actual minimum over every enclosing right triangle is attained. -/
 theorem right_minimum_exists (K : ConvexBody) (hw : PositiveConstantWidth K) :
@@ -89,5 +90,19 @@ theorem heptagon_right_optimum {z : ℝ} (hz : RootSpecification z) :
   intro T hc
   have h := (heptagon_right_exact hz).1 T hc
   simpa only [reuleauxHeptagon_area] using h
+
+/-- Every positive-width convex body, the exact best arbitrary-right
+constant, and all equality cases. -/
+theorem sharp_right_theorem : SharpRightTheorem := by
+  exact _root_.Linderholm.sharp_right_theorem
+
+/-- Every positive-width convex body, the exact best isosceles-right
+constant, and all equality cases. -/
+theorem sharp_isosceles_theorem : SharpIsoscelesTheorem := by
+  exact _root_.Linderholm.sharp_isosceles_theorem
+
+/-- The unchanged complete geometric target, with no additional premises. -/
+theorem sharp_constant_width_theory : SharpConstantWidthTheory := by
+  exact _root_.Linderholm.sharp_constant_width_theory
 
 end Linderholm.PalomarDraft

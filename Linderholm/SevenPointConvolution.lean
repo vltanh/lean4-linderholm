@@ -43,7 +43,7 @@ theorem aliasFrequency_cast (n : ℕ) (k : ℤ) :
 
 theorem root_mod (d : ℤ) : root d = root (d % 7) := by
   have hd : d = d % 7 + 7 * (d / 7) := by omega
-  have hdR : (d : ℝ) = (d % 7 : ℤ) + 7 * (d / 7 : ℤ) := by exact_mod_cast hd
+  have hdR : (d : ℝ) = ((d % 7 : ℤ) : ℝ) + 7 * ((d / 7 : ℤ) : ℝ) := by exact_mod_cast hd
   have he : (d : ℝ) * (2 * Real.pi) / 7 =
       ((d % 7 : ℤ) : ℝ) * (2 * Real.pi) / 7 + ((d / 7 : ℤ) : ℝ) * (2 * Real.pi) := by
     rw [hdR]
@@ -69,12 +69,39 @@ theorem root_sum (d : ℤ) :
 theorem phase_sample (m : ℤ) (n : ℕ) (t : ℝ) (j : Fin 7) :
     phase ((m : ℝ) * (t + sampleShift j)) * phase (-(n : ℝ) * sampleShift j) =
       phase ((m : ℝ) * t) * root (m - n) ^ j.val := by
-  rw [← ResidualTrig.phase_add, ← ResidualTrig.phase_nat_mul,
-    ← ResidualTrig.phase_add]
+  simp only [root, ← ResidualTrig.phase_nat_mul]
+  rw [← ResidualTrig.phase_add, ← ResidualTrig.phase_add]
   congr 1
-  unfold root sampleShift
+  simp only [sampleShift]
   push_cast
   ring
+
+theorem phase_weight (n : ℕ) (j : Fin 7) :
+    phase (-(n : ℝ) * sampleShift j) = root (-(n : ℤ)) ^ j.val := by
+  simp only [root, ← ResidualTrig.phase_nat_mul]
+  congr 1
+  unfold sampleShift
+  push_cast
+  ring
+
+def residualSampleIndex : Fin 4 → Fin 6 := ![3, 1, 4, 2]
+
+theorem residual_root (h : Fin 4) :
+    root (-(Certificate.residualHarmonic h : ℤ)) =
+      ResidualRecovery.sampleRoot (residualSampleIndex h) := by
+  rw [root_mod]
+  fin_cases h <;> norm_num [Certificate.residualHarmonic, residualSampleIndex,
+    root, ResidualRecovery.sampleRoot, ResidualRecovery.sampleAngle]
+
+/-- The exact indices identifying these negative-phase projections with the
+positive-root normalization of the finite-array recovery theorem. -/
+theorem coefficient_eq_sampleCoefficient (h : Fin 4) (f : ℝ → ℝ) (t : ℝ) :
+    coefficient (Certificate.residualHarmonic h) f t =
+      ResidualRecovery.sampleCoefficient (residualSampleIndex h)
+        (fun j => f (t + sampleShift j)) := by
+  simp only [coefficient, phase_weight, residual_root,
+    ResidualRecovery.sampleCoefficient]
+  push_cast
 
 theorem support_projection_filtered_hasSum (K : ConvexBody)
     (hw : HasConstantWidth K.carrier 1) (n : ℕ) (t : ℝ) :
@@ -173,8 +200,9 @@ theorem support_projection_eq_convolution (K : ConvexBody)
     rw [← intervalIntegral.integral_of_le (show (0 : ℝ) ≤ 2 * Real.pi by positivity),
       weightedTerm_integral]
     have hrel := centered_curvature_coefficient_int K hw (aliasFrequency n k)
-    have hd : (BlochGreen.denominator n k : ℂ) ≠ 0 := by
-      exact_mod_cast (BlochGreen.denominator_pos hlo hhi k).ne'
+    have hdR : BlochGreen.frequency n k ^ 2 - 1 ≠ 0 :=
+      (BlochGreen.denominator_pos hlo hhi k).ne'
+    have hd : (BlochGreen.frequency n k : ℂ) ^ 2 - 1 ≠ 0 := by exact_mod_cast hdR
     have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
     rw [hrel, Complex.real_smul]
     rw [aliasFrequency_cast]
@@ -212,9 +240,13 @@ theorem triangleOscillation_eq (K : ConvexBody) (hw : HasConstantWidth K.carrier
   have h₁ := angularSupport_antipodal K hw u
   have h₂ := angularSupport_antipodal K hw (u + Real.pi / 2)
   rw [show u + Real.pi / 2 + Real.pi = u + 3 * Real.pi / 2 by ring] at h₂
+  have he₁ : angularSupport K (u + Real.pi) = 1 - angularSupport K u := by linarith
+  have he₂ : angularSupport K (u + 3 * Real.pi / 2) =
+      1 - angularSupport K (u + Real.pi / 2) := by linarith
   unfold triangleOscillation centeredSupport SupportModel.numeratorOscillation
     SupportModel.numerator SupportModel.numeratorMean
-  nlinarith
+  rw [he₁, he₂]
+  ring
 
 theorem curvature_green_intervalIntegrable (K : ConvexBody)
     (hw : HasConstantWidth K.carrier 1) (n : ℕ) (hgap : BlochGreen.gap n ≠ 0) (t : ℝ) :
@@ -258,5 +290,54 @@ theorem triangle_projection_eq_convolution (K : ConvexBody)
     intervalIntegral.integral_add h₁.neg (h₂.const_mul _), intervalIntegral.integral_neg,
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
   ring
+
+theorem projectedTriangle_continuous (n : ℕ) (hgap : BlochGreen.gap n ≠ 0) (t α : ℝ) :
+    Continuous (BlochGreen.projectedTriangle n hgap t α) := by
+  have hc (a : ℝ) : Continuous (fun x => BlochGreen.green n hgap (a - x)) :=
+    (BlochGreen.green_continuous n hgap).comp (continuous_const.sub continuous_id)
+  exact (((hc (t + α)).neg).add (continuous_const.mul (hc t))).add
+    (continuous_const.mul (hc (t + Real.pi / 2)))
+
+theorem curvature_projected_intervalIntegrable (K : ConvexBody)
+    (hw : HasConstantWidth K.carrier 1) (n : ℕ) (hgap : BlochGreen.gap n ≠ 0) (t α : ℝ) :
+    IntervalIntegrable (fun x => (centeredCurvature K 1 x : ℂ) *
+      BlochGreen.projectedTriangle n hgap t α x) volume 0 (2 * Real.pi) := by
+  have hr : IntervalIntegrable (fun x => (centeredCurvature K 1 x : ℂ)) volume 0 (2 * Real.pi) := by
+    apply complexBounded_intervalIntegrable
+      (Complex.continuous_ofReal.measurable.comp (centeredCurvature_measurable K 1))
+    intro x
+    simpa only [Complex.norm_real, Real.norm_eq_abs] using centeredCurvature_abs_le K hw x
+  exact hr.mul_continuousOn (projectedTriangle_continuous n hgap t α).continuousOn
+
+/-- The same identity for the actual perturbation of any two width-one
+bodies. Taking the reference body to be the heptagon is now a specialization,
+not an assumption about an abstract support model. -/
+theorem triangle_projection_difference_eq_convolution (K J : ConvexBody)
+    (hK : HasConstantWidth K.carrier 1) (hJ : HasConstantWidth J.carrier 1)
+    (n : ℕ) (hn : n % 2 = 1) (hlo : 3 ≤ n) (hhi : n ≤ 11)
+    (hgap : BlochGreen.gap n ≠ 0) (t α : ℝ) :
+    coefficient n (fun u => triangleOscillation K α u - triangleOscillation J α u) t =
+      (1 / Real.pi : ℂ) * ∫ x in (0 : ℝ)..2 * Real.pi,
+        ((centeredCurvature K 1 x - centeredCurvature J 1 x : ℝ) : ℂ) *
+          BlochGreen.projectedTriangle n hgap t α x := by
+  rw [coefficient_sub, triangle_projection_eq_convolution K hK n hn hlo hhi hgap,
+    triangle_projection_eq_convolution J hJ n hn hlo hhi hgap]
+  simp only [Complex.ofReal_sub, sub_mul]
+  rw [intervalIntegral.integral_sub (curvature_projected_intervalIntegrable K hK n hgap t α)
+    (curvature_projected_intervalIntegrable J hJ n hgap t α)]
+  ring
+
+theorem residual_triangle_projection (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
+    (h : Fin 4) (t α : ℝ) :
+    ResidualRecovery.sampleCoefficient (residualSampleIndex h)
+      (fun j => SupportModel.numeratorOscillation (angularSupport K) (t + sampleShift j) α) =
+      (1 / Real.pi : ℂ) * ∫ x in (0 : ℝ)..2 * Real.pi,
+        (centeredCurvature K 1 x : ℂ) * BlochGreen.projectedTriangle
+          (Certificate.residualHarmonic h) (BlochGreen.residual_gap_pos h).ne' t α x := by
+  have hodd : Certificate.residualHarmonic h % 2 = 1 := by fin_cases h <;> decide
+  have he := triangle_projection_eq_convolution K hw (Certificate.residualHarmonic h) hodd
+    (BlochGreen.residual_frequency_range h).1 (BlochGreen.residual_frequency_range h).2
+    (BlochGreen.residual_gap_pos h).ne' t α
+  simpa only [coefficient_eq_sampleCoefficient, triangleOscillation_eq K hw] using he
 
 end Linderholm.SevenPointConvolution

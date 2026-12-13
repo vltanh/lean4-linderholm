@@ -10,8 +10,8 @@ public import Mathlib
 # Geometric definitions and exact targets
 
 This is an uncompiled research draft. All geometric areas below are actual
-two-dimensional Lebesgue measures. The sharp conclusions are named
-propositions, not asserted theorems. See FORMALIZATION_STATUS.md.
+two-dimensional Lebesgue measures. The sharp conclusions are defined here
+independently of their proof drafts. See FORMALIZATION_STATUS.md.
 
 The definitions in this file may be copied verbatim into the standalone
 Palomar challenge, whose only import is Mathlib.
@@ -217,7 +217,7 @@ def SharpIsoscelesTheorem : Prop :=
   ∀ K : ConvexBody, PositiveConstantWidth K →
     (IsoscelesExtremal K isoscelesConstant ↔ SimilarToHeptagon K)
 
-/-- The intended joint theorem. No declaration in this draft asserts it. -/
+/-- The exact joint target, including both sharp bounds and equality cases. -/
 def SharpConstantWidthTheory : Prop :=
   HeptagonGeometricFacts ∧ SharpRightTheorem ∧ SharpIsoscelesTheorem
 

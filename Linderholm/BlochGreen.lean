@@ -498,6 +498,16 @@ def projectedTriangle (n : ℕ) (hgap : gap n ≠ 0) (t α θ : ℝ) : ℂ :=
     (Real.cos α : ℂ) * green n hgap (t - θ) +
     (Real.sin α : ℂ) * green n hgap (t + Real.pi / 2 - θ)
 
+theorem projectedTriangle_shift (n : ℕ) (hgap : gap n ≠ 0)
+    (t α θ : ℝ) (j : ℤ) :
+    projectedTriangle n hgap t α (θ + (j : ℝ) * heptagonP) =
+      phase (-((n : ℝ) * (j : ℝ) * heptagonP)) * projectedTriangle n hgap t α θ := by
+  have he (a : ℝ) : a - (θ + (j : ℝ) * heptagonP) =
+      (a - θ) + ((-j : ℤ) : ℝ) * heptagonP := by push_cast; ring
+  simp only [projectedTriangle, he, green_add_int_period, Int.cast_neg]
+  rw [show (n : ℝ) * -(j : ℝ) * heptagonP = -((n : ℝ) * (j : ℝ) * heptagonP) by ring]
+  ring
+
 /-- Exact reflection (B8), valid before the aspect is specialized to its
 root.  The coefficients are swapped because the acute angles complement
 each other. -/

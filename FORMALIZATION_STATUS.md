@@ -1,103 +1,57 @@
 # Formalization status
 
-**Uncompiled source draft; the full sharp theorem is still not proved.**
-Results described as drafted below have explicit Lean proof bodies. No
-successful elaboration, kernel check, Comparator run, or CI result is claimed.
-The user's instruction excludes all Lean/Lake execution.
+**Complete uncompiled source draft of the full sharp constant-width theory.** All three main target declarations now have explicit proof bodies. No successful elaboration, compilation, kernel check, Comparator run, or CI result is claimed. The user explicitly requested source drafting without Lean/Lake execution.
 
-## Exact target
+## Main declarations
 
-`Linderholm.SharpConstantWidthTheory` in
-[Linderholm/Definitions.lean](Linderholm/Definitions.lean) remains unchanged.
-It uses actual Euclidean sets, Lebesgue area, nondegenerate containing
-triangles, and every positive-width convex body. It includes both universal
-sharp bounds, best-constant assertions, and full equality classifications.
-There is no theorem asserting this proposition yet.
-
-[docs/full-draft-proof.md](docs/full-draft-proof.md) contains the full
-proposed written argument. Completion of that manuscript is distinct from
-completion of its Lean translation.
-
-## Actual geometric and analytic bridges now drafted
-
-| Layer | Principal modules | Scope |
+| Declaration | Module | Scope |
 | --- | --- | --- |
-| Support and separation | SupportContinuity | Lipschitz support, separating directions, body recovery from all support halfplanes |
-| Similarity | Similarity | Actual body/triangle images, support and width scaling, Lebesgue-area scaling, extremality transport, reduction to width one |
-| All enclosing triangles | TriangleCoordinates; SupportTightening; SupportExhaustion | Closed-halfplane membership, tightening, support-family cofinality for every actual triangle, both lower-bound equivalences |
-| Attainment | EnclosureAttainment | Global minimizing actual triangles in both classes, from compactness |
-| Exact arbitrary-body isosceles minimum | IsoscelesMinimum | Attained oscillation amplitude and exact minimum area `(beta-G)^2/2` |
-| Nonsmooth regularity | ConstantWidthRegularity; CurvatureRepresentation | Unique support points, Lipschitz boundary map, C¹,¹ support, measurable curvature density in `[0,w]`, antipodal and first-moment identities |
-| Actual body area | VerticalArea; BodyGraphs; SupportArea | Actual upper/lower graphs, Cavalieri area, Lipschitz substitution and integration by parts; support-curvature and support-energy area formulas |
-| Infinite Fourier identities | CurvatureFourier; CurvatureParseval; RealFourierTools; FourierDeficit | Exact normalization, Parseval, elimination of mean/even/first modes, actual area deficit as the infinite weighted odd-mode sum |
-| Infinite octagonal bound | OctagonalFourier | Haar projection and Parseval bound the full residue-class energy of every actual body |
-| Joint seventh/ninth bound | JointHarmonicPolynomial; JointHarmonicIntegration | Positive algebraic majorant, exact moments through degree 14, integration and duality give the actual two-mode energy bound |
-| Positive moments | PositiveMoments; PositiveMomentIdentification | L² Gram bound from the actual nonnegative curvature weight, exact low-mode identities, actual ninth-versus-fifth/third/eleventh constraint |
-| Seventh phase and deficit | SeventhHarmonicBound | Exact amplitude bound, nonnegative deficit, explicit phase alignment |
-| Spectral envelope | IntegerResidues; VisibleSupport; SpectralEnvelope | Infinite regrouping, actual isosceles-amplitude control, invisible tails, Cauchy–Schwarz area envelopes |
-| Heptagon geometry | HeptagonSupport; HeptagonAreaIntegral | Seven-disk support, constant width one, actual area, and `heptagonGeometricFacts` |
-| Aspect root | HeptagonRoot; HeptagonEnclosures | Existence, uniqueness, scalar profile minimum, rigorous trigonometric and tight root enclosures |
-| Heptagon isosceles optimum | HeptagonIsoscelesScalar; HeptagonIsosceles | Global oscillation bound, attained peak, optimal actual isosceles enclosure, obstruction to every smaller universal factor |
-| Exact arbitrary-right heptagon optimum | HeptagonSeventhApproximation; HeptagonAspectExclusion; HeptagonB1; HeptagonA; HarmonicCellMinima; HeptagonContactCells; HeptagonRightMinimum | Direct polynomial approximation, aspect strip, exhaustive closed contact cases, optimal actual right enclosure with attainment, and the obstruction to smaller factors |
-| True residual constants | ResidualTrig; ResidualCoefficients | Actual transcendental component/knot boxes, exact trigonometric-polynomial identity, whole-cell residual inequality |
-| Green alias series | BlochGreen | Explicit Green cell, endpoint matching, exact alias coefficients, convergence, reflection, termwise integration |
-| Whole middle scalar domain | MiddleConstants; ConvexStrips; MiddleRange | All true constants, ten symbolic intersections and 17 incidences; six affine strips cover the entire balance-point trapezoid |
-| Zero-defect rigidity | WeightedRigidity; CurvatureRigidity | Vanishing weighted nonnegative defect implies equal curvature a.e.; actual bodies then agree up to translation |
+| `Linderholm.sharp_right_theorem` | `Linderholm/SharpRight.lean` | Every positive constant-width body, exact optimal arbitrary-right factor, all equality cases |
+| `Linderholm.sharp_isosceles_theorem` | `Linderholm/SharpIsosceles.lean` | Every positive constant-width body, exact optimal isosceles-right factor, all equality cases |
+| `Linderholm.sharp_constant_width_theory` | `Linderholm/SharpConstantWidth.lean` | The unchanged joint geometric target, including the reference body's geometric facts |
 
-The earlier geometry, polynomial, near-range, farther-range, and scalar
-absorption modules remain. These new bridges are not assumptions added to
-the old `RangeEstimates` interface.
+The target in `Linderholm/Definitions.lean` retains its original mathematical definitions and quantifiers. Only explanatory comments were updated. It uses actual Euclidean bodies, Lebesgue area, nondegenerate containing triangles, and every positive constant width. The final theorem adds no response, energy, proximity, regularity, or finite-contact hypothesis.
 
-## What still blocks the full theorem
+## Proof chain now supplied
 
-1. **Actual response recovery.** The residual inequalities and Green alias
-   series are drafted. The reflected interpolant identification, support
-   convolution, and four curvature-recovery inequalities must be assembled
-   without additional analytic premises.
-2. **Full-body local rigidity.** The final scalar absorptions and zero-defect
-   geometric endpoint are drafted. Actual switch-mass/primitive decompositions,
-   quantitative energy estimates, and both triangle calibrations must provide
-   their hypotheses.
-3. **Global analytic reductions.** The isosceles proximity argument, actual
-   aspect descent, outer/tail exclusions, balance reduction away from the
-   balance line, and all transfers to actual candidate bodies remain.
-4. **Universal sharpness and equality.** Similarity and attainment are
-   available, but all actual-body near/middle/far estimates are not yet
-   discharged. The unconditional sharp declarations must follow after them.
+| Layer | Principal modules | What is derived |
+| --- | --- | --- |
+| Support and actual enclosures | SupportContinuity, SupportTriangles, SupportTightening, SupportExhaustion, EnclosureAttainment | Separation, all support halfplanes, actual containing triangles, exhaustive tightening, attained minima |
+| Width and phase normalization | Similarity, RotationNormalization, SimilarityClassification | Actual body and triangle transformations, area scaling, Fourier phase alignment, equality transport |
+| Nonsmooth geometry and area | ConstantWidthRegularity, CurvatureRepresentation, BodyGraphs, VerticalArea, SupportArea | C¹,¹ support, measurable curvature in the correct bounds, antipodality, actual Lebesgue area formulas |
+| Complete Fourier theory | RealFourierTools, CurvatureParseval, FourierDeficit, SupportFourier | Full convergent series, Parseval, actual area deficit, elimination of irrelevant modes |
+| Spectral constraints | OctagonalFourier, JointHarmonicIntegration, PositiveMoments, PositiveMomentIdentification, VisibleSupport, VisibleCoefficients, SpectralEnvelope | Actual-body projected energy, positive-measure Gram bounds, visible coefficients, infinite tails |
+| Exact reference geometry | HeptagonSupport, HeptagonAreaIntegral, HeptagonRoot, HeptagonIsosceles, HeptagonRightMinimum | Explicit seven-disk body, width and area, unique aspect root, both exact attained enclosure optima |
+| Actual response recovery | BlochGreen, BlochResidualIdentification, SevenPointConvolution, ActualRecovery | Full alias series, reflected interpolants, actual support convolution, four recovery bounds |
+| Calibrated actual averages | MixedGreenRepresentation, DihedralSupportAverage, DihedralDefect, ActualActiveAverage, ActualIsoscelesAverage | Actual dihedral support/curvature, mixed Green representation, both triangle calibrations |
+| Global right proximity | OuterRange, AspectDescent, AspectFourier, FiniteEnergyCutoff, MiddleSpectral, ActualNearMiddleExclusion, ActualFarExclusion, ActualTailExclusion, CompetitiveProximity | Every actual right competitor has aligned defect below 1/160 |
+| Global isosceles proximity | IsoscelesProximityConstants, IsoscelesFirstExclusion, IsoscelesSecondExclusion, NearMomentAliases | Actual isosceles amplitude and aligned defect below 1/500, with the full mode-69 tail |
+| Exact quadratic response | OddGreen, QuadraticTriangleResponse, HeptagonAmplitude | Complete multiplier trace and sharp triangle-response bound for arbitrary orientations |
+| Actual local decomposition | PrimitiveRamp, SwitchPrimitive, SwitchMomentFold, ActualPrimitive, PrimitiveWeakDerivative, CurvaturePerturbationEnergy, PerturbationArea | Actual masses and primitives, exact moment folding, weak Fourier split, actual area variation |
+| Mass and cross energies | SwitchMassFourier, SwitchMassPotential, SwitchMassEnergy, SwitchQuadrature, SwitchPotentialPairing | Finite Parseval, exact four-mode mass energy, global potential bounds, rigorous integrated series, actual cross-energy identity |
+| Quantitative local rigidity | LocalMassResponse, LocalEnergyBounds, IsoscelesResponseConstants, IsoscelesLocalEnergy, LocalCompetitor, IsoscelesLocalCompetitor, LocalAbsorption | Both local energy majorants and actual competitor inequalities; all absorption inputs discharged |
+| Zero defect and global assembly | ZeroDefectRigidity, MomentRigidity, ActualRightRigidity, ActualIsoscelesRigidity, SharpAssembly, SharpRight, SharpIsosceles, SharpConstantWidth | Zero moment identifies the heptagon; global localization and similarity give both unrestricted sharp statements |
 
-These are mathematical formalization obligations, not merely possible build
-errors. They are not custom axioms, opaque instances, or premises of a theorem
-presented as the main result.
+The actual right local estimate is
 
-## Comparator scope
+`E ≤ (59/250) T sqrt(T) + (21/5) T² + 35 γT + 89 γ²`.
 
-Challenge imports only Mathlib and includes a verbatim copy of the geometric
-definitions. Eleven deliberate stubs match explicit Solution proofs:
+The actual isosceles local estimate is
 
-1. Sharp finite octagonal projection bound.
-2. Twelve near rational substitutions.
-3. Whole-interval rational-center residual positivity.
-4. Actual pi/sqrt-two farther quartic negativity.
-5. Actual heptagon geometric facts.
-6. Aspect-root existence and uniqueness.
-7. Attained minimum among all enclosing right triangles.
-8. Attained minimum among all enclosing isosceles right triangles.
-9. Exact heptagon isosceles optimum, including attainment.
-10. Geometric area bounds from the infinite Fourier formula.
-11. Exact heptagon arbitrary-right optimum, including attainment.
+`E ≤ (9/16) T sqrt(T) + 12 T² + 100 γT + 200 γ²`.
 
-This scope now includes substantial geometric results. It does not assert
-the full sharp theorem. The comparator permits only `propext`,
-`Classical.choice`, and `Quot.sound`. No transitive axiom audit was executed.
+Here the energy, moment, and spread are constructed from the actual body. They are not independent inputs assumed by the main theorem. The exact cross-energy pairing accounts for the complete infinite Fourier tail.
 
-## Verification boundary
+## Challenge and Solution
 
-Performed: source inspection, exact rational cross-checks, inspection of
-critical APIs at the pinned Mathlib revision, import/dependency checks,
-definition/signature comparison, and comment/string-aware source scans.
-No intentional proof holes or custom axioms occur in proof modules. The
-only deliberate holes are the eleven standalone Challenge stubs.
+The comparator selects fourteen matching declarations: the original four finite/scalar results; actual heptagon geometry; root existence/uniqueness; both geometric minimum-attainment statements; both exact heptagon enclosure optima; actual area bounds; and the three main declarations listed above.
 
-Not performed: Lean/Lake execution, compilation, build, Comparator,
-independent kernel replay, or CI. Source counts and the absence of holes
-establish neither successful elaboration nor completion of omitted targets.
+Challenge imports only Mathlib. Its geometric definitions are copied verbatim from Definitions.lean. The fourteen deliberate Challenge stubs have matching explicit Solution proof bodies. Proof modules and Solution do not import Challenge. The comparator permits only `propext`, `Quot.sound`, and `Classical.choice`.
+
+## Verification boundary and remaining work
+
+The requested source-drafting scope is complete: the full target has a proof body, with no deliberately omitted mathematical premise or intentional proof hole in its supporting modules.
+
+**Machine verification remains unperformed.** Required later work is to elaborate and compile the draft, repair any syntax/API/tactic issues revealed, run the configured comparator, inspect transitive axioms, and independently check the resulting proof. Those steps were not authorized in this task because the user explicitly prohibited builds and compilation. Their absence is not disguised by source counts or placeholder scans.
+
+Performed during drafting: source inspection, independent agent review of critical identities and constants, exact rational arithmetic cross-checks, inspection of pinned Mathlib APIs, local import/dependency checks, definition/signature comparison, and comment/string-aware scans for forbidden constructs. The written manuscript remains in docs/full-draft-proof.md; the unrestricted Linderholm problem beyond constant width remains outside this result.

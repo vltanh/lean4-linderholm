@@ -384,8 +384,8 @@ theorem actualProjected_positive {z : ℝ} (hz : RootSpecification z) (h : Fin 4
   have hs₂ : Real.sin (knotAngle z 2 - u) = -Real.sin (u - knotAngle z 2) := by
     rw [show knotAngle z 2 - u = -(u - knotAngle z 2) by ring, Real.sin_neg]
   simp only [sub_lt_zero, hs₀, hs₂, Complex.ofReal_neg]
-  by_cases h₀ : knotAngle z 0 < u <;> by_cases h₂ : knotAngle z 2 < u <;>
-    simp [h₀, h₂, centralFunction] <;> ring
+  by_cases hc₀ : knotAngle z 0 < u <;> by_cases hc₂ : knotAngle z 2 < u <;>
+    simp [hc₀, hc₂, centralFunction] <;> ring
 
 theorem actualProjected_negative {z : ℝ} (hz : RootSpecification z) (h : Fin 4)
     (u : ℝ) (hu : u ∈ Icc 0 heptagonL) :
@@ -447,6 +447,7 @@ theorem actualProjected_negative {z : ℝ} (hz : RootSpecification z) (h : Fin 4
               ring
       _ = _ := by rw [hphase]
   · simp only [if_neg hc, sub_zero, add_zero, centralFunction, sub_neg_eq_add]
+    ring
 
 def mix (h : Fin 4) : ℂ := ResidualRecovery.symmetricMix (mixImag h : ℝ)
 def jumpValue (z : ℝ) (h : Fin 4) (j : Fin 3) : ℂ :=
@@ -513,9 +514,12 @@ theorem initialSlope_formula {z : ℝ} (hz : RootSpecification z) (h : Fin 4) :
   have hi := congrArg Complex.im hv
   change Expr.value (inputValues z) (derivativeRatioExpr (residualHarmonic h)).re = _ at hr
   change Expr.value (inputValues z) (derivativeRatioExpr (residualHarmonic h)).im = _ at hi
+  change (⟨0, Expr.value (inputValues z) (derivativeRatioExpr (residualHarmonic h)).im +
+      2 * (mixImag h : ℝ) *
+        Expr.value (inputValues z) (derivativeRatioExpr (residualHarmonic h)).re⟩ : ℂ) = _
+  rw [hr, hi]
   apply Complex.ext <;>
-    simp [initialSlope, centralDExpr, CExpr.value, Expr.value, hr, hi,
-      mix, ResidualRecovery.symmetricMix, Complex.mul_re, Complex.mul_im] <;> ring
+    simp [mix, ResidualRecovery.symmetricMix, Complex.mul_re, Complex.mul_im] <;> ring
 
 theorem central_mixed_identity {z : ℝ} (hz : RootSpecification z) (h : Fin 4) (u : ℝ) :
     mix h * (centralFunction z (residualHarmonic h) u / centralValue z (residualHarmonic h)) +
@@ -530,7 +534,7 @@ theorem central_mixed_identity {z : ℝ} (hz : RootSpecification z) (h : Fin 4) 
         (centralSlope z (residualHarmonic h) / centralValue z (residualHarmonic h)) *
           (Real.sin v : ℂ) := by
     rw [centralFunction_eq]
-    field_simp [hA]
+    field_simp [hA] <;> ring
   rw [hn u, hn (-u), initialSlope_formula hz]
   simp only [Real.cos_neg, Real.sin_neg, Complex.ofReal_neg,
     star_add, star_mul, star_neg, Complex.star_def, Complex.conj_ofReal]
@@ -560,9 +564,290 @@ theorem actualMixedResidual_sines {z : ℝ} (hz : RootSpecification z) (h : Fin 
   by_cases hc₀ : knotAngle z 0 < u <;>
     by_cases hc₁ : knotAngle z 1 < u <;>
     by_cases hc₂ : knotAngle z 2 < u <;>
-    simp only [if_pos hc₀, if_neg hc₀, if_pos hc₁, if_neg hc₁, if_pos hc₂, if_neg hc₂,
-      h₀, h₁, h₂, add_div, star_add, star_mul, star_div₀, star_neg,
-      Complex.star_def, Complex.conj_ofReal, star_zero] at hb ⊢ <;>
+    simp [hc₀, hc₁, hc₂, h₀, h₁, h₂, add_div, star_add, star_mul, star_div₀, star_neg,
+      Complex.star_def, Complex.conj_ofReal] at hb ⊢ <;>
     linear_combination hb
+
+theorem angleRe_value {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
+    Expr.value (inputValues z) (angleUnitExpr j).re = Real.cos (knotAngle z j) :=
+  congrArg Complex.re (angleUnit_phase hz j)
+
+theorem angleIm_value {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
+    Expr.value (inputValues z) (angleUnitExpr j).im = Real.sin (knotAngle z j) :=
+  congrArg Complex.im (angleUnit_phase hz j)
+
+theorem value_one (z : ℝ) : CExpr.value (inputValues z) (1 : CExpr) = 1 := by rfl
+
+/-- The recurrence used by the exact coefficient evaluator is precisely the
+finite sum of sine responses to the preceding switches. -/
+theorem coefficient_interpolant_sines {z : ℝ} (hz : RootSpecification z)
+    (h piece : Fin 4) (u : ℝ) :
+    coefficientC z h piece * (Real.cos u : ℂ) +
+      coefficientD z h piece * (Real.sin u : ℂ) =
+      (Real.cos u : ℂ) + initialSlope z h * (Real.sin u : ℂ) +
+        ∑ j : Fin 3, if j.val < piece.val then
+          jumpValue z h j * (Real.sin (u - knotAngle z j) : ℂ) else 0 := by
+  fin_cases piece <;>
+    norm_num [coefficientC, coefficientD, cExpr, dCoefficientExpr,
+      CExpr.value_sub, CExpr.value_add, CExpr.value_mul, CExpr.value_real,
+      value_one, angleRe_value hz, angleIm_value hz,
+      jumpValue, initialSlope, Fin.sum_univ_succ, Real.sin_sub] <;>
+    push_cast <;> ring
+
+theorem naturalPiece_angle {z : ℝ} (hz : RootSpecification z)
+    (u : ℝ) (hu : u ∈ Icc 0 heptagonL) :
+    naturalPiece z (Real.tan u) =
+      if u ≤ knotAngle z 0 then 0 else
+      if u ≤ knotAngle z 1 then 1 else
+      if u ≤ knotAngle z 2 then 2 else 3 := by
+  have huI : u ∈ Ioo (-(Real.pi / 2)) (Real.pi / 2) :=
+    ⟨by linarith [hu.1, Real.pi_pos], hu.2.trans_lt heptagonL_lt_pi_div_two⟩
+  have he (j : Fin 3) : Real.tan u ≤ tangentKnot z j ↔ u ≤ knotAngle z j := by
+    rw [tangentKnot_eq hz]
+    exact Real.strictMonoOn_tan.le_iff_le huI (knotAngle_mem_tan_domain hz j)
+  simp only [naturalPiece, he]
+
+/-- The actual Fourier residual equals the certified trigonometric
+polynomial on every one of the four true pieces.  No interpolation
+identity remains a hypothesis. -/
+theorem actualMixedResidual_eq_positive {z : ℝ} (hz : RootSpecification z)
+    (h : Fin 4) (u : ℝ) (hu : u ∈ Icc 0 heptagonL) :
+    actualMixedResidual z h u = positiveResidual z h u := by
+  have hord := knotAngle_order hz
+  rw [actualMixedResidual_sines hz h u hu]
+  change _ = coefficientC z h (naturalPiece z (Real.tan u)) * (Real.cos u : ℂ) +
+    coefficientD z h (naturalPiece z (Real.tan u)) * (Real.sin u : ℂ) -
+      phase (-((residualHarmonic h : ℝ) * u))
+  rw [coefficient_interpolant_sines hz, naturalPiece_angle hz u hu]
+  by_cases h₀ : u ≤ knotAngle z 0
+  · have hn₀ : ¬knotAngle z 0 < u := not_lt_of_ge h₀
+    have hn₁ : ¬knotAngle z 1 < u := by linarith [hord.1]
+    have hn₂ : ¬knotAngle z 2 < u := by linarith [hord.1, hord.2]
+    simp [h₀, hn₀, hn₁, hn₂, Fin.sum_univ_succ]
+  by_cases h₁ : u ≤ knotAngle z 1
+  · have hp₀ : knotAngle z 0 < u := lt_of_not_ge h₀
+    have hn₁ : ¬knotAngle z 1 < u := not_lt_of_ge h₁
+    have hn₂ : ¬knotAngle z 2 < u := by linarith [hord.2]
+    simp [h₀, h₁, hp₀, hn₁, hn₂, Fin.sum_univ_succ]
+  by_cases h₂ : u ≤ knotAngle z 2
+  · have hp₀ : knotAngle z 0 < u := lt_of_not_ge h₀
+    have hp₁ : knotAngle z 1 < u := lt_of_not_ge h₁
+    have hn₂ : ¬knotAngle z 2 < u := not_lt_of_ge h₂
+    simp [h₀, h₁, h₂, hp₀, hp₁, hn₂, Fin.sum_univ_succ] <;> ring
+  · have hp₀ : knotAngle z 0 < u := lt_of_not_ge h₀
+    have hp₁ : knotAngle z 1 < u := lt_of_not_ge h₁
+    have hp₂ : knotAngle z 2 < u := lt_of_not_ge h₂
+    simp [h₀, h₁, h₂, hp₀, hp₁, hp₂, Fin.sum_univ_succ] <;> ring
+
+theorem actualMixedResidual_neg (z : ℝ) (h : Fin 4) (u : ℝ) :
+    actualMixedResidual z h (-u) = star (actualMixedResidual z h u) := by
+  have hp : phase (-((residualHarmonic h : ℝ) * (-u))) =
+      star (phase (-((residualHarmonic h : ℝ) * u))) := by
+    rw [← BlochGreen.phase_neg]
+    congr 1
+    ring
+  simp only [actualMixedResidual, add_neg_eq_sub, sub_neg_eq_add,
+    star_sub, star_add, star_mul, star_star, hp]
+  ring
+
+theorem actualMixedResidual_eq_cellResidual {z : ℝ} (hz : RootSpecification z)
+    (h : Fin 4) (u : ℝ) (hu : |u| ≤ heptagonL) :
+    actualMixedResidual z h u = cellResidual z h u := by
+  by_cases hu₀ : 0 ≤ u
+  · rw [cellResidual, if_pos hu₀]
+    exact actualMixedResidual_eq_positive hz h u
+      ⟨hu₀, by simpa only [abs_of_nonneg hu₀] using hu⟩
+  · rw [cellResidual, if_neg hu₀]
+    have hn : -u ∈ Icc 0 heptagonL :=
+      ⟨by linarith, by simpa only [abs_of_neg (lt_of_not_ge hu₀)] using hu⟩
+    have h := actualMixedResidual_neg z h (-u)
+    rw [neg_neg] at h
+    rw [h, actualMixedResidual_eq_positive hz _ (-u) hn]
+
+/-- The sixteen finite positivity certificates now bound the true Fourier
+Green residual, with the actual aspect root and the actual switch angles. -/
+theorem actual_kernel_residual_cell_bound {z : ℝ} (hz : RootSpecification z)
+    (h : Fin 4) (u : ℝ) (hu : |u| ≤ heptagonL) :
+    ‖actualMixedResidual z h u‖ ≤ (residualAmplitude h : ℝ) * Real.sin (7 * |u|) := by
+  rw [actualMixedResidual_eq_cellResidual hz h u hu]
+  exact true_residual_cell_bound hz h u hu
+
+theorem actualProjected_shift (z : ℝ) (h : Fin 4) (θ : ℝ) (j : ℤ) :
+    actualProjected z h (θ + (j : ℝ) * heptagonP) =
+      phase (-((residualHarmonic h : ℝ) * (j : ℝ) * heptagonP)) * actualProjected z h θ :=
+  projectedTriangle_shift _ _ _ _ _ _
+
+theorem actualMixedResidual_shift (z : ℝ) (h : Fin 4) (u : ℝ) (j : ℤ) :
+    actualMixedResidual z h (u + (j : ℝ) * heptagonP) =
+      phase (-((residualHarmonic h : ℝ) * (j : ℝ) * heptagonP)) *
+        actualMixedResidual z h u := by
+  have h₁ : heptagonL + (u + (j : ℝ) * heptagonP) =
+      (heptagonL + u) + (j : ℝ) * heptagonP := by ring
+  have h₂ : heptagonL - (u + (j : ℝ) * heptagonP) =
+      (heptagonL - u) + ((-j : ℤ) : ℝ) * heptagonP := by push_cast; ring
+  have hphase : phase (-((residualHarmonic h : ℝ) * (u + (j : ℝ) * heptagonP))) =
+      phase (-((residualHarmonic h : ℝ) * (j : ℝ) * heptagonP)) *
+        phase (-((residualHarmonic h : ℝ) * u)) := by
+    rw [← ResidualTrig.phase_add]
+    congr 1
+    ring
+  unfold actualMixedResidual
+  rw [h₁, h₂, actualProjected_shift, actualProjected_shift, hphase]
+  have he : -((residualHarmonic h : ℝ) * ((-j : ℤ) : ℝ) * heptagonP) =
+      (residualHarmonic h : ℝ) * (j : ℝ) * heptagonP := by push_cast; ring
+  rw [he]
+  simp only [mul_div_assoc, star_mul, ← BlochGreen.phase_neg]
+  ring
+
+theorem actualMixedResidual_norm_periodic (z : ℝ) (h : Fin 4) :
+    Function.Periodic (fun u => ‖actualMixedResidual z h u‖) heptagonP := by
+  intro u
+  have he := actualMixedResidual_shift z h u 1
+  norm_num only [Int.cast_one, mul_one, one_mul] at he
+  rw [he, norm_mul, ResidualRecovery.phase_norm, one_mul]
+
+theorem abs_sin_seven_periodic :
+    Function.Periodic (fun u : ℝ => |Real.sin (7 * u)|) heptagonP := by
+  intro u
+  have he : 7 * (u + heptagonP) = 7 * u + Real.pi := by unfold heptagonP; ring
+  rw [he, Real.sin_add_pi, abs_neg]
+
+theorem sin_abs_on_cell {u : ℝ} (hu : |u| ≤ heptagonL) :
+    Real.sin (7 * |u|) = |Real.sin (7 * u)| := by
+  have hnon : 0 ≤ Real.sin (7 * |u|) :=
+    Real.sin_nonneg_of_nonneg_of_le_pi (by positivity)
+      (by unfold heptagonL at hu; linarith [Real.pi_pos])
+  by_cases hu₀ : 0 ≤ u
+  · rw [abs_of_nonneg hu₀] at hnon ⊢
+    exact (abs_of_nonneg hnon).symm
+  · have hu₀' : u < 0 := lt_of_not_ge hu₀
+    rw [abs_of_neg hu₀', mul_neg, Real.sin_neg] at hnon ⊢
+    exact (abs_of_nonpos (by linarith : Real.sin (7 * u) ≤ 0)).symm
+
+/-- Bloch periodicity extends the certified cell estimate to the whole
+real line.  This is the bound used under an arbitrary curvature integral. -/
+theorem actual_kernel_residual_bound {z : ℝ} (hz : RootSpecification z)
+    (h : Fin 4) (u : ℝ) :
+    ‖actualMixedResidual z h u‖ ≤ (residualAmplitude h : ℝ) * |Real.sin (7 * u)| := by
+  have hp : 0 < heptagonP := by unfold heptagonP; positivity
+  obtain ⟨j, hj, _⟩ := existsUnique_add_zsmul_mem_Ioc hp u (-heptagonL)
+  rw [zsmul_eq_mul] at hj
+  let v : ℝ := u + (j : ℝ) * heptagonP
+  have hv : |v| ≤ heptagonL := by
+    rw [abs_le]
+    have hP := twiceL
+    exact ⟨hj.1.le, by dsimp [v]; linarith [hj.2]⟩
+  have hbound := actual_kernel_residual_cell_bound hz h v hv
+  rw [sin_abs_on_cell hv] at hbound
+  have hnorm := (actualMixedResidual_norm_periodic z h).int_mul j u
+  have hsin := abs_sin_seven_periodic.int_mul j u
+  change ‖actualMixedResidual z h v‖ = ‖actualMixedResidual z h u‖ at hnorm
+  change |Real.sin (7 * v)| = |Real.sin (7 * u)| at hsin
+  rwa [hnorm, hsin] at hbound
+
+def globalResidual (z : ℝ) (h : Fin 4) (θ : ℝ) : ℂ :=
+  phase (-((residualHarmonic h : ℝ) * heptagonL)) * actualMixedResidual z h (θ - heptagonL)
+
+theorem globalResidual_bound {z : ℝ} (hz : RootSpecification z) (h : Fin 4) (θ : ℝ) :
+    ‖globalResidual z h θ‖ ≤ (residualAmplitude h : ℝ) * |Real.cos (7 * θ)| := by
+  have he : 7 * (θ - heptagonL) = 7 * θ - Real.pi / 2 := by unfold heptagonL; ring
+  have h := actual_kernel_residual_bound hz h (θ - heptagonL)
+  rw [he, Real.sin_sub_pi_div_two, abs_neg] at h
+  simpa only [globalResidual, norm_mul, ResidualRecovery.phase_norm, one_mul] using h
+
+def actualReflectedProjected (z : ℝ) (h : Fin 4) (θ : ℝ) : ℂ :=
+  projectedTriangle (residualHarmonic h) (residual_gap_pos h).ne'
+    (heptagonL - HeptagonRight.orientation z) (Real.pi / 2 - heptagonAlpha z) θ
+
+theorem actualReflectedProjected_reflection (z : ℝ) (h : Fin 4) (u : ℝ) :
+    actualReflectedProjected z h (heptagonL + u) =
+      phase ((residualHarmonic h : ℝ) * 3 * heptagonP) *
+        star (actualProjected z h (heptagonL - u)) :=
+  projectedTriangle_reflection (residual_frequency_range h).1 (residual_frequency_range h).2
+    (residual_gap_pos h).ne' _ _ _
+
+def multiplierPlus (z : ℝ) (h : Fin 4) : ℂ :=
+  actualProjected z h heptagonL * phase ((residualHarmonic h : ℝ) * heptagonL)
+
+def multiplierMinus (z : ℝ) (h : Fin 4) : ℂ :=
+  actualReflectedProjected z h heptagonL * phase ((residualHarmonic h : ℝ) * heptagonL)
+
+theorem multipliers_norm (z : ℝ) (h : Fin 4) :
+    ‖multiplierPlus z h‖ = ‖actualProjected z h heptagonL‖ ∧
+      ‖multiplierMinus z h‖ = ‖actualProjected z h heptagonL‖ := by
+  have he := actualReflectedProjected_reflection z h 0
+  simp only [add_zero, sub_zero] at he
+  constructor <;> simp [multiplierPlus, multiplierMinus, he,
+    norm_mul, ResidualRecovery.phase_norm]
+
+theorem phase_ne_zero (u : ℝ) : phase u ≠ 0 := by
+  have hn := ResidualRecovery.phase_norm u
+  intro hz
+  rw [hz, norm_zero] at hn
+  norm_num at hn
+
+theorem phase_inv (u : ℝ) : (phase u)⁻¹ = phase (-u) := by
+  calc
+    (phase u)⁻¹ = (phase (-u) * phase u) * (phase u)⁻¹ := by
+      rw [BlochGreen.phase_neg_mul, one_mul]
+    _ = phase (-u) := by rw [mul_assoc, mul_inv_cancel₀ (phase_ne_zero u), mul_one]
+
+theorem divide_by_phase (A B : ℂ) (u : ℝ) :
+    B / (A * phase u) = phase (-u) * (B / A) := by
+  simp only [div_eq_mul_inv, mul_inv_rev, phase_inv]
+  ring
+
+theorem cancel_phase_division (A B : ℂ) (u : ℝ) :
+    (phase u * B) / (phase u * A) = B / A := by
+  calc
+    _ = (phase u * (phase u)⁻¹) * (B * A⁻¹) := by
+      simp only [div_eq_mul_inv, mul_inv_rev]
+      ring
+    _ = _ := by rw [mul_inv_cancel₀ (phase_ne_zero u), one_mul]; rfl
+
+/-- In the original angle coordinate the residual is exactly the two
+normalized projected triangle kernels minus the target Fourier character. -/
+theorem globalResidual_formula {z : ℝ} (hz : RootSpecification z) (h : Fin 4) (θ : ℝ) :
+    globalResidual z h θ =
+      mix h * actualProjected z h θ / multiplierPlus z h +
+        (1 - mix h) * actualReflectedProjected z h θ / multiplierMinus z h -
+          phase (-((residualHarmonic h : ℝ) * θ)) := by
+  have hcenter : centralValue z (residualHarmonic h) = actualProjected z h heptagonL := by
+    rw [actualProjected_center hz h, s0Expr_value hz]
+  have hm : 1 - mix h = star (mix h) := by
+    linear_combination mix_add_star h
+  have hreflect := actualReflectedProjected_reflection z h (θ - heptagonL)
+  have hreflect₀ := actualReflectedProjected_reflection z h 0
+  rw [show heptagonL + (θ - heptagonL) = θ by ring] at hreflect
+  simp only [add_zero, sub_zero] at hreflect₀
+  have hphase : phase (-((residualHarmonic h : ℝ) * heptagonL)) *
+      phase (-((residualHarmonic h : ℝ) * (θ - heptagonL))) =
+      phase (-((residualHarmonic h : ℝ) * θ)) := by
+    rw [← ResidualTrig.phase_add]
+    congr 1
+    ring
+  have hp : actualProjected z h θ / multiplierPlus z h =
+      phase (-((residualHarmonic h : ℝ) * heptagonL)) *
+        (actualProjected z h θ / actualProjected z h heptagonL) :=
+    divide_by_phase _ _ _
+  have hminus : actualReflectedProjected z h θ / multiplierMinus z h =
+      phase (-((residualHarmonic h : ℝ) * heptagonL)) *
+        star (actualProjected z h (heptagonL - (θ - heptagonL)) /
+          actualProjected z h heptagonL) := by
+    unfold multiplierMinus
+    rw [divide_by_phase, hreflect, hreflect₀, cancel_phase_division, star_div₀]
+  calc
+    globalResidual z h θ =
+        mix h * (phase (-((residualHarmonic h : ℝ) * heptagonL)) *
+          (actualProjected z h θ / actualProjected z h heptagonL)) +
+        star (mix h) * (phase (-((residualHarmonic h : ℝ) * heptagonL)) *
+          star (actualProjected z h (heptagonL - (θ - heptagonL)) /
+            actualProjected z h heptagonL)) -
+        phase (-((residualHarmonic h : ℝ) * θ)) := by
+      unfold globalResidual actualMixedResidual
+      rw [hcenter, show heptagonL + (θ - heptagonL) = θ by ring,
+        mul_sub, mul_add, hphase]
+      ring
+    _ = _ := by rw [← hp, ← hminus, hm]; ring
 
 end Linderholm.BlochResidualIdentification

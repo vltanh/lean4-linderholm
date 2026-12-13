@@ -1,8 +1,9 @@
 # Statement fidelity
 
 The exact target is Linderholm.SharpConstantWidthTheory in
-Linderholm/Definitions.lean. It is currently a proposition definition, not a
-proved theorem.
+Linderholm/Definitions.lean. The full source proof is now supplied by
+`Linderholm.sharp_constant_width_theory` in Linderholm/SharpConstantWidth.lean.
+It remains an uncompiled draft, without a machine-verification claim.
 
 ## Ordinary geometric meaning
 
@@ -50,18 +51,12 @@ area, both exact optimal enclosure formulas, and actual attaining triangles.
 The scalar root is proved to exist uniquely. These statements do not assume
 that the heptagon is globally extremal among all constant-width bodies.
 
-The comparator now includes these actual geometric statements alongside the
-original finite/scalar results. Its eleven selected declarations remain
-strictly weaker than the unchanged joint sharp target.
+The comparator includes the full joint target and both separate sharp theorems, together with eleven geometric/supporting results. The fourteen Solution declarations match the standalone Challenge.
 
-## Formal coverage boundary
+## Formal coverage and verification boundary
 
-The finite certificate lemmas and conditional scalar assembly do not prove
-the unrestricted geometric target. In particular, a supplied rational table
-entry's negativity is different from proving that it bounds the analytic
-quantity, and both are different from proving that the analytic model
-describes every convex body.
+The original geometric definitions and quantifiers are unchanged, apart from explanatory comments. In particular, no smoothness, symmetry, finite harmonic support, contact pattern, response estimate, energy inequality, or proximity premise has been added to the final statement.
 
-The current draft explicitly records these remaining links. No wrapper
-theorem silently adds them as hypotheses while retaining the name or
-description of the unconditional geometric result.
+The actual-body proof chain discharges the analytic estimates before the final theorem: global proximity follows from complete Fourier tails and genuine moment inequalities; local rigidity follows from actual curvature, switch masses, primitive energy, calibrated containing triangles, and the exact cross-energy pairing. Zero moment identifies the reference body, and actual similarities remove the normalizations.
+
+All intended targets now have source proof bodies. This is a coverage statement about an uncompiled draft. Successful parsing, elaboration, tactic execution, transitive axiom checking, comparator acceptance, and kernel verification remain unperformed.
