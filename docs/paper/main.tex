@@ -1,0 +1,73 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,longtable,array,calc,newunicodechar}
+\usepackage{tocloft}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp right-triangle enclosures of constant-width bodies},
+  pdfauthor={The-Anh Vu-Le}}
+
+\setlength{\emergencystretch}{2em}
+\setlength{\cftbeforesecskip}{1pt}
+\setcounter{tocdepth}{1}
+
+\newtheorem{theorem}{Theorem}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\input{notation}
+
+\title{Sharp right-triangle enclosures of constant-width bodies}
+\author{The-Anh Vu-Le}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the sharp area factors for enclosing a planar convex
+body of positive constant width in a right triangle and in an
+isosceles right triangle. The factors are approximately $1.8759621694$
+and $1.8841974735$, respectively. In both classes the minimum is attained
+for every body, and equality characterizes the regular Reuleaux heptagon
+up to similarity. The proof combines support functions, exact
+heptagon enclosure geometry, Fourier bounds for the curvature density,
+and quantitative local rigidity. Lean 4 verifies the sharp bounds and
+equality classifications.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01-introduction}
+\input{sections/prior-work}
+\input{sections/02-spectral-constants}
+\input{sections/03-support-and-enclosures}
+\input{sections/04-octagonal-constraints}
+\input{sections/05-joint-harmonics}
+\input{sections/06-area-deficit}
+\input{sections/07-aspect-descent}
+\input{sections/08-universal-estimate}
+\input{sections/09-reference-heptagon}
+\input{sections/10-right-dihedral}
+\input{sections/11-isosceles-dihedral}
+\input{sections/12-isosceles-proximity}
+\input{sections/13-isosceles-rigidity}
+\input{sections/14-local-certificates}
+\input{sections/15-primitive-energy}
+\input{sections/16-right-rigidity}
+\input{sections/17-positive-moments}
+\input{sections/18-active-average}
+\input{sections/19-outer-range}
+\input{sections/20-large-deficit}
+\input{sections/21-global-exclusion}
+\input{sections/22-sharp-bounds}
+\input{sections/23-perimeter-bound}
+\input{sections/verification}
+\appendix
+\input{sections/a1-local-certificates}
+\input{sections/a2-middle-range}
+\input{references}
+
+\end{document}

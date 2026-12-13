@@ -1,6 +1,6 @@
 # Static review record
 
-Source inspection only. No Lean, Lake, compilation, build, Comparator, independent kernel replay, or CI process was run.
+Source inspection snapshot from 12 December 2026. See the [formalization status](../../FORMALIZATION_STATUS.md) for the compiled proof.
 
 ## Final source snapshot
 
@@ -19,7 +19,7 @@ These counts and scans do not establish proof validity.
 
 ## Mathematical source review
 
-Parallel agents reviewed support separation, actual triangle tightening and containment, similarity and area scaling, nonsmooth support/curvature representation, and actual Lebesgue area. The area identity is derived through vertical sections, Lipschitz substitution and integration by parts.
+The review covered support separation, actual triangle tightening and containment, similarity and area scaling, nonsmooth support/curvature representation, and actual Lebesgue area. The area identity is derived through vertical sections, Lipschitz substitution and integration by parts.
 
 Fourier review covered coefficient normalization, complete infinite series and Parseval, actual positive moments, visible/invisible residue classes, full Green kernels, alias signs, and all retained tails. Actual dihedral averaging and calibrated triangle means were checked against the explicit heptagon.
 
@@ -29,7 +29,7 @@ Local review checked the exact 28-piece primitive, switch-mass antipodality, wea
 
 The two quantitative energy bounds and calibrated competitor inequalities feed the scalar absorption proofs. Vanishing moment implies the actual curvature rigidity theorem. Actual rotation, positive scaling, translation and reflection transport the result to the unchanged unrestricted positive-constant-width statements. Final assembly was reviewed for these quantifiers and for actual attainment of equality triangles.
 
-Exact rational development checks confirmed the new response constants, mass-energy coefficients, potential bounds and proximity endpoints. For example, the first mass-energy diagonal lies between 0.026726854652892826455 and 0.026726854652892826647, below 0.027. These external arithmetic checks are not proof premises: Lean source supplies ordinary arithmetic and exact certificate proof terms.
+Exact rational development checks confirmed the response constants, mass-energy coefficients, potential bounds and proximity endpoints. For example, the first mass-energy diagonal lies between 0.026726854652892826455 and 0.026726854652892826647, below 0.027. These external arithmetic checks are not proof premises: Lean source supplies ordinary arithmetic and exact certificate proof terms.
 
 ## Verification limits
 

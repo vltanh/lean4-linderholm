@@ -1,0 +1,91 @@
+\section{The octagonal Fourier
+constraints}\label{the-octagonal-fourier-constraints}
+
+Separate the odd frequencies into
+
+\[\mathcal I=\{n\ge3:n\equiv1,7\pmod8\}
+=\{7,9,15,17,\ldots\},\]
+
+\[\mathcal V=\{n\ge3:n\equiv3,5\pmod8\}.\]
+
+Write \(f=f_{\mathcal I}+f_{\mathcal V}\) and similarly for \(r\). The
+multiplier defining \(g\) is
+
+\[e^{in\pi/4}\bigl(\sqrt2-2\cos(n\pi/4)\bigr).\]
+
+Thus
+
+\[g(t)=2\sqrt2\,f_{\mathcal V}(t+\pi/4).
+\tag{6}\]
+
+The isosceles enclosure sees exactly the frequencies in \(\mathcal V\).
+
+\subsection{Projected curvature
+energy}\label{projected-curvature-energy}
+
+\textbf{Lemma 4.} If \(E=\sum_{n\in\mathcal I}q_n\), then
+\(E\le E_*=(2+\sqrt2)/8\).
+
+\textbf{Proof.} Group the values of \(r\) along the orbit \(t+k\pi/4\),
+\(0\le k<8\). The second four values are the negatives of the first
+four. Write the first four as \(x_0/2,\ldots,x_3/2\), with
+\(|x_i|\le1\). Their projection onto the discrete frequencies \(1\) and
+\(7\) has the form
+
+\[A\cos(k\pi/4)+B_1\sin(k\pi/4),\]
+
+where
+
+\[A=\frac14\left(x_0+\frac{x_1-x_3}{\sqrt2}\right),\qquad
+B_1=\frac14\left(x_2+\frac{x_1+x_3}{\sqrt2}\right).\]
+
+The convex quadratic \(A^2+B_1^2\) takes its maximum on the cube at a
+vertex. At a vertex, direct expansion gives
+
+\[A^2+B_1^2\le\frac{2+\sqrt2}{8}.\]
+
+The orbit average of the squared projection is \((A^2+B_1^2)/2\).
+Integrating over \(t\) and applying Parseval proves the claim. The
+discrete projection includes the first harmonic, but that harmonic of
+\(r\) is zero. \(\square\)
+
+\subsection{Bounds for a function supported in one residue
+pair}\label{bounds-for-a-function-supported-in-one-residue-pair}
+
+\textbf{Lemma 5.} Suppose a real function \(v\) has only frequencies
+\(\pm1\pmod8\), or only frequencies \(\pm3\pmod8\), and
+\(\|v\|_\infty\le G\). Then
+
+\[\operatorname{mean}v^2\le(2-\sqrt2)G^2.
+\tag{7}\]
+
+Every individual real Fourier coefficient amplitude of \(v\) is at most
+
+\[\frac{8(\sqrt2-1)}\pi G.
+\tag{8}\]
+
+\textbf{Proof.} On each eight-point orbit the values are
+\(A\cos(pk\pi/4)+B_1\sin(pk\pi/4)\), with \(p=1\) or \(3\). The bound on
+the eight values says that \((A,B_1)\) lies in the regular octagon
+
+\[|A|\le G,\quad |B_1|\le G,\quad |A+B_1|\le\sqrt2G,
+\quad |A-B_1|\le\sqrt2G.\]
+
+Its squared circumradius is \(2(2-\sqrt2)G^2\). Dividing by two gives
+(7).
+
+For (8), align the phase of the requested Fourier coefficient and group
+its integral into the same eight-point orbits. The sum on an orbit is
+four times a linear functional of \((A,B_1)\). Bound that functional by
+the support function of the octagon. As the base angle runs over
+\([0,\pi/4]\), the coefficient direction makes an integer number of
+periods of this support function. The resulting coefficient bound is the
+octagon's perimeter divided by \(2\pi\). Its perimeter
+is \(16(\sqrt2-1)G\), proving (8). \(\square\)
+
+Apply (7) to \(g\) and use (6). If \(p_n=q_n/(n^2-1)^2\) denotes the
+support coefficient energy, then
+
+\[\sum_{n\in\mathcal V}p_n
+\le\frac{2-\sqrt2}{4}G^2.
+\tag{9}\]

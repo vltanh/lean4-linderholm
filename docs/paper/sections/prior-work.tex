@@ -1,0 +1,66 @@
+\section{Prior work}\label{sec:prior-work}
+
+Chakerian proved the factor-two enclosure bound for unrestricted
+triangles \cite{chakerian}. For right triangles, Mögling obtained that
+bound for trapezoids and arbitrary convex quadrilaterals
+\cite{moegling1989,moegling1991}. Trenn and Rebel gave constructions for
+Kürschák $2n$-gons when $n=2,3,4,8,9$ or $n\ge 10$ and left
+$n=5,6,7$ open in that family \cite{trenn-rebel}. Licht and Treutler
+discussed special cases of the enclosure problem \cite{licht-treutler,thaele}.
+Ozols reported bounds strictly below two for circular segments and
+axially symmetric parabolic segments \cite{ozols}. Lillington's result
+on constant-width bodies bounds the minimum width of an enclosing
+triangle by $\sqrt 3$ times the body's width, with equality for the
+Reuleaux triangle \cite{lillington}.
+
+Seamons gives a pentagon whose exact minimum right-triangle area ratio
+is $794766/392605=2.024339985\ldots$ and certifies ratios in
+$(2.02644,2.026444)$ for a decagon and $(2.026485,2.026486)$ for a
+$32$-gon \cite{seamons}. All of these witnesses have nonconstant width.
+The minimum for a fixed polygon can also be approached algorithmically.
+For unconstrained triangles, Klee and Laskowski give an
+$O(n\log^2 n)$ algorithm for the local minima, and O'Rourke and coauthors
+give a $\Theta(n)$ algorithm \cite{klee-laskowski,orourke}. For a fixed
+triangle angle, Bose and De Carufel give algorithms for minimum-area
+enclosures and for the perimeter-constrained variants
+\cite{bose-area,bose-perimeter}.
+
+For constant width, Thäle states the bound $2.07016\ldots$ via an
+isosceles right-triangle construction and Fourier analysis \cite{thaele}.
+In that construction, the sum $u(t)+u(t+\pi/2)$ of the leg normals
+points in direction $t+\pi/4$. The hypotenuse support term is
+$\sqrt{2}h(t+\pi/4)$. The isosceles leg length has mean
+$(2+\sqrt 2)w/2$ at width $w$. An orientation with leg length at most the
+mean and the Blaschke--Lebesgue area lower bound yield the elementary
+factor $(3+2\sqrt 2)/(2(\pi-\sqrt 3))=2.0674899\ldots$ for both classes
+\cite{lebesgue,blaschke,hynd}.
+
+The area and support-function calculations use the Fourier methods of
+Hurwitz and Groemer \cite{hurwitz,groemer-fourier}. General references for
+constant-width geometry and support measures include Bonnesen and Fenchel,
+Schneider, and Martini, Montejano, and Oliveros
+\cite{bonnesen-fenchel,schneider,martini}. Kawohl and Sweers parametrize
+constant-width curves by bounded curvature data \cite{kawohl-sweers}.
+Groemer gives stability estimates near the area extrema at fixed width
+\cite{groemer-stability}, and Kuperberg studies circumscription by
+polytopes \cite{kuperberg}. Bayen classifies minimum-area regular
+polygon rotors, including the octagonal case related to orientation-independent
+isosceles enclosures \cite{bayen}. Hynd and Bogosel study the
+Blaschke--Lebesgue minimum by geometric reduction and vertex variations
+\cite{hynd,bogosel}. Falco and Myroshnychenko minimize body area under a
+prescribed odd cyclic or dihedral symmetry and obtain regular Reuleaux
+polygons \cite{falco}. Here the objective couples the enclosing triangle
+and body areas.
+
+Bald formalizes a support-function proof of Barbier's theorem for the
+Reuleaux triangle and the convex four-vertex theorem in Lean
+\cite{bald}. Tomar formalizes a lower bound for Lebesgue's universal
+covering problem using regular Reuleaux polygons, including the
+heptagon \cite{tomar}. Tomar gives the lower bounds $0.8347$, $0.836$,
+and $0.8366$ with successively the pentagon, heptagon, and nonagon among
+the test bodies. Mishra gives $0.8344$ with the disk, Reuleaux triangle,
+and Reuleaux pentagon \cite{mishra}. The covering problem optimizes
+simultaneous placements of test bodies. The enclosure problem optimizes
+the triangle separately for each body. The
+\href{https://github.com/vltanh/lean4-linderholm/blob/main/docs/prior-work.md}
+{literature review} gives the source details and search scope.

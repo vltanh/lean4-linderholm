@@ -1,0 +1,213 @@
+\section{Sharper primitive-energy inequalities for arbitrary curvature
+perturbations}\label{sharper-primitive-energy-inequalities-for-arbitrary-curvature-perturbations}
+
+\subsection{Purpose}\label{purpose}
+
+This note improves the localized-primitive estimate used in the
+full-body rigidity argument. It applies to the arbitrary-right problem
+as well as the isosceles problem. It uses only the sign of a curvature
+perturbation relative to a reference Reuleaux polygon, the density
+bound, and antipodal symmetry. No symmetry of the perturbed body and no
+finite-arc hypothesis are imposed.
+
+The principal mass-free conclusion is
+
+\[\boxed{E_\eta\le\frac13T^{3/2}+\frac{T^2}{8\pi}.}
+\tag{RP1}\]
+
+There is no unbalanced-mass correction in (RP1). A stronger
+mass-sensitive version is
+
+\[\boxed{E_\eta\le
+\frac{(T+\tfrac12\sum_j m_j^2)^{3/2}}{3\sqrt2}
+-\frac16\sum_j|m_j|^3+\frac{T^2}{8\pi}.}
+\tag{RP2}\]
+
+All sums in (RP2) run over the full circle, including both members of
+each antipodal pair. Both estimates improve the earlier
+\(E_\eta\le(9/16)T^{3/2}+(9/32)m_{\max}T\).
+
+\subsection*{1. Setup}\label{setup}
+
+Partition the circle into switch-centered cells of a reference Reuleaux
+polygon. The opposite cell is the translate through \(\pi\). Let the
+centered curvature difference be \(w=\sigma v\), where \(0\le v\le1\)
+and the reference sign \(\sigma\) changes once at the center of each
+cell. The perturbation \(w\) is antipodal, and \(v\) is
+\(\pi\)-periodic.
+
+In cell \(C_j\), let \(m_j=\int_{C_j}w\). Subtract an atom of mass
+\(m_j\) at its central switch. The resulting signed measure \(\eta\) has
+zero mass in every cell. Its primitive \(P\), chosen to vanish at every
+cell endpoint, is antipodal and has one sign in each cell. Write
+
+\[T_j=\int_{C_j}|P|,
+\qquad T=\sum_j T_j=\int|P|.\]
+
+By Fubini, \(T_j\) is the first distance moment of \(v\) about the
+switch. This identity remains valid for arbitrary measurable \(v\).
+
+Let \(\mathcal K=-(D^2+1)^{-1}\) on the odd Fourier modes with the first
+harmonic removed, and set
+\(E_\eta=\tfrac12\langle\eta,\mathcal K\eta\rangle\).
+
+\subsection*{2. A sharp inequality for one unbalanced
+tent}\label{a-sharp-inequality-for-one-unbalanced-tent}
+
+Suppress the cell index and replace \(P\) by its absolute value. On the
+left half it increases from zero to height \(a\), and on the right half
+it decreases from height \(b\) to zero. It may jump from \(a\) to \(b\)
+at the switch. The slopes on each half have absolute value at most one.
+Interchanging the two halves if necessary, assume \(a\ge b\), and put
+\(m=a-b=|m_j|\).
+
+For the nonnegative function \(\Phi(y)=ay-y^2\), the slope bound gives
+
+\[\int_{C_j}\Phi(P)
+\ge\int_0^a\Phi(y)\,dy+\int_0^b\Phi(y)\,dy.\]
+
+One elementary justification is the one-dimensional area formula on each
+monotone half: traversing a height interval \(dy\) requires length at
+least \(dy\); plateaus add a nonnegative amount. Approximation gives the
+same statement when the derivative vanishes on sets of positive measure.
+
+Writing \(U=\int_{C_j}P^2\) and \(T_j=\int_{C_j}P\), this yields
+
+\[\begin{aligned}
+U&\le aT_j-\frac{a^3}{6}-\frac{ab^2}{2}+\frac{b^3}{3}\\
+&=a(T_j+m^2/2)-\frac{a^3}{3}-\frac{m^3}{3}.
+\end{aligned}\]
+
+The cubic \(aX-a^3/3\) has maximum \((2/3)X^{3/2}\) at \(a=\sqrt X\).
+Consequently
+
+\[\boxed{\int_{C_j}P^2\le
+\frac23(T_j+m_j^2/2)^{3/2}-\frac13|m_j|^3.}
+\tag{RP3}\]
+
+The inequality is sharp for this class of monotone tents when the
+available half-cell lengths allow the extremizing ramps and plateau. A
+prescribed shorter cell can only improve the bound.
+
+The density constraint also gives \(T_j\ge(a^2+b^2)/2\ge m_j^2/2\). For
+fixed \(T_j\), the right side of (RP3) is increasing for
+\(0\le |m_j|\le\sqrt{2T_j}\), since its derivative is
+
+\[|m_j|\bigl(\sqrt{T_j+m_j^2/2}-|m_j|\bigr)\ge0.\]
+
+At the last endpoint it equals \((2\sqrt2/3)T_j^{3/2}\). Hence
+
+\[\int_{C_j}P^2\le\frac{2\sqrt2}{3}T_j^{3/2}.
+\tag{RP4}\]
+
+For comparison with an existing mass-linear estimate, one also has
+
+\[\int_{C_j}P^2\le\frac23T_j^{3/2}+\frac{|m_j|}{2}T_j.
+\tag{RP5}\]
+
+Indeed, write \(a=c+m/2\), \(b=c-m/2\), so \(c\le\sqrt{T_j}\). The cubic
+bound preceding (RP3) becomes
+
+\[cT_j-c^3/3+(m/2)T_j
+-\frac m8(4c^2-2cm+m^2).\]
+
+The last term is nonpositive, and the first two terms are at most
+\((2/3)T_j^{3/2}\).
+
+\subsection*{3. Antipodal aggregation}\label{antipodal-aggregation}
+
+Opposite cells have the same \(T_j\) and opposite masses. For any
+nonnegative antipodally paired numbers \(X_j\),
+
+\[\sum_jX_j^{3/2}
+=2\sum_{j\text{ in a half-circle}}X_j^{3/2}
+\le\frac1{\sqrt2}\left(\sum_jX_j\right)^{3/2}.
+\tag{RP6}\]
+
+Apply (RP6) to (RP3), with \(X_j=T_j+m_j^2/2\), and to (RP4). We obtain
+
+\[\int P^2\le
+\frac{2}{3\sqrt2}(T+\tfrac12\sum_jm_j^2)^{3/2}
+-\frac13\sum_j|m_j|^3,
+\tag{RP7}\]
+
+and the simpler universal bound
+
+\[\boxed{\int P^2\le\frac23T^{3/2}.}
+\tag{RP8}\]
+
+Likewise, (RP5) gives
+
+\[\int P^2\le\frac{2}{3\sqrt2}T^{3/2}
++\frac{m_{\max}}2T.
+\tag{RP9}\]
+
+The antipodal factor in (RP6) is essential when comparing constants with
+a half-circle convention for \(T\).
+
+\subsection*{4. Exact energy splitting}\label{exact-energy-splitting}
+
+Use real-harmonic complex coefficients
+\(P_n=\pi^{-1}\int P(\theta)e^{-in\theta}\,d\theta\). Since \(\eta=P'\),
+
+\[\begin{aligned}
+E_\eta
+&=\frac\pi2\sum_{n\ge3,\ n\text{ odd}}
+\frac{n^2}{n^2-1}|P_n|^2\\
+&=\frac12\int P^2-\frac\pi2|P_1|^2
++\frac12\langle P,\mathcal KP\rangle.
+\end{aligned}
+\tag{RP10}\]
+
+The full-circle kernel is
+
+\[\mathcal K(\theta)=\frac1\pi
+\sum_{n\ge3,\ n\text{ odd}}\frac{\cos n\theta}{n^2-1}.\]
+
+Absolute convergence and the telescoping sum
+\(\sum_{n\ge3,\ n\text{ odd}}1/(n^2-1)=1/4\) give
+\(\|\mathcal K\|_\infty\le1/(4\pi)\). Therefore
+
+\[\boxed{E_\eta\le\frac12\int P^2+\frac{T^2}{8\pi}.}
+\tag{RP11}\]
+
+Equations (RP7)-\/-(RP8) and (RP11) prove (RP1)-\/-(RP2). Combining
+(RP9) and (RP11) also gives the useful mass-linear variant
+
+\[\boxed{E_\eta\le\frac{T^{3/2}}{3\sqrt2}
++\frac{m_{\max}}4T+\frac{T^2}{8\pi}.}
+\tag{RP12}\]
+
+If one prefers to keep the former simple Fourier comparison
+\(E_\eta\le(9/16)\int P^2\), (RP8)-\/-(RP9) instead give
+\(E_\eta\le(3/8)T^{3/2}\) or
+\(E_\eta\le3T^{3/2}/(8\sqrt2)+(9/32)m_{\max}T\).
+
+\subsection*{5. Seven-switch Fourier form of the mass
+correction}\label{seven-switch-fourier-form-of-the-mass-correction}
+
+For the regular heptagon's seven switches in a
+half-circle, let \(c_1,c_3,c_5,c_7\) be the four real-harmonic
+amplitudes of the collapsed point-mass measure, as in the local proof.
+Discrete Parseval gives exactly
+
+\[\boxed{\sum_{j=0}^{13}m_j^2
+=\frac{\pi^2}{7}(c_1^2+c_3^2+c_5^2+c_7^2/2).}
+\tag{RP13}\]
+
+The factor \(1/2\) in the last term is again the self-conjugate seventh
+mode. Thus (RP2) has a directly usable expression in the recovered mass
+amplitudes, with no \(m_{\max}\) estimate required.
+
+Combining (RP1) with the isosceles recovery and cross-term bounds gives
+
+\[\begin{aligned}
+E\le\frac13T^{3/2}
+&+\left(\frac{76093}{11250}+\frac{9859}{2625}
++\frac1{8\pi}\right)T^2\\
+&+\frac{10017}{125}\gamma T+\frac{4086}{25}\gamma^2.
+\end{aligned}
+\tag{RP14}\]
+
+The quadratic coefficient in (RP14) is less than \(10.56\). The same
+identities apply with the response multipliers for arbitrary right triangles.

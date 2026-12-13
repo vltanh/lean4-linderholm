@@ -1,0 +1,115 @@
+\section{An analytic exclusion of seventh-harmonic deficit at least
+2/5}\label{an-analytic-exclusion-of-seventh-harmonic-deficit-at-least-25}
+
+At width one, write \(x=|r_7|\) and \(\varepsilon=2/\pi-x\).
+Let \(C_7\) be the exact right-triangle enclosure ratio of the regular heptagon.
+
+\subsection{Proposition}\label{large-deficit-proposition}
+
+If \(R_{\mathrm{rt}}(K)\ge C_7\), then
+
+\[\boxed{\varepsilon<2/5.}\]
+
+Together with the local theorem and the outer-range proposition, only
+\(1/160<\varepsilon<2/5\), \(0\le G,M<9/1000\) remains for the global
+convexity exclusions.
+
+\subsection{Constants and established
+estimates}\label{constants-and-established-estimates}
+
+Put
+
+\[s=\sqrt2,\quad b=(1+s)/2,\quad L=b+1,\quad \beta=sb,
+\quad E_*=(2+s)/8,\]
+
+\[B=\left(\frac{4552417071303563}{7083376759800000}\right)^2,
+\quad c_0=\frac{9\pi B}{2240},\quad
+a=\frac{\pi E_*}{448}+c_0,
+\quad\xi=\frac\pi{240},\quad\eta=\frac{\pi(s-1)}8,\]
+
+\[m=\frac{38\sqrt{95}-185}{105},\quad
+\alpha_0=\frac\pi{12m},\quad
+\kappa=\frac{110}{7m}(1-1/s),\quad G_c=\frac1{112s}.\]
+
+For \(G\le G_c\), the established area and exact aspect-descent bounds
+are
+
+\[\delta\le a+\xi x^2+\eta G,
+\quad
+\min Q\le b-
+\max\left\{\frac Gs,
+\frac{[\alpha_0x-\kappa G]_+^2}{2L}\right\}.
+\tag{RF1}\]
+
+\subsection{Small isosceles
+oscillation}\label{small-isosceles-oscillation}
+
+For each fixed \(x\), the ratio bound obtained from (RF1) increases
+until the two terms in the maximum agree and decreases afterwards. At
+agreement write \(G=sz\); then
+
+\[\alpha_0x=\sqrt{2Lz}+\kappa sz.
+\tag{RF2}\]
+
+The peak ratio is
+
+\[P(x)=\frac{(b-z(x))^2}{\pi/4-a-\xi x^2-\eta sz(x)}.
+\tag{RF3}\]
+
+For completeness, substituting (RF2) writes its denominator as
+\(D_0-K_1z-K_3z^{3/2}-K_2z^2\), where
+
+\[D_0=\pi/4-a,\quad
+K_1=2\xi L/\alpha_0^2+\eta s,\quad
+K_3=4\xi\kappa\sqrt L/\alpha_0^2,\quad
+K_2=2\xi\kappa^2/\alpha_0^2.\]
+
+The derivative of (RF3) has the sign of
+
+\[K_1(b+z)-2D_0+\tfrac12K_3\sqrt z(3b+z)+2bK_2z>0,\]
+
+since already \(K_1b>2D_0\). Thus \(P\) increases in \(x\). The
+agreement lies below \(G_c\) even at \(x=2/\pi\). The decreasing branch
+after agreement follows directly from
+\(\eta(b+G/s)-(2/s)(D_0-\xi x^2)<0\). All these comparisons are included
+in Appendix A.
+
+If \(\varepsilon\ge2/5\), then \(x\le x_0:=2/\pi-2/5\). Define
+
+\[\Gamma=\frac{\kappa s}{2L},\qquad
+j_0=\frac{2\alpha_0x_0}
+ {1+\sqrt{1+4\Gamma\alpha_0x_0}},\qquad z_0=j_0^2/(2L).\]
+
+Equation (RF2) holds with \(x=x_0,z=z_0\). The explicit rational recipe
+and table in Appendix A give
+
+\[P(x_0)<1.875933<1.875962<C_7.
+\tag{RF4}\]
+
+\subsection{Remaining oscillations}\label{remaining-oscillations}
+
+The outer-range proposition already excludes \(G\ge9/1000\). For
+\(G_c\le G<9/1000\), keep the invisible energy \(E\) in the area bound.
+Completing a square in \(\sqrt{1/2-E}\) gives the globally valid
+estimate
+
+\[\begin{aligned}
+\delta
+&\le c_0+\xi x^2+\frac{\pi E}{448}
+ +\frac{\pi G}{4}\sqrt{(2-s)(1/2-E)}\\
+&\le c_0+\xi x^2+\frac\pi{896}+7\pi(2-s)G^2.
+\end{aligned}
+\tag{RF5}\]
+
+This step discards the upper restriction \(E\le E_*\), so no endpoint
+condition on the maximizing \(E\) is needed. Hence, for \(x\le x_0\),
+
+\[R_{\mathrm{rt}}(K)
+\le\frac{(\beta-G_c)^2}
+ {2[\pi/4-c_0-\xi x_0^2-\pi/896-7\pi(2-s)(9/1000)^2]}
+<1.867<C_7.
+\tag{RF6}\]
+
+Equations (RF4) and (RF6) prove the proposition. Its proof requires only
+the previously proved Fourier and aspect-descent estimates plus a fixed
+number of exact scalar comparisons; no parameter grid is used.

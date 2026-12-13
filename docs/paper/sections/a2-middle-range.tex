@@ -1,0 +1,697 @@
+\section{True residual bounds and the middle-range
+exclusion}\label{true-residual-bounds-and-the-middle-range-exclusion}
+
+This appendix supplies the arithmetic and geometric details for Parts
+G4, G6, G7, and G8 of the global exclusion, including rational interval
+bounds for the interpolation coefficients at the exact heptagon aspect
+root.
+
+\subsection*{1. A finite rational recipe for the true
+constants}\label{a-finite-rational-recipe-for-the-true-constants}
+
+For an integer \(m\ge1\), write
+
+\[T_m(x)=\sum_{j=0}^{m-1}\frac{(-1)^jx^{2j+1}}{2j+1},\quad
+ S_m(x)=\sum_{j=0}^{m-1}\frac{(-1)^jx^{2j+1}}{(2j+1)!},\quad
+ C_m(x)=\sum_{j=0}^{m-1}\frac{(-1)^jx^{2j}}{(2j)!}.\]
+ For the arguments
+used here, the alternating terms decrease. An even partial sum is a
+lower bound and the next odd partial sum is an upper bound.
+
+Machin's identity and four rational comparisons give
+
+\[\begin{aligned}
+ \pi&=16\arctan(1/5)-4\arctan(1/239),\\
+ 16T_{18}(1/5)-4T_7(1/239)&>\pi_-,\\
+ 16T_{19}(1/5)-4T_6(1/239)&<\pi_+,\\
+ \pi_-&=3.14159265358979323846,\\
+ \pi_+&=3.14159265358979323847.
+\end{aligned}
+\tag{B1}\]
+ Thus \(\pi_-<\pi<\pi_+\). Machin's identity
+follows by applying the tangent addition formula to
+\(4\arctan(1/5)-\arctan(1/239)\): its tangent is one and the angle lies
+in \((0,\pi/2)\).
+
+Put \(L_\pm=\pi_\pm/14\). The following inequalities are rational
+polynomial comparisons:
+\[\begin{aligned}
+ S_{12}(L_-)&>.22252093395631440428,&
+ S_{13}(L_+)&<.22252093395631440429,\\
+ C_{12}(L_+)&>.97492791218182360701,&
+ C_{13}(L_-)&<.97492791218182360702.
+\end{aligned}
+\tag{B2}\]
+ Monotonicity of sine and cosine on this short interval
+therefore gives
+\[\begin{aligned}
+ .22252093395631440428&<\sin L<.22252093395631440429,\\
+ .97492791218182360701&<\cos L<.97492791218182360702.
+\end{aligned}
+\tag{B3}\]
+
+Here are precise rules for reproducing every remaining arithmetic bound.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Use the four endpoints in (B1), (B3) and the rational root endpoints
+  below. Treat their occurrences as interval quantities; do not
+  correlate rounded approximations.
+\item
+  For addition and subtraction, use the endpoint sums and differences.
+  For multiplication, take the minimum and maximum of the four endpoint
+  products. For reciprocals of a positive interval \([a,b]\), use
+  \([1/b,1/a]\).
+\item
+  A square-root interval is certified by integer squaring. One
+  convenient entirely rational choice is the following. Set
+  \(D=10^{30}\), and after every operation round the lower endpoint down
+  and upper endpoint up to multiples of \(D^{-1}\). If the radicand
+  interval is \([a/D,b/D]\), use
+  \(\bigl[\lfloor\sqrt{aD}\rfloor/D,\ \lceil\sqrt{bD}\rceil/D\bigr]\).
+  Each of
+  these two integers is specified by two comparisons of integer squares.
+  Square roots of negative intervals and inverses of intervals meeting
+  zero are never used.
+\item
+  Represent a complex interval by its two real component intervals.
+  Compute complex division as \(z/w=z\overline w/|w|^2\). Compute
+  positive integer powers by repeated multiplication.
+\end{enumerate}
+
+These are rules for rational inequalities. They introduce no evaluation
+oracle. Keeping exact fractions instead of rounding to \(D^{-1}\) is
+also valid.
+
+Set
+\[q=\cos L+i\sin L,\quad p=\pi/7,\quad
+ a_7=4\sin^2L,\quad
+ d=2\sin L\,\operatorname{Im}(q^4),\quad
+ e=2\sin L\,\operatorname{Re}(q^4).\]
+ The identity \(d^2+e^2=a_7\)
+follows from \(|q|=1\). Let
+\[f(z)=z+\frac{z^2-1}{\sqrt{1+z^2}}
+       -\frac{z^2-a_7}{\sqrt{z^2-2dz+a_7}},\]
+ and put
+
+\[z_- = 1.11839772805040713,\qquad
+ z_+ = 1.11839772805040714.\]
+ The preceding rational operations, using
+(B1), (B3), give
+\[\begin{aligned}
+ -4.72\cdot10^{-18}&<f(z_-)<-4.58\cdot10^{-18},\\
+  6.81\cdot10^{-18}&<f(z_+)< 6.95\cdot10^{-18}.
+\end{aligned}
+\tag{B4}\]
+ The endpoint enclosures are
+\[
+[-471869,\,-458492]\,10^{-23},\qquad
+[681529,\,694905]\,10^{-23}.
+\]
+Both
+radical denominators stay positive throughout this interval. The
+intermediate-value theorem and the uniqueness established in the aspect
+calculation therefore put the exact aspect root in \((z_-,z_+)\).
+
+No inverse trigonometric approximation is needed after (B4). Define
+
+\[R=\sqrt{1+z^2},\quad \rho=\sqrt{(z-d)^2+e^2},\quad
+ u_\alpha=\frac{1+iz}{R},\quad u_t=\frac{z-d+ie}{\rho}.
+\tag{B5}\]
+ These are exactly \(e^{i\alpha}\) and \(e^{it}\). The real
+and imaginary parts are positive. Crude alternating-arctangent
+inequalities give \(.84<\alpha<.85\), \(.34<t<.35\); hence the angle
+sums used below have the stated branches. For example use
+\(\alpha=\pi/4+\arctan((z-1)/(z+1))\) and \(t=\arctan(e/(z-d))\).
+
+The exact constants can now be evaluated using radicals and rational
+operations:
+\[\begin{aligned}
+ A&=(\pi-7\sin L/\cos L)/2,&
+ H&=(R+z-\rho)/R,\\
+ B&=(1+(1+z)/R)/2,&M_7&=B-H,\\
+ S&=2z/(1+z^2),&
+ a&=\sqrt{2/S},\qquad s=\sqrt2 .
+\end{aligned}
+\tag{B6}\]
+ Here is a compact enclosure table. Every displayed integer
+interval is multiplied by \(10^{-15}\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Quantity & Lower numerator & Upper numerator \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(A\) & 771944166429371 & 771944166429372 \\
+\(H\) & 1199632892945931 & 1199632892945932 \\
+\(B\) & 1206004960977072 & 1206004960977073 \\
+\(M_7\) & 6372068031141 & 6372068031142 \\
+\(S\) & 993772019696949 & 993772019696950 \\
+\(a\) & 1418638087127858 & 1418638087127859 \\
+\(s\) & 1414213562373095 & 1414213562373096 \\
+\(\cos\alpha\) & 666546184060364 & 666546184060365 \\
+\(\sin\alpha\) & 745463737893780 & 745463737893781 \\
+\(\cos t\) & 940841841505263 & 940841841505264 \\
+\(\sin t\) & 338846025907025 & 338846025907026 \\
+\(C_7=H^2/(AS)\) & 1875962169397620 & 1875962169397621 \\
+\end{longtable}
+}
+
+The wider constant boxes printed in Section 6 of the global proof above
+follow immediately.
+
+\subsection*{2. The exact reflected
+interpolant}\label{the-exact-reflected-interpolant}
+
+For \(n\in\{3,5,9,11\}\), the Bloch Green function is
+
+\[F_n(v)=A_n^B\cos v+B_n^B\sin v\quad(0\le v\le p),\]
+ where
+
+\[A_n^B=\frac{p\sin p}{2(\cos p-\cos np)},\qquad
+ B_n^B=-p/2+i\,\frac{p\sin np}{2(\cos p-\cos np)}.\]
+ Extend it by
+\(F_n(v+jp)=e^{injp}F_n(v)\). The displayed formula is continuous at
+cell endpoints and its derivative jump at \(jp\) is \(-p e^{injp}\).
+Consequently its Fourier coefficients are exactly
+
+\[F_n(v)=\sum_{k\in\mathbb Z}
+       \frac{e^{i(n+14k)v}}{(n+14k)^2-1}.
+\tag{B7}\]
+ One can also verify (B7) by integrating twice on one Bloch
+cell. The series converges absolutely, so its later integrals against
+bounded curvature densities can be taken term by term.
+
+Let \(c=\cos\alpha,\ s_\alpha=\sin\alpha\), and define \(S_n^\pm\) as in
+the companion. Since \(F_n(-v)=\overline{F_n(v)}\) and \(\pi/2-L=3p\),
+direct substitution gives the exact reflection law
+
+\[S_n^-(L+u)=e^{3inp}\,\overline{S_n^+(L-u)}.
+\tag{B8}\]
+ Writing \(S_0=S_n^+(L)\), \(F^+(u)=S_n^+(L+u)/S_0\), it
+follows that the normalized second interpolant is
+\(\overline{F^+(-u)}\). For \(\zeta=1/2+ib\), the centered mixed
+residual is therefore
+\[\mathscr R(u)=\zeta F^+(u)+\overline\zeta\,
+       \overline{F^+(-u)}-e^{-inu}.
+\tag{B9}\]
+ In particular \(\mathscr R(-u)=\overline{\mathscr R(u)}\).
+Its norm is even, and Bloch periodicity reduces the entire circle to
+\(-L\le u\le L\).
+
+Put
+\[a_1=t+\alpha-5L,\qquad a_2=p-t,\qquad a_3=t-L.\]
+ The coarse angle
+bounds above put these angles in \((0,L)\). Their order and the outward
+tangent intervals are certified by
+\[\begin{array}{c|c}
+\text{quantity}&10^{15}\text{ times its containing interval}\\ \hline
+\tan a_1 &[65014390482007,\ 65014390482008]\\
+\tan a_2 &[103475816903672,\ 103475816903673]\\
+\tan a_3 &[121888923890693,\ 121888923890694]\\
+\tan L   &[228243474390149,\ 228243474390150].
+\end{array}
+\tag{B10}\]
+ Thus \(0<a_1<a_2<a_3<L\), and the four rational intervals in
+the global proof above contain all four true pieces.
+
+There are precisely three derivative jumps in \(F^+\) on this cell. They
+are
+\[J_\ell=-s_\alpha p e^{4inp}/S_0
+ \quad\text{at }u=-a_2,\qquad
+ J_3=p e^{2inp}/S_0\quad\text{at }u=a_1,\qquad
+ J_t=-cp/S_0\quad\text{at }u=a_3.\]
+ For example the argument of the
+first term of \(S_n^+\) crosses \(2p\) when \(u=a_1\). Its minus sign
+and the reversal of the argument give the positive jump
+\(p e^{2inp}/S_0\). The same calculation gives the other two signs.
+Between jumps each term solves \(F''+F=0\).
+
+Let \(B_n^R=(S_n^+)'(L)/S_0\), and
+
+\[\beta_n=\operatorname{Im}B_n^R+2b\operatorname{Re}B_n^R.\]
+ Equations
+(B8)-\/-(B9) show that the central coefficients are exactly
+\(C_0=1,D_0=i\beta_n\). On the positive half-cell the successive jumps
+are
+
+\[Q_1=\zeta J_3,\qquad Q_2=\overline{\zeta J_\ell},\qquad Q_3=\zeta J_t.\]
+
+Using \(\sin(u-a)=\sin u\cos a-\cos u\sin a\) proves, without
+approximation,
+\[C_j=C_{j-1}-Q_j\sin a_j,\qquad
+ D_j=D_{j-1}+Q_j\cos a_j,\qquad
+ \mathscr R(u)=C_j\cos u+D_j\sin u-e^{-inu}
+\tag{B11}\]
+ on the \(j\)-th piece.
+
+\subsubsection{True coefficient enclosures from rational
+inputs}\label{true-coefficient-enclosures-from-rational-inputs}
+
+The following gives intermediate data sufficient to reproduce the
+printed eight-decimal centers; it makes the normalization divisions
+explicit. Use
+\[e^{ia_1}=u_tu_\alpha\overline q^{\,5},\quad
+ e^{ia_2}=q^2\overline{u_t},\quad
+ e^{ia_3}=u_t\overline q.
+\tag{B12}\]
+ The real and imaginary component intervals of these three
+unit numbers, scaled by \(10^{15}\), are
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}{@{}lrr@{}}
+\toprule
+Unit number & Real component & Imaginary component \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(e^{ia_1}\) & {[}997893240916674,997893240916675{]} &
+{[}64877420824312,64877420824313{]} \\
+\(e^{ia_2}\) & {[}994688989521889,994688989521890{]} &
+{[}102926255755866,102926255755867{]} \\
+\(e^{ia_3}\) & {[}992653306384245,992653306384246{]} &
+{[}120993443311714,120993443311715{]} \\
+\end{longtable}
+}
+
+Compute \(S_0,S_1\) from
+\[\begin{aligned}
+ S_0&=-q^{4n}F_n(a_1)+cF_n(a_3)+s_\alpha q^{6n}F_n(t),\\
+ S_1&=q^{4n}F_n'(a_1)-cF_n'(a_3)-s_\alpha q^{6n}F_n'(t).
+\end{aligned}
+\tag{B13}\]
+ In this calculation \(\cos np,\sin np\) are the components
+of \(q^{2n}\); all exponential factors are powers of \(q\). Apply the
+rational rules after (B3). The resulting containing intervals below are
+scaled by \(10^{14}\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}{@{}rlrr@{}}
+\toprule
+\(n\) & Quantity & Real component & Imaginary component \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & \(S_0\) & {[}23810832319952,23810832319953{]} &
+{[}−9612535665260,−9612535665259{]} \\
+3 & \(B_n^R\) & {[}65448922030842,65448922030843{]} &
+{[}−231800852994232,−231800852994231{]} \\
+3 & \(J_\ell\) & {[}−113462671354412,−113462671354411{]} &
+{[}64048898016970,64048898016971{]} \\
+3 & \(J_3\) & {[}−174409704065118,−174409704065117{]} &
+{[}11370714104991,11370714104992{]} \\
+3 & \(J_t\) & {[}−108027994279627,−108027994279626{]} &
+{[}−43611367041094,−43611367041093{]} \\
+5 & \(S_0\) & {[}449945213656,449945213657{]} &
+{[}7991748203641,7991748203642{]} \\
+5 & \(B_n^R\) & {[}189344094541496,189344094541497{]} &
+{[}−624613093799324,−624613093799322{]} \\
+5 & \(J_\ell\) & {[}−159896920376624,−159896920376623{]} &
+{[}−386180387709150,−386180387709148{]} \\
+5 & \(J_3\) & {[}−552781349684523,−552781349684521{]} &
+{[}93840580892750,93840580892752{]} \\
+5 & \(J_t\) & {[}−21007949740082,−21007949740081{]} &
+{[}373134860649513,373134860649514{]} \\
+\end{longtable}
+}
+
+There is no independent transcendental computation for \(n=9,11\). The
+alias identities \(F_9=\overline{F_5}\) and \(F_{11}=\overline{F_3}\)
+give conjugate values of all five quantities in this table. In
+particular \(\mathcal A_9=-\overline{\mathcal A_5}\) and
+\(\mathcal A_{11}=-\overline{\mathcal A_3}\).
+
+Use the listed rational mixes \(b=-13/20,7/20,-23/4,-14\), and apply
+(B11) to the printed component intervals in (B12)-\/-(B13). The maximum
+absolute error in any of the four components of \(C_j,D_j\), relative to
+the eight-decimal center in the global proof above, is bounded by the
+following integer times \(10^{-11}\):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrrr@{}}
+\toprule\noalign{}
+\(n\) & \(j=0\) & \(j=1\) & \(j=2\) & \(j=3\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 366 & 232 & 462 & 477 \\
+5 & 380 & 459 & 490 & 476 \\
+9 & 428 & 449 & 450 & 447 \\
+11 & 131 & 472 & 445 & 211 \\
+\end{longtable}
+}
+
+Every entry is below 500, proving the stronger component error bound
+\(5\cdot10^{-9}<10^{-8}\). On the central piece the equalities
+\(C_0=1,\operatorname{Re}D_0=0\) remain exact. All divisions used above
+have positive squared-norm denominators; the displayed \(S_0\) intervals
+also give \(|S_{0,3}|>.256\) and \(|S_{0,5}|>.08\).
+
+\subsection*{3. From the true trigonometric residual to polynomial
+positivity}\label{from-the-true-trigonometric-residual-to-polynomial-positivity}
+
+For \(T=\tan u\), with \(0\le u\le L<\pi/2\), let
+
+\[U_n(T)+iV_n(T)=(1+iT)^n.\]
+ Since \(e^{iu}=(1+iT)/\sqrt{1+T^2}\),
+expansion of the squared modulus gives
+\[\begin{aligned}
+ &(1+T^2)^7
+ \left(a_n^2\sin^2(7u)-|C\cos u+D\sin u-e^{-inu}|^2\right)\\
+ &\quad=a_n^2V_7(T)^2-(1+T^2)^7\\
+ &\qquad-\left(|C|^2+2\operatorname{Re}(C\overline D)T+
+               |D|^2T^2\right)(1+T^2)^6\\
+ &\qquad+2\operatorname{Re}\left[(C+DT)(U_n+iV_n)\right]
+                      (1+T^2)^{(13-n)/2}.
+\end{aligned}
+\tag{B14}\]
+ The exponent is a nonnegative integer for all four odd
+\(n\). This identity includes the cross-term sign coming from
+\(e^{-inu}\). Every term has degree at most fourteen.
+
+On the central piece \(C=1,D=i\beta\). The constant and linear terms in
+(B14) vanish exactly; hence the polynomial has a factor \(T^2\).
+Dividing by that factor gives a degree-at-most-twelve polynomial. At
+\(T=0\) the original residual is exactly zero, so dividing away \(T^2\)
+loses no endpoint case.
+
+For a polynomial \(P(T)=\sum_{i=0}^d p_iT^i\), the normalized Bernstein
+coefficients on \([A,B]\) are
+
+\[b_k=\sum_{j=0}^k\frac{\binom kj}{\binom dj}(B-A)^j
+           \sum_{i=j}^d p_i\binom ij A^{i-j}.
+\tag{B15}\]
+ Expansion of \(P(A+(B-A)t)\), followed by
+\[t^j=\sum_{k=j}^d
+       \frac{\binom kj}{\binom dj}\binom dk t^k(1-t)^{d-k},\]
+ proves the
+Bernstein identity. In particular
+\[(B-A)^dP(T)=
+ \sum_{k=0}^d\binom dk b_k(T-A)^k(B-T)^{d-k}.
+\tag{B16}\]
+ Thus strictly positive coefficients imply positivity
+throughout the closed interval, including both endpoints.
+
+There is also a useful quantitative fact. If \(0\le A\le B\le b\), the
+normalized Bernstein coefficient of \(T^i\), for \(i\le d\), lies in
+\([0,b^i]\). Indeed its formula in (B15) has nonnegative terms, and
+\(\binom kj/\binom dj\le1\); summing the resulting binomial bound gives
+\((A+B-A)^i=B^i\le b^i\). Consequently the change of every normalized
+coefficient is at most
+\[\sum_i|\Delta p_i|b^i .
+\tag{B17}\]
+
+Apply (B15) to the rational centers, using exactly the four intervals
+and the sixteen coefficient lower bounds printed in the global proof
+above. These are explicit rational sums, with thirteen or fifteen terms
+per coefficient; the bounds hold for all 232 coefficients.
+
+To pass to the true \(C,D\), let \(\delta=10^{-8}\). On a noncentral
+piece, take \(b\le.229\). The printed component bounds give
+
+\[|C|_1<3.6,\quad |D|_1<24.1,\quad
+ F=|C|_1+b|D|_1<10,\quad
+ e_0=2\delta(1+b)\le2.458\cdot10^{-8}.\]
+ Use the weighted coefficient
+norm \(\|P\|_b=\sum|p_i|b^i\), which is submultiplicative. For
+\(W=C+DT\), the difference in \(W\overline W\) is bounded by
+\(2Fe_0+e_0^2\), while the cross-term difference is bounded by
+\(2e_0(1+b)^n\). Hence (B14) changes by at most
+
+\[(2Fe_0+e_0^2)(1+b^2)^6+
+ 2e_0(1+b)^n(1+b^2)^{(13-n)/2}
+ <1.4\cdot10^{-6}.
+\tag{B18}\]
+ For a direct rational check use \(1.229^{11}<10\),
+\(1.052441^6<1.4\) and
+
+\[(20e_0+e_0^2)\frac75+20e_0\frac75<\frac7{5000000}.\]
+ Equation (B17)
+transfers the same bound to every coefficient in (B15).
+
+On the central interval \(b<.066\), only \(\beta\) varies. After
+division by \(T^2\) the error is exactly
+
+\[-(2\beta\Delta\beta+\Delta\beta^2)(1+T^2)^6
+ -2\Delta\beta\,\frac{V_n(T)}T(1+T^2)^{(13-n)/2}.\]
+ Here \(|\beta|<17\),
+\(|\Delta\beta|\le\delta\), and \(\|V_n/T\|_b\le n(1+b)^{n-1}\). The
+rational inequalities \(1.066^{10}<2\), \(1.004356^6<1.03\) give
+
+\[(34\delta+\delta^2)1.03+44\delta\cdot1.03<10^{-6}.
+\tag{B19}\]
+ All sixteen printed center margins exceed these error
+budgets. The true Bernstein coefficients are therefore strictly
+positive. Equations (B14)-\/-(B16), followed by square roots of
+nonnegative quantities, prove
+\[|\mathscr R(u)|\le a_n\sin(7|u|)\]
+ on
+the entire Bloch cell.
+
+\subsubsection{The global curvature
+implication}\label{the-global-curvature-implication}
+
+For a phase-aligned width-one body, put
+\(w=r-r^{(7)}=\operatorname{sign}(\cos7\theta)v\), \(0\le v\le1\). Then
+
+\[\frac1\pi\int v|\cos7\theta|=\varepsilon.\]
+ The absolutely convergent
+Fourier representation (B7) gives the two sampled array coefficients as
+\(d_n^\pm=\pi^{-1}\int w S_n^\pm\). The reference curvature has no
+coefficient in these alias classes. Integrating the residual estimate
+therefore gives
+\[\left|r_n-
+ \zeta\,d_n^+/\mathcal A_n^+
+ -(1-\zeta)d_n^-/\mathcal A_n^-\right|\le a_n\varepsilon.\]
+
+Here \(M\) is the maximum over both full reflected orientation families,
+\(\bar g\) is the mean of the fourteen sampled active oscillations, and
+\(\gamma=M-\bar g\). This is the global spread used in this subsection.
+If \(\bar g_+,\bar g_-\) are the two seven-point means, their deficits
+\(\delta_\pm=M-\bar g_\pm\) obey \(\delta_++\delta_-=2\gamma\).
+
+The numerator arrays and the centered oscillation arrays have opposite
+nonconstant coefficients: the change \(g_j=B-H_j\) adds only a constant
+and reverses sign. Their coefficient moduli are identical, so the
+following oscillation bound applies to the sampled coefficients
+\(d_n^\pm\) as well.
+
+For any seven real values \(g_j\le M\), a nonconstant normalized real
+Fourier amplitude is at most \(2(M-\bar g)\): subtract \(M\), use the
+vanishing sum of the seventh roots of unity, and apply the triangle
+inequality. The two active-array deficits add to \(2\gamma\). By (B8)
+the multipliers have equal norms, and \(|\zeta|=|1-\zeta|\). Hence
+
+\[|r_n|\le a_n\varepsilon+\frac{4|\zeta|}{|\mathcal A_n|}\gamma.
+\tag{B20}\]
+ The rational squared comparisons printed in the global proof
+above, together with the true \(S_0\) bounds above, give the four spread
+constants \(13,31,300,230\). Since \(\gamma\le\Gamma\), this proves all
+four global recovery inequalities for the true curvature coefficients.
+
+\subsection*{4. The middle envelopes and exact balance
+reduction}\label{the-middle-envelopes-and-exact-balance-reduction}
+
+Let \(x=2/\pi-\varepsilon\) and \(y=\min(Y_1,Y_2,Y_3)\), with the three
+affine caps in the global proof above. Their derivation from the
+positive-moment inequality uses only
+\[(3\varepsilon/2+U/4)^2-
+ (2\varepsilon^2+\varepsilon U)=(U-2\varepsilon)^2/16\]
+ and the
+now-proved recovery inequalities.
+
+Retain invisible Fourier degrees \(7,9,15\), and bound every remaining
+invisible denominator by \(288\). The invisible deficit is at most
+
+\[\frac{\pi E_I}{576}+\frac{5\pi x^2}{576}
+       +\frac{13\pi y^2}{2880}+\frac{\pi\varepsilon^2}{504}.\]
+ The last
+term uses \(|r_{15}|\le2\varepsilon\). Adding the visible bound leaves
+the scalar function
+\[\phi(E)=\frac{\pi E}{576}
+   +\frac{\pi G}{4}\sqrt{(2-\sqrt2)(1/2-E)}.\]
+ For
+\(E\le E_*=(2+\sqrt2)/8\), its derivative is nonnegative whenever
+\(G\le\sqrt2/288\); evaluation at \(E_*\) gives \(D_{\rm lo}\). Writing
+\(t=\sqrt{1/2-E}\) and completing a square gives
+
+\[\phi(E)\le\pi/1152+9\pi(2-\sqrt2)G^2,\]
+ which gives \(D_{\rm hi}\).
+The two formulae satisfy the exact identity
+\[D_{\rm hi}-D_{\rm lo}
+ =9\pi(2-\sqrt2)(G-\sqrt2/288)^2 .
+\tag{B21}\]
+ In particular the selected envelope is continuously
+differentiable across the changeover.
+
+For fixed \(\varepsilon,\Gamma\), each cap is nondecreasing in \(G\). On
+an active cap piece,
+\[0\le y\le\tfrac14+56(.373)(.009)=.437992,\qquad
+ 0\le y_G\le56(.373)=20.888.\]
+ Using
+\(\pi<22/7,\ 2-\sqrt2<.586,\ \eta<.163\), direct rational substitution
+bounds the \(G\)-derivatives of \(D_{\rm lo},D_{\rm hi}\) by
+\(0.422578393\) and \(0.557936107\), respectively. On the other hand,
+\(\beta>1.707\) and \(C_7<1.876\) give
+
+\[\partial_G L_{\rm iso}=(\beta-G)/C_7
+ >1.698/1.876=849/938>.9.\]
+ Continuity at cap changes is automatic
+because equal caps have equal values.
+
+Let \(g_0=\beta-aH\), \(a=\sqrt{2/S}\). The two required deficits agree
+exactly when
+\[G=G_{\rm bal}=g_0-a\kappa\varepsilon+a\Gamma .
+\tag{B22}\]
+ The interval data below show that this point belongs to
+\((0,.009)\) throughout the parameter trapezoid. Below it the larger
+required deficit is \(L_{\rm rt}\), so the comparison gap is
+nondecreasing in \(G\). Above it the larger required deficit is
+\(L_{\rm iso}\), so the comparison gap is strictly decreasing. This
+proves the balance reduction globally, across every cap change.
+
+\subsection*{5. The true intersections and a proof of polygon
+coverage}\label{the-true-intersections-and-a-proof-of-polygon-coverage}
+
+Write
+\[\begin{array}{lll}
+ d_{12}=1063/4-30ka,&u_{12}=173/400-30ka\kappa,&v_{12}=30kg_0,\\
+ d_{13}=300-56ka,&u_{13}=3/10-56ka\kappa,&v_{13}=56kg_0,\\
+ d_{23}=137/4-26ka,&u_{23}=-53/400-26ka\kappa,&v_{23}=26kg_0.
+\end{array}\]
+ Then
+\(B_{ij}(\varepsilon)=(u_{ij}\varepsilon+v_{ij})/d_{ij}\). The exact
+common intersection is
+\[\varepsilon_0=
+ \frac{v_{13}d_{12}-v_{12}d_{13}}
+      {u_{12}d_{13}-u_{13}d_{12}} .
+\tag{B23}\]
+ All four denominators in these formulae are strictly
+positive. For checking this, their intervals, multiplied by \(10^{10}\),
+are
+\[\begin{array}{c|c}
+d_{12}&[2498787071309,2498787071310]\\
+d_{13}&[2703735866444,2703735866445]\\
+d_{23}&[204948795134,204948795135]\\
+u_{12}d_{13}-u_{13}d_{12}&[985347256865,985347256866].
+\end{array}\]
+
+Evaluate (B23), the \(B_{ij}\), \(\Gamma_c\), and \(\Gamma_{\max}\)
+using (B1), (B3), (B4)-\/-(B6). This gives
+
+\[\varepsilon_0\in[117137283759197,117137283759203]10^{-15}.
+\tag{B24}\]
+ The following intervals for the actual intersections, scaled
+by \(10^{15}\), are narrower than the boxes used for the ten gap
+evaluations.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}{@{}lrr@{}}
+\toprule
+Vertex & \(\Gamma\) interval & \(G_{\rm bal}\) interval \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(A_0\) & {[}0,0{]} & {[}3327943204916,3327943204917{]} \\
+\(B_0\) & {[}0,0{]} & {[}964256510614,964256510615{]} \\
+\(C_0\) & {[}278813351225,278813351226{]} &
+{[}3723478444164,3723478444165{]} \\
+\(D_0\) & {[}303099193950,303099193951{]} &
+{[}2671393044297,2671393044298{]} \\
+\(E_0\) & {[}259408640218,259408640219{]} &
+{[}1332263487758,1332263487759{]} \\
+\(F_0\) & {[}1089552657402,1089552657403{]} &
+{[}4873624102638,4873624102639{]} \\
+\(G_0\) & {[}1115520982893,1115520982895{]} &
+{[}4910463758239,4910463758240{]} \\
+\(H_0\) & {[}2781687086672,2781687086673{]} &
+{[}4910463758239,4910463758240{]} \\
+\(I_0\) & {[}3991158781041,3991158781042{]} &
+{[}8989953063476,8989953063477{]} \\
+\(J_0\) & {[}5657324884820,5657324884821{]} &
+{[}8989953063476,8989953063477{]} \\
+\end{longtable}
+}
+
+These bounds refer to the symbolically defined intersections; the
+displayed intervals are not substituted points. For \(G_0,H_0\) one can
+simplify \(G_{\rm bal}=\sqrt2/288\), and for \(I_0,J_0\) simplify
+\(G_{\rm bal}=g_0+a(.009-M_7)\) before evaluation. The smallest possible
+balance value on the entire trapezoid occurs at \(B_0\); the largest
+occurs on its top edge and equals the value at \(I_0,J_0\). Both are
+strictly between zero and \(.009\).
+
+Here is the coverage argument in half-plane form. After substituting
+(B22), direct algebra gives
+\[\begin{aligned}
+ Y_1-Y_2&=d_{12}(\Gamma-B_{12}(\varepsilon)),\\
+ Y_1-Y_3&=d_{13}(\Gamma-B_{13}(\varepsilon)),\\
+ Y_2-Y_3&=d_{23}(\Gamma-B_{23}(\varepsilon)).
+\end{aligned}
+\tag{B25}\]
+ The coefficient identities \(d_{13}=d_{12}+d_{23}\),
+\(u_{13}=u_{12}+u_{23}\), and \(v_{13}=v_{12}+v_{23}\) give
+
+\[B_{13}=\frac{d_{12}B_{12}+d_{23}B_{23}}{d_{12}+d_{23}}.\]
+ Thus
+\(B_{13}\) lies strictly between the other two lines except at their
+common intersection. The table proves \(B_{12}(l)<B_{23}(l)\), and (B24)
+places their unique crossing strictly inside \((l,u)\). Their affine
+difference therefore changes sign there. In particular the left-edge
+inequalities \(B_{12}(l)<B_{13}(l)<B_{23}(l)\) reverse on the right of
+\(\varepsilon_0\). The strict outer inequalities needed here also follow
+from the displayed left and right vertex orderings. Thus:
+
+\begin{itemize}
+\tightlist
+\item
+  \(Y_1\) is minimal below \(B_{12}\) for
+  \(l\le\varepsilon\le\varepsilon_0\), and below \(B_{13}\) for
+  \(\varepsilon_0\le\varepsilon\le u\).
+\item
+  \(Y_2\) is minimal precisely between \(B_{12}\) and \(B_{23}\) on the
+  left of \(\varepsilon_0\). There is no corresponding region on the
+  right, where their order is reversed.
+\item
+  \(Y_3\) is minimal above \(B_{23}\) on the left and above \(B_{13}\)
+  on the right.
+\end{itemize}
+
+At the three endpoints \(l,\varepsilon_0,u\), the table gives a strict
+gap between this last cap boundary and \(\Gamma_c\). Since each
+difference is affine on the relevant interval, the strict gap persists
+throughout. Consequently every point with \(\Gamma\ge\Gamma_c\) has
+\(Y_3\) minimal. There are no \(Y_1\)-high or \(Y_2\)-high cells; this
+follows from the affine inequalities and is not an omitted case.
+Likewise \(\Gamma_c\) stays between zero and \(\Gamma_{\max}\).
+Consequently the four cells are exactly
+
+\[A_0B_0E_0D_0C_0,\quad F_0C_0D_0,\quad
+ E_0H_0G_0F_0D_0,\quad H_0J_0I_0G_0 .\]
+ They cover the entire closed
+trapezoid, with common boundaries counted in both adjacent cells. Each
+cell is an intersection of affine half-planes and hence is convex.
+
+On every cell the gap \(D-L_{\rm rt}\) is a sum of nonnegative multiples
+of squares of affine functions, plus an affine function. The
+coefficients are positive because \(\pi,A,H,S>0\) and \(2-\sqrt2>0\).
+The gap is therefore convex on that cell. A point in a convex polygon is
+a convex combination of its vertices; the defining convexity inequality
+bounds its gap by the largest vertex gap.
+
+Finally substitute the true-coordinate boxes above into the literal
+formulae (9)-\/-(11), (2). The resulting upper bounds are the ten
+integers printed in Section 4, divided by \(10^{10}\). Shared vertices
+are checked in every incident cap and envelope: there are seventeen such
+incidences, including both envelopes at \(G_0,H_0\). All seventeen upper
+bounds are less than \(-1/25000\). Thus every middle-range comparison
+gap is strictly negative.

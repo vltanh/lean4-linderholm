@@ -1,0 +1,366 @@
+\section{Sharp right-triangle extremality in the full dihedral symmetry
+class}\label{sharp-right-triangle-extremality-in-the-full-dihedral-symmetry-class}
+
+\subsection{Theorem}\label{right-dihedral-theorem}
+
+Let \(K\) be a planar convex body of constant width, invariant under a
+rotation through \(2\pi/7\) and a reflection through a line through its
+rotation center. Let \(K_7\) denote the regular Reuleaux heptagon. Then
+
+\[\frac{\min\{|T|: T\text{ is a right triangle containing }K\}}{|K|}
+\le C_7,\]
+
+where \(C_7\) is the exact optimal ratio of \(K_7\), characterized in
+the exact heptagon theorem above:
+
+\[C_7=1.87596216939762040335\ldots.\]
+
+Equality holds if and only if \(K\) is a regular Reuleaux heptagon, up
+to similarity. The proof covers nonsmooth bodies and imposes no
+restriction on the number of circular arcs or Fourier modes.
+
+The proof actually constructs a sufficient pair of containing right
+triangles with fixed aspect angle: they are the two opposite
+orientations of the optimal triangle of \(K_7\), aligned with the chosen
+reflection axis.
+
+\subsection*{1. A complete parametrization of the symmetry
+class}\label{a-complete-parametrization-of-the-symmetry-class}
+
+Scale the width to one, put the rotation center at the origin, and
+choose the reflection axis to have angle zero. Set
+
+\[p=\pi/7,\quad L=p/2=\pi/14,\quad
+f(\theta)=h(\theta)-1/2.\]
+
+The support function \(h\) is even and \(2p\)-periodic. Constant width
+implies \(f(\theta+p)=-f(\theta)\), because \(\pi=7p\). Consequently
+
+\[f'(0)=0,\qquad f(L)=0.\]
+
+Its curvature density satisfies \(0\le \rho=h+h''\le 1\). On \([0,L]\),
+write \(v=\rho\); this is an arbitrary measurable function with values
+in \([0,1]\). Conversely, every such \(v\) gives a member of the
+symmetry class by solving
+
+\[f''+f=v-1/2,\quad f'(0)=0,\quad f(L)=0,\]
+
+and extending by evenness and antiperiodicity. The extension is
+\(C^{1,1}\), has nonnegative curvature, and has width one.
+
+Define the positive Green kernel
+
+\[G(s,t)=\frac{\cos(\min\{s,t\})\sin(L-\max\{s,t\})}{\cos L},
+\qquad0\le s,t\le L.\]
+
+Here \(G\) is the inverse of \(-\frac{d^2}{ds^2}-1\) with the indicated
+Neumann and Dirichlet conditions. Write
+\(Gv(s)=\int_0^L G(s,t)v(t)\,dt\). The regular Reuleaux heptagon
+corresponds to \(v=0\) and
+
+\[f_7(s)=\frac{\cos s}{2\cos L}-\frac12=\frac12G1(s).\]
+
+Thus every body in the class has
+
+\[\boxed{f=f_7-Gv,\quad0\le v\le1.}\]
+
+The choice \(v=1\) gives \(f=-f_7\), which is the same heptagon rotated
+through \(p\).
+
+\subsection*{2. Exact area gain}\label{exact-area-gain}
+
+The support-function area formula and the symmetries give
+
+\[|K|=\frac\pi4-14\left\langle\frac12-v,G\left(\frac12-v\right)\right\rangle.\]
+
+Here the inner product is integration on \([0,L]\). Since
+
+\[A_7:=|K_7|=\frac{\pi-7\tan L}{2},\]
+
+we obtain the exact identity
+
+\[\boxed{|K|-A_7=14\langle v,G(1-v)\rangle.}\tag{D1}\]
+
+This is nonnegative, because the Green kernel is positive. It also gives
+an elementary proof that \(K_7\) minimizes area in this entire symmetry
+class, with equality only for \(v=0\) or \(v=1\) almost everywhere.
+
+\subsection*{3. The two comparison
+triangles}\label{the-two-comparison-triangles}
+
+Let \(\alpha\) and \(t\) be the aspect and orientation of the optimal
+heptagon triangle from the exact theorem. Put
+
+\[c=\cos\alpha,\quad s=\sin\alpha,\quad H=H_7,\]
+
+where \(T_7=H^2/\sin(2\alpha)\). Define three evaluation angles in
+\((0,L)\):
+
+\[x_1=p-t,\qquad x_2=t-p/2,\qquad x_3=3p-t-\alpha.\]
+
+They satisfy \(0<x_1<x_2<x_3<L\). Define
+
+\[W(r)=-cG(x_1,r)+sG(x_2,r)+G(x_3,r).\]
+
+The support height of the same triangle for \(K\) is
+
+\[H_K=H+u,\qquad u:=\langle W,v\rangle.\]
+
+The opposite orientation has support height \(H+w-u\), where
+
+\[w:=\langle W,1\rangle=1+c+s-2H.\]
+
+We shall verify below that \(W>0\) on \([0,L)\). Hence \(0\le u\le w\).
+Put
+
+\[y=\min\{u,w-u\}.\]
+
+At least one of the two comparison triangles has area
+
+\[\boxed{\min |T|\le\frac{(H+y)^2}{\sin2\alpha}.}\tag{D2}\]
+
+\subsection*{4. A two-block Green-kernel
+estimate}\label{a-two-block-green-kernel-estimate}
+
+Set
+
+\[I=[0,x_1],\quad J=[x_1,L],\quad
+\omega=W(0),\quad D=\frac{-c\cos x_1+s\cos x_2+\cos x_3}{\cos L}.\]
+
+On \(I\), the Green formula gives \(W(r)=\omega\cos r\).
+
+On \([x_1,x_2]\), the function \(W(r)/\sin(L-r)\) is a constant plus a
+positive multiple of \(\cos r/\sin(L-r)\). The positive coefficient is
+
+\[\frac{s\sin(L-x_2)+\sin(L-x_3)}{\cos L}.\]
+
+On \([x_2,x_3]\) the same assertion holds, with positive coefficient
+\(\sin(L-x_3)/\cos L\). On \([x_3,L)\) the ratio is the constant \(D\).
+Since \(\cos r/\sin(L-r)\) increases, we have
+
+\[0<W(r)\le D\sin(L-r)\quad(r\in J).\]
+
+The explicit parameter bounds collected below give
+
+\[\frac{\tan L-\tan x_1}{\omega^2}>29,
+\qquad \frac1{\omega\cos L D}>\frac{29}{2}.\]
+
+Consequently,
+
+\[G(r,q)\ge29 W(r)W(q)\quad(r,q\in I),\tag{D3}\]
+
+\[G(r,q)\ge\frac{29}{2}W(r)W(q)
+\quad(r\in I,\ q\in J).\tag{D4}\]
+
+Indeed, the exact ratio on \(I^2\) is
+
+\[\frac{G(r,q)}{W(r)W(q)}
+=\frac{\tan L-\tan\max\{r,q\}}{\omega^2},\]
+
+while the cross ratio is at least \(1/(\omega\cos L\,D)\).
+
+Let
+
+\[P=\int_I W,\quad Q=\int_J W,\quad
+X=\int_I Wv,\quad Y=\int_J Wv.\]
+
+Suppose first that \(u=X+Y\le w/2\), where \(w=P+Q\). Discarding the
+nonnegative integral over \(J^2\) in (D1), and applying (D3)-(D4), gives
+
+\[\begin{aligned}
+\langle v,G(1-v)\rangle
+&\ge29X(P-X)+\frac{29}{2}\bigl[X(Q-Y)+Y(P-X)\bigr]\\
+&=\frac{29}{2}Pu+\frac{29}{2}X(w-2u)\\
+&\ge\frac{29}{2}Pu.
+\end{aligned}\]
+
+Applying the same calculation to \(1-v\) handles \(u\ge w/2\). Therefore
+
+\[\boxed{|K|-A_7\ge203P\,y.}\tag{D5}\]
+
+This estimate is valid for every measurable \(0\le v\le 1\); no
+reduction to bang-bang controls, finite partitions of \(v\), or
+numerical optimization is used.
+
+\subsection*{5. The sharp ratio}\label{the-sharp-ratio}
+
+The constants satisfy
+
+\[P>\frac4{625},\qquad
+A_7\left(\frac2H+\frac{w}{2H^2}\right)
+<\frac{1856274}{1437601}
+<\frac{812}{625}<203P.\tag{D6}\]
+
+Because \(0\le y\le w/2\), (D6) implies
+
+\[A_7(H+y)^2\le H^2(A_7+203Py),\]
+
+with strict inequality whenever \(y>0\). Combining (D1), (D2), and (D5),
+
+\[\frac{\min |T|}{|K|}
+\le\frac{(H+y)^2}{\sin2\alpha(A_7+203Py)}
+\le\frac{H^2}{A_7\sin2\alpha}=C_7.\]
+
+If equality holds, \(y=0\). Since \(W>0\) almost everywhere, either
+\(v=0\) almost everywhere or \(v=1\) almost everywhere. These are
+precisely the two heptagon orientations in the chosen coordinate
+normalization. The exact heptagon theorem shows that they attain
+\(C_7\).
+
+\subsection*{6. Elementary scalar
+certificates}\label{elementary-scalar-certificates}
+
+The following loose bounds suffice:
+
+\[\begin{gathered}
+0.0624<\omega<0.063,\qquad 1.09<D<1.1,\\
+0.103<x_1<0.104,\qquad\cos L<0.98,\quad\tan L>0.228,\\
+H>1.199,\qquad A_7<0.772,\qquad0<w<0.013.
+\end{gathered}\tag{D7}\]
+
+They immediately give
+
+\[\frac1{\omega\cos LD}>
+\frac1{(63/1000)(49/50)(11/10)}
+=\frac{500000}{33957}>\frac{29}{2},\]
+
+\[\frac{\tan L-\tan x_1}{\omega^2}
+>\frac{0.228-0.105}{0.063^2}
+=\frac{41000}{1323}>29.\]
+
+Here \(\tan x_1<0.105\) follows from \(x_1<0.104\) and
+\(\tan x\le x/(1-x^2/2)\) in this range. Also
+
+\[P=\omega\sin x_1>0.0624\cdot0.1028
+=\frac{10023}{1562500}>\frac4{625}.\]
+
+Finally,
+
+\[A_7\left(\frac2H+\frac{w}{2H^2}\right)
+<\frac{193}{250}\left[\frac{2000}{1199}
++\frac{13/1000}{2(1199/1000)^2}\right]
+=\frac{1856274}{1437601}<\frac{812}{625}.\]
+
+The next section supplies a rational endpoint certificate for these
+scalar bounds.
+
+\subsection*{7. Rational endpoint
+certificate}\label{rational-endpoint-certificate}
+
+Every terminating decimal in this section denotes an exact rational
+number. Start with \(3.1415926<\pi<3.1415927\), obtainable from
+Machin's identity using seven and eight terms for
+\(\arctan(1/5)\), and two and three for \(\arctan(1/239)\). For
+\(0\le x\le1\), define
+
+\[S_-(x)=\sum_{j=0}^{5}\frac{(-1)^j x^{2j+1}}{(2j+1)!},\quad
+S_+(x)=S_-(x)+x^{13}/13!,\]
+
+\[C_-(x)=\sum_{j=0}^{5}\frac{(-1)^j x^{2j}}{(2j)!},\quad
+C_+(x)=C_-(x)+x^{12}/12!.\]
+
+Then \(S_-\le\sin\le S_+\) and \(C_-\le\cos\le C_+\). All arguments
+below are less than one. For the exact parameters \(a=4\sin^2L\),
+\(d=2\sin L\sin2p\), \(e=2\sin L\cos2p\), substitution gives
+
+\[0.1980622<a<0.1980623,\quad0.3479477<d<0.3479478,
+\quad0.2774790<e<0.2774791.\tag{D8}\]
+
+Recall the strictly increasing defining function
+
+\[F(z)=z+\frac{z^2-1}{\sqrt{1+z^2}}-\frac{z^2-a}{\sqrt{z^2-2dz+a}}.\]
+
+At \(z=1.11839\), let \(U=\sqrt{1+z^2}\), \(V=\sqrt{z^2-2dz+a}\).
+Squaring rational endpoints and using (D8) gives
+
+\[1.500265<U<1.500266,\qquad0.818886<V<0.818888,\]
+
+and consequently
+
+\[F(1.11839)<1.11839+\frac{1.11839^2-1}{1.500265}
+-\frac{1.11839^2-0.1980623}{0.818888}<-\frac1{200000}.\]
+
+At \(z=1.11841\), the corresponding bounds are
+
+\[1.500280<U<1.500281,\qquad0.818905<V<0.818906,\]
+
+and hence
+
+\[F(1.11841)>1.11841+\frac{1.11841^2-1}{1.500281}
+-\frac{1.11841^2-0.1980622}{0.818905}>\frac1{100000}.\]
+
+Thus \(1.11839<z_7<1.11841\).
+
+The identities \(\alpha=\arctan z_7\), \(t=\arctan(e/(z_7-d))\) and the
+same polynomial bounds give
+
+\[0.84122<\alpha<0.84124,\qquad0.34568<t<0.34570.\]
+
+The four endpoint checks are exactly
+
+\[\tan(0.84122)<1.11839,\qquad\tan(0.84124)>1.11841,\]
+
+\[\tan(0.34568)<\frac{0.2774790}{1.11841-0.3479477},\qquad
+\tan(0.34570)>\frac{0.2774791}{1.11839-0.3479478}.\]
+
+They follow from \(S_-/C_+\le\tan\le S_+/C_-\). Consequently
+
+\[0.10309<x_1<0.10312,\quad0.12128<x_2<0.12131,
+\quad0.15945<x_3<0.15950.\]
+
+Further substitutions yield the following rational outward bounds:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Quantity & Lower bound & Upper bound \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(c\) & 0.66653 & 0.66656 \\
+\(s\) & 0.74545 & 0.74548 \\
+\(\cos x_1\) & 0.99468 & 0.99470 \\
+\(\cos x_2\) & 0.99265 & 0.99266 \\
+\(\cos x_3\) & 0.98730 & 0.98732 \\
+\(\sin x_2\) & 0.12098 & 0.12102 \\
+\(\cos L\) & 0.97492 & 0.97494 \\
+\(\tan L\) & 0.22824 & 0.22825 \\
+\end{longtable}
+}
+
+Put \(B=-c\cos x_1+s\cos x_2+\cos x_3\). Multiplication of these
+rational endpoints gives
+
+\[1.0642437105<B<1.0643441164.\]
+
+Orientation stationarity gives \(\sin x_3=c\sin x_1+s\sin x_2\).
+Therefore
+
+\[\omega=\tan L\,B-2s\sin x_2,\qquad
+D=B/\cos L,\qquad H=1+s-B/(2\cos L).\]
+
+Applying the table to these expressions gives
+
+\[0.06246700528452<\omega<0.06256746256830,\qquad
+1.0915<D<1.0918,\]
+
+\[H>1.1995877,\qquad
+w=1+c+s-2H<0.0129.\]
+
+Finally,
+
+\[A_7<\frac{3.1415927-7(0.22824)}2=0.77195635.\]
+
+These establish every bound in (D7) by explicit polynomial and
+positive-radical comparisons. No assertion about the value of the root
+relies on an unchecked decimal approximation.
+
+\subsection{Scope}\label{right-dihedral-scope}
+
+This proves the exact universal constant over the entire
+infinite-dimensional \(D_7\) symmetry class, and classifies every
+equality case. The unrestricted completion is proved in the later
+local-rigidity sections and global convexity exclusions. Neither
+Minkowski averaging nor ordinary symmetry averaging can simply be
+assumed to preserve the triangle-to-body area ratio.

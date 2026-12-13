@@ -1,0 +1,90 @@
+\section{Certified active-average slope for arbitrary-right heptagon
+triangles}\label{certified-active-average-slope-for-arbitrary-right-heptagon-triangles}
+
+Use the exact heptagon optimum and the notation from the dihedral
+right-triangle section: \(p=\pi/7\), \(L=p/2\), \(c=\cos\alpha_*\),
+\(s=\sin\alpha_*\), and
+
+\[0<x_1<x_2<x_3<L,\qquad
+W(u)=-cG(x_1,u)+sG(x_2,u)+G(x_3,u),\]
+
+where
+
+\[G(x,u)=\frac{\cos(\min(x,u))\sin(L-\max(x,u))}{\cos L}.\]
+
+Then
+
+\[\boxed{0<W(u)\le\frac{81}{500}\cos7u\quad(0\le u<L).}
+\tag{RA1}\]
+
+The constant \(0.16\) would be incorrect: the ratio at \(x_3\) is
+\(0.161338747867\ldots\). The proof below uses only rational bounds
+already certified in the heptagon note.
+
+\subsection{Proof of (RA1)}\label{proof-of-ra1}
+
+On each interval separated by \(x_1,x_2,x_3\), the function \(W\)
+satisfies \(W''+W=0\). Put \(U=W/\cos7u\). At any positive interior
+stationary point,
+
+\[U''=48U>0.\]
+
+Thus the positive maximum occurs at one of \(0,x_1,x_2,x_3\), or in the
+endpoint limit at \(L\).
+
+Write \(\omega=W(0)\) and \(D=(-c\cos x_1+s\cos x_2+\cos x_3)/\cos L\).
+The previously proved rational bounds give
+
+\[\omega<.063,\quad D<1.092,\quad c<.667,
+\quad x_1<.104,\quad x_2<.122,
+\quad x_2-x_1<.019,\quad L-x_3<.065.\]
+
+At zero, \(U(0)<.063\). At \(x_1\), \(W(x_1)=\omega\cos x_1<.063\), and
+hence
+
+\[U(x_1)<\frac{.063}{1-(7\cdot.104)^2/2}
+=\frac{7875}{91876}<\frac{81}{500}.\]
+
+On \([x_1,x_2]\), \(W(u)=\omega\cos u+c\sin(u-x_1)\). Therefore
+
+\[U(x_2)<
+\frac{.063+.667\cdot.019}{1-(7\cdot.122)^2/2}
+=\frac{75673}{635342}<\frac{81}{500}.\]
+
+On \([x_3,L]\), \(W(u)=D\sin(L-u)\). Put \(d=L-x_3\). The inequalities
+\(\sin d\le d\) and \(\sin7d\ge7d-(7d)^3/6\) give
+
+\[U(x_3)
+<\frac{1.092}{7-(343/6)(.065)^2}
+=\frac{37440}{231719}<\frac{81}{500}.\]
+
+Finally, as \(u\) tends to \(L\) from below, \(U(u)\) tends to
+\(D/7<1.092/7<81/500\). These endpoint checks prove (RA1).
+
+\subsection{Consequence without a symmetry
+assumption}\label{consequence-without-a-symmetry-assumption}
+
+For an arbitrary body, align the seventh curvature coefficient with the
+reference heptagon and write
+\(r-r^{(7)}=\operatorname{sign}(\cos7\theta)v\), \(0\le v\le1\), with
+deficit \(\varepsilon=2/\pi-|r_7|\). Let \(\bar v\) be its dihedral
+average. The average of the fourteen reference active triangle
+variations is
+
+\[\overline M=M_7-\int_0^L W(u)\bar v(u)\,du,
+\qquad
+\varepsilon=\frac{28}{\pi}\int_0^L\bar v(u)\cos7u\,du.\]
+
+Thus the maximum oscillation over the relevant reflected fixed-aspect
+families satisfies
+
+\[\boxed{M\ge M_7-\kappa_*\varepsilon,
+\qquad \kappa_* =\frac{81\pi}{14000}.}
+\tag{RA2}\]
+
+If \(\gamma=M-\overline M\) is the active-triangle spread, then
+
+\[\boxed{0\le\gamma\le M-M_7+\kappa_*\varepsilon.}
+\tag{RA3}\]
+
+All displayed decimal endpoints in this proof are exact rationals.

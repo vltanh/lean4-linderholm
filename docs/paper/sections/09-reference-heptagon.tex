@@ -1,0 +1,501 @@
+\section{Exact enclosure constants for the regular Reuleaux
+heptagon}\label{exact-enclosure-constants-for-the-regular-reuleaux-heptagon}
+
+This section supplies the complete geometric and scalar proof for the
+explicit seven-disk body used in the sharp constant-width theorem. It
+identifies that body's support and area, exhausts every
+possible minimizing right triangle, and proves existence and uniqueness
+of the relevant aspect root. It does not by itself prove that the
+heptagon is extremal among all constant-width bodies.
+
+All terminating decimals below denote exact rationals. Numerical
+evaluations of the final constants are descriptive; the proof uses the
+displayed exact expressions and rational comparisons.
+
+\subsection*{1. The seven-disk body and its exact
+support}\label{the-seven-disk-body-and-its-exact-support}
+
+Put
+\[p=\frac{\pi}{7},\qquad L=\frac p2,\qquad
+ R=\frac1{2\cos L},\qquad
+ P_j=R(\cos 2jp,\sin 2jp)\quad (j\in\mathbb Z/7\mathbb Z),\]
+ and define
+
+\[K_7=\bigcap_{j=0}^6\overline B(P_j,1).\]
+ All pairwise distances
+between the vertices are at most one: the largest chords span three or
+four steps and have length \(2R\sin3p=2R\cos L=1\). Thus every \(P_j\)
+belongs to \(K_7\). The intersection is compact and convex. Since
+\(R<1\), it contains the open disk \(B(0,1-R)\), so it is a genuine
+convex body.
+
+Let \(u(t)=(\cos t,\sin t)\). For \(-L\le t\le L\), the support point is
+\(P_0\). Indeed,
+\[P_0-P_3=u(-L),\qquad P_0-P_4=u(L).\]
+ The tangent
+halfplanes of the third and fourth disks at \(P_0\) bound every point of
+\(K_7\), and every direction between \(u(-L)\) and \(u(L)\) is a
+nonnegative combination of these two normals. Since \(P_0\in K_7\), this
+gives \(h(t)=P_0\cdot u(t)=R\cos t\).
+
+For \(L\le t\le3L\), put \(X(t)=P_4+u(t)\). Its endpoints are \(P_0\)
+and \(P_1\). We now check membership in every disk, including the
+inactive ones. For fixed \(j\), write \(q=P_j-P_4\). Since both
+endpoints belong to \(\overline B(P_j,1)\),
+
+\[q\cdot u(L)\ge |q|^2/2,\qquad q\cdot u(3L)\ge |q|^2/2.\]
+ Writing
+
+\[u(t)=a\,u(L)+b\,u(3L),\quad
+ a=\frac{\sin(3L-t)}{\sin2L},\quad
+ b=\frac{\sin(t-L)}{\sin2L},\]
+ we have \(a,b\ge0\) and \(a+b\ge1\). The
+last inequality follows from
+\[a+b=\frac{\cos(t-2L)}{\cos L}\ge1.\]
+
+Hence \(q\cdot u(t)\ge|q|^2/2\), which is exactly \(|X(t)-P_j|^2\le1\).
+Consequently \(X(t)\in K_7\). The fourth disk gives the reverse support
+bound, so
+\[h(t)=1+P_4\cdot u(t)=1-R\cos(t-p).\]
+
+Rotating these two pieces through multiples of \(2p\) proves the exact
+support formula
+\[h(t)=
+ \begin{cases}
+ R\cos t,&-L\le t\le L,\\
+ 1-R\cos(t-p),&L\le t\le3L,
+ \end{cases}
+ \qquad h(t+2p)=h(t).
+ \tag{H1}\]
+ The values and first derivatives agree at every junction.
+Moreover \(h(t+p)=1-h(t)\). Since \(\pi=7p\), this is the constant-width
+identity \(h(t)+h(t+\pi)=1\).
+
+This also identifies the complete boundary. It consists of seven
+unit-circle arcs, each of angular extent \(p\), joined at the seven
+vertices. A vertex's normal cone has angle \(p<\pi/2\);
+every nonvertex arc point has a unique normal.
+
+\subsection*{2. Exact area}\label{exact-area}
+
+The boundary description decomposes \(K_7\) into its regular seven-gon
+and the seven circular segments outside its sides. A segment has area
+\((p-\sin p)/2\), and the polygon has area \(7R^2\sin(2p)/2\). Therefore
+
+\[\begin{aligned}
+ A_7
+ &=\frac72\bigl(R^2\sin2p+p-\sin p\bigr)\\
+ &=\frac{\pi-7\tan L}{2}.
+ \end{aligned}
+ \tag{H2}\]
+ For the simplification, use \(R^2\sin2p=\tan L\cos p\) and
+\(\sin p=\tan L(1+\cos p)\). This computes the actual Lebesgue area of
+the seven-disk intersection.
+
+\subsection*{3. All right triangles reduce to the support
+family}\label{all-right-triangles-reduce-to-the-support-family}
+
+Choose perpendicular unit vectors \(u(t)\), \(u(t+\pi/2)\), and an acute
+aspect angle \(0<\alpha<\pi/2\). Tightening the three sides of a
+containing right triangle until they support the body gives
+
+\[H(t,\alpha)=h(t+\alpha)
+   +\cos\alpha\,h(t+\pi)
+   +\sin\alpha\,h(t+3\pi/2).
+ \tag{H3}\]
+ In coordinates based at the intersection of the first two
+supporting lines, the third side is \(\cos\alpha\,x+\sin\alpha\,y=H\).
+The leg lengths are \(H/\cos\alpha\) and \(H/\sin\alpha\). Thus its area
+is
+\[T(t,\alpha)=\frac{H(t,\alpha)^2}{\sin2\alpha},
+ \qquad Q(t,\alpha)=\sqrt{T(t,\alpha)}.
+ \tag{H4}\]
+ Every containing right triangle can be tightened in this
+way; tightening can only decrease area. Hence minimizing (H4) covers all
+right triangles.
+
+For this body, \(H>1\). The perpendicular support lines place \(K_7\) in
+the positive unit square. Constant width gives
+
+\[H=1+\min_{x\in K_7}x\cdot u(\alpha).\]
+ A minimum of zero would force
+the square corner to lie in \(K_7\), giving one boundary point two
+perpendicular supporting normals. The boundary description in Section 1
+excludes that possibility. Compactness therefore makes the displayed
+minimum strictly positive.
+
+In particular \(Q^2>1/\sin2\alpha\), uniformly in orientation. A global
+minimum exists and stays away from the endpoint aspects \(0,\pi/2\).
+
+\subsection*{4. Restricting the aspect without a numerical
+search}\label{restricting-the-aspect-without-a-numerical-search}
+
+Direct integration of (H1), or the square-wave Fourier series of
+\(h+h''-1/2\), gives nonconstant support frequencies \(7k\), with \(k\)
+positive and odd, of amplitude
+\[b_{7k}=\frac2{\pi k(49k^2-1)}.\]
+ This
+series converges absolutely. Put
+
+\[\varepsilon=b_7=\frac1{24\pi},\qquad E_0=\frac{27}{20000}.\]
+ The
+higher-frequency contribution to (H3) has absolute value at most
+\(E_0\). For completeness, with \(v(x)=1/[x(49x^2-1)]\), convexity and
+decrease give
+\[\sum_{\substack{k\ge11\\k\ {\rm odd}}}v(k)
+ \le\frac12\int_{10}^\infty v(x)\,dx
+ =-\frac14\log(1-1/4900)\le\frac1{19596}.\]
+ Consequently
+
+\[2\sum_{\substack{k\ge3\\k\ {\rm odd}}}b_{7k}
+ <\frac{200}{157}
+ \left(\frac1{1320}+\frac1{6120}+\frac1{16800}
+              +\frac1{35712}+\frac1{19596}\right)
+ <E_0.\]
+ The last inequality is a rational cross-multiplication.
+
+The seventh-frequency multiplier has modulus \(2|\sin4\alpha|\).
+Therefore, for \(x=|\alpha-\pi/4|\),
+\[Q(t,\alpha)\ge q_E(x):=
+ \frac{(1+\sqrt2\cos x)/2-2\varepsilon\sin4x-E_0}
+      {\sqrt{\cos2x}}.
+ \tag{H5}\]
+ On \(0\le x<\pi/4\), differentiation shows that the
+derivative has the sign of
+\[D_E(x)=
+ \sin x\bigl((1-2E_0)\cos x+1/\sqrt2\bigr)
+ -4\varepsilon\cos2x(3\cos^22x-1).\]
+ The first term is strictly
+increasing. Until \(\cos2x=1/\sqrt3\), the positive expression being
+subtracted strictly decreases; thereafter it is nonpositive. The
+rational checks in Section 9 give
+\[D_E(\pi/28)>3/40,\qquad
+ q_E(\pi/28)>301/250.\]
+ Thus \(q_E(x)>301/250\) for \(x\ge\pi/28\).
+Section 8 constructs an actual supporting triangle at \(z=28/25\) with
+\(Q<301/250\). Every global minimizer must consequently satisfy
+
+\[\frac{3p}{2}<\alpha<2p.
+ \tag{H6}\]
+
+\subsection*{5. Complete contact-pattern exhaustion, including
+boundaries}\label{complete-contact-pattern-exhaustion-including-boundaries}
+
+Use the rotational period to take \(0\le t<2p\), and write
+\(c=\cos\alpha,\ s=\sin\alpha\). The support curvature \(\rho=h+h''\) is
+zero on the vertex pieces and one on the arc pieces. Under (H6), every
+open piece appears in this table:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Piece
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Orientation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Third-normal condition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\((\rho(t),\rho(t+\pi/2),\rho(t+\alpha))\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & \(0<t<p/2\) & \(3p/2<t+\alpha<5p/2\) & \((0,0,0)\) \\
+B0 & \(p/2<t<p\) & \(t+\alpha<5p/2\) & \((1,0,0)\) \\
+B1 & \(p/2<t<p\) & \(t+\alpha>5p/2\) & \((1,0,1)\) \\
+C & \(p<t<3p/2\) & \(5p/2<t+\alpha<7p/2\) & \((1,1,1)\) \\
+D1 & \(3p/2<t<2p\) & \(t+\alpha<7p/2\) & \((0,1,1)\) \\
+D0 & \(3p/2<t<2p\) & \(t+\alpha>7p/2\) & \((0,1,0)\) \\
+\end{longtable}
+}
+
+The table follows by reducing each normal modulo \(2p\) and comparing it
+with the switch normals \(p/2,3p/2\). On each piece,
+\[H_{tt}=C-H,\quad
+ C=\rho(t+\alpha)+c(1-\rho(t))+s(1-\rho(t+\pi/2)).\]
+ For B0, C, and D0,
+respectively, \(C=s,1,c\). Since \(H>1\), these pieces have \(H_{tt}<0\)
+and cannot contain orientation minima.
+
+Every boundary of the table adjoins one of these excluded pieces: this
+is true at \(t=0,\,p/2,\,p,\,3p/2,\,2p\) and at either third-normal switch. At a
+boundary minimum, \(H_t=0\) because \(H\) is continuously
+differentiable. On the adjacent excluded side, \(H_{tt}<0\); integrating
+the derivative then gives values strictly below the boundary value.
+Hence boundary minima are excluded as well.
+
+The exact symmetry
+\[(t,\alpha)\longmapsto
+       (p/2-t\pmod{2p},\,\pi/2-\alpha)\]
+ preserves (H3), and
+interchanges D1 with B1. Thus only A and B1 remain.
+
+\subsection*{6. Pattern A has no joint local
+minimum}\label{pattern-a-has-no-joint-local-minimum}
+
+The support points in A are \(P_0,P_2,P_1\). The smaller stationary
+value in orientation is
+\[H_{\min}=c+s-\sqrt{a+2Dcs},\qquad
+ a=4\sin^2L,\qquad D=-a\sin2p.\]
+ This follows by writing (H3) as a
+constant plus a sine wave and squaring its two coefficients. The
+sine-wave amplitude is nonzero.
+
+Put \(w=1/\sin2\alpha\). Its normalized smaller stationary value is
+
+\[Q_A(w)=\sqrt{1+w}-\sqrt{D+aw},
+ \qquad 1\le w<\sec(p/2).\]
+ Its derivative is strictly negative exactly
+when
+\[a+\sin2p>(1-a)w.\]
+ The bounds
+\(a>19/100,\ \sin2p>3/4,\ \sec(p/2)<21/20\) make the left side larger
+than \(94/100\), while the right side is smaller than
+\((81/100)(21/20)=1701/2000<94/100\).
+
+At any joint minimum in the open A piece, orientation must be at its
+smaller stationary value; the larger one is an orientation maximum. The
+smaller stationary orientation varies smoothly with the aspect locally
+because its amplitude is nonzero. Since \(Q_A'(w)<0\), the resulting
+aspect branch has nonzero derivative except at \(\alpha=\pi/4\). At that
+aspect \(w\) has a strict local minimum, so \(Q_A\) has a strict local
+maximum. Pattern A therefore supplies no joint local minimum.
+
+\subsection*{7. The remaining profile and its unique minimizing
+root}\label{the-remaining-profile-and-its-unique-minimizing-root}
+
+In B1, (H1) gives
+\[h(t)=1+P_4\cdot u(t),\quad
+ h(t+\pi/2)=P_2\cdot u(t+\pi/2),\quad
+ h(t+\alpha)=1+P_5\cdot u(t+\alpha).\]
+ Set
+
+\[d=2\sin L\sin2p,\qquad e=2\sin L\cos2p,\qquad a=d^2+e^2.\]
+ The exact
+vertex differences are \(P_5-P_4=(d,-e)\) and \(P_5-P_2=(0,-1)\). Thus
+
+\[H(t,\alpha)=1+s+(cd-s)\cos t-ce\sin t.\]
+ For \(z=\tan\alpha\), its
+smaller stationary normalized value is
+
+\[Q_B(z)=\frac{N(z)}{\sqrt{2z}},\quad
+ N(z)=\sqrt{1+z^2}+z-\sqrt{z^2-2dz+a}.
+ \tag{H7}\]
+ All radicals and \(N(z)\) are positive for \(z>0\). The
+derivative has the sign of
+\[\Phi(z)=z+\frac{z^2-1}{\sqrt{1+z^2}}
+                -\frac{z^2-a}{\sqrt{z^2-2dz+a}}.
+ \tag{H8}\]
+ Indeed \(2zN'(z)-N(z)=\Phi(z)\).
+
+Here is a global monotonicity proof on the entire relevant aspect range.
+Write \(u=\sqrt{1+z^2}\), \(v=\sqrt{(z-d)^2+e^2}\). Direct
+differentiation gives
+\[\Phi'(z)=1+\frac zu+\frac{2z}{u^3}
+               -\frac{z-d}{v}-\frac{2e^2z}{v^3}.\]
+ By Section 9, the
+relevant range has \(z>79/100\), and \(a>19/100,\ d<7/20,\ e^2<2/25\).
+Therefore
+\[v^2-\frac4{25}u^2
+ >\frac{21}{25}z^2-\frac7{10}z+\frac3{100}>0
+ \quad(z\ge79/100).\]
+ The final quadratic equals \(311/250000>0\) at
+\(79/100\), and has positive derivative thereafter. Hence \(v/u>2/5\).
+Since \(e>0\), also \(1-(z-d)/v>0\). Consequently
+\[\Phi'(z)>
+ z\left(\frac{z^2+3}{u^3}-\frac{2e^2}{v^3}\right)>0,\]
+ where the last
+sign follows from
+
+\[\frac{2e^2}{z^2+3}<\frac4{75}<\frac8{125}<\frac{v^3}{u^3}.\]
+ The
+explicit endpoint comparisons in Section 9 prove
+\(\Phi(111/100)<0<\Phi(113/100)\). Continuity and strict increase
+therefore yield one and only one zero \(z_7\) in the relevant range; it
+lies in \((111/100,113/100)\). The profile \(Q_B\) strictly decreases
+before that root and strictly increases after it.
+
+\subsection*{8. Feasibility of the minimizing contact
+configuration}\label{feasibility-of-the-minimizing-contact-configuration}
+
+The smaller stationary orientation is
+\[t=\arctan\frac e{z-d}.\]
+ For the
+entire bracket \(1.11\le z\le1.13\), the aspect itself lies in (H6):
+\(\tan(3p/2)<.9<1.11\), since \(3p/2<.675\), \(\sin(3p/2)<.675\), and
+\(\cos(3p/2)>3/4\); while \(\tan2p>.78182/.62350>1.13\) by Section 9.
+For \(111/100\le z\le113/100\), the rational bounds in Section 9 imply
+
+\[\frac13<\frac e{z-d}<\frac25.\]
+ Thus \(p/2<t<p\). For the lower
+inequality, use \(\tan(p/2)<\tan(\pi/12)=2-\sqrt3<1/3\); for the upper
+one, use \(\tan p>p>11/25>2/5\).
+
+Put \(r=e/(z-d)\). We have \(zr<(113/100)(2/5)<1\), so
+\(0<\alpha+t<\pi/2\), and
+\[\tan(\alpha+t)=\frac{z+r}{1-zr}
+ >\frac{111/100+1/3}{1-(111/100)(1/3)}
+ =\frac{433}{189}>\frac{25}{11}>\cot p
+ =\tan(5p/2).\]
+ Hence \(5p/2<\alpha+t<7p/2\), exactly the B1
+third-normal condition. The root configuration therefore gives an actual
+supporting triangle. The same verification applies to \(z=28/25\).
+
+All global minima exist in the aspect strip, all contact pieces and all
+their boundaries have now been exhausted, and the only remaining profile
+has its unique minimum at this feasible configuration. Therefore
+
+\[\boxed{
+ T_7=\frac{\left[\sqrt{1+z_7^2}+z_7-
+                    \sqrt{z_7^2-2dz_7+a}\right]^2}{2z_7}},
+ \qquad
+ \boxed{C_{7,\mathrm{rt}}=T_7/A_7}.
+ \tag{H9}\]
+ The minimizing triangles are the two reflected
+configurations, modulo the rotations and reflections of the heptagon.
+Numerically, \(C_{7,\mathrm{rt}}\approx1.87596216939762040335\).
+
+\subsection*{9. Explicit rational arithmetic for every scalar
+cutoff}\label{explicit-rational-arithmetic-for-every-scalar-cutoff}
+
+One may obtain \(3.14159<\pi<3.14160\) from Machin's
+identity
+\[\pi=16\arctan(1/5)-4\arctan(1/239)\]
+ and the alternating
+arctangent series. Four terms for the lower bound of \(\arctan(1/5)\),
+five for its upper bound, and one or two for \(\arctan(1/239)\) already
+give these inequalities by rational arithmetic.
+
+For \(0\le x\le1\), use
+\[S_-(x)=x-x^3/6+x^5/120-x^7/5040,\quad
+ S_+(x)=S_-(x)+x^9/362880,\]
+
+\[C_-(x)=1-x^2/2+x^4/24-x^6/720,\quad
+ C_+(x)=C_-(x)+x^8/40320.\]
+ Then \(S_-\le\sin\le S_+\) and
+\(C_-\le\cos\le C_+\). The sine polynomials increase and the cosine
+polynomials decrease on \([0,1]\), as their derivatives show directly.
+Substituting the rational endpoints for \(L=\pi/14\) and \(2p=2\pi/7\)
+gives
+\[\begin{array}{c|cc}
+ &\text{lower bound}&\text{upper bound}\\ \hline
+ \sin L&.22252&.22253\\
+ \sin2p&.78182&.78184\\
+ \cos2p&.62347&.62350
+\end{array}\]
+ All bounds are strict. Multiplying the corresponding
+endpoints yields
+\[.198<a<.1981,\qquad .3479<d<.3480,\qquad .277<e<.278.
+ \tag{H10}\]
+ These also imply \(a>19/100,\ d<7/20,\ e^2<2/25\) and
+\(\sin2p>3/4\).
+
+The endpoint signs in (H8) require only the following rational square
+bounds:
+\[\begin{array}{c|cc}
+ z&u=\sqrt{1+z^2}&v=\sqrt{z^2-2dz+a}\\ \hline
+ 1.11&u>1.494&v<.8111\\
+ 1.13&u<1.509&v>.8297
+\end{array}\]
+ For example, at \(1.11\) we have \(v^2<.657862<.8111^2\);
+at \(1.13\), \(v^2>.68842>.8297^2\). It follows that
+\[\begin{aligned}
+ \Phi(1.11)
+ &<\frac{111}{100}+\frac{2321}{14940}-\frac{10340}{8111}
+   =-\frac{2865029}{302945850}<-\frac{47}{5000},\\
+ \Phi(1.13)
+ &>\frac{113}{100}+\frac{2769}{15090}-\frac{10789}{8297}
+   =\frac{5487793}{417339100}>\frac{131}{10000}.
+ \end{aligned}
+ \tag{H11}\]
+ This proves the endpoint signs without evaluating an
+irrational number.
+
+At \(z=28/25\), we similarly have
+
+\[u<1.5015,\qquad v>.8202,\qquad \sqrt{2z}>1.4966,\]
+ by squaring and
+using (H10). Thus
+\[Q_B(28/25)<\frac{18013}{14966}<\frac{301}{250}.
+ \tag{H12}\]
+
+For the aspect-exclusion boundary, use
+
+\[\cos(\pi/28)>.9937,\quad \sqrt2>7071/5000,\quad
+ \sqrt{\cos(\pi/14)}<79/80,\quad
+ 2\varepsilon\sin(\pi/7)\le1/84.\]
+ These follow from the same polynomial
+bounds and \(\sin x\le x\). They give
+\[q_E(\pi/28)>
+ \frac{2497720067}{2073750000}>\frac{301}{250}.\]
+ Using instead
+\(\sin(\pi/28)>11/100,\ \cos(\pi/28)>99/100,\)
+\(1-2E_0>99/100,\ 1/\sqrt2>7/10\), and \(8\varepsilon<50/471\), gives
+
+\[D_E(\pi/28)>
+ \frac{37045981}{471000000}>\frac3{40}.\]
+
+Finally, \(3p/2>.67\), and
+\[\tan(.67)\ge
+ \frac{x-x^3/6}{1-x^2/2+x^4/24}\bigg|_{x=.67}>\frac{79}{100}.\]
+ The
+denominator is positive, and the final comparison is rational. Also
+\(\sec(p/2)<\sec(\pi/12)<21/20\), since
+\(\cos(\pi/12)=(\sqrt6+\sqrt2)/4>20/21\). These establish every coarse
+cutoff used above.
+
+\subsection*{10. The exact isosceles
+optimum}\label{the-exact-isosceles-optimum}
+
+For completeness, the same support function also gives the isosceles
+constant directly. Write \(s=\sqrt2\), \(\beta=1+1/s\), \(f=h-1/2\),
+and, after shifting the orientation variable, set
+
+\[g(t)=s f(t)-f(t-L/2)-f(t+L/2).\]
+ The function is even, has period
+\(4L\), and changes sign on a shift by \(2L\), so its absolute maximum
+is found on \(0\le t\le L\).
+
+Put \(c=\cos(L/2)\). On \(0\le t\le L/2\),
+\[g(t)=R(s-2c)\cos t+1-1/s.\]
+
+It increases from \(d_0=1-1/s+R(s-2c)<0\). The sign follows from
+
+\[2\cos L\,d_0=4(1-1/s)(c-1)(c-1/s)<0.\]
+ On \(L/2\le t\le L\),
+
+\[g(t)=R(U\cos t+V\sin t)-1/s,\quad
+ U=s-2\sin L\sin(L/2),\quad V=2\cos L\sin(L/2).\]
+ Both \(U,V\) are
+positive. Its derivative has sign \(V\cos t-U\sin t\), which changes
+once. At the two endpoints this expression equals, respectively,
+
+\[\sin(L/2)(2c-s)>0,\qquad
+ 2\sin(L/2)(1-sc)<0.\]
+ Thus the maximum is
+\(d_1=R\sqrt{U^2+V^2}-1/s>0\).
+
+To compare \(d_1\) with \(-d_0\), put
+\[S=8s c^3-4c^2-8s c+6,\qquad
+ W=4(s-1)c^2+2c+2-3s.\]
+ We have \(1/s<c<1\), \(W(1/s)=0\), and
+\(W'(c)>0\), so \(W>0\). Direct expansion gives
+
+\[S-W^2=(-48+32s)(c-1)(c-1/s)^2(c+1/s)>0.\]
+ The inequality \(\sqrt S>W\)
+is exactly \(d_1+d_0>0\). Therefore the oscillation norm is
+\[G_7=d_1=
+ \frac{\sqrt{2+4\sin^2(L/2)-4\sqrt2\sin L\sin(L/2)}}{2\cos L}
+ -\frac1{\sqrt2}.\]
+ The antipodal identity gives the minimum isosceles
+leg as \(\beta-G_7\), with attainment. Its triangle area is
+\((\beta-G_7)^2/2\), and
+\[\boxed{C_{7,\mathrm{iso}}=
+       \frac{(\beta-G_7)^2}{\pi-7\tan L}}
+ \approx1.8841974735258338.\]

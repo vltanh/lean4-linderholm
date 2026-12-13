@@ -1,0 +1,22 @@
+\section{Formalization in Lean}
+
+The formal definitions use Euclidean support functions, Lebesgue area,
+and containment of filled triangles. The minimum-attainment results
+quantify over every convex body of positive constant width. The sharp
+theorems state the exact constants and characterize equality by
+similarity to the seven-disk body.
+
+The statements and proof terms are in
+\href{https://github.com/vltanh/lean4-linderholm/blob/main/Palomar/Challenge.lean}
+{\texttt{Palomar/Challenge.lean}} and
+\href{https://github.com/vltanh/lean4-linderholm/blob/main/Palomar/Solution.lean}
+{\texttt{Palomar/Solution.lean}}. The principal library declarations are
+\begin{itemize}
+\item \texttt{Linderholm.sharp\_right\_theorem},
+\item \texttt{Linderholm.sharp\_isosceles\_theorem},
+\item \texttt{Linderholm.sharp\_constant\_width\_theory}.
+\end{itemize}
+The
+\href{https://github.com/vltanh/lean4-linderholm/blob/main/FORMALIZATION_STATUS.md}
+{formalization status} maps the geometric and analytic arguments to
+their Lean modules.

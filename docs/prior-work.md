@@ -29,7 +29,7 @@ In §2, the hypotenuse normal is $u(t)+u(t+\pi/2)$, which equals
 $\sqrt2\,u(t+\pi/4)$. The support number for this normal is therefore
 $\sqrt2\,h(t+\pi/4)$. Equation (2.1) instead uses
 $\sqrt2\,h(t)$, and the Fourier multiplier displayed after (2.1) uses the
-same unshifted term. The support formulas in the [written proof](full-draft-proof.md#support-functions-and-the-two-enclosure-parameters)
+same unshifted term. The support formulas in the [manuscript source](paper/sections/03-support-and-enclosures.tex)
 use the hypotenuse normal in each direction. [Thäle, §2](https://link.springer.com/article/10.1007/s00022-025-00783-4#Sec2)
 
 The mean leg length of these isosceles enclosures is $(2+\sqrt2)w/2$ at

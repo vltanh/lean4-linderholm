@@ -1,4 +1,4 @@
-# Statement fidelity
+# Definitions and statement correspondence
 
 The geometric target is [Linderholm.SharpConstantWidthTheory](../Linderholm/Definitions.lean).
 Its proof entry point is [Linderholm.sharp_constant_width_theory](../Linderholm/SharpConstantWidth.lean).
@@ -43,8 +43,8 @@ rigidity uses switch masses, primitive energy and calibrated enclosures.
 Zero defect identifies the reference heptagon, and similarity removes the
 width and phase normalizations.
 
-The [Comparator configuration](../comparator.json) includes the joint target,
+The [Comparator configuration](../Palomar/comparator.json) includes the joint target,
 the individual sharp bounds, both minimum-attainment results, the precise
 heptagon geometry and triangle optima, the root specification, and the area,
-projection and scalar bounds. The [Challenge](../Challenge.lean) and
-[Solution](../Solution.lean) share the geometric definitions of the targets.
+projection and scalar bounds. The [Challenge](../Palomar/Challenge.lean) and
+[Solution](../Palomar/Solution.lean) share the geometric definitions of the targets.

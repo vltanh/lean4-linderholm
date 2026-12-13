@@ -11,7 +11,7 @@ C_7=1.87596216939762040335\ldots.
 $$
 
 The constant is sharp. Equality holds precisely for regular Reuleaux heptagons,
-up to similarity. The [written proof](full-draft-proof.md) also gives the
+up to similarity. The [manuscript](../paper/main.pdf) gives the
 isosceles-right factor 1.8841974735258338… and its equality classification.
 
 # 1. Exact constants and notation
@@ -138,7 +138,7 @@ $$
 \tag{4}
 $$
 
-These are the elementary octagonal projection, coefficient, and Cauchy–Schwarz inequalities from the analytic manuscript. No sharp rotor minimum is needed in the new global argument.
+These are the octagonal projection, coefficient, and Cauchy–Schwarz inequalities from the manuscript.
 
 ## Positive moments
 
@@ -182,7 +182,7 @@ $$
 \tag{6}
 $$
 
-These replace the former residual-domain interval checks. They hold globally, without a smallness assumption.
+The inequalities hold throughout the positive moment range.
 
 # 3. The near global range
 
@@ -392,7 +392,7 @@ Below the balance point the larger required deficit is L_rt and D increases. Abo
 
 ## Four convex polygons
 
-Substitute (12) in (9)–(11). On any region where one Yᵢ is minimal and the low/high envelope is fixed, D−L_rt is a convex quadratic in (ε,Γ): every quadratic term is a positive multiple of the square of an affine function. The regions are polygons because all their boundaries are affine.
+Substitute (12) in (9) through (11). On any region where one Yᵢ is minimal and the low/high envelope is fixed, D−L_rt is a convex quadratic in (ε,Γ): every quadratic term is a positive multiple of the square of an affine function. The regions are polygons because all their boundaries are affine.
 
 The cap-intersection lines are
 
@@ -524,7 +524,7 @@ $$
 
 Indeed α₀>.14828 while the right side is below .147332. Thus when G≤G₀, (17) guarantees square-root area at most b−G₀/s.
 
-For G≥G₀, compare (15)–(16) with the isosceles required deficit using the rational constant
+For G≥G₀, compare (15) and (16) with the isosceles required deficit using the rational constant
 
 $$
 C_0=\frac{937981}{500000}=1.875962<C_7.
@@ -625,11 +625,11 @@ For the balanced G coordinate, the corresponding integer intervals scaled by 10�
 | G₀ and H₀ | 4910463753 | 4910463764 |
 | I₀ and J₀ | 8989953059 | 8989953067 |
 
-These are enclosures of symbolically defined intersections, not rounded points substituted for the vertices. In particular F₀ lies strictly below the envelope-change line, and D₀ lies below it as well. Substitution into (10)–(13) and (2) gives the ten gap bounds printed in Section 4.
+These are enclosures of symbolically defined intersections, not rounded points substituted for the vertices. In particular F₀ lies strictly below the envelope-change line, and D₀ lies below it as well. Substitution into (10) through (13) and (2) gives the ten gap bounds printed in Section 4.
 
 # 7. Polynomial proof of the four recovery inequalities
 
-This section replaces the former residual meshes completely. There are four natural intervals for each of the four harmonics.
+The residual proof splits each harmonic into its natural interpolation intervals.
 
 ## The finite interpolation formula
 
@@ -927,9 +927,9 @@ Every width-one constant-width body lies in one of the following ranges.
 | 1/6≤ε≤2/5 | One convex polynomial and two endpoint comparisons |
 | ε≥2/5 | Existing analytic far-harmonic exclusion |
 
-The three new global arguments are strict. Therefore equality can occur only in the local-rigidity range, where the earlier analytic theorem forces the regular Reuleaux heptagon. Its exact triangle calculation proves attainment. Rescaling the width gives the result up to similarity.
+The near, middle, and farther exclusions are strict. Therefore equality can occur only in the local-rigidity range, where the local rigidity theorem forces the regular Reuleaux heptagon. Its exact triangle calculation proves attainment. Rescaling the width gives the result up to similarity.
 
-The global exclusion now uses twelve near-range, ten middle-range, and two farther-range arithmetic comparisons, together with the sixteen positive polynomial expansions on natural intervals. The former 190-box rational dual cover and the thousands of residual interval checks are no longer dependencies. All Fourier tails remain analytically bounded; arbitrary measurable curvatures are included.
+The Fourier tail estimates apply to arbitrary measurable curvatures.
 
 The algebra and endpoint bounds were cross-checked with exact arithmetic during discovery. The proof itself is supplied by the displayed identities, monotonicity and convexity arguments, rational tables, and positive expansions. No checker output or unprovided computational certificate is invoked.
 

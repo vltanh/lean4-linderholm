@@ -1,0 +1,98 @@
+\section{Varying the acute angles}\label{varying-the-acute-angles}
+
+\subsection{A lower bound on the aspect
+derivative}\label{a-lower-bound-on-the-aspect-derivative}
+
+Let
+
+\[J(t)=\left.\frac{\partial Q(t,\alpha)}{\partial\alpha}\right|_{\alpha=\pi/4}.\]
+
+The multiplier taking a support harmonic to \(J\) is
+
+\[i e^{in\pi/4}\bigl(n-\sqrt2\sin(n\pi/4)\bigr).\]
+
+Consequently, the seventh coefficient amplitude of \(J\) is \(x/6\). Its
+twenty-first amplitude is \(11/\sqrt2\) times that of \(g\). Lemma 5
+implies
+
+\[|J_{21}|\le\frac{88(\sqrt2-1)}{\pi\sqrt2}G.
+\tag{17}\]
+
+Take \(\lambda=5/14\). An elementary integral gives
+
+\[\frac1\pi\int_0^{2\pi}|\cos t+\lambda\cos3t|\,dt
+=\frac{2m}\pi,
+\qquad m=\frac{38\sqrt{95}-185}{105}.
+\tag{18}\]
+
+For verification, on \([0,\pi/2]\) the sign changes where
+\(\sin t=\sqrt{19/20}\). Integrating the two pieces gives (18).
+
+Align a cosine with the seventh coefficient of \(J\) and use its triple
+phase for the twenty-first coefficient. Equations (17)-\/-(18) yield
+
+\[\frac{x}{6}
+\le\frac{2m}\pi\|J\|_\infty
++\lambda\frac{88(\sqrt2-1)}{\pi\sqrt2}G.\]
+
+Therefore
+
+\[\boxed{\|J\|_\infty\ge[\alpha_0x-\kappa G]_+,}
+\tag{19}\]
+
+with \([y]_+=\max(y,0)\) and the constants defined at the start.
+
+\subsection{Exact descent, without Taylor
+remainders}\label{exact-descent-without-taylor-remainders}
+
+\textbf{Lemma 7.} If \(\|J\|_\infty\ge j\ge0\), then some containing
+right triangle satisfies
+
+\[Q\le b-\frac{j^2}{2L}.
+\tag{20}\]
+
+\textbf{Proof.} The pair of orientations \(t,t+\pi\) satisfies
+
+\[Q(t,\pi/4)+Q(t+\pi,\pi/4)=2b,
+\qquad J(t+\pi)=-J(t).\]
+
+Choose a pair with \(|J(t)|\ge j\) and select the member with
+\(Q(t,\pi/4)\le b\). Translate its right-angle corner to the origin. As
+a function of the third normal direction, \(H\) is now the support
+function of that translated body and obeys \(H''+H=\rho\le1\) almost
+everywhere.
+
+Move the acute angle a distance \(u\in[0,\pi/4)\) opposite the sign of
+\(J(t)\). Duhamel's formula, whose sine kernel is
+nonnegative on this interval, gives
+
+\[H\le1+(b-1)\cos u-j\sin u.\]
+
+Set \(v=\sin u/\sqrt{\cos2u}\). This parameter ranges over
+\([0,\infty)\). Dividing by \(\sqrt{\cos2u}\) gives
+
+\[Q\le\sqrt{1+2v^2}+(b-1)\sqrt{1+v^2}-jv
+\le b+\frac L2v^2-jv.\]
+
+The second inequality uses \(\sqrt{1+y}\le1+y/2\) and \(b>1\). Choose
+\(v=j/L\) to obtain (20). \(\square\)
+
+Combining (4), (19), and (20),
+
+\[\min Q\le b-
+\max\left\{\frac Gs,\frac{[\alpha_0x-\kappa G]_+^2}{2L}\right\}.
+\tag{21}\]
+
+The construction uses \(j=[\alpha_0x-\kappa G]_+\le1/(6m)\), so
+\(v\le1/(6mL)\). Since
+
+\[u=\arctan\frac{v}{\sqrt{1+v^2}},\]
+
+we have \(u<2.5\) degrees. An exact certificate is \(m>7/4\),
+\(L>11/5\), and
+
+\[u<v\le\frac1{6mL}<\frac{10}{231}
+<\frac{157}{3600}<\frac\pi{72}.\]
+
+The last comparison uses \(\pi>157/50\). This proves the angle
+restriction for the intermediate bound \(C_*\).

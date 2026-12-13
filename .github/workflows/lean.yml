@@ -23,7 +23,7 @@ jobs:
           start = "/- Shared declaration block. -/"
           end = "/- End shared declaration block. -/"
           blocks = []
-          for file in ("Linderholm/Definitions.lean", "Challenge.lean"):
+          for file in ("Linderholm/Definitions.lean", "Palomar/Challenge.lean"):
               source = Path(file).read_text(encoding="utf-8")
               if source.count(start) != 1 or source.count(end) != 1:
                   raise SystemExit(f"Expected one shared declaration block in {file}")

@@ -1,0 +1,426 @@
+\section{Quantitative unrestricted local rigidity for arbitrary right
+triangles}\label{quantitative-unrestricted-local-rigidity-for-arbitrary-right-triangles}
+
+\subsection{Theorem}\label{right-rigidity-theorem}
+
+Let \(K\) be a planar convex body of constant width one. Write \(x\) for
+the amplitude of its seventh centered-curvature harmonic and put
+
+\[\varepsilon=2/\pi-x.\]
+
+If \(0\le\varepsilon\le1/160\), then
+
+\[\boxed{\frac{\min\{|T|:T\supset K,\ T\text{ a right triangle}\}}{|K|}
+\le C_7=1.87596216939762040335\ldots.}\]
+
+Equality holds only for the regular Reuleaux heptagon, up to rigid
+motions. The result holds for arbitrary measurable curvature densities,
+with no symmetry or finite-arc assumption. Before width normalization,
+the equality statement is up to similarity.
+
+In fact the proof uses only fourteen fixed comparison triangles:
+rotations and reflections of the exact optimal heptagon triangle. It
+proves the stronger conclusion whenever the switch-distance moment
+defined below satisfies \(T\le1/225\).
+
+The exact heptagon theorem, primitive-energy section and analytic
+switch-mass certificates in this document supply the parameters and
+analytic estimates. Appendix A supplies explicit rational bounds for the
+calibration and multipliers.
+
+\subsection*{1. The reference heptagon and perturbation
+energy}\label{the-reference-heptagon-and-perturbation-energy}
+
+Put \(p=\pi/7\), \(L=p/2\), and rotate coordinates so that the seventh
+coefficient of \(r=\rho-1/2\) is \(-x\), real. The reference curvature
+is
+
+\[r^{(7)}(\theta)=-\tfrac12\operatorname{sign}\cos7\theta.\]
+
+Consequently
+
+\[w=r-r^{(7)}=\sigma v,\qquad
+\sigma=\operatorname{sign}\cos7\theta,\quad0\le v\le1.\]
+
+The perturbation \(w\) is antipodal and \(v\) has period \(\pi\). The
+first harmonic of \(w\) vanishes, and phase alignment gives
+\(\int w\sin7\theta=0\). Let \(d(\theta)\) be the distance to the
+nearest reference curvature switch, and define
+
+\[T=\int_0^{2\pi}d(\theta)v(\theta)\,d\theta.\]
+
+Since \(|\cos7\theta|=\sin(7d(\theta))\ge14d(\theta)/\pi\),
+
+\[T\le\frac{\pi^2}{14}\varepsilon
+\le\frac{\pi^2}{2240}<\frac1{225}.
+\tag{RT1}\]
+
+Let \(\mathcal K=-(D^2+1)^{-1}\) on the odd modes with the first
+harmonic removed and let \(E=\tfrac12\langle w,\mathcal Kw\rangle\). The
+exact area expansion is
+
+\[A(K)=A_7+\int|f_7|v-E,\qquad
+A_7=\frac{\pi-7\tan L}{2},\quad f_7=h_7-\tfrac12.
+\tag{RT2}\]
+
+\subsection*{2. Fourteen active triangles and their
+calibration}\label{fourteen-active-triangles-and-their-calibration}
+
+Let \(\alpha,t\) be the exact optimal heptagon aspect and orientation,
+and put \(c=\cos\alpha\), \(s=\sin\alpha\), \(H=H_7\). Thus
+
+\[0.84122<\alpha<0.84124,\qquad
+0.34568<t<0.34570,\qquad
+C_7=\frac{H^2}{A_7\sin2\alpha}.\]
+
+For \(j=0,\ldots,6\), define the two reflected families of triangle
+numerators
+
+\[\begin{aligned}
+H_j^+&=h(t+2jp+\alpha)-c\,h(t+2jp)
+       -s\,h(t+2jp+\pi/2)+c+s,\\
+H_j^-&=h(-t+2jp-\alpha)-c\,h(-t+2jp)
+       -s\,h(-t+2jp-\pi/2)+c+s.
+\end{aligned}\]
+
+Each is the numerator of a supporting right triangle whose area is its
+square divided by \(\sin2\alpha\). All fourteen equal \(H\) for the
+reference heptagon. Write
+
+\[\bar H=\frac1{14}\sum_j(H_j^++H_j^-),\qquad
+B=\min_{j,\pm}H_j^\pm,\qquad
+\gamma=\bar H-B\ge0.
+\tag{RT3}\]
+
+The \(D_7\) averaged perturbation \(\bar v\), restricted to \([0,L]\),
+determines the average through the positive Green kernel
+
+\[K_D(u,z)=\frac{\cos(\min(u,z))\sin(L-\max(u,z))}{\cos L}.\]
+
+Put
+
+\[x_1=p-t,\quad x_2=t-L,\quad x_3=3p-t-\alpha,\]
+
+\[W(u)=-cK_D(x_1,u)+sK_D(x_2,u)+K_D(x_3,u).\]
+
+Then \(0<x_1<x_2<x_3<L\), and the exact identity from the \(D_7\) proof
+is
+
+\[\bar H-H=u_0:=\int_0^L W\bar v.\]
+
+Consequently, with \(\lambda=2A_7/H\),
+
+\[\int|f_7|v-\lambda(B-H)
+=28\int_0^L q(u)\bar v(u)\,du+\lambda\gamma,
+\qquad q=f_7-\frac{A_7}{14H}W.
+\tag{RT4}\]
+
+The following uniform calibration is central:
+
+\[\boxed{q(u)\ge\frac{11}{250}(L-u),\qquad0\le u\le L.}
+\tag{RT5}\]
+
+Here are elementary bounds sufficient to verify it. Set \(\omega=W(0)\)
+and \(D=(-c\cos x_1+s\cos x_2+\cos x_3)/\cos L\). The exact heptagon
+certificate gives
+
+\[\begin{gathered}
+0.0624<\omega<0.063,\quad D<1.1,\quad A_7/(14H)<.046,\\
+.224<L<.225,\quad \tan L>.22824,\quad \tan(L/2)<.1127,\\
+.10309<x_1<.10312,\quad .12128<x_2<.12131,
+\quad .15945<x_3<.15950.
+\end{gathered}\]
+
+On the intervals with endpoints \(0,x_1,x_2,x_3,L\), \(q''=-q-1/2<0\).
+Indeed \(W<1/4\) and \(f_7\ge0\), so \(q>-.012\). Thus only the
+endpoints need be checked. At \(0,x_1,x_2,x_3\), Appendix A proves
+respectively the strict lower bounds \(.0442548\), \(.058\), \(.053\)
+and \(.0460548\) for \(q(u)/(L-u)\). Each exceeds \(.044\). These follow
+from four printed rational inequalities. For a short manual check at the
+closest endpoint \(u=0\), use
+
+\[f_7(u)=\tfrac12\sin(L-u)
+       [\tan L-\tan((L-u)/2)]\]
+
+and \(\sin L/L>.99\). This gives
+
+\[\frac{q(0)}L>
+\tfrac12(.99)(.22824-.1127)-(.046)(.063)/.224
+=.0442548>.044.\]
+
+The other three endpoints have substantially larger margins. Concavity
+then proves (RT5). Also \(\lambda>32/25\).
+
+\subsection*{3. The exact quadratic response
+bound}\label{the-exact-quadratic-response-bound}
+
+For odd \(n\ge3\), a fixed-aspect triangle has support multiplier
+
+\[m_n=e^{in\alpha}-c-s\,i^n.\]
+
+The standard cosine sum
+
+\[J(u)=\sum_{n\ge3,\ n\text{ odd}}\frac{\cos nu}{n^2-1}
+=\frac{\cos u+(2u-\pi)\sin u}{4},\quad0\le u\le\pi,\]
+
+gives
+
+\[\sum_{n\ge3,\ n\text{ odd}}\frac{|m_n|^2}{n^2-1}
+=2J(0)-2cJ(\alpha)-2sJ(\pi/2-\alpha)
+=\frac\pi4\sin2\alpha.\]
+
+Fourier Cauchy-\/-Schwarz therefore proves
+
+\[\boxed{|B-H|^2\le\tfrac12\sin2\alpha\,E.}
+\tag{RT6}\]
+
+The same bound applies to either reflected family. If the ratio of the
+best of the fourteen triangles is at least \(C_7\), comparison with
+(RT2) and expansion of \(B^2\) imply
+
+\[\frac{11}{250}T+\lambda\gamma
+\le E+\frac{A_7}{H^2}(B-H)^2
+\le\left(1+\frac1{2C_7}\right)E\le\frac{127}{100}E.
+\tag{RT7}\]
+
+We shall show that (RT7) is impossible unless \(T=0\).
+
+\subsection*{4. Switch masses and two primitive
+estimates}\label{switch-masses-and-two-primitive-estimates}
+
+Let \(C_j=[jp,(j+1)p]\), \(\tau_j=(j+1/2)p\), and \(m_j=\int_{C_j}w\).
+Then \(m_{j+7}=-m_j\). Set
+
+\[\mu=\sum_{j=0}^6m_j(\delta_{\tau_j}-\delta_{\tau_j+\pi}),
+\qquad\eta=w-\mu=P'.\]
+
+The primitive \(P\) vanishes at every cell endpoint and satisfies
+\(\int|P|=T\). If \(m_{\max}=\max|m_j|\), the sharpened monotone-tent
+lemmas give both
+
+\[E_\eta\le\frac{T^{3/2}}3+\frac{T^2}{8\pi},
+\qquad
+E_\eta\le\frac{T^{3/2}}{3\sqrt2}
+             +\frac{m_{\max}}4T+\frac{T^2}{8\pi}.
+\tag{RT8}\]
+
+For clarity, these follow by applying the sharp one-cell bound
+\(\int P^2\le\frac23(T_j+m_j^2/2)^{3/2}-|m_j|^3/3\), using antipodal
+pairing, and then the exact energy splitting
+\(E_\eta\le\frac12\int P^2+T^2/(8\pi)\). The full proof includes
+arbitrary measurable densities in the sharper primitive-energy section
+above.
+
+Let
+
+\[z_n=\frac2\pi\sum_{j=0}^6m_je^{-in\tau_j},\qquad c_n=|z_n|,
+\quad n=1,3,5,7.\]
+
+Then \(z_{n+14}=-z_n\), and \(z_7\) is purely imaginary. Closure and
+phase alignment imply
+
+\[c_1\le T/\pi<T/3,\qquad c_7\le7T/\pi<7T/3.
+\tag{RT9}\]
+
+Discrete Parseval and the one-cell mass bound yield
+
+\[\frac{\pi^2}{7}(c_1^2+c_3^2+c_5^2+c_7^2/2)
+=\sum_{j=0}^{13}m_j^2\le2T.
+\tag{RT10}\]
+
+The previously proved alias-energy and derivative estimates are
+
+\[E_\mu\le .027c_1^2+.226c_3^2+.101c_5^2+.041c_7^2,
+\tag{RT11}\]
+
+\[\| (\mathcal K\mu)'\|_\infty
+\le\tfrac\pi2c_1+.42c_3+.27c_5+.12c_7.
+\tag{RT12}\]
+
+\subsection*{5. A competitor has small triangle spread
+automatically}\label{a-competitor-has-small-triangle-spread-automatically}
+
+The case \(T=0\) is already the reference body by the density argument.
+For the strict-exclusion argument in this and the next two subsections,
+assume \(T>0\).
+
+Equations (RT10)-\/-(RT11) imply \(E_\mu<(13/40)T\). If \(T\le1/225\),
+the first estimate in (RT8) gives \(E_\eta<(9/400)T\). Cauchy-\/-Schwarz
+for the positive semidefinite energy form gives
+
+\[E\le(\sqrt{E_\mu}+\sqrt{E_\eta})^2
+<\left(\frac{571}{1000}+\frac3{20}\right)^2T
+<\frac{13}{25}T.\]
+
+Thus a body satisfying (RT7) necessarily has
+
+\[\boxed{\gamma<\frac{T}{2}.}
+\tag{RT13}\]
+
+Indeed, substituting \(E<(13/25)T\), \(\lambda>32/25\), and the
+calibration term in (RT7) gives
+\(\gamma/T<[(127/100)(13/25)-11/250]/(32/25)<1/2\). No independent upper
+bound on a triangle oscillation or on \(\gamma\) is assumed.
+
+\subsection*{6. Recovering the two nonrigid mass
+modes}\label{recovering-the-two-nonrigid-mass-modes}
+
+For \(n=3,5\), let \(d_n^\pm\) be the normalized real Fourier
+coefficients of the two seven-vectors \((H_j^\pm)_j\); the normalization
+is \(2/7\). Since all fourteen values are at least \(B\),
+
+\[|d_n^+|+|d_n^-|
+\le\frac27\sum_j[(H_j^+-B)+(H_j^--B)]=4\gamma.
+\tag{RT14}\]
+
+For point masses, the two responses have multipliers of equal modulus,
+\(\mathcal A_n\) and \(\overline{\mathcal A_n}\), up to irrelevant unit
+phases, where
+
+\[\mathcal A_n=-\sum_{k\in\mathbb Z}
+\frac{(-1)^k m_{n+14k}e^{i(n+14k)t}}{(n+14k)^2-1}.\]
+
+The exact scalar bounds are
+
+\[\boxed{|\mathcal A_3|>1/4,\qquad|\mathcal A_5|>3/40.}
+\tag{RT15}\]
+
+Here is a finite formula that verifies them without estimating an
+infinite tail. Put
+
+\[A_n=\frac{p\sin p}{2(\cos p-\cos np)},\qquad
+B_n=-p/2+i\frac{p\sin np}{2(\cos p-\cos np)},
+\quad F_n(u)=A_n\cos u+B_n\sin u.\]
+
+Then
+
+\[e^{-inL}\mathcal A_n
+=-e^{2inp}F_n(t+\alpha-5L)+cF_n(t-L)+s e^{3inp}F_n(t).
+\tag{RT16}\]
+
+The scalar certificate proves that the real and imaginary parts for
+\(n=3\) are respectively larger than \(.237\) and smaller than
+\(-.095\). Their squared modulus is therefore larger than \(1/16\). For
+\(n=5\), the imaginary part exceeds \(.079>3/40\).
+
+We bound the residual Fourier coefficients more accurately than by the
+unprojected triangle kernel. The \(n\)th seven-point projection of the
+energy kernel is
+
+\[P_n(u)=\frac27\sum_{j=0}^6\mathcal K(u+2jp)e^{-2ijnp}
+=\frac1\pi\sum_{k\in\mathbb Z}
+\frac{e^{i(n+14k)u}}{(n+14k)^2-1}.\]
+
+Up to translation and a unit phase this is \(F_n/\pi\) on each Bloch
+cell. The derivative bounds already certified for \(F_n\) are \(.42\)
+and \(.27\). Thus the projected triangle response to \(\eta=P'\) has
+coefficient norm at most
+
+\[L_3T,\quad L_5T,\qquad
+L_3<\frac{(1+c+s)(.42)}\pi<.324,quad
+L_5<\frac{(1+c+s)(.27)}\pi<.209.\]
+
+Both reflected families obey these same bounds. Combining them with
+(RT14) and (RT15) gives
+
+\[2|\mathcal A_n|c_n\le4\gamma+2L_nT,\]
+
+and hence the convenient uniform estimates
+
+\[\boxed{c_3\le1.3T+8\gamma,\qquad c_5\le2.8T+27\gamma.}
+\tag{RT17}\]
+
+These recovery inequalities do not require \(T\) or \(\varepsilon\) to
+be small. They apply to every curvature perturbation relative to the
+phase aligned reference heptagon.
+
+Fourier inversion also gives
+
+\[m_{\max}\le\frac\pi7(c_1+c_3+c_5+c_7/2)
+\le\frac{88}{35}T+\frac{110}{7}\gamma.
+\tag{RT18}\]
+
+\subsection*{7. Final energy absorption}\label{final-energy-absorption}
+
+There is one cross term in the energy expansion:
+
+\[E=E_\mu+E_\eta+\langle\mu,\mathcal K\eta\rangle,
+\qquad
+|\langle\mu,\mathcal K\eta\rangle|
+\le T\| (\mathcal K\mu)'\|_\infty.\]
+
+Substitute (RT9), (RT17), and (RT18) into the second estimate of (RT8),
+(RT11), and (RT12). Since \(1/(8\pi)<1/25\), exact rational accounting
+gives
+
+\[\begin{aligned}
+E\le\frac{T^{3/2}}{3\sqrt2}
+&+\frac{13149307}{3150000}T^2
++\frac{120927}{3500}\gamma T
++\frac{88093}{1000}\gamma^2\\
+&\le\frac{59}{250}T^{3/2}+\frac{21}{5}T^2
++35\gamma T+89\gamma^2.
+\end{aligned}
+\tag{RT19}\]
+
+If \(T\le1/225\), then \(\sqrt T\le1/15\). For a putative competitor,
+(RT13) also gives \(\gamma<T/2\). Therefore
+
+\[\begin{aligned}
+\frac{127}{100}E
+&\le\frac{127}{100}\left(\frac{59}{3750}+\frac{21}{1125}\right)T
+ +\frac{127}{100}\left(35+\frac{89}{2}\right)\frac\gamma{225}\\
+&=\frac{5461}{125000}T+\frac{6731}{15000}\gamma\\
+&<\frac{11}{250}T+\frac{32}{25}\gamma
+\le\frac{11}{250}T+\lambda\gamma
+\end{aligned}\]
+
+whenever \(T>0\). This contradicts (RT7). Thus every nonreference body
+in the stated neighborhood has strictly smaller ratio. If \(T=0\), the
+density \(v\) vanishes almost everywhere, and \(K\) is the reference
+regular heptagon up to translation and the initial phase rotation.
+
+\subsection*{8. A global coupling
+consequence}\label{a-global-coupling-consequence}
+
+The recovery argument also provides a useful inequality outside the
+local neighborhood. Let \(G\) be the isosceles leg norm and \(G_7\) its
+heptagon value. The visible alias-kernel coefficients in classes
+\(1,3,5,7\) are bounded respectively by
+
+\[.030,\quad .384,\quad .133,\quad .011.\]
+
+Indeed, each coefficient is \(2\sqrt2\) times the sum of
+\((n^2-1)^{-1}\) over its visible degrees. Their progressions modulo 56
+start at
+
+\[\{13,27,29,43\},\quad\{3,11,45,53\},\quad
+\{5,19,37,51\},\quad\{21,35\},\]
+
+respectively. For every starting value \(a\), the convex midpoint bound
+is
+
+\[\sum_{j\ge0}\frac1{(a+56j)^2-1}
+\le\frac1{a^2-1}+\frac1{56(a+27)}.\]
+
+Together with \(2\sqrt2<99/35\), these are exact rational comparisons.
+The isosceles response of the primitive residual has norm at most
+\(.4T\). Thus (RT9) and (RT17) imply the unconditional bound
+
+\[\boxed{G\le G_7+1.31T+6.67\gamma.}
+\tag{RT20}\]
+
+If \(M\) denotes the supremum norm of the centered numerator for the
+fixed aspect \(\alpha\), and \(M_7=(1+c+s)/2-H\), then
+
+\[\gamma\le M-M_7+u_0,\qquad u_0=\int_0^L W\bar v.\]
+
+This connects the isosceles and fixed-aspect Fourier relaxations. All of
+(RT17), (RT18), and (RT20) are valid globally; only the final absorption
+uses the quantitative neighborhood.
+
+\subsection{Scope}\label{right-rigidity-scope}
+
+This section proves the unrestricted local theorem. The global convexity
+exclusions below handle every competitor with \(\varepsilon\ge1/160\).
+The directly sufficient local condition is \(T\le1/225\).

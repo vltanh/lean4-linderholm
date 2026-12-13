@@ -1,0 +1,208 @@
+\section{Analytic scalar certificates for the local
+theorem}\label{analytic-scalar-certificates-for-the-local-theorem}
+
+\subsection{Analytic certificates for switch-mass recovery near the
+regular Reuleaux
+heptagon}\label{analytic-certificates-for-switch-mass-recovery-near-the-regular-reuleaux-heptagon}
+
+This note supplies the exact multiplier, alias-energy, and
+potential-derivative bounds used in the full-body local argument. No
+numerical matrix inversion is used.
+
+Put \(p=\pi/7\), \(L=p/2\), and let \(b\in(0.158,0.160)\) be the
+heptagon's positive isosceles active phase. Let
+
+\[\tau_j=(j+1/2)p,\quad
+\mu=\sum_{j=0}^6 m_j(\delta_{\tau_j}-\delta_{\tau_j+\pi}).\]
+
+For odd \(n\), use the complex real-harmonic amplitude
+
+\[c_n=\frac2\pi\sum_{j=0}^6 m_j e^{-in\tau_j}.\]
+
+Thus \(c_{m+14k}=(-1)^k c_m\), \(c_{-m}=\overline{c_m}\), and \(c_7\) is
+purely imaginary.
+
+\subsubsection*{A1. Active seven-point
+multipliers}\label{a1.-active-seven-point-multipliers}
+
+For centered support variation \(f=-K*\mu\), put
+
+\[g(\phi)=\sqrt2 f(\phi)-f(\phi-\pi/4)-f(\phi+\pi/4).\]
+
+For \(m=3,5\), the discrete Fourier coefficient
+
+\[d_m=\frac27\sum_{j=0}^6g(b+2jp)e^{-2\pi imj/7}\]
+
+satisfies \(d_m=\mathcal A_m c_m\), where
+
+\[\mathcal A_m=2\mathcal B_m,
+\qquad
+\mathcal B_m=-\sqrt2\sum_{\substack{k\in\mathbb Z\\m+14k\equiv3,5\ (\mathrm{mod}\ 8)}}
+\frac{(-1)^k e^{i(m+14k)b}}{(m+14k)^2-1}.
+\tag{A1}\]
+
+The factor follows directly from the support multiplier: it is
+\(2\sqrt2\) on odd degrees congruent to \(3,5\pmod8\), and zero on the
+other odd degrees.
+
+\paragraph{The third mode}\label{the-third-mode}
+
+Retain the two terms \(n=3,-11\). Their combined magnitude is
+
+\[\sqrt2\left|\frac{e^{3ib}}8-\frac{e^{-11ib}}{120}\right|.\]
+
+Since \(\pi/2<14b<\pi\), its square exceeds \(1/32\), so its magnitude
+exceeds \(7/40\).
+
+Every other visible absolute degree belongs to one of the four
+progressions
+
+\[45+56j,\quad53+56j,\quad59+56j,\quad67+56j,\qquad j\ge0.\]
+
+For \(a>1\), monotonicity and integration give
+
+\[\sum_{j\ge0}\frac1{(a+56j)^2-1}
+\le\frac1{a^2-1}+\frac1{56(a-1)}.\]
+
+The sum of these four bounds is exactly
+
+\[\frac{1136251}{422702280}<\frac1{300}.\]
+
+Using \(\sqrt2<3/2\), the discarded tail has magnitude less than
+\(1/200\). Consequently
+
+\[|\mathcal B_3|>\frac7{40}-\frac1{200}=\frac{17}{100}>\frac16,
+\qquad\boxed{|\mathcal A_3|>1/3.}
+\tag{A2}\]
+
+\paragraph{The fifth mode}\label{the-fifth-mode}
+
+Retain \(n=5,19\). Because \(2\pi/3<14b<\pi\), their combined magnitude
+has square at least
+
+\[2\left(\frac1{576}+\frac1{129600}+\frac1{8640}\right)
+=\frac{241}{64800}>\left(\frac3{50}\right)^2.\]
+
+The remaining visible absolute degrees are the four progressions
+starting at \(37,51,61,75\), with common difference \(56\). The function
+\(x\mapsto1/(x^2-1)\) is convex on \((1,\infty)\). Midpoint integration
+therefore yields
+
+\[\sum_{j\ge0}\frac1{(a+56j)^2-1}
+\le\frac1{a^2-1}+\frac1{56(a+27)}.\]
+
+The sum of the four right sides is
+
+\[\frac{104591531047}{42722090611200}<\frac1{375}.\]
+
+Thus the discarded tail is less than \(1/250\), and
+
+\[|\mathcal B_5|>\frac3{50}-\frac1{250}=\frac7{125}>\frac1{18},
+\qquad\boxed{|\mathcal A_5|>1/9.}
+\tag{A3}\]
+
+All phase comparisons here follow already from \(0.158<b<0.160\) and
+\(3<\pi<22/7\).
+
+\subsubsection*{A2. Exact energy of the four mass
+modes}\label{a2.-exact-energy-of-the-four-mass-modes}
+
+Let \(E(\mu)=\frac12\int\mu(K*\mu)\), with the odd inverse of
+\(-\partial_\theta^2-1\), omitting the first harmonic. Parseval and the
+alias identity give
+
+\[E(\mu)=\frac\pi2\left(S_1|c_1|^2+S_3|c_3|^2+S_5|c_5|^2+S_7|c_7|^2\right),\]
+
+where
+
+\[S_1=\frac{1-p\cot p}{4},\quad
+S_3=\frac p4(\cot p-\cot2p),\quad
+S_5=\frac p4(\cot2p-\cot3p),\quad
+S_7=\frac p4\cot3p.
+\tag{A4}\]
+
+For the first class the degree-one term is omitted. The seventh class is
+self-conjugate and contributes half of the two-sided alias sum. Formula
+(A4) follows by partial fractions from
+
+\[\sum_{k\in\mathbb Z}\frac1{(m+14k)^2-1}
+=\frac p4\left[\cot\frac{(m-1)p}{2}-\cot\frac{(m+1)p}{2}\right].\]
+
+The loose rational bounds
+
+\[0.4487<p<0.449,\quad
+2.076<\cot p<2.077,\quad
+0.797<\cot2p<0.798,\quad
+0.228<\cot3p<0.229\]
+
+give
+
+\[\boxed{\frac\pi2(S_1,S_3,S_5,S_7)<(0.027,0.226,0.101,0.041).}
+\tag{A5}\]
+
+Each coordinate comparison follows by substituting the appropriate
+endpoints and \(\pi<22/7\). The trigonometric intervals follow from
+\(3.14159<\pi<3.14160\) and alternating sine/cosine bounds;
+\(\cot3p=\tan L\) keeps every needed argument below one.
+
+\subsubsection*{A3. Potential-derivative
+bounds}\label{a3.-potential-derivative-bounds}
+
+For residue \(m=3,5\), the complex alias potential, between consecutive
+switch points, has the form
+
+\[F_m(x)=A_m\cos x+B_m\sin x,\]
+
+up to a unit complex factor, with
+
+\[A_m=\frac{p\sin p}{2(\cos p-\cos mp)},\qquad
+B_m=-\frac p2+i\frac{p\sin mp}{2(\cos p-\cos mp)}.
+\tag{A6}\]
+
+This follows by solving \(F_m''+F_m=0\) on one cell, imposing the phase
+change \(e^{imp}\) across a cell and the derivative jump of magnitude
+\(p\). Hence
+
+\[\|F_m'\|_\infty\le\sqrt{A_m^2+|B_m|^2}.\]
+
+Use the elementary bounds
+
+\[\cos p>0.9009,\quad\sin p<0.434,\quad
+\sin L<0.2226,\quad0.9749<\cos L<0.975,\]
+
+\[\cos2p>0.6234,\quad\sin2p<0.782,\quad p<0.449.\]
+
+Since \(\cos3p=\sin L\), \(\sin3p=\cos L\), these imply
+
+\[A_3<0.144,\quad|\operatorname{Re}B_3|<0.2245,\quad
+|\operatorname{Im}B_3|<0.323.\]
+
+Their squared sum is less than \(0.42^2\). Similarly, using
+\(\cos5p=-\cos2p\), \(\sin5p=\sin2p\),
+
+\[A_5<0.065,\quad|\operatorname{Re}B_5|<0.2245,\quad
+|\operatorname{Im}B_5|<0.116,\]
+
+whose squared sum is less than \(0.27^2\).
+
+The self-conjugate seventh class has half the source amplitude; its
+derivative bound is
+
+\[\frac p{4\cos L}<0.12.\]
+
+For the first class one may use the whole-circle kernel
+
+\[K(x)=\frac{\cos|x|+(2|x|-\pi)\sin|x|}{4\pi},\qquad |x|\le\pi,\]
+
+extended periodically. Its derivative has absolute value at most
+\(1/4\): for \(0\le x\le\pi/2\), the numerator \(\sin x-(\pi-2x)\cos x\)
+lies between \(-\pi\) and \(1\), and the other half follows by symmetry.
+A pure first mass mode has total variation at most \(2\pi|c_1|\).
+Consequently
+
+\[\boxed{\|(K*\mu)'\|_\infty
+\le\frac\pi2|c_1|+0.42|c_3|+0.27|c_5|+0.12|c_7|.}
+\tag{A7}\]
+
+Equations (A2), (A3), (A5), and (A7) are the requested analytic recovery
+and correction certificates.

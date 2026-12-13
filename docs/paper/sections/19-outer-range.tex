@@ -1,0 +1,96 @@
+\section{Two elementary outer-range exclusions for arbitrary right
+triangles}\label{two-elementary-outer-range-exclusions-for-arbitrary-right-triangles}
+
+Let \(R_{\mathrm{rt}}(K)\) be the minimum containing-right-triangle area
+divided by the area of a width-one body. Write
+
+\[\beta=1+1/\sqrt2,\qquad G=\|g_{\pi/4}\|_\infty,
+\qquad A=\pi/4-\delta.\]
+
+For the optimal regular-heptagon aspect \(\alpha_*\), let
+
+\[B_*=(1+\cos\alpha_*+\sin\alpha_*)/2,
+\quad S_*=\sin2\alpha_*,\]
+
+and let \(M\) be the larger of the oscillation norms for the two full
+orientation families with aspects \(\alpha_*\) and \(\pi/2-\alpha_*\).
+Antipodal oddness makes each oscillation norm equal to the maximum of
+the corresponding signed oscillation. Therefore
+
+\[R_{\mathrm{rt}}(K)\le
+\min\left\{\frac{(\beta-G)^2}{2A},
+\frac{(B_*-M)^2}{S_*A}\right\}.
+\tag{RO1}\]
+
+The exact heptagon calculation gives \(C_7>1.8759\), where
+\(C_7=1.8759621693976204\ldots\).
+
+\subsection{Proposition}\label{outer-range-proposition}
+
+Every competitor with \(R_{\mathrm{rt}}(K)\ge C_7\) satisfies
+
+\[\boxed{G<9/1000,\qquad M<9/1000.}
+\tag{RO2}\]
+
+In particular, the weaker outer restriction \(M<13/1000\) is valid.
+
+\subsection{Proof}\label{proof}
+
+The already proved curvature-energy estimates give
+
+\[\delta\le\frac\pi{192}+\frac{3\pi}{2}G^2,
+\qquad \delta\le\frac\pi{32}.
+\tag{RO3}\]
+
+Put \(G_1=\sqrt{5/288}\). On \([9/1000,G_1]\), the first bound gives
+
+\[R_{\mathrm{rt}}(K)\le
+F(G):=\frac{(\beta-G)^2}
+ {2\pi(47/192-(3/2)G^2)}.\]
+
+The derivative of \(F\) has the sign of \((3\beta/2)G-47/192\); hence
+its maximum on this interval occurs at an endpoint. The rational
+estimates
+
+\[\beta<\frac{1707107}{10^6},\qquad
+\pi>\frac{314159}{10^5},\qquad G_1>\frac{13}{100}\]
+
+give, by direct rational arithmetic,
+
+\[F(9/1000)<\frac{9379}{5000}=1.8758,
+\qquad
+F(G_1)<\frac{181}{100}=1.81.
+\tag{RO4}\]
+
+For \(G\ge G_1\), the second inequality in (RO3) gives the decreasing
+bound \((\beta-G)^2/(2\cdot7\pi/32)\), whose value at \(G_1\) is already
+covered by (RO4). Thus \(R_{\mathrm{rt}}\ge C_7\) requires \(G<9/1000\).
+
+Consequently
+
+\[A>A_0:=\pi\left(\frac{47}{192}
+                 -\frac32\left(\frac9{1000}\right)^2\right).
+\tag{RO5}\]
+
+The exact bracket \(1.11839<\tan\alpha_*<1.11841\) implies
+
+\[B_*<\frac{120601}{100000}=1.20601,
+\qquad S_*>\frac{99377}{100000}=.99377.
+\tag{RO6}\]
+
+Both follow by squaring positive rational quantities: the functions
+\((1+z)/\sqrt{1+z^2}\) and \(2z/(1+z^2)\) decrease for \(z>1\). If
+\(M\ge9/1000\), (RO1), (RO5), and (RO6) give
+
+\[R_{\mathrm{rt}}(K)
+<\frac{(120601/100000-9/1000)^2}
+ {(99377/100000)(314159/100000)
+ [47/192-(3/2)(9/1000)^2]}
+<\frac{9379}{5000}<C_7.\]
+
+This proves (RO2). The needed monotonicity in \(M\) holds because all
+triangle numerators are positive; indeed width one gives their lower
+bound one. No symmetry or small-perturbation hypothesis has been used.
+
+All these comparisons are rational. Appendix A gives the corresponding
+outward enclosures.

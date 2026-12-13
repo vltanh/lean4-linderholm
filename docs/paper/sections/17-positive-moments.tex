@@ -1,0 +1,183 @@
+\section{Positive-moment constraints from the full curvature
+box}\label{positive-moment-constraints-from-the-full-curvature-box}
+
+These are exact necessary inequalities for every constant-width body.
+They are intended for the remaining unrestricted right-triangle problem;
+no sharp global enclosure theorem is asserted in this note.
+
+\subsection*{1. The positive measure}\label{the-positive-measure}
+
+Normalize the width to one and rotate so that the seventh real-harmonic
+curvature coefficient is \(r_7=-x\), with \(x\ge0\). Put
+
+\[M=2/\pi,\qquad \varepsilon=M-x,
+\qquad r^{(7)}=-\tfrac12\operatorname{sign}(\cos7\theta).\]
+
+The curvature box gives
+
+\[d=r-r^{(7)}=\operatorname{sign}(\cos7\theta)v,
+\qquad0\le v\le1.\]
+
+Thus \(a(\theta)=v(\theta)|\cos7\theta|\) is nonnegative and has period
+\(\pi\). With the normalization
+
+\[a_m=\frac1\pi\int_0^{2\pi}a(\theta)e^{-im\theta}\,d\theta,\]
+
+one has
+
+\[a_0=\varepsilon,\qquad
+2a_m=d_{m+7}+d_{m-7}.
+\tag{RM1}\]
+
+In particular,
+
+\[\begin{array}{lll}
+2a_2=r_9+\overline{r_5},&
+2a_4=r_{11}+\overline{r_3},&
+2a_6=r_{13},\\
+2a_8=r_{15},&
+2a_{10}=r_{17}+r_3,&
+2a_{12}=r_{19}+r_5,\\
+2a_{14}=r_{21}-M/3+\varepsilon.
+\end{array}
+\tag{RM2}\]
+
+The vanishing first curvature coefficient was used in the third and
+fourth identities. Every finite Toeplitz matrix \((a_{2(j-k)})\) is
+positive semidefinite, since it is a Gram matrix in the positive measure
+\(a(\theta)\,d\theta/\pi\).
+
+\subsection*{2. A general three-vector
+inequality}\label{a-general-three-vector-inequality}
+
+For arbitrary integers \(j,k\), positivity gives
+
+\[|a_{2j}|^2+|a_{2k}|^2
+\le\varepsilon\bigl(\varepsilon+|a_{2(j-k)}|\bigr).
+\tag{RM3}\]
+
+Indeed the Gram matrix of \(1,e^{2ij\theta},e^{2ik\theta}\) is positive.
+The two nonconstant vectors have Gram matrix whose largest eigenvalue is
+\(\varepsilon+|a_{2(j-k)}|\). Their correlations with the constant
+vector therefore have squared Euclidean norm at most that eigenvalue
+times the constant vector's squared norm
+\(\varepsilon\).
+
+Taking \(j=1,k=-1\) yields
+
+\[|a_2|^2\le\frac\varepsilon2(\varepsilon+|a_4|).
+\tag{RM4}\]
+
+Write \(q_n=|r_n|^2\). From (RM2)-\/-(RM4),
+
+\[\boxed{
+(\sqrt{q_9}-\sqrt{q_5})^2
+\le2\varepsilon^2+\varepsilon(\sqrt{q_3}+\sqrt{q_{11}}).
+}
+\tag{RM5}\]
+
+The square needs no positive-part operation: the reverse triangle
+inequality bounds the modulus of a sum below by the absolute difference
+of the moduli.
+
+Two other useful instances of (RM3) are
+
+\[\boxed{
+(\sqrt{q_9}-\sqrt{q_5})^2+q_{15}
+\le4\varepsilon^2+2\varepsilon\sqrt{q_{13}},
+}
+\tag{RM6}\]
+
+and, putting \(c=|M/3-\varepsilon|\),
+
+\[\boxed{
+(\sqrt{q_9}-\sqrt{q_5})^2+(\sqrt{q_{21}}-c)^2
+\le4\varepsilon^2+2\varepsilon(\sqrt{q_{19}}+\sqrt{q_5}).
+}
+\tag{RM7}\]
+
+Equation (RM6) uses the moments \(a_2,a_8\), whose difference is
+\(a_6\). Equation (RM7) uses \(a_2,a_{14}\), whose difference is
+\(a_{12}\).
+
+For fixed \(\varepsilon\), every displayed constraint (RM5)-\/-(RM7) is
+convex in the squared amplitudes \(q_n\). The function
+\((\sqrt u-\sqrt v)^2=u+v-2\sqrt{uv}\) is convex, as is
+\((\sqrt u-c)^2\) for \(c\ge0\), while each square root on the right
+side is concave. This makes supporting linear cuts straightforward.
+
+\subsection*{3. A four-vector inequality}\label{a-four-vector-inequality}
+
+Put
+
+\[\lambda=(\sqrt5-1)/2,\quad
+b=1-1/\sqrt5,\quad c=(3\sqrt5-5)/10.\]
+
+Integrating the nonnegative square of the polynomial with coefficient
+vector \((\lambda,-1,1,-\lambda)\), after an arbitrary phase rotation,
+gives
+
+\[|a_2|\le\lambda\varepsilon+b|a_4|+c|a_6|.
+\tag{RM8}\]
+
+To check the constants directly, divide the square's
+integral by \(2(2\lambda+1)\), use \(\lambda^2=1-\lambda\), and choose
+the phase so that the first moment is positive real. It follows that
+
+\[\boxed{
+\sqrt{q_9}\le
+2\lambda\varepsilon+\sqrt{q_5}
++b(\sqrt{q_3}+\sqrt{q_{11}})+c\sqrt{q_{13}}.
+}
+\tag{RM9}\]
+
+The square of the right side is a concave function of the variables
+\(q_n\): its expansion has nonnegative multiples of \(\sqrt{q_i}\) and
+\(\sqrt{q_iq_j}\), plus affine terms. Hence its hypograph also gives a
+convex necessary constraint.
+
+\subsection*{4. Scalar consequences for the isosceles
+oscillation}\label{scalar-consequences-for-the-isosceles-oscillation}
+
+Let \(G\) be the isosceles leg oscillation, and
+\(k=4(\sqrt2-1)/(\pi\sqrt2)\). The octagonal coefficient inequality
+gives \(|r_n|\le k(n^2-1)G\) for the visible degrees
+\(n\equiv3,5\pmod8\). Therefore (RM5) implies
+
+\[|r_9|\le24kG+\sqrt{2\varepsilon(\varepsilon+64kG)}.
+\tag{RM10}\]
+
+Equation (RM9) also gives
+
+\[|r_9|\le2\lambda\varepsilon+
+[24+128b+168c]kG.
+\tag{RM11}\]
+
+Keeping the actual visible amplitudes in (RM5)-\/-(RM9) is substantially
+stronger than substituting their separate upper bounds in terms of
+\(G\).
+
+\subsection*{5. An explicit linear cut}\label{an-explicit-linear-cut}
+
+Equation (RM5) implies
+
+\[q_9\le F(q_3,q_5,q_{11}),\qquad
+F=\left[\sqrt{q_5}+
+\sqrt{2\varepsilon^2+\varepsilon(\sqrt{q_3}+\sqrt{q_{11}})}\right]^2.\]
+
+The function \(F\) is concave. Choose arbitrary positive numbers
+\(u_3,u_5,u_{11}\) and set
+\(B=[2\varepsilon^2+\varepsilon(u_3+u_{11})]^{1/2}\). Its tangent at
+\(q_i=u_i^2\) gives the valid linear inequality
+
+\[\begin{aligned}
+q_9\le{}&(1+B/u_5)q_5\\
+&+(1+u_5/B)\left[
+\frac{\varepsilon q_3}{2u_3}+
+\frac{\varepsilon q_{11}}{2u_{11}}+
+2\varepsilon^2+\frac\varepsilon2(u_3+u_{11})\right].
+\end{aligned}
+\tag{RM12}\]
+
+Any positive tangent point gives a valid bound in (RM6), (RM7), and
+(RM9).

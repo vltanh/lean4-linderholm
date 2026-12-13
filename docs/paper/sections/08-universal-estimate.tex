@@ -1,0 +1,71 @@
+\section{Optimizing the universal
+estimate}\label{optimizing-the-universal-estimate}
+
+First assume \(G\le G_c\). Write \(\xi=\pi/240\) and \(D_0=\pi/4-a\). By
+(15) and (21), the enclosure ratio is at most
+
+\[\frac{\left[b-\max\{G/s,[\alpha_0x-\kappa G]_+^2/(2L)\}\right]^2}
+{D_0-\xi x^2-\eta G},
+\qquad 0\le x\le2/\pi.
+\tag{22}\]
+
+All denominators are positive: for example \(a<1/100\),
+\(\xi x^2\le1/(60\pi)\) and \(\eta G_c<1/800\) give a uniform positive
+lower bound.
+
+For fixed \(x\), the expression increases until the two terms inside the
+maximum agree, and decreases afterwards. Before agreement, the aspect
+improvement decreases as \(G\) increases, so the numerator increases
+while the denominator decreases. Afterwards, differentiating the
+isosceles expression gives a negative derivative; its sign is that of
+
+\[\eta(b+G/s)-\frac2s(D_0-\xi x^2)<0.\]
+
+The agreement occurs within \([0,G_c]\). Put \(G=sz\) there. Its
+defining equation is
+
+\[\alpha_0x=\sqrt{2Lz}+\kappa sz.
+\tag{23}\]
+
+Substituting (23), the denominator of (22) is
+
+\[D(z)=D_0-K_1z-K_3z^{3/2}-K_2z^2,\]
+
+where
+
+\[K_1=\frac{2\xi L}{\alpha_0^2}+\eta s,
+\quad K_3=\frac{4\xi\kappa\sqrt L}{\alpha_0^2},
+\quad K_2=\frac{2\xi\kappa^2}{\alpha_0^2}.\]
+
+The derivative of \((b-z)^2/D(z)\) has the sign of
+
+\[K_1(b+z)-2D_0
++\frac{K_3}{2}\sqrt z(3b+z)+2bK_2z.\]
+
+This is positive, because already \(K_1b>2D_0\). Thus the maximum occurs
+at the largest \(x\), namely \(x=2/\pi\). Equation (23) then gives
+precisely \(z=z_*\) defined at the start. Formula (22) becomes \(C_*\).
+
+For clarity, the elementary comparisons in this paragraph have wide
+margins: \(\alpha_0<3/20\), \(L>2\), \(\xi>1/80\) imply \(K_1>20/9\),
+while \(2D_0<\pi/2<11/7\). Also (23) at \(x=2/\pi\) gives
+\(G<1/300<G_c\).
+
+Now suppose \(G\ge G_c\). Set \(G_1=\sqrt{5/288}\). On \([G_c,G_1]\),
+(4) and (16) bound the ratio by
+
+\[R(G)=\frac{(\beta-G)^2}
+{2(47\pi/192-(3\pi/2)G^2)}.\]
+
+Its derivative has the sign of \((3\pi\beta/2)G-47\pi/192\). Thus it has
+at most one interior critical point, which is a minimum. Its maximum is
+at an endpoint:
+
+\[R(G_c)=1.8811900682\ldots<1.882,
+\qquad R(G_1)=1.8056083090\ldots<1.882.\]
+
+For \(G\ge G_1\), use \(\delta\le\pi/32\) in (4); the resulting bound
+decreases with \(G\). These elementary comparisons are strictly below
+\(C_*>1.883\). They can be checked using rational bounds for \(\pi\) and
+\(\sqrt2\); no extremum search is involved. The intermediate
+arbitrary-right bound \(C_*\) follows.

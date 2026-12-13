@@ -1,0 +1,61 @@
+\section{A joint seventh-and-ninth harmonic
+inequality}\label{a-joint-seventh-and-ninth-harmonic-inequality}
+
+\textbf{Lemma 6.} For every real \(2\pi\)-periodic measurable function
+\(r\) with \(|r|\le1/2\),
+
+\[q_7+q_9\le B
+=\left(\frac{4552417071303563}{7083376759800000}\right)^2.
+\tag{10}\]
+
+\textbf{Proof.} Euclidean duality reduces this to a bound on
+\(\operatorname{mean}|v|\) for every trigonometric polynomial
+
+\[v(t)=u\cos7t+w\cos(9t+\phi),\qquad u^2+w^2=1.\]
+
+Indeed, the scalar product with the corresponding coefficient vector of
+\(r\) is \(2\operatorname{mean}(rv)\le\operatorname{mean}|v|\).
+
+Put \(p=u^2w^2\in[0,1/4]\). The moments of \(v\) through degree fourteen
+agree with those of \(u\cos U+w\cos V\), with independent uniform angles
+\(U,V\). A nonconstant term surviving integration would require
+\(7j+9\ell=0\) with \(|j|+|\ell|\le14\). The least nonzero such relation
+has total degree sixteen.
+
+Let \(P(x)\) be the unique polynomial of degree at most seven agreeing
+with \(\sqrt{x}\) and its first derivative at
+
+\[x=\frac1{16},\quad \frac49,\quad1,\quad\frac{25}{16}.\]
+
+Because the eighth derivative of \(\sqrt{x}\) is negative, the Hermite
+remainder formula gives \(P(x)\ge\sqrt{x}\) for \(x>0\), and continuity
+includes zero. The even moments are explicitly
+
+\[\operatorname{mean}v^{2k}
+=\sum_{j=0}^{k}\binom{2k}{2j}
+\frac{\binom{2j}{j}\binom{2k-2j}{k-j}}{4^k}
+u^{2j}w^{2k-2j},\qquad 0\le k\le7.\]
+
+Substituting these moments in \(P\) gives the finite polynomial identity
+
+\[\operatorname{mean}|v|\le\operatorname{mean}P(v^2)=Q(p),\]
+
+\[Q(p)=\frac{N(p)}{7083376759800000},
+\qquad
+\begin{aligned}
+N(p)={}&9685468955796480p^3\\
+&-3410159274487280p^2\\
+&-948359510732254p+4552417071303563.
+\end{aligned}
+\tag{11}\]
+
+The derivative \(Q'\) is a convex quadratic and is negative at both
+endpoints of \([0,1/4]\):
+
+\[Q'(0)=-\frac{474179755366127}{3541688379900000},\qquad
+Q'(1/4)=-\frac{418706859382027}{3541688379900000}.\]
+
+Therefore \(Q(p)\le Q(0)\). Squaring the dual norm bound proves (10).
+All identities in this argument are finite polynomial algebra; no
+numerical integration or computational certificate is needed.
+\(\square\)

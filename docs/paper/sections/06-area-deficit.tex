@@ -1,0 +1,53 @@
+\section{The area-deficit bound}\label{the-area-deficit-bound}
+
+Put \(x=\sqrt{q_7}\), so the elementary Fourier coefficient estimate
+gives
+
+\[0\le x\le\frac2\pi.
+\tag{12}\]
+
+For the frequencies in \(\mathcal I\), the first three denominators
+\(n^2-1\) are \(48,80,224\). Lemma 6 gives
+
+\[\begin{aligned}
+\delta_{\mathcal I}
+&\le\frac\pi2\left[
+\frac{E}{224}+x^2\left(\frac1{48}-\frac1{80}\right)
++B\left(\frac1{80}-\frac1{224}\right)\right]\\
+&=\frac{\pi E}{448}+\frac{\pi x^2}{240}
++\frac{9\pi B}{2240}.
+\end{aligned}
+\tag{13}\]
+
+By (1), the curvature energy on \(\mathcal V\) is at most \(1/2-E\).
+Cauchy-\/-Schwarz and (9) give
+
+\[\delta_{\mathcal V}
+\le\frac{\pi G}{4}
+\sqrt{(2-\sqrt2)(1/2-E)}.
+\tag{14}\]
+
+As a function of \(E\in[0,E_*]\), the sum of the \(E\)-dependent terms
+in (13)-\/-(14) is increasing whenever
+
+\[G\le G_c:=\frac1{112\sqrt2}.\]
+
+Indeed, its derivative is at least \(\pi/448-\pi G/(2\sqrt2)\ge0\).
+Substituting \(E=E_*\) and simplifying gives the main estimate
+
+\[\boxed{\delta\le a+\frac{\pi x^2}{240}+\eta G
+\qquad(0\le G\le G_c).}
+\tag{15}\]
+
+We will also need a coarse estimate outside this small interval. With
+\(p_n\) as in (9), eliminate the modes \(n\ge7\) from (1) to obtain
+
+\[\frac{2\delta}\pi
+\le\frac1{96}+\frac{20}{3}p_3+12p_5
+\le\frac1{96}+12(p_3+p_5).\]
+
+Parseval in (6) gives \(G^2\ge4(p_3+p_5)\). Thus
+
+\[\delta\le\frac\pi{192}+\frac{3\pi}{2}G^2,
+\qquad \delta\le\frac\pi{32}.
+\tag{16}\]

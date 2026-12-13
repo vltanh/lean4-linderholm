@@ -55,6 +55,6 @@ geometric target, minimum attainment, the exact reference optima, the
 heptagon's width and area, the aspect root, and the area, projection and
 scalar bounds. The shared declaration block lives in
 [Definitions.lean](Linderholm/Definitions.lean) and the standalone
-[Challenge](Challenge.lean). The intended proof placeholders occur in the
-Challenge. The [Comparator configuration](comparator.json) permits the
+[Challenge](Palomar/Challenge.lean). The intended proof placeholders occur in the
+Challenge. The [Comparator configuration](Palomar/comparator.json) permits the
 standard axioms above and invokes Nanoda.

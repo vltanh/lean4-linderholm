@@ -1,0 +1,172 @@
+\section{Support functions and the two enclosure
+parameters}\label{support-functions-and-the-two-enclosure-parameters}
+
+Normalize the width to one; this does not change any area ratio. Let
+
+\[u(t)=(\cos t,\sin t),\qquad
+h(t)=\max_{x\in K}\langle x,u(t)\rangle.\]
+
+The constant-width identity is \(h(t)+h(t+\pi)=1\). The curvature
+measure of a planar convex body is \(\mu=h+h''\ge0\). Applying
+\(1+\partial_t^2\) to the width identity gives
+
+\[\mu+\mu(\cdot+\pi)=dt.\]
+
+Both measures are nonnegative, so \(\mu=\rho(t)dt\) with
+
+\[0\le\rho\le1\quad\text{a.e.},\qquad
+\rho(t)+\rho(t+\pi)=1.\]
+
+In particular \(h\in C^{1,1}\). Translate the Steiner point to the
+origin and put
+
+\[f=h-\tfrac12,\qquad r=\rho-\tfrac12=f+f''.\]
+
+Both functions have only odd Fourier modes, and their first harmonics
+vanish. Write the sine and cosine coefficients of \(r\) at frequency
+\(n\) as \(r_{n,c},r_{n,s}\), and put
+
+\[q_n=r_{n,c}^2+r_{n,s}^2.\]
+
+Parseval and \(|r|\le1/2\) imply
+
+\[\sum_{n\ge3,\ n\text{ odd}}q_n\le\frac12.
+\tag{1}\]
+
+The support coefficients are the curvature coefficients divided by
+\(1-n^2\). The area deficit is therefore
+
+\[\delta:=\frac\pi4-A(K)
+=\frac\pi2\sum_{n\ge3,\ n\text{ odd}}\frac{q_n}{n^2-1},
+\qquad 0\le\delta\le\frac\pi{32}.
+\tag{2}\]
+
+For an orientation \(t\) and an acute angle \(0<\alpha<\pi/2\), use the
+three supporting half-planes with outward normals
+
+\[-u(t),\quad -u(t+\pi/2),\quad u(t+\alpha).\]
+
+Their intersection is a containing right triangle. Put
+
+\[H(t,\alpha)=h(t+\alpha)+\cos\alpha\,h(t+\pi)
++\sin\alpha\,h(t+3\pi/2).\]
+
+Its area and square root of area are
+
+\[A(T_{t,\alpha})=\frac{H(t,\alpha)^2}{\sin2\alpha},\qquad
+Q(t,\alpha)=\frac{H(t,\alpha)}{\sqrt{\sin2\alpha}}.
+\tag{3}\]
+
+For any fixed angles, moving the three sides of an enclosing triangle
+inward to supporting lines preserves its angles and decreases its area.
+Thus (3) also gives the exact infimum over all containing right
+triangles when both parameters vary.
+
+For \(\alpha=\pi/4\), the leg length is
+
+\[F(t)=\sqrt2h(t+\pi/4)+h(t+\pi)+h(t+3\pi/2)=\beta+g(t).\]
+
+The shift \(\pi/4\) in the hypotenuse support value is essential.
+Constant width gives \(g(t+\pi)=-g(t)\). If \(G=\|g\|_\infty\), then
+
+\[\min_t A(T_{t,\pi/4})=\frac{(\beta-G)^2}{2},\qquad
+\min_t Q(t,\pi/4)=b-\frac Gs.
+\tag{4}\]
+
+The altitude to the hypotenuse of any such triangle is \(F/s\ge1\),
+because it contains a body of width one. Hence
+
+\[0\le G\le1-\frac1s.
+\tag{5}\]
+
+\subsection{Why the reduction includes nonsmooth
+bodies}\label{why-the-reduction-includes-nonsmooth-bodies}
+
+The support function of a compact body is periodic and Lipschitz. If
+\(x_t\) supports it in direction \(u(t)\), then
+\(h(t+s)+h(t-s)\ge2h(t)\cos s\). Multiply by a nonnegative smooth
+periodic test function, integrate, shift variables, divide by \(s^2\),
+and let \(s\to0\). This gives \(\int h(\varphi''+\varphi)\ge0\). Hence
+the distribution \(\mu=h+h''\) is a nonnegative Radon measure.
+
+The width identity implies \(\mu+\mu(\,\cdot+\pi)=dt\). Therefore
+\(0\le\mu\le dt\), and the Radon-\/-Nikodym theorem gives
+\(\mu=\rho\,dt\) with \(0\le\rho\le1\) almost everywhere and
+\(\rho(t)+\rho(t+\pi)=1\) almost everywhere. Since \(h''=\rho-h\) is
+essentially bounded, \(h\) has a \(W^{2,\infty}\), hence \(C^{1,1}\),
+representative. It agrees everywhere with the original continuous
+support function.
+
+Distributional integration by parts shows that the first coefficient of
+\(\rho=h+h''\) vanishes. Translating removes the first coefficient of
+\(h\). The antipodal identity removes all even nonconstant modes and
+fixes its constant term at \(1/2\).
+
+The area formula above is the actual Euclidean area. At a
+differentiability direction the unique support point is
+\(X(t)=h(t)u(t)+h'(t)u^\perp(t)\); differentiation of the support
+maximum from both sides gives uniqueness. Almost everywhere,
+\(X'(t)=\rho(t)u^\perp(t)\) and \(\det(X,X')=h\rho\).
+Green's area formula gives
+\(A(K)=\frac12\int h\rho=\frac12\int(h^2-h'^2)\). To handle constant
+portions of \(X\), replace \(h\) by \(h*\psi_j+\epsilon_j\), where
+\(\psi_j\) is a smooth nonnegative periodic approximate identity and
+\(\epsilon_j>0\) tends to zero. The resulting curvature is strictly
+positive; the supports and first derivatives converge, and the convex
+bodies converge in Hausdorff distance. Both their areas and the
+displayed integrals converge. This proves the formula for the original
+body.
+
+Parseval applies to \(r,h'\in L^2\). In the coefficient normalization
+used here, \(\int r^2=\pi\sum q_n\le\pi/2\), giving
+\(A(K)=\pi/4-(\pi/2)\sum q_n/(n^2-1)\). Positive denominator weights
+make each finite tail relaxation valid for the whole infinite series. No
+finite Fourier support assumption is introduced.
+
+\subsection{Construction and attainment of the comparison
+triangles}\label{construction-and-attainment-of-the-comparison-triangles}
+
+Let \(e=u(t)\), \(f=u(t+\pi/2)\), \(c=\cos\alpha>0\) and
+\(s=\sin\alpha>0\). Write \(a=h(t+\pi)\), \(b=h(t+3\pi/2)\) and
+\(v=-ae-bf\). Every \(x\in K\) has nonnegative coordinates
+\(X=\langle x,e\rangle+a\) and \(Y=\langle x,f\rangle+b\). The third
+support inequality is \(cX+sY\le H\), where \(H=h(t+\alpha)+ca+sb\).
+
+The intersection of the three halfplanes is the triangle with vertices
+\(v\), \(v+(H/c)e\) and \(v+(H/s)f\). The barycentric coefficients of
+\(x\) are \(cX/H\) and \(sY/H\). Its legs are perpendicular and have
+lengths \(H/c,H/s\), so its actual area is
+\(H^2/(2cs)=H^2/\sin(2\alpha)\).
+
+It is nondegenerate: constant width gives \(h(n)+h(-n)=1\), for
+\(n=ce+sf\), and nonnegative corner coordinates give \(h(-n)\le ca+sb\).
+Hence \(H\ge1\). Conversely, choosing the legs of any containing right
+triangle as coordinate axes and tightening all three sides gives exactly
+this support triangle, without increasing area. The support family
+therefore covers every possible optimal enclosure.
+
+The numerator is continuous in both parameters, while
+\(H^2/\sin(2\alpha)\ge1/\sin(2\alpha)\) tends uniformly to infinity at
+the two endpoint aspects. A single isosceles triangle gives a finite
+comparison value. Restricting to a compact aspect interval away from
+those endpoints and one full orientation period therefore attains the
+arbitrary-right minimum. The isosceles minimum is attained on the
+compact orientation circle. Every later minimum is thus realized by an
+actual triangle.
+
+\subsection{Distributional identities and
+equality}\label{distributional-identities-and-equality}
+
+The later point-mass decompositions are identities of finite signed
+measures. Their coefficients are bounded and the inverse-curvature
+weights \((n^2-1)^{-1}\) are summable. The continuous Green potentials
+and their piecewise bounded derivatives justify integration by parts
+against the bounded-variation primitives. Equivalently, truncate Fourier
+series and pass to the limit using the summable bounds.
+
+If the switch-distance moment \(T\) vanishes, its nonnegative integrand
+has a positive distance factor except at fourteen points. The bounded
+density \(v\) is therefore zero almost everywhere. Thus
+\((D^2+1)(h-h_7)=0\), and \(h-h_7=a\cos t+b\sin t\), exactly a
+translation. Undoing phase rotation and width normalization gives
+similarity to the reference heptagon.

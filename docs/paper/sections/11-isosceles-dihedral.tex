@@ -1,0 +1,232 @@
+\section{Sharp isosceles extremality in the full dihedral symmetry
+class}\label{sharp-isosceles-extremality-in-the-full-dihedral-symmetry-class}
+
+\subsection{The theorem}\label{the-theorem}
+
+Among \textbf{all} planar constant-width bodies invariant under a
+rotation through \(2\pi/7\) and a reflection, the regular Reuleaux
+heptagon uniquely maximizes the minimum isosceles-right enclosure area
+divided by the body's area, up to similarity. After
+fixing the width to one, uniqueness is up to rigid motions. The exact
+sharp ratio is
+
+\[C_{7,\mathrm{iso}}=1.8841974735258338\ldots,\]
+
+with the exact expression proved in the exact heptagon theorem above.
+Arbitrary measurable curvature densities in \([0,1]\) are included. This
+theorem is not restricted to polygons or to small perturbations.
+
+\subsection*{1. The one-dimensional
+representation}\label{the-one-dimensional-representation}
+
+Normalize the width to one. Put
+
+\[L=\pi/14,\qquad s=\sqrt2,\qquad b_0=(1+s)/2.\]
+
+After placing the symmetry center at the origin and choosing a
+reflection axis, the centered support function \(f=h-1/2\) satisfies
+
+\[f'(0)=0,\qquad f(L)=0.\]
+
+Let \(v=\rho\in[0,1]\) on \([0,L]\). The symmetry and constant-width
+conditions determine the curvature on the entire circle. Define the
+positive Green kernel
+
+\[K(u,t)=\frac{\cos(\min(u,t))\sin(L-\max(u,t))}{\cos L}.\]
+
+Writing
+
+\[f_7(u)=\frac{\cos u}{2\cos L}-\frac12,\]
+
+the support equation \(f''+f=v-1/2\) gives
+
+\[f=f_7-Kv,\qquad K1=2f_7.\]
+
+The area identity is exact:
+
+\[A(K_v)=A_7+14B(v),\qquad
+B(v)=\int_0^L\int_0^L v(u)K(u,t)(1-v(t))\,dt\,du\ge0.
+\tag{I1}\]
+
+Here \(A_7=(\pi-7\tan L)/2\). Since the kernel is positive in the
+interior, \(B(v)=0\) holds only when \(v=0\) almost everywhere or
+\(v=1\) almost everywhere. These are congruent regular Reuleaux
+heptagons.
+
+\subsection*{2. Two explicit supporting
+triangles}\label{two-explicit-supporting-triangles}
+
+Let \(t\in(L/2,L)\) be the positive maximum location for the regular
+heptagon's isosceles-leg variation:
+
+\[t=\arctan\frac{2\cos L\sin(L/2)}{s-2\sin L\sin(L/2)}.\]
+
+Put
+
+\[x_1=t-L/2,\qquad x_2=3L/2-t,
+\qquad 0<x_1<t<x_2<L.\]
+
+For an even sevenfold support function, the active leg functional is
+
+\[\ell(f)=s f(t)-f(x_1)+f(x_2).\]
+
+Let \(G_7=\ell(f_7)\), and put
+
+\[H_7=b_0-G_7/s,\qquad
+W(u)=\frac{sK(t,u)-K(x_1,u)+K(x_2,u)}s,
+\qquad w=\int_0^L W(u)\,du=\frac{2G_7}s>0.\]
+
+One supporting isosceles triangle has square root of area
+\(H_7+\int Wv\). The orientation shifted by \(2L\), which exchanges
+\(v\) and \(1-v\), has square root of area \(H_7+\int W(1-v)\).
+Consequently, defining
+
+\[y=\min\left\{\int Wv,\int W(1-v)\right\},\]
+
+we have
+
+\[\min_T\sqrt{A(T)}\le H_7+y,\qquad y\le w/2.
+\tag{I2}\]
+
+If \(y\le0\), equations (I1)-\/-(I2) already give the claimed ratio. It
+remains to consider \(y>0\).
+
+\subsection*{3. A positive weight that controls the signed triangle
+functional}\label{a-positive-weight-that-controls-the-signed-triangle-functional}
+
+The function \(W\) is negative near zero and positive near \(t\). Set
+
+\[Z=W_++\frac32W_-,\qquad z=\int_0^L Z,\]
+
+where \(W_+=\max(W,0)\) and \(W_-=\max(-W,0)\). We will prove
+
+\[\boxed{K(u,t)\ge18Z(u)Z(t),\qquad z-w/2>21/4000.}
+\tag{I3}\]
+
+Here are the elementary estimates needed for (I3). Define
+
+\[A=\frac{(2\cos(L/2)-s)\sin(L-t)}{s\cos L}.\]
+
+Then \(W(u)=-A\cos u\) on \([0,x_1]\), and on \([x_1,t]\),
+
+\[W(u)=-A\cos u+\frac1s\sin(u-x_1).
+\tag{I4}\]
+
+On \([x_2,L]\),
+
+\[W(u)=(1+w)\sin(L-u).
+\tag{I5}\]
+
+The explicit formulas give the following loose rational bounds:
+
+\[\begin{gathered}
+\frac{224}{1000}<L<\frac{225}{1000},\qquad
+\frac{158}{1000}<t<\frac{160}{1000},\\
+\frac{46}{1000}<x_1<\frac{47}{1000},\qquad
+\frac{177}{1000}<x_2<\frac{179}{1000},\\
+\frac{27}{1000}<A<\frac{28}{1000},\qquad
+\frac2{1000}<w<\frac3{1000},\qquad
+\sin(L/2)<\frac{14}{125}.
+\end{gathered}
+\tag{I6}\]
+
+These are direct inequalities in the displayed trigonometric formulas.
+For example, they follow from \(3.14159<\pi<3.14160\),
+\(1.41421<\sqrt2<1.41422\), and the alternating Taylor bounds for sine
+and cosine through degrees seven and eight. One can bound the angle
+\(t\) by comparing its displayed tangent with the tangents of rational
+endpoints; no numerical extremum computation enters (I6).
+
+On each interval with endpoints \(0,x_1,t,x_2,L\), the ratios
+\(W(u)/\cos u\) and \(W(u)/\sin(L-u)\) are affine functions of,
+respectively, \(\tan u\) and \(\cos u/\sin(L-u)\). Thus the maximum of
+the corresponding weighted absolute value \(Z\) is attained at an
+interval endpoint.
+
+The estimates (I4)-\/-(I6) imply
+
+\[\boxed{Z(u)\le\frac{27}{500}\cos u,\qquad
+Z(u)\le\frac{101}{100}\sin(L-u).}
+\tag{I7}\]
+
+For transparency, at \(0,x_1\) the first ratio is \(3A/2<.042\).
+Equation (I4) gives \(W(t)>0\): indeed its ratio to \(\cos t\) is
+greater than \(-.028+.11/1.5>0\). At \(t\), the first ratio therefore
+equals
+
+\[-A+\frac{\sin(L/2)}{s\cos t}
+< -\frac{27}{1000}
++\frac{14/125}{(141/100)(617/625)}<\frac{27}{500}.\]
+
+At \(x_2\), it is \((1+w)\sin x_1/\cos x_2<.049\), and at \(L\) it
+vanishes. For the second ratio, the endpoint bounds at \(0,x_1,t\) are,
+respectively, less than \(.2,.25,6/7\); at \(x_2,L\) it is exactly
+\(1+w<1.003\). This proves (I7). For \(u\le t\), (I7) gives
+
+\[Z(u)Z(t)\le\frac{2727}{50000}\cos u\sin(L-t)
+<\frac1{18}K(u,t),\]
+
+because \(18\cdot2727<50000\) and \(\cos L<1\). The first part of (I3)
+follows by symmetry.
+
+For the mass estimate, put \(N=\int W_-\). Since \(z-w/2=w/2+(5/2)N\),
+it suffices to prove \(N>17/10000\). On \([0,x_1]\), (I6) and
+\(\sin x_1>91/2000\) give a contribution exceeding
+\((27/1000)(91/2000)\). On \([x_1,x_1+3/100]\), which lies inside
+\([x_1,t]\), equation (I4) gives
+
+\[W(u)\le-\frac{27}{1000}\frac{623}{625}
++\frac57(u-x_1)<0.\]
+
+Consequently,
+
+\[\begin{aligned}
+N&>\frac{27}{1000}\frac{91}{2000}
++\frac{27}{1000}\frac{623}{625}\frac3{100}
+-\frac5{14}\left(\frac3{100}\right)^2\\
+&=\frac{3000339}{1750000000}>\frac{17}{10000}.
+\end{aligned}\]
+
+Because \(w/2>1/1000\), this proves
+\(z-w/2>1/1000+(5/2)(17/10000)=21/4000\), completing (I3).
+
+\subsection*{4. A weighted cut
+inequality}\label{a-weighted-cut-inequality}
+
+Set \(q=\int Zv\). Since \(Z\ge W\),
+
+\[0<y\le\min(q,z-q,w/2).\]
+
+The kernel inequality gives \(B\ge18q(z-q)\). If \(m=\min(q,z-q)\), then
+\(q(z-q)=m(z-m)\). Splitting at \(m=w/2\), using the monotonicity of
+\(m(z-m)\) on \([0,z/2]\), yields
+
+\[B\ge18(z-w/2)y>\frac{189}{2000}y.
+\tag{I8}\]
+
+Thus \(14B>(1323/1000)y\).
+
+Finally, \(\tan L>L+L^3/3\) implies
+\(A_7<\pi/4-\pi^3/2352<11/14-27/2352<39/50\). Also
+\(H_7=b_0-w/2>241/200-3/2000>6/5\), using \(\sqrt2>141/100\). These
+bounds and \(w<3/1000\) give
+
+\[\begin{aligned}
+A_7\left(\frac{2y}{H_7}+\frac{y^2}{H_7^2}\right)
+&\le A_7\left(\frac2{H_7}+\frac{w}{2H_7^2}\right)y\\
+&<\frac{39}{50}\left(\frac53+\frac1{960}\right)y
+=\frac{20813}{16000}y
+<\frac{1323}{1000}y.
+\end{aligned}\]
+
+Together with (I1), (I2), and (I8), this proves
+
+\[\frac{\min_T A(T)}{A(K_v)}
+\le\frac{(H_7+y)^2}{A_7+14B}
+\le\frac{H_7^2}{A_7}=C_{7,\mathrm{iso}}.\]
+
+The inequality is strict when \(y>0\). If \(y\le0\), equality requires
+\(B=0\), hence \(v=0\) or \(v=1\) almost everywhere. Those bodies are
+congruent regular Reuleaux heptagons. This proves both sharpness and
+uniqueness throughout the full dihedrally sevenfold symmetric
+constant-width class.

@@ -1,0 +1,387 @@
+\section{Spectral proximity for isosceles right enclosures}\label{an-unconditional-spectral-proximity-theorem-for-isosceles-right-enclosures}
+
+\subsection{Statement and scope}\label{statement-and-scope}
+
+For a planar body of constant width one, let \(R_{\mathrm{iso}}(K)\) be
+the minimum area of a containing isosceles right triangle divided by
+\(A(K)\). Write \(r=h+h''-1/2\), and normalize its complex Fourier
+coefficients by
+
+\[r_n=\frac1\pi\int_0^{2\pi}r(\theta)e^{-in\theta}\,d\theta.\]
+
+Thus \(|r|\le1/2\), \(r_1=0\), only odd harmonics occur, and a cosine of
+amplitude \(a\) has coefficient \(a\). Let
+
+\[M=\frac2\pi,\qquad \varepsilon=M-|r_7|.\]
+
+\textbf{Theorem.} If
+
+\[R_{\mathrm{iso}}(K)\ge C_{7,\mathrm{iso}}
+=1.8841974735258338\ldots,\]
+
+the exact isosceles enclosure ratio of the regular Reuleaux heptagon,
+then
+
+\[\boxed{G<\frac1{500},\qquad
+0\le\varepsilon<\frac1{500}.}
+\tag{P1}\]
+
+Here \(G\) is the oscillation norm defined below. No symmetry,
+finite-arc, or finite-contact assumption is imposed on \(K\). The
+conclusion is a proximity statement about the seventh curvature
+coefficient; it does not by itself assert local or global optimality of
+the heptagon.
+
+The proof uses the octagonal coefficient inequalities and the joint
+seventh- and ninth-harmonic inequality already proved in the preceding
+sections, and the explicit heptagon kernel in the dihedral isosceles
+section above. All additional analytic steps are proved below. Appendix
+A supplies explicit rational recurrences and outward intervals for every
+scalar comparison; no separate arithmetic program is a premise.
+
+\subsection*{1. Normalization and exact heptagon
+constants}\label{normalization-and-exact-heptagon-constants}
+
+Put
+
+\[s=\sqrt2,\qquad \beta=1+1/s,\qquad L=\pi/14.\]
+
+The leg length of the supporting isosceles right triangle at orientation
+\(t\) is
+
+\[F(t)=s h(t+\pi/4)+h(t+\pi)+h(t+3\pi/2)=\beta+g(t).\]
+
+Since \(g(t+\pi)=-g(t)\), setting \(G=\|g\|_\infty\) gives
+
+\[R_{\mathrm{iso}}(K)=\frac{(\beta-G)^2}{2A(K)}.
+\tag{P2}\]
+
+Set \(\delta=\pi/4-A(K)\). The exact Fourier area formula is
+
+\[\delta=\frac\pi2\sum_{n\ge3,\ n\ \mathrm{odd}}
+\frac{|r_n|^2}{n^2-1},\qquad
+\sum_{n\ge3,\ n\ \mathrm{odd}}|r_n|^2\le\frac12.
+\tag{P3}\]
+
+The heptagon constants needed here are
+
+\[\begin{aligned}
+A_7&=\frac{\pi-7\tan L}{2},\\
+G_7&=\frac{\sqrt{2+4\sin^2(L/2)-4s\sin L\sin(L/2)}}{2\cos L}
+-\frac1s,\\
+C_{7,\mathrm{iso}}&=\frac{(\beta-G_7)^2}{2A_7}.
+\end{aligned}
+\tag{P4}\]
+
+In particular \(G_7=0.001530486739870787\ldots\), and the exact
+certificate below verifies \(C_{7,\mathrm{iso}}>1.884197\).
+
+\subsection*{2. Preliminary localization}\label{preliminary-localization}
+
+Define
+
+\[\begin{gathered}
+E_*=(2+s)/8,\quad
+B=\left(\frac{4552417071303563}{7083376759800000}\right)^2,\\
+a=\frac{\pi E_*}{448}+\frac{9\pi B}{2240},\quad
+\xi=\pi/240,\quad \eta=\pi(s-1)/8,\quad D_0=\pi/4-a,\\
+G_c=\frac1{112s}.
+\end{gathered}\]
+
+The established projected-energy and joint-harmonic inequalities give
+
+\[A(K)\ge D_0-\xi x^2-\eta G,
+\qquad x=|r_7|,\quad 0\le G\le G_c.
+\tag{P5}\]
+
+For completeness, the established large-\(G\) estimate is
+
+\[\delta\le\frac\pi{192}+\frac{3\pi}{2}G^2,
+\qquad \delta\le\frac\pi{32}.\]
+
+On \([G_c,\sqrt{5/288}]\), the ratio obtained from the first inequality
+has at most one stationary point, a minimum. Its endpoint values are
+less than \(1.882\). Beyond \(\sqrt{5/288}\), the second bound gives a
+decreasing ratio. Thus a competitor with ratio at least
+\(C_{7,\mathrm{iso}}\) has \(G<G_c\).
+
+The rational function
+
+\[R_{\mathrm{old}}(x,G)=\frac{(\beta-G)^2}
+{2(D_0-\xi x^2-\eta G)}\]
+
+increases with \(x\in[0,M]\) and decreases with \(G\in[0,G_c]\). For the
+second assertion, the sign condition is
+
+\[2(D_0-\xi x^2)-\eta\beta-\eta G>0;\]
+
+its value is greater than one even at \((x,G)=(M,G_c)\). Exact
+comparisons give
+
+\[\begin{aligned}
+R_{\mathrm{old}}(M,0.002)&<1.884095<C_{7,\mathrm{iso}},\\
+R_{\mathrm{old}}(M-0.1,0)&<1.883974<C_{7,\mathrm{iso}}.
+\end{aligned}\]
+
+Consequently every possible competitor satisfies
+
+\[G<0.002,\qquad \varepsilon<0.1.
+\tag{P6}\]
+
+\subsection*{3. Aliasing around the reference
+heptagon}\label{aliasing-around-the-reference-heptagon}
+
+Rotate \(K\) so that \(r_7=-x\) is real. Let
+
+\[r^{(7)}(\theta)=-\tfrac12\operatorname{sign}\cos7\theta,
+\qquad d=r-r^{(7)}.\]
+
+The box constraint \(|r|\le1/2\) implies
+
+\[d(\theta)=\operatorname{sign}(\cos7\theta)v(\theta),
+\quad 0\le v\le1,\quad
+\frac1\pi\int_0^{2\pi}v|\cos7\theta|\,d\theta=\varepsilon.
+\tag{P7}\]
+
+In particular \(d_7=\varepsilon\). For every integer \(n\),
+
+\[d_{n+14}+d_n
+=\frac2\pi\int_0^{2\pi}
+d(\theta)\cos7\theta\,e^{-i(n+7)\theta}\,d\theta,
+\qquad |d_{n+14}+d_n|\le2\varepsilon.
+\tag{P8}\]
+
+The reference coefficients vanish away from odd multiples of seven.
+Taking \(n=-5,1,3\), and using \(r_1=0\), yields
+
+\[|r_9+\overline{r_5}|\le2\varepsilon,\qquad
+|r_{15}|\le2\varepsilon,\qquad
+|r_{17}+r_3|\le2\varepsilon.
+\tag{P9}\]
+
+The visible support-function coefficients are at most \(kG\), where the
+octagonal coefficient lemma gives
+
+\[k=\frac{4(s-1)}{\pi s}.\]
+
+Consequently
+
+\[|r_3|\le8kG,\quad |r_5|\le24kG,
+\quad |r_9|\le24kG+2\varepsilon,
+\quad |r_{17}|\le8kG+2\varepsilon.
+\tag{P10}\]
+
+\subsection*{4. A lower bound on the enclosure
+oscillation}\label{a-lower-bound-on-the-enclosure-oscillation}
+
+Average \(K\) over the dihedral group generated by rotation through
+\(2\pi/7\) and reflection about the chosen seventh-harmonic axis. This
+is a Minkowski average; call it \(\overline K\). The norm \(G\) is
+convex and invariant under those isometries, so
+\(G(K)\ge G(\overline K)\). The reference \(r^{(7)}\) is invariant under
+this group. The averaged version \(\overline v\) of \(v\) satisfies
+
+\[\varepsilon=\frac{28}{\pi}\int_0^L
+\overline v(u)\cos7u\,du.
+\tag{P11}\]
+
+Let
+
+\[\begin{aligned}
+K_0(u,t)&=\frac{\cos(\min(u,t))\sin(L-\max(u,t))}{\cos L},\\
+t&=\arctan\frac{2\cos L\sin(L/2)}{s-2\sin L\sin(L/2)},\\
+x_1&=t-L/2,\qquad x_2=3L/2-t,\\
+W(u)&=\frac{sK_0(t,u)-K_0(x_1,u)+K_0(x_2,u)}s.
+\end{aligned}\]
+
+Evaluation at the heptagon's active triangle gives the
+lower bound
+
+\[G\ge G_7-s\int_0^L W(u)\overline v(u)\,du.
+\tag{P12}\]
+
+We claim
+
+\[W(u)\le\frac3{20}\cos7u\quad(0\le u\le L).
+\tag{P13}\]
+
+Here is a short analytic certificate. On each interval cut out by
+\(0,x_1,t,x_2,L\), \(W''+W=0\). Therefore \(U=W/\cos7u\) has
+\(U''=48U>0\) at every positive interior stationary point. Its positive
+maximum must occur at an interval endpoint or in the limit at \(L\). The
+values at \(0,x_1\) are negative. The heptagon kernel estimates already
+proved in the dihedral isosceles section above give
+
+\[\begin{gathered}
+t<0.160,\quad x_1<0.047,\quad W(t)\le(27/500)\cos t,\\
+W(u)=(1+w)\sin(L-u)\ (u\ge x_2),\quad w<0.003.
+\end{gathered}\]
+
+Thus
+
+\[\begin{aligned}
+\frac{W(t)}{\cos7t}
+&<\frac{27/500}{1-1.12^2/2}<\frac3{20},\\
+\frac{W(x_2)}{\cos7x_2}
+&=\frac{(1+w)\sin x_1}{\sin7x_1}
+<\frac{1.003}{7-(343/6)(.047)^2}<\frac3{20},\\
+\lim_{u\uparrow L}\frac{W(u)}{\cos7u}
+&=\frac{1+w}{7}<\frac{1.003}{7}<\frac3{20}.
+\end{aligned}\]
+
+This proves (P13). Combining (P11)-\/-(P13) yields
+
+\[\boxed{G\ge\max(0,G_7-\kappa\varepsilon),
+\qquad \kappa=\frac{3\pi s}{560}.}
+\tag{P14}\]
+
+Only evaluation at one triangle of the averaged body was used; the
+argument does not assume that averaging improves the enclosure-to-area
+ratio.
+
+\subsection{5. First proximity stage}\label{first-proximity-stage-varepsilon0.007}
+
+The invisible frequencies are \(7,9,15,17,23,\ldots\); their total
+curvature energy \(E\) is at most \(E_*\). After retaining the first
+four, use \(23^2-1=528\) for the tail. The visible energy contribution
+is at most
+
+\[\frac{\pi G}{4}\sqrt{(2-s)(1/2-E)}.\]
+
+The sum of this term and \(\pi E/(2\cdot528)\) increases on \([0,E_*]\)
+whenever \(G\le s/528\), a condition guaranteed by (P6). Putting
+\(E=E_*\), using (P9)-\/-(P10), and writing
+
+\[c_j=\frac1{j^2-1}-\frac1{528}
+\quad(j=7,9,15,17),\]
+
+gives
+
+\[\begin{aligned}
+\delta\le D(\varepsilon,G):=\frac\pi2\big[&E_*/528
++c_7(M-\varepsilon)^2
++c_9(24kG+2\varepsilon)^2\\
+&+4c_{15}\varepsilon^2
++c_{17}(8kG+2\varepsilon)^2\big]+\eta G.
+\end{aligned}
+\tag{P15}\]
+
+Let
+
+\[\mathcal R(\varepsilon,G)=
+\frac{(\beta-G)^2}{2(\pi/4-D(\varepsilon,G))}.\]
+
+This function decreases strictly with \(G\) on \([0,.1]\times[0,.002]\).
+Indeed the exact certificate establishes \(D<.02\) and \(D_G<1/4\)
+there. The first follows by convexity from the four vertices of the
+rectangle; the second follows by monotonicity from \((.1,.002)\). Since
+\(\beta<12/7\) and \(\pi>3\),
+
+\[D_G(\beta-G)-2(\pi/4-D)<3/7-1.46<0,\]
+
+which is the required derivative sign.
+
+Substitute the lower bound
+\(g_*(\varepsilon)=\max(0,G_7-\kappa\varepsilon)\). On each of the two
+affine branches, the numerator is one half the square of an affine
+function \(n\), and the denominator before that factor is a positive
+concave quadratic \(d\). The identity
+
+\[\left(\frac{n^2}{2d}\right)''
+=\frac{(n'd-nd')^2}{d^3}-\frac{n^2d''}{2d^2}\ge0
+\tag{P16}\]
+
+proves convexity. The breakpoint lies at
+\(e_*=G_7/\kappa\in(.064,.065)\). Therefore the maximum on \([.007,.1]\)
+occurs at one of three endpoints. Their exact rational upper bounds are
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+\(\varepsilon\) & \(G\) used & Upper bound for \(\mathcal R\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(.007\) & \(G_7-.007\kappa\) & \(1.884186\) \\
+\(e_*\) & \(0\) & \(1.882566\) \\
+\(.1\) & \(0\) & \(1.881025\) \\
+\end{longtable}
+}
+
+All are smaller than \(C_{7,\mathrm{iso}}>1.884197\). Hence every
+competitor satisfies \(\varepsilon<.007\).
+
+\subsection{6. Second proximity stage}\label{second-proximity-stage-varepsilon0.002}
+
+Repeated use of the same alias identity supplies sharper simultaneous
+amplitude bounds without any numerical optimization. Set
+\(N=71^2-1=5040\). For each odd \(3\le n\le69\), define
+\(b_n=b_n(\varepsilon,G)\) as follows:
+
+\[\begin{array}{ll}
+b_7=M-\varepsilon, & n=7,\\[2pt]
+b_n=M/j+(j-2)\varepsilon, & n=7j,\quad j\ge3\text{ odd},\\[2pt]
+b_n=c_{|m|}G+2j\varepsilon,
+& n=m+14j,\quad m\in\{-5,-3,-1,1,3,5\},
+\end{array}
+\tag{P17}\]
+
+where in the last line the representation is unique and
+\(c_1=0,c_3=8k,c_5=24k\). This use of \(c_m\) is local to (P17) and is
+independent of the four tail weights in (P15).
+
+For the last line, all reference coefficients vanish, so repeated (P8)
+immediately gives \(|r_n|\le b_n\). For a multiple \(n=7j\), put
+\(q=(j-1)/2\). The reference coefficient is
+\(r^{(7)}_{7j}=(-1)^{q+1}M/j\), and repeated (P8), starting from
+\(d_7=\varepsilon\), gives
+
+\[|d_{7j}-(-1)^q\varepsilon|\le(j-1)\varepsilon.\]
+
+Because \(\varepsilon<.007<2/(11\pi)\le M/j\) for all the multiples
+retained here, this implies
+
+\[|r_{7j}|\le M/j-\varepsilon+(j-1)\varepsilon=b_{7j}.\]
+
+Parseval (P3), now applied to all frequencies rather than to a
+projection, yields
+
+\[\boxed{\delta\le D_{69}(\varepsilon,G):=
+\frac\pi2\left[\frac1{2N}
++\sum_{\substack{3\le n\le69\\n\ \mathrm{odd}}}
+b_n(\varepsilon,G)^2
+\left(\frac1{n^2-1}-\frac1N\right)\right].}
+\tag{P18}\]
+
+The exact certificate gives \(D_{69}<.02\) and \((D_{69})_G<1/4\) on
+\([0,.007]\times[0,.002]\); as before these follow from corner
+evaluations and the affine derivative. Thus the corresponding ratio
+decreases with \(G\). On \([.002,.007]\), the lower bound (P14) is the
+positive affine function \(G_7-\kappa\varepsilon\). Substitution leaves
+a convex ratio by (P16), since (P18) is a positive weighted sum of
+squares of affine functions. It suffices to check two endpoints:
+
+\[\begin{aligned}
+\frac{(\beta-G_7+.002\kappa)^2}
+{2(\pi/4-D_{69}(.002,G_7-.002\kappa))}
+&<1.884195,\\
+\frac{(\beta-G_7+.007\kappa)^2}
+{2(\pi/4-D_{69}(.007,G_7-.007\kappa))}
+&<1.884077.
+\end{aligned}\]
+
+Both are strictly below \(C_{7,\mathrm{iso}}>1.884197\). This excludes
+the remaining interval \([.002,.007]\) and proves (P1).
+
+\subsection*{7. Explicit arithmetic
+justification}\label{explicit-arithmetic-justification}
+
+Appendix A prints the rational sine, cosine, square-root and interval
+recipes and all endpoint enclosures. For the final two ratios, the
+respective enclosing intervals are
+\[
+[1.884193218393,\,1.884193218394],\qquad
+[1.884076174747,\,1.884076174748].
+\]
+These bounds include the Parseval tail.

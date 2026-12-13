@@ -1,0 +1,373 @@
+\section{Full-body quantitative rigidity near the regular Reuleaux
+heptagon}\label{full-body-quantitative-rigidity-near-the-regular-reuleaux-heptagon}
+
+\subsection{Statement}\label{statement}
+
+Let \(K\) have constant width one, let \(x\) be the amplitude of its
+seventh curvature harmonic, and let \(G\) be the supremum norm of its
+centered isosceles-leg function. Put \(\varepsilon=2/\pi-x\). If
+
+\[0\le\varepsilon<1/500,\qquad G<1/500,
+\tag{Q1}\]
+
+then its minimum isosceles-right enclosure ratio is at most that of the
+regular Reuleaux heptagon. Equality holds only for a congruent regular
+Reuleaux heptagon. The theorem covers arbitrary measurable curvature
+densities, without a finite-arc or symmetry hypothesis.
+
+Combined with the independent global proximity theorem, which places
+every potential competitor in (Q1), this proves the unrestricted sharp
+isosceles theorem. This note keeps that global proximity input separate.
+
+\subsection*{1. Reference body, distance moment, and
+energy}\label{reference-body-distance-moment-and-energy}
+
+Write \(p=\pi/7\), \(L=p/2\), and rotate coordinates so that the seventh
+coefficient of the centered curvature \(r=\rho-1/2\) is
+\(-x\cos7\theta\), with zero sine coefficient. The reference regular
+heptagon has
+
+\[r_7(\theta)=-\tfrac12\operatorname{sign}(\cos7\theta).\]
+
+Thus
+
+\[w=r-r_7=\sigma v,\qquad
+\sigma=\operatorname{sign}(\cos7\theta),\quad 0\le v\le1.\]
+
+Both \(w\) and \(r_7\) are antipodal, while \(v\) has period \(\pi\).
+Let \(d(\theta)\) be the distance to the nearest curvature switch of the
+reference heptagon, and define
+
+\[T=\int_0^{2\pi}d(\theta)v(\theta)\,d\theta.\]
+
+Phase alignment gives
+
+\[\pi\varepsilon=\int v|\cos7\theta|.\]
+
+Since \(|\cos7\theta|=\sin(7d(\theta))\ge14d(\theta)/\pi\),
+
+\[T\le\frac{\pi^2}{14}\varepsilon<\frac1{700}.
+\tag{Q2}\]
+
+Let \(\mathcal K=-(D^2+1)^{-1}\) on the odd Fourier subspace with the
+first harmonic removed. Define
+
+\[E=\frac12\int w\mathcal K w\ge0.\]
+
+With \(f_7=h_7-1/2\), the exact area expansion is
+
+\[A(K)=A_7+\int |f_7|v-E.
+\tag{Q3}\]
+
+The translation moments of \(w\) vanish, and phase alignment also gives
+\(\int w\sin7\theta=0\).
+
+\subsection*{2. The active-triangle
+calibration}\label{the-active-triangle-calibration}
+
+Let \(t\in(L/2,L)\) be the positive maximum location of the regular
+heptagon's leg variation, and use its fourteen active
+positive maxima
+
+\[\phi_j^{\pm}=\pm t+2jp,\qquad j=0,\ldots,6.\]
+
+The shifted leg function is
+
+\[g(\phi)=\sqrt2 f(\phi)-f(\phi-\pi/4)-f(\phi+\pi/4).\]
+
+Let \(\bar g\) be the average of its values at these fourteen fixed
+angles, and put
+
+\[\gamma=G-\bar g\ge0.
+\tag{Q4}\]
+
+Let \(G_7\) be the reference leg oscillation, \(S=\beta-G_7\),
+\(H_7=S/\sqrt2\), and \(\kappa=2A_7/S\). The D7 Green kernel and signed
+triangle weight are
+
+\[K_D(u,z)=\frac{\cos(\min(u,z))\sin(L-\max(u,z))}{\cos L},\]
+
+\[x_1=t-L/2,\quad x_2=3L/2-t,\qquad
+W(u)=\frac{\sqrt2K_D(t,u)-K_D(x_1,u)+K_D(x_2,u)}{\sqrt2}.\]
+
+Let \(\bar v\) be the D7 average of \(v\), restricted to \([0,L]\).
+Linearity of the fourteen-point average gives
+
+\[\bar g-G_7=-\sqrt2\int_0^L W\bar v.\]
+
+Consequently
+
+\[\int|f_7|v+\kappa(G-G_7)
+=28\int_0^L q(u)\bar v(u)\,du+\kappa\gamma,
+\tag{Q5}\]
+
+where
+
+\[q(u)=f_7(u)-\frac{A_7}{14H_7}W(u).\]
+
+The scalar bounds from the D7 isosceles proof imply
+
+\[\boxed{q(u)\ge\frac1{20}(L-u),\qquad 0\le u\le L.}
+\tag{Q6}\]
+
+Here is an independent endpoint verification. Put
+\(c=A_7/(14H_7)<13/280\). On each interval with endpoints
+\(0,x_1,t,x_2,L\), \(q''=-q-1/2<0\), because \(f_7\ge0\), \(W\le.054\),
+and \(c<.047\). Thus \(q-(L-u)/20\) is concave on each interval, and
+only its endpoints need checking. At \(0,x_1\), \(W<0\) and
+\(f_7(u)/(L-u)>.055\). At \(t\), \(f_7(t)/(L-t)>.095\) and
+\(W(t)/(L-t)<27/32\), whence \(.095-(13/280)(27/32)>.05\). At \(x_2\),
+write \(d=x_1<.047\) and use
+
+\[\frac{q(x_2)}d=
+\frac{\sin d}d\left[\frac{\tan L-\tan(d/2)}2-c(1+w_D)\right],
+\quad w_D=2G_7/\sqrt2<.003.\]
+
+The bounds \(\tan L>.227\), \(\tan(d/2)<.024\), and \(\sin d/d>.99\)
+make this greater than \(.05\). The final endpoint is zero. All scalar
+bounds used here follow from the rational intervals already proved in
+the D7 isosceles note. For example,
+\(f_7(u)=\tfrac12\sin d[\tan L-\tan(d/2)]\), with \(d=L-u\), verifies
+the stated estimates directly.
+
+The same D7 envelope gives \(|W(u)|\le1.01(L-u)\). Hence
+
+\[|\bar g-G_7|\le\frac{\sqrt2\,1.01}{28}T<.055T.\]
+
+Since \(G_7>.0015\), equations (Q1)-\/-(Q2) give
+
+\[0\le\gamma<.002-.0015+.055/700<3/5000.
+\tag{Q7}\]
+
+\subsection*{3. A ratio-expansion
+simplification}\label{a-ratio-expansion-simplification}
+
+The visible frequencies \(n\equiv3,5\pmod8\) satisfy the exact identity
+
+\[\sum_{n\ge3,\ n\equiv3,5\ (8)}\frac1{n^2-1}=\frac\pi{16}.\]
+
+Fourier Cauchy-\/-Schwarz therefore gives
+
+\[\|g-g_7\|_\infty^2\le E,
+\qquad |G-G_7|^2\le E.
+\tag{Q8}\]
+
+Let \(C_7=S^2/(2A_7)\) be the exact reference ratio. By (Q3), proving
+\(\mathcal R(K)\le C_7\) is equivalent to
+
+\[\int|f_7|v+\kappa(G-G_7)
+\ge E+\frac{(G-G_7)^2}{2C_7}.\]
+
+Equations (Q5)-\/-(Q8) reduce the problem to
+
+\[\left(1+\frac1{2C_7}\right)E
+\le\frac T{20}+\kappa\gamma.
+\tag{Q9}\]
+
+We use the safe rational bounds \(1+1/(2C_7)<633/500\) and
+\(\kappa>9/10\). They follow from the exact heptagon formulas and the
+loose evaluations \(C_7>1.884\), \(A_7>.7719\), and \(\beta<1.708\); for
+the second bound, use \(\kappa=2A_7/(\beta-G_7)>2A_7/\beta\). These
+evaluations, as well as \(G_7>.0015\) used above, are covered by the
+same rational sine, cosine, and square-root bounds used in the exact
+heptagon and proximity proofs.
+
+\subsection*{4. Switch masses and localized
+primitives}\label{switch-masses-and-localized-primitives}
+
+Partition the circle into fourteen switch-centered cells
+
+\[C_j=[jp,(j+1)p],\qquad \tau_j=(j+1/2)p.\]
+
+Let \(m_j=\int_{C_j}w\); antipodality gives \(m_{j+7}=-m_j\). Put
+
+\[\mu=\sum_{j=0}^6m_j(\delta_{\tau_j}-\delta_{\tau_j+\pi}),
+\qquad \eta=w-\mu.\]
+
+The signed measure \(\eta\) has zero mass in every cell. Its antipodal
+primitive \(P\), chosen to vanish at all cell endpoints, is localized to
+those cells. In each cell it has one sign: the two halves are one-sign
+primitive tents, possibly with a jump at the central switch. Direct
+integration gives
+
+\[\int|P|=T.\]
+
+If the left and right curvature masses in a cell are \(a_j,b_j\ge0\),
+then \(m_j=\pm(a_j-b_j)\), while its distance moment obeys
+\(T_j\ge(a_j^2+b_j^2)/2\), because \(v\le1\). Thus
+
+\[\|P\|_{\infty,C_j}\le\max(a_j,b_j)
+\le\sqrt{T_j}+|m_j|/2.\]
+
+Writing \(m_{\max}=\max|m_j|\), we obtain the crucial unbalanced-tent
+bound
+
+\[\int P^2\le T^{3/2}+\frac{m_{\max}}2T.\]
+
+Fourier comparison \((n^2-1)^{-1}\le(9/8)n^{-2}\), for odd \(n\ge3\),
+then gives
+
+\[E_\eta:=\tfrac12\langle\eta,\mathcal K\eta\rangle
+\le\frac9{16}T^{3/2}+\frac9{32}m_{\max}T.
+\tag{Q10}\]
+
+This step includes the mass-dependent term; it does not assume balanced
+left and right curvature masses.
+
+\subsection*{5. Recovering the four point-mass
+amplitudes}\label{recovering-the-four-point-mass-amplitudes}
+
+For an antipodal measure \(\nu\), use the complex coefficient
+\(z_n(\nu)=\pi^{-1}\int e^{-in\theta}\,d\nu\). For \(\mu\),
+
+\[z_n(\mu)=\frac2\pi\sum_{j=0}^6m_j e^{-in\tau_j},
+\qquad z_{n+14}(\mu)=-z_n(\mu).\]
+
+Let \(c_n=|z_n(\mu)|\), \(n=1,3,5,7\). The seventh coefficient is purely
+imaginary. Closure and phase alignment, followed by integration by parts
+against \(\eta=P'\), give
+
+\[c_1\le T/\pi<T/3,\qquad c_7\le7T/\pi<7T/3.
+\tag{Q11}\]
+
+For the other two amplitudes, use the seven active angles \(t+2jp\).
+Their mean need not equal the fourteen-point mean, but its gap below
+\(G\) is at most \(2\gamma\). A zero-mean seven-vector whose entries are
+at most \(2\gamma\) has every normalized real Fourier coefficient
+amplitude at most \(4\gamma\): subtract \(2\gamma\) from all entries and
+use their zero sum.
+
+The curvature-to-leg convolution kernel is even and antipodal, and on
+\([0,\pi/2]\) is
+
+\[k(u)=
+\begin{cases}
+(\sin u-\tfrac12\cos u)/(2\sqrt2),&0\le u\le\pi/4,\\
+\cos u/(4\sqrt2),&\pi/4\le u\le\pi/2.
+\end{cases}\]
+
+It has Lipschitz constant \(\sqrt{5/32}<2/5\). The leg function produced
+by \(\eta=P'\) therefore has norm at most \((2/5)T\), and each of its
+seven-point Fourier amplitudes is at most \((4/5)T\).
+
+The point-mass response multipliers for the two nonrigid alias classes
+are
+
+\[\mathcal A_n=-2\sqrt2
+\sum_{\substack{k\in\mathbb Z\\n+14k\equiv3,5\ (8)}}
+\frac{(-1)^k e^{i(n+14k)t}}{(n+14k)^2-1},\qquad n=3,5.\]
+
+The elementary scalar certificate in the appendix below proves
+
+\[|\mathcal A_3|>1/3,\qquad |\mathcal A_5|>1/9.
+\tag{Q12}\]
+
+Only the corresponding alias class contributes to each sampled Fourier
+coefficient. Consequently,
+
+\[\boxed{c_3\le\frac{12}{5}T+12\gamma,\qquad
+c_5\le\frac{36}{5}T+36\gamma.}
+\tag{Q13}\]
+
+Discrete Fourier inversion on the seven switches also gives
+
+\[m_{\max}\le\frac\pi7(c_1+c_3+c_5+c_7/2)
+\le\frac{1221}{245}T+\frac{1056}{49}\gamma.
+\tag{Q14}\]
+
+\subsection*{6. Point-mass energy and cross
+term}\label{point-mass-energy-and-cross-term}
+
+The four alias classes are orthogonal for the energy. Their exact
+denominator sums are
+
+\[\begin{aligned}
+S_1&=(1-p\cot p)/4,\\
+S_3&=p(\cot p-\cot2p)/4,\\
+S_5&=p(\cot2p-\cot3p)/4,\\
+S_7&=p\cot3p/4.
+\end{aligned}\]
+
+The first sum omits the deleted first harmonic; the seventh sum counts
+each positive frequency once. The scalar certificate in the appendix
+gives
+
+\[\boxed{E_\mu\le .027c_1^2+.226c_3^2+.101c_5^2+.041c_7^2.}
+\tag{Q15}\]
+
+Here and below terminating decimals denote exact rationals.
+
+The full-circle energy kernel is, for \(0\le u\le\pi\),
+
+\[\mathcal K(u)=\frac{\cos u+(2u-\pi)\sin u}{4\pi},\]
+
+extended evenly and antipodally. Its derivative has absolute value at
+most \(1/4\). For the first alias class this gives the potential
+derivative bound \((\pi/2)c_1\). For classes three and five, solving
+between adjacent switch atoms gives the complex derivative
+
+\[-A_n\sin u+B_n\cos u,\quad
+A_n=\frac{p\sin p}{2(\cos p-\cos np)},\quad
+B_n=-\frac p2+i\frac{p\sin np}{2(\cos p-\cos np)}.\]
+
+Thus its norm is at most \(\sqrt{A_n^2+|B_n|^2}\), which is less than
+\(.42\) for \(n=3\) and \(.27\) for \(n=5\). The seventh class has half
+the source amplitude and derivative norm at most \(p/(4\cos(p/2))<.12\).
+Therefore
+
+\[\| (\mathcal K\mu)'\|_\infty
+\le\frac\pi2c_1+.42c_3+.27c_5+.12c_7.\]
+
+Integration by parts against \(\eta=P'\) yields
+
+\[|\langle\mu,\mathcal K\eta\rangle|
+\le T\left(\frac\pi2c_1+.42c_3+.27c_5+.12c_7\right).
+\tag{Q16}\]
+
+This is the single cross term in
+\(E=E_\mu+E_\eta+\langle\mu,\mathcal K\eta\rangle\).
+
+Substitution of (Q11), (Q13), and (Q14) into (Q10), (Q15), and (Q16)
+gives
+
+\[\begin{aligned}
+E\le\frac9{16}T^{3/2}
+&+\frac{105145777}{8820000}T^2
++\frac{527958}{6125}\gamma T
++\frac{4086}{25}\gamma^2\\
+&\le\boxed{\frac9{16}T^{3/2}+12T^2+100\gamma T+200\gamma^2.}
+\end{aligned}
+\tag{Q17}\]
+
+For auditing the critical coefficient, its three parts are
+\(76093/11250\) from point-mass energy, \(10989/7840\) from the
+unbalanced-tent correction, and \(9859/2625\) from the smooth cross
+term. Their sum is the displayed \(105145777/8820000<12\).
+
+\subsection*{7. Final absorption and
+equality}\label{final-absorption-and-equality}
+
+The case \(T=0\) is the reference body, as explained below. Assume
+\(T>0\). Since \(T<1/700\), we have \(\sqrt T<1/26\). Together with
+\(\gamma<3/5000\), equation (Q17) gives
+
+\[\begin{aligned}
+\frac{633}{500}E
+&\le \frac{633}{500}\left(\frac9{16\cdot26}+\frac{12}{700}\right)T
++\frac{633}{500}\left(\frac{100}{700}+\frac{600}{5000}\right)\gamma\\
+&=\frac{1786959}{36400000}T+\frac{29118}{87500}\gamma\\
+&<\frac T{20}+\frac9{10}\gamma.
+\end{aligned}\]
+
+This proves (Q9). If the curvature differs from the reference on a set
+of positive measure, then \(T>0\), and the final inequality is strict.
+If \(T=0\), then \(v=0\) almost everywhere, so the body is the reference
+heptagon up to translation and the initial phase rotation. This proves
+the quantitative full-body rigidity theorem, including its equality
+statement.
+
+All arguments apply to measurable curvature densities. Point-mass and
+primitive calculations may be read directly in the sense of
+distributions; the energy sums converge, the Green potentials are
+Lipschitz, and the primitive integration-by-parts identities are valid
+for bounded-variation functions.

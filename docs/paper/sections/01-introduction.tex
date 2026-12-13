@@ -1,0 +1,64 @@
+\section{Introduction}
+
+Linderholm asked whether every planar convex body of area one fits in a
+right triangle of area two \cite{linderholm,thaele}. The question has a
+negative answer in general \cite{seamons}. We determine the optimal
+area factors for bodies of constant width, both for arbitrary right
+triangles and for isosceles right triangles.
+
+For a compact convex planar set \(K\) with nonempty interior, define
+
+\[R_{\rm rt}(K)=\min_{\substack{T\supseteq K\\T\ {\rm right}}}\frac{A(T)}{A(K)},
+\qquad
+R_{\rm iso}(K)=\min_{\substack{T\supseteq K\\T\ {\rm right\ isosceles}}}
+\frac{A(T)}{A(K)}.\]
+ All areas are ordinary two-dimensional Lebesgue
+areas. The support construction below proves attainment of both minima.
+
+\begin{theorem}\label{thm:sharp} For every planar convex body of positive constant
+width,
+\[R_{\rm rt}(K)\le C_{\rm rt}=1.87596216939762040335\ldots,\qquad
+R_{\rm iso}(K)\le C_{\rm iso}=1.8841974735258338\ldots.\]
+ Both constants
+are best possible. For each inequality, equality holds exactly for
+regular Reuleaux heptagons up to positive scaling, translation, rotation
+or reflection.
+\end{theorem}
+
+For the exact constants, put
+
+\[\begin{gathered}
+L=\pi/14,\quad p=\pi/7,\quad A_7=(\pi-7\tan L)/2,\\
+a_7=4\sin^2L,\quad d=2\sin L\sin2p,\quad e=2\sin L\cos2p.
+\end{gathered}\]
+ Let \(z\) be
+the unique root in \((111/100,113/100)\) of
+
+\[\Phi(z)=z+\frac{z^2-1}{\sqrt{1+z^2}}-
+\frac{z^2-a_7}{\sqrt{z^2-2dz+a_7}}=0.\]
+ Then
+\[C_{\rm rt}=
+\frac{\bigl(\sqrt{1+z^2}+z-\sqrt{z^2-2dz+a_7}\bigr)^2}{2zA_7},\]
+ and
+
+\[C_{\rm iso}=
+\frac{\left(1+\sqrt2-
+\dfrac{\sqrt{2+4\sin^2(L/2)-4\sqrt2\sin L\sin(L/2)}}{2\cos L}\right)^2}
+{\pi-7\tan L}.\]
+
+The reference body is the intersection of the seven unit closed disks
+centered at the vertices of a regular heptagon of circumradius
+\(1/(2\cos L)\). Its support, constant width, actual area and optimal
+triangles are identified explicitly.
+
+The support-function reduction applies to nonsmooth bodies. It gives
+attainment and expresses both area ratios in terms of a bounded
+curvature density. The exact heptagon calculation identifies the optimal
+enclosures and the triangles used to test nearby bodies. Fourier bounds
+force any competitor into a regime where quantitative local rigidity
+applies. The right-triangle argument separately treats each interval of
+the seventh-curvature deficit. The isosceles proof uses a spectral
+proximity estimate tailored to the fixed aspect.
+
+Equation tags are local to their sections. The symbol $C_7$ denotes the
+heptagon ratio for the triangle class under consideration.
