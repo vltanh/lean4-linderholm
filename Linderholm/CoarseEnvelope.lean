@@ -60,8 +60,8 @@ theorem frequencyWeight_le_quadratic (K : ConvexBody)
     frequencyWeight K n ≤ ‖curvatureCoefficient K n‖ ^ 2 / 48 +
       12 * ‖supportCoefficient K n‖ ^ 2 := by
   have hs := sq_nonneg ‖curvatureCoefficient K n + (24 : ℝ) • supportCoefficient K n‖
-  rw [norm_add_sq_real, norm_smul, Real.norm_eq_abs, real_inner_smul_right] at hs
-  norm_num at hs
+  rw [norm_add_sq_real, norm_smul, Real.norm_eq_abs, mul_pow, real_inner_smul_right] at hs
+  norm_num only [abs_of_nonneg (show (0 : ℝ) ≤ 24 by norm_num)] at hs
   have he := RealFourier.complex_weight_identity K hw n
   change frequencyWeight K n =
     -inner ℝ (supportCoefficient K n) (curvatureCoefficient K n) at he
@@ -77,7 +77,8 @@ theorem visibleWeight_le_quadratic (K : ConvexBody)
   have h := Summable.tsum_le_tsum (fun m => frequencyWeight_le_quadratic K hw (8 * m + 3))
     (IntegerResidues.class_summable (frequencyWeight_summable K hw) 3) hu.summable
   rw [hu.tsum_eq] at h
-  unfold visibleWeight visibleEnergy VisibleSupport.supportEnergy supportCoefficient at h ⊢
+  unfold visibleWeight visibleEnergy VisibleSupport.supportEnergy
+  simp only [supportCoefficient] at h
   linarith
 
 theorem coarse_area_envelope_sharp (K : ConvexBody)
@@ -140,7 +141,7 @@ theorem completed_square_area_envelope (K : ConvexBody)
   have hbound : Real.pi * invisibleEnergy K / 448 +
       (Real.pi * isoscelesAmplitude K / 4) * y ≤
       Real.pi / 896 + 7 * Real.pi * d * isoscelesAmplitude K ^ 2 := by
-    apply (mul_le_mul_left hd).mp
+    apply (le_of_mul_le_mul_left _ hd)
     have hid : Real.pi * (y - 56 * d * isoscelesAmplitude K) ^ 2 =
         448 * (d * (Real.pi / 896 + 7 * Real.pi * d * isoscelesAmplitude K ^ 2) -
           d * (Real.pi * invisibleEnergy K / 448 +

@@ -52,9 +52,14 @@ theorem complexValue_add_int_pi (x : ℝ) (j : ℤ) :
   have hp : Function.Periodic
       (fun y : ℝ => twistedKernel (y : AddCircle Real.pi)) Real.pi := by
     intro y
+    change twistedKernel ((y + Real.pi : ℝ) : AddCircle Real.pi) =
+      twistedKernel (y : AddCircle Real.pi)
     rw [AddCircle.coe_add_period]
+  have hx := hp.int_mul j x
+  change twistedKernel ((x + (j : ℝ) * Real.pi : ℝ) : AddCircle Real.pi) =
+    twistedKernel (x : AddCircle Real.pi) at hx
   unfold complexValue
-  rw [hp.int_mul j x, ResidualTrig.phase_add]
+  rw [hx, ResidualTrig.phase_add]
   ring
 
 def cellIndex (x : ℝ) : ℤ := ⌊x / Real.pi⌋
@@ -78,7 +83,10 @@ theorem complexValue_right_derivative (x : ℝ) :
   have heq (y : ℝ) (hy : y ∈ Icc x (r + Real.pi)) :
       complexValue y = phase ((j : ℝ) * Real.pi) * (cell (y - r) : ℂ) := by
     have hc : y - r ∈ Icc 0 Real.pi := by
-      have hlow : r ≤ x := by dsimp [r, j]; linarith [hx.1]
+      have hlow : r ≤ x := by
+        have hc := hx.1
+        change 0 ≤ x - r at hc
+        linarith
       constructor <;> linarith [hy.1, hy.2]
     have hs := complexValue_add_int_pi (y - r) j
     have hy' : y - r + (j : ℝ) * Real.pi = y := by dsimp [r]; ring
@@ -111,7 +119,7 @@ theorem complexValue_lipschitz :
       y ⟨hxy, le_rfl⟩
   rw [dist_eq_norm, norm_sub_rev (complexValue x) (complexValue y), Real.dist_eq,
     abs_of_nonpos (sub_nonpos.mpr hxy), Real.toNNReal_of_nonneg (by positivity)]
-  convert h using 1 <;> ring
+  simpa only [NNReal.coe_mk, neg_sub] using h
 
 /-- The derivative estimate for the genuine full odd Green kernel. -/
 theorem kernel_lipschitz : LipschitzWith (1 / 4 : NNReal) kernel := by
@@ -119,6 +127,7 @@ theorem kernel_lipschitz : LipschitzWith (1 / 4 : NNReal) kernel := by
   intro x y
   have h := complexValue_lipschitz.dist_le_mul x y
   rw [Real.toNNReal_of_nonneg (by positivity), dist_eq_norm] at h
+  simp only [NNReal.coe_mk] at h
   have hr := Complex.abs_re_le_norm (complexValue x - complexValue y)
   rw [Complex.sub_re] at hr
   rw [Real.dist_eq, kernel, kernel, ← sub_div, abs_div,

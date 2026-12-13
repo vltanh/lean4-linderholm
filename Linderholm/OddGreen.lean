@@ -19,7 +19,7 @@ No summation identity is assumed.
 noncomputable section
 
 open Set MeasureTheory AddCircle
-open scoped BigOperators
+open scoped BigOperators ComplexConjugate
 
 namespace Linderholm.OddGreen
 
@@ -44,14 +44,20 @@ theorem cellD_continuous : Continuous cellD := by unfold cellD; fun_prop
 theorem cell_hasDerivAt (x : ℝ) : HasDerivAt cell (cellD x) x := by
   convert ((Real.hasDerivAt_cos x).add
     ((((hasDerivAt_id x).const_mul 2).sub_const Real.pi).mul
-      (Real.hasDerivAt_sin x))).div_const 4 using 1 <;>
-    simp only [cell, cellD] <;> ring
+      (Real.hasDerivAt_sin x))).div_const 4 using 1
+  · funext y
+    simp only [cell, Pi.add_apply, Pi.mul_apply, id] <;> ring
+  · simp only [cellD, id]
+    ring
 
 theorem cellD_hasDerivAt (x : ℝ) : HasDerivAt cellD (cellDD x) x := by
   convert ((Real.hasDerivAt_sin x).add
     ((((hasDerivAt_id x).const_mul 2).sub_const Real.pi).mul
-      (Real.hasDerivAt_cos x))).div_const 4 using 1 <;>
-    simp only [cellD, cellDD] <;> ring
+      (Real.hasDerivAt_cos x))).div_const 4 using 1
+  · funext y
+    simp only [cellD, Pi.add_apply, Pi.mul_apply, id] <;> ring
+  · simp only [cellDD, id]
+    ring
 
 theorem cell_ode (x : ℝ) : cellDD x + cell x = Real.cos x := by
   unfold cellDD cell
@@ -60,12 +66,12 @@ theorem cell_ode (x : ℝ) : cellDD x + cell x = Real.cos x := by
 @[simp] theorem cell_zero : cell 0 = 1 / 4 := by simp [cell]
 @[simp] theorem cell_pi : cell Real.pi = -1 / 4 := by simp [cell]
 @[simp] theorem cellD_zero : cellD 0 = -Real.pi / 4 := by simp [cellD]
-@[simp] theorem cellD_pi : cellD Real.pi = -Real.pi / 4 := by simp [cellD]
+@[simp] theorem cellD_pi : cellD Real.pi = -Real.pi / 4 := by simp [cellD]; ring
 
 def frequency (k : ℤ) : ℝ := 1 + 2 * (k : ℝ)
 def denominator (k : ℤ) : ℝ := frequency k ^ 2 - 1
 
-theorem phase_pi : phase Real.pi = -1 := by ext <;> simp [phase]
+theorem phase_pi : phase Real.pi = -1 := by apply Complex.ext <;> simp [phase]
 
 theorem character_endpoint (k : ℤ) : phase (-frequency k * Real.pi) = -1 := by
   rw [show -frequency k * Real.pi = -Real.pi + (-k : ℤ) * (2 * Real.pi) by
@@ -98,9 +104,11 @@ theorem cosinePrimitive_hasDerivAt (m x : ℝ) (hm : m ^ 2 - 1 ≠ 0) :
         (((m ^ 2 - 1 : ℝ) : ℂ))
   convert hd using 1
   · rfl
-  · rw [BlochGreen.derivative_numerator_algebra]
+  · simp only [Pi.add_apply, Pi.neg_apply, Complex.ofReal_neg]
+    rw [BlochGreen.derivative_numerator_algebra]
     push_cast
-    field_simp [hm]
+    have hd : (m : ℂ) ^ 2 - 1 ≠ 0 := by exact_mod_cast hm
+    rw [mul_div_cancel_right₀ _ hd]
 
 def cellPrimitive (m x : ℝ) : ℂ :=
   (phase (-m * x) * ((cellD x : ℂ) + Complex.I * (m : ℂ) * (cell x : ℂ)) -
@@ -125,9 +133,11 @@ theorem cellPrimitive_hasDerivAt (m x : ℝ) (hm : m ^ 2 - 1 ≠ 0) :
         _ = (-Complex.I * (m : ℂ) * e) * (D + Complex.I * (m : ℂ) * F) +
             e * (-F + Complex.I * (m : ℂ) * D) := by ring
         _ = _ := BlochGreen.derivative_numerator_algebra e F D m
+    simp only [Pi.add_apply]
     rw [ha]
     push_cast
-    field_simp [hm]
+    have hd : (m : ℂ) ^ 2 - 1 ≠ 0 := by exact_mod_cast hm
+    rw [mul_div_cancel_right₀ _ hd]
 
 theorem integral_nonresonant (k : ℤ) (h₀ : k ≠ 0) (hNegOne : k ≠ -1) :
     (∫ x in (0 : ℝ)..Real.pi, phase (-frequency k * x) * (cell x : ℂ)) =
@@ -143,8 +153,8 @@ theorem integral_nonresonant (k : ℤ) (h₀ : k ≠ 0) (hNegOne : k ≠ -1) :
   simp only [cellPrimitive, cosinePrimitive, character_endpoint, mul_zero,
     phase_zero, cell_zero, cell_pi, cellD_zero, cellD_pi, Real.sin_zero,
     Real.sin_pi, Real.cos_zero, Real.cos_pi]
+  unfold denominator
   push_cast
-  change _ = (Real.pi : ℂ) / (2 * (((frequency k : ℂ) ^ 2) - 1))
   have hd' : (frequency k : ℂ) ^ 2 - 1 ≠ 0 := by exact_mod_cast hd
   field_simp [hd']
   <;> ring
@@ -163,13 +173,15 @@ theorem resonantPrimitive_hasDerivAt (x : ℝ) :
   convert hd using 1
   · rfl
   · apply Complex.ext
-    · simp [cell, phase, Complex.mul_re, Complex.mul_im, Real.sin_two_mul,
+    · simp [cell, phase, Complex.mul_re, Complex.mul_im, Complex.cos_ofReal_re,
+        Complex.sin_ofReal_re, Real.sin_two_mul,
         Real.cos_two_mul, pow_two]
       ring
     · have hcos : Real.cos (2 * x) = 1 - 2 * Real.sin x ^ 2 := by
         rw [Real.cos_two_mul]
         nlinarith [Real.sin_sq_add_cos_sq x]
-      simp [cell, phase, Complex.mul_re, Complex.mul_im, Real.sin_two_mul,
+      simp [cell, phase, Complex.mul_re, Complex.mul_im, Complex.cos_ofReal_re,
+        Complex.sin_ofReal_re, Real.sin_two_mul,
         hcos, pow_two]
       ring
 
@@ -192,9 +204,12 @@ theorem integral_resonant :
 theorem integral_negative_resonant :
     (∫ x in (0 : ℝ)..Real.pi, phase x * (cell x : ℂ)) = 0 := by
   have h := congrArg star integral_resonant
-  rw [← RCLike.intervalIntegral_conj] at h
+  rw [Complex.star_def, ← intervalIntegral.intervalIntegral_conj] at h
+  have hphase (x : ℝ) : conj (phase (-x)) = phase x := by
+    change star (phase (-x)) = phase x
+    rw [← phase_neg, neg_neg]
   simpa only [map_mul, Complex.star_def, Complex.conj_ofReal,
-    ← phase_neg, neg_neg, map_zero] using h
+    hphase, map_zero] using h
 
 def coefficient (k : ℤ) : ℝ :=
   if k = 0 ∨ k = -1 then 0 else 1 / (2 * denominator k)
@@ -218,8 +233,7 @@ theorem circle_character (k : ℤ) (x : ℝ) :
   rw [fourier_coe_apply, phase_eq_exp]
   congr 1
   push_cast
-  field_simp [Real.pi_ne_zero]
-  ring
+  field_simp [Real.pi_ne_zero] <;> ring
 
 theorem twisted_character (k : ℤ) (x : ℝ) :
     fourier (-k) (x : AddCircle Real.pi) * twistedCell x =
@@ -236,7 +250,11 @@ theorem twistedKernel_coefficient (k : ℤ) :
     fourierCoeff twistedKernel k = (coefficient k : ℂ) := by
   change fourierCoeff (liftIoc Real.pi 0 twistedCell) k = _
   rw [fourierCoeff_liftIoc_eq, fourierCoeffOn_eq_integral]
-  simp only [zero_add, sub_zero, smul_eq_mul, real_smul]
+  simp only [zero_add, sub_zero, smul_eq_mul, Complex.real_smul]
+  have hperiod (x : ℝ) : @fourier (0 + Real.pi - 0) (-k) (x : AddCircle (0 + Real.pi - 0)) =
+      @fourier Real.pi (-k) (x : AddCircle Real.pi) :=
+    congrArg (fun p : ℝ => @fourier p (-k) (x : AddCircle p)) (by ring)
+  simp_rw [hperiod]
   simp_rw [twisted_character]
   by_cases h₀ : k = 0
   · subst k
@@ -280,7 +298,7 @@ theorem coefficient_reflected (k : ℕ) : coefficient (-(k + 1 : ℤ)) = coeffic
 theorem coefficients_summable : Summable coefficient := by
   have hp : Summable (fun k : ℕ => 1 / ((k : ℝ) + 1) ^ 2) := by
     simpa only [Nat.cast_add, Nat.cast_one] using
-      (summable_nat_add_iff 1).mpr (summable_one_div_nat_pow.mpr (show 1 < 2 by omega))
+      (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr (show 1 < 2 by omega))
   have hs : Summable (fun k : ℕ => coefficient (k + 1 : ℕ)) := by
     apply Summable.of_nonneg_of_le _ _ hp
     · intro k
@@ -294,7 +312,7 @@ theorem coefficients_summable : Summable coefficient := by
       rw [coefficient_nat_succ]
       apply one_div_le_one_div_of_le (by positivity)
       push_cast
-      nlinarith [sq_nonneg (k : ℝ)]
+      nlinarith [sq_nonneg (k : ℝ), Nat.cast_nonneg (α := ℝ) k]
   have hn : Summable (fun k : ℕ => coefficient k) := (summable_nat_add_iff 1).mp hs
   apply Summable.of_nat_of_neg_add_one hn
   simpa only [coefficient_reflected] using hn
@@ -302,7 +320,9 @@ theorem coefficients_summable : Summable coefficient := by
 theorem twistedKernel_coefficients_summable : Summable (fourierCoeff twistedKernel) := by
   have hc : Summable (fun k : ℤ => (coefficient k : ℂ)) :=
     Complex.summable_ofReal.mpr coefficients_summable
-  simpa only [twistedKernel_coefficient] using hc
+  rw [show fourierCoeff twistedKernel = (fun k => (coefficient k : ℂ)) from
+    funext twistedKernel_coefficient]
+  exact hc
 
 def complexValue (x : ℝ) : ℂ := phase x * twistedKernel (x : AddCircle Real.pi)
 def value (x : ℝ) : ℝ := (complexValue x).re
@@ -319,9 +339,10 @@ theorem complexValue_eq_cell {x : ℝ} (hx : x ∈ Icc 0 Real.pi) :
       change liftIoc Real.pi 0 twistedCell (0 : AddCircle Real.pi) = _
       rw [← AddCircle.coe_period Real.pi,
         liftIoc_coe_apply (show Real.pi ∈ Ioc 0 (0 + Real.pi) by
-          simpa only [zero_add] using And.intro Real.pi_pos le_rfl)]
+          exact ⟨Real.pi_pos, by simp⟩)]
       exact twistedCell_endpoints.symm
-    · exact liftIoc_coe_apply ⟨lt_of_le_of_ne hx.1 (Ne.symm hx₀), by simpa using hx.2⟩
+    · change liftIoc Real.pi 0 twistedCell (x : AddCircle Real.pi) = _
+      exact liftIoc_coe_apply ⟨lt_of_le_of_ne hx.1 (Ne.symm hx₀), by simpa using hx.2⟩
   unfold complexValue
   rw [hlift, twistedCell, ← mul_assoc, phase_mul_neg, one_mul]
 
@@ -330,11 +351,12 @@ theorem complexValue_hasSum (x : ℝ) :
   have h := (has_pointwise_sum_fourier_series_of_summable
     twistedKernel_coefficients_summable (x : AddCircle Real.pi)).mul_left (phase x)
   convert h using 1
-  funext k
-  rw [twistedKernel_coefficient, smul_eq_mul, circle_character]
-  rw [show frequency k * x = x + 2 * (k : ℝ) * x by unfold frequency; ring,
-    ResidualTrig.phase_add]
-  ring
+  · funext k
+    rw [twistedKernel_coefficient, smul_eq_mul, circle_character]
+    rw [show frequency k * x = x + 2 * (k : ℝ) * x by unfold frequency; ring,
+      ResidualTrig.phase_add]
+    ring
+  · rfl
 
 /-- The absolutely convergent, positive odd-frequency series at every real
 argument. This is the full kernel, with no unproved alias summation premise. -/
@@ -366,18 +388,18 @@ theorem value_hasSum (x : ℝ) :
   simp only [Finset.sum_range_one, Nat.cast_zero, hc₀,
     mul_zero, zero_mul, sub_zero] at hs
   convert hs using 1
-  funext k
-  rw [coefficient_nat_succ]
-  have hd : (((2 * k + 3 : ℕ) : ℝ) ^ 2 - 1) ≠ 0 := by
-    have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    push_cast
-    nlinarith
-  have he : ((2 * (k + 1) + 1 : ℕ) : ℝ) = ((2 * k + 3 : ℕ) : ℝ) := by
-    push_cast
-    ring
-  rw [he]
-  field_simp [hd]
-  <;> ring
+  · funext k
+    rw [coefficient_nat_succ]
+    have hd : (((2 * k + 3 : ℕ) : ℝ) ^ 2 - 1) ≠ 0 := by
+      have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+      push_cast
+      nlinarith
+    have he : ((2 * (k + 1) + 1 : ℕ) : ℝ) = ((2 * k + 3 : ℕ) : ℝ) := by
+      push_cast
+      ring
+    rw [he]
+    field_simp [hd] <;> ring
+  · rfl
 
 /-- The requested closed form on the complete interval, including 0 and π. -/
 theorem cell_hasSum {x : ℝ} (hx : x ∈ Icc 0 Real.pi) :

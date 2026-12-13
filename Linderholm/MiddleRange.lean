@@ -95,7 +95,7 @@ theorem denominator_checks :
     0 < (Expr.bounds MiddleConstants.boxes
       (MiddleConstants.slopeNumeratorExpr 0 * MiddleConstants.denominatorExpr 1 -
         MiddleConstants.slopeNumeratorExpr 1 * MiddleConstants.denominatorExpr 0)).lower := by
-  decide
+  decide +kernel
 
 theorem denominator_pos {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
     0 < denominator z j := by
@@ -138,12 +138,16 @@ theorem common_crossing {z : ℝ} (hz : RootSpecification z) :
         interceptNumerator z 0 * denominator z 1) /
       (slopeNumerator z 0 * denominator z 1 -
         slopeNumerator z 1 * denominator z 0) := by
-    rfl
+    simp only [crossing, MiddleConstants.crossingExpr, Expr.value_div, Expr.value_sub,
+      Expr.value_mul, denominator, slopeNumerator, interceptNumerator]
   have hfirst : line z 1 (crossing z) = line z 0 (crossing z) := by
+    have hx : crossing z *
+        (slopeNumerator z 0 * denominator z 1 - slopeNumerator z 1 * denominator z 0) =
+        interceptNumerator z 1 * denominator z 0 - interceptNumerator z 0 * denominator z 1 := by
+      rw [he, div_mul_cancel₀ _ hd]
     dsimp [line]
-    rw [he]
-    field_simp [h0, h1, hd]
-    <;> ring
+    apply (div_eq_div_iff h1 h0).mpr
+    linear_combination -hx
   have hcancel (j : Fin 3) (e : ℝ) : denominator z j * line z j e =
       slopeNumerator z j * e + interceptNumerator z j := by
     dsimp [line]
@@ -211,7 +215,10 @@ theorem gap_convex (z : ℝ) (high : Bool) (cap : Fin 3) : ChordConvex (gap z hi
       (heptagonArea / heptagonH z ^ 2) * W p ^ 2 +
       (if high then 9 * Real.pi * (2 - Real.sqrt 2) else 0) * G p ^ 2) = gap z high cap := by
     funext p
-    dsimp [gap, middleGap, L, W, X, Y, G, kappa, MiddleConstants.kappaExpr, MiddleConstants.values, Expr.value]
+    have hk : kappa z = 81 * Real.pi / 14000 := by
+      norm_num [kappa, MiddleConstants.kappaExpr, MiddleConstants.values, Expr.value]
+    dsimp [gap, middleGap, L, W, X, Y, G]
+    rw [hk]
     cases high <;> simp <;> ring
   rwa [heq] at h
 

@@ -51,8 +51,9 @@ theorem weighted_series_le {q : ℕ → ℝ} (hq : ∀ k, 0 ≤ q k)
     if k ∈ Finset.range m then (1 / denominator k - 1 / denominator m) * q k else 0
   have hc : HasSum correction
       (∑ k ∈ Finset.range m, (1 / denominator k - 1 / denominator m) * q k) := by
-    have h := hasSum_sum_of_ne_finset_zero (s := Finset.range m)
-      (f := correction) (by intro k hk; simp [correction, hk])
+    have h : HasSum correction (∑ k ∈ Finset.range m, correction k) :=
+      hasSum_sum_of_ne_finset_zero (s := Finset.range m)
+      (f := correction) (by intro k hk; simp only [correction, if_neg hk])
     have he : (∑ k ∈ Finset.range m, correction k) =
         ∑ k ∈ Finset.range m, (1 / denominator k - 1 / denominator m) * q k := by
       apply Finset.sum_congr rfl
@@ -73,10 +74,10 @@ theorem weighted_series_le {q : ℕ → ℝ} (hq : ∀ k, 0 ≤ q k)
       have hd := denominator_mono hmk
       have hdiv : q k / denominator k ≤ q k / denominator m :=
         div_le_div_of_nonneg_left (hq k) (denominator_pos m) hd
-      simpa only [correction, if_neg hk, add_zero, one_div, div_eq_mul_inv, mul_comm] using hdiv
+      simpa only [correction, if_neg hk, add_zero, div_eq_mul_inv, one_mul, mul_comm] using hdiv
   have h := Summable.tsum_le_tsum hp hw hu.summable
   rw [hu.tsum_eq] at h
-  simpa only [one_div, div_eq_mul_inv, mul_comm] using h
+  simpa only [div_eq_mul_inv, one_mul, mul_comm] using h
 
 theorem actual_cutoff_energy (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) (m : ℕ) :
     areaDeficit K 1 ≤ Real.pi / (4 * denominator m) +
@@ -91,7 +92,7 @@ theorem actual_cutoff_energy (K : ConvexBody) (hw : HasConstantWidth K.carrier 1
   have hdivide := div_le_div_of_nonneg_right hbudget (denominator_pos m).le
   have hbound : (∑' k, q k / denominator k) ≤ (1 / 2 : ℝ) / denominator m +
       ∑ k ∈ Finset.range m, (1 / denominator k - 1 / denominator m) * q k :=
-    h.trans (add_le_add_right hdivide _)
+    h.trans (add_le_add hdivide le_rfl)
   have hweighted := mul_le_mul_of_nonneg_left hbound
     (show 0 ≤ Real.pi / 2 by positivity)
   rw [area_deficit_eq_series K hw]
@@ -128,7 +129,7 @@ theorem actual_cutoff_amplitude (K : ConvexBody) (hw : HasConstantWidth K.carrie
     areaDeficit K 1 ≤ Real.pi / (4 * denominator m) +
       (Real.pi / 2) * ∑ k ∈ Finset.range m,
         (1 / denominator k - 1 / denominator m) * u (2 * k + 3) ^ 2 := by
-  refine (actual_cutoff_energy K hw m).trans (add_le_add_left ?_ _)
+  refine (actual_cutoff_energy K hw m).trans (add_le_add le_rfl ?_)
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   apply Finset.sum_le_sum
   intro k hk

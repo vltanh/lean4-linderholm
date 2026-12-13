@@ -2,6 +2,7 @@ module
 
 public import Linderholm.ResidualCoefficients
 public import Linderholm.ResidualRecovery
+public import Mathlib.Analysis.PSeries
 
 @[expose] public section
 
@@ -13,9 +14,8 @@ the circle of length pi/7.  Its Fourier coefficients are evaluated by an
 explicit antiderivative, including both endpoint terms.  Absolute
 summability then gives the everywhere convergent series (B7).
 
-The denominator and summability hypotheses below are discharged for all
-four residual harmonics.  No Fourier-series identity is assumed.  Source
-draft only: this file has not been compiled.
+The residual harmonics have positive denominators and absolutely
+summable coefficients.
 -/
 
 noncomputable section
@@ -34,10 +34,10 @@ open IntervalCertificate
 local instance : Fact (0 < heptagonP) := ⟨by unfold heptagonP; positivity⟩
 
 theorem phase_zero : phase 0 = 1 := by
-  ext <;> simp [phase]
+  apply Complex.ext <;> simp [phase]
 
 theorem phase_neg (x : ℝ) : phase (-x) = star (phase x) := by
-  ext <;> simp [phase]
+  apply Complex.ext <;> simp [phase]
 
 theorem phase_neg_mul (x : ℝ) : phase (-x) * phase x = 1 := by
   rw [← ResidualTrig.phase_add]
@@ -48,12 +48,15 @@ theorem phase_mul_neg (x : ℝ) : phase x * phase (-x) = 1 := by
   exact phase_neg_mul x
 
 theorem phase_eq_exp (x : ℝ) : phase x = Complex.exp ((x : ℂ) * Complex.I) := by
-  ext <;> simp [phase, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+  apply Complex.ext <;> simp only [phase, Complex.exp_ofReal_mul_I_re,
+    Complex.exp_ofReal_mul_I_im]
 
 theorem phase_continuous : Continuous phase := by
   have he : phase = fun x : ℝ => (Real.cos x : ℂ) + Complex.I * (Real.sin x : ℂ) := by
     funext x
-    ext <;> simp [phase]
+    apply Complex.ext <;> simp only [phase, Complex.add_re, Complex.add_im,
+      Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, zero_mul, mul_zero, one_mul, add_zero, zero_add, sub_zero]
   rw [he]
   fun_prop
 
@@ -61,7 +64,9 @@ theorem phase_hasDerivAt (x : ℝ) :
     HasDerivAt phase (Complex.I * phase x) x := by
   have he : phase = fun x : ℝ => (Real.cos x : ℂ) + Complex.I * (Real.sin x : ℂ) := by
     funext x
-    ext <;> simp [phase]
+    apply Complex.ext <;> simp only [phase, Complex.add_re, Complex.add_im,
+      Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, zero_mul, mul_zero, one_mul, add_zero, zero_add, sub_zero]
   rw [he]
   convert (Real.hasDerivAt_cos x).ofReal_comp.add
     ((Real.hasDerivAt_sin x).ofReal_comp.const_mul Complex.I) using 1
@@ -70,11 +75,16 @@ theorem phase_hasDerivAt (x : ℝ) :
 theorem phase_scaled_hasDerivAt (m x : ℝ) :
     HasDerivAt (fun y : ℝ => phase (-m * y))
       (-Complex.I * (m : ℂ) * phase (-m * x)) x := by
-  convert (phase_hasDerivAt (-m * x)).comp x
-    ((hasDerivAt_id x).const_mul (-m)) using 1 <;> push_cast <;> ring
+  have hx : HasDerivAt (fun y : ℝ => -m * y) (-m) x := by
+    simpa using (hasDerivAt_id x).const_mul (-m)
+  convert (phase_hasDerivAt (-m * x)).scomp x hx using 1
+  · rfl
+  · simp only [Complex.real_smul]
+    push_cast
+    ring
 
 theorem phase_int_period (k : ℤ) : phase ((k : ℝ) * (2 * Real.pi)) = 1 := by
-  ext
+  apply Complex.ext
   · simp [phase]
   · simpa [phase] using Real.sin_int_mul_two_pi_sub (0 : ℝ) k
 
@@ -104,13 +114,19 @@ theorem cell_hasDerivAt (n : ℕ) (x : ℝ) :
     HasDerivAt (cell n) (cellDerivative n x) x := by
   convert ((Real.hasDerivAt_cos x).ofReal_comp.const_mul (greenA n : ℂ)).add
     ((Real.hasDerivAt_sin x).ofReal_comp.const_mul (greenB n)) using 1
-  simp [cell, cellDerivative] <;> ring
+  · rfl
+  · unfold cellDerivative
+    push_cast
+    ring
 
 theorem cellDerivative_hasDerivAt (n : ℕ) (x : ℝ) :
     HasDerivAt (cellDerivative n) (-cell n x) x := by
   convert ((Real.hasDerivAt_sin x).ofReal_comp.const_mul (-(greenA n : ℂ))).add
     ((Real.hasDerivAt_cos x).ofReal_comp.const_mul (greenB n)) using 1
-  simp [cell, cellDerivative] <;> ring
+  · rfl
+  · unfold cell
+    push_cast
+    ring
 
 theorem cell_zero (n : ℕ) : cell n 0 = (greenA n : ℂ) := by simp [cell]
 theorem cellDerivative_zero (n : ℕ) : cellDerivative n 0 = greenB n := by
@@ -121,10 +137,10 @@ theorem cell_endpoint (n : ℕ) (hn : gap n ≠ 0) :
     cell n heptagonP = phase ((n : ℝ) * heptagonP) * (greenA n : ℂ) := by
   apply Complex.ext
   all_goals
-    simp [cell, greenA, greenB, phase, Complex.mul_re, Complex.mul_im]
-    field_simp [hn]
-    unfold gap
-    ring
+    simp only [cell, greenA, greenB, phase, Complex.add_re, Complex.add_im,
+      Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+      mul_zero, zero_mul, sub_zero, add_zero, zero_add]
+    field_simp [hn] <;> unfold gap <;> ring
 
 /-- The derivative jump across the cell is exactly minus the cell length. -/
 theorem cellDerivative_endpoint (n : ℕ) (hn : gap n ≠ 0) :
@@ -136,10 +152,13 @@ theorem cellDerivative_endpoint (n : ℕ) (hn : gap n ≠ 0) :
   have h₂' := congrArg (fun y : ℝ => heptagonP * y) h₂
   apply Complex.ext
   all_goals
-    simp [cellDerivative, greenA, greenB, phase, Complex.mul_re, Complex.mul_im]
+    simp only [cellDerivative, greenA, greenB, phase, Complex.add_re, Complex.add_im,
+      Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.ofReal_re,
+      Complex.ofReal_im, mul_zero, zero_mul, sub_zero, add_zero, zero_add]
     field_simp [hn]
     unfold gap
-    nlinarith
+    simp only [mul_comm heptagonP (n : ℝ)]
+    nlinarith [h₁', h₂']
 
 def gapExpr (n : ℕ) : IntervalCertificate.Expr :=
   (qExpr.powExpr 2).re - (qExpr.powExpr (2 * n)).re
@@ -152,7 +171,7 @@ theorem gapExpr_value (z : ℝ) (n : ℕ) :
     Real.cos ((2 : ℝ) * heptagonL) at h₁
   change IntervalCertificate.Expr.value (inputValues z) (qExpr.powExpr (2 * n)).re =
     Real.cos (((2 * n : ℕ) : ℝ) * heptagonL) at h₂
-  simp only [gapExpr, IntervalCertificate.Expr.value]
+  simp only [gapExpr, IntervalCertificate.Expr.value_sub]
   rw [h₁, h₂]
   unfold gap heptagonP heptagonL
   push_cast
@@ -163,7 +182,7 @@ theorem residual_gap_checks :
       IntervalCertificate.Expr.safe inputBoxes (gapExpr (Certificate.residualHarmonic h)) = true ∧
       0 < (IntervalCertificate.Expr.bounds inputBoxes
         (gapExpr (Certificate.residualHarmonic h))).lower := by
-  decide
+  decide +kernel
 
 /-- The Green denominators are nonzero for the actual four frequencies. -/
 theorem residual_gap_pos (h : Fin 4) : 0 < gap (Certificate.residualHarmonic h) := by
@@ -176,7 +195,7 @@ theorem residual_gap_pos (h : Fin 4) : 0 < gap (Certificate.residualHarmonic h) 
       ((IntervalCertificate.Expr.bounds inputBoxes
         (gapExpr (Certificate.residualHarmonic h))).lower : ℝ) := by
     exact_mod_cast (residual_gap_checks h).2
-  exact hq.trans_le hb.1
+  simpa only [Rat.cast_zero] using hq.trans_le hb.1
 
 def frequency (n : ℕ) (k : ℤ) : ℝ := (n : ℝ) + 14 * (k : ℝ)
 def denominator (n : ℕ) (k : ℤ) : ℝ := frequency n k ^ 2 - 1
@@ -231,9 +250,11 @@ theorem antiderivative_hasDerivAt (n : ℕ) (m x : ℝ) (hm : m ^ 2 - 1 ≠ 0) :
         (((m ^ 2 - 1 : ℝ) : ℂ))
   convert hd using 1
   · rfl
-  · rw [derivative_numerator_algebra]
+  · simp only [Pi.add_apply]
+    rw [derivative_numerator_algebra]
     push_cast
-    field_simp [hm]
+    have hden : (m : ℂ) ^ 2 - 1 ≠ 0 := by exact_mod_cast hm
+    rw [mul_div_cancel_right₀ _ hden]
 
 /-- The full endpoint calculation behind (B7). -/
 theorem integral_cell_character (n : ℕ) (k : ℤ)
@@ -309,7 +330,13 @@ theorem twistedKernel_coefficient (n : ℕ) (hgap : gap n ≠ 0) (k : ℤ)
     fourierCoeff (twistedKernel n hgap) k = ((1 / denominator n k : ℝ) : ℂ) := by
   change fourierCoeff (liftIoc heptagonP 0 (twistedCell n)) k = _
   rw [fourierCoeff_liftIoc_eq, fourierCoeffOn_eq_integral]
-  simp only [zero_add, sub_zero, smul_eq_mul, real_smul]
+  simp only [zero_add, sub_zero, smul_eq_mul, Complex.real_smul]
+  have hperiod (x : ℝ) : @fourier (0 + heptagonP - 0) (-k) (x : AddCircle (0 + heptagonP - 0)) =
+      @fourier heptagonP (-k) (x : AddCircle heptagonP) := by
+    exact congrArg (fun p : ℝ => @fourier p (-k) (x : AddCircle p)) (by ring)
+  simp_rw [hperiod]
+  change ((1 / heptagonP : ℝ) : ℂ) *
+    (∫ x in (0 : ℝ)..heptagonP, fourier (-k) (x : AddCircle heptagonP) * twistedCell n x) = _
   simp_rw [character_twistedCell]
   rw [integral_cell_character n k hgap hd]
   have hp : heptagonP ≠ 0 := by unfold heptagonP; positivity
@@ -345,14 +372,14 @@ theorem denominators_summable {n : ℕ} (hlo : 3 ≤ n) (hhi : n ≤ 11) :
     Summable (fun k : ℤ => 1 / denominator n k) := by
   have hp : Summable (fun k : ℕ => 1 / ((k : ℝ) + 1) ^ 2) := by
     simpa only [Nat.cast_add, Nat.cast_one] using
-      (summable_nat_add_iff 1).mpr (summable_one_div_nat_pow.mpr (show 1 < 2 by omega))
+      (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr (show 1 < 2 by omega))
   apply Summable.of_nat_of_neg_add_one
-  · apply Summable.of_nonneg_of_le (fun k => (one_div_pos.mpr
+  · apply Summable.of_nonneg_of_le (fun k : ℕ => (one_div_pos.mpr
       (denominator_pos hlo hhi (k : ℤ))).le) _ hp
     intro k
     exact one_div_le_one_div_of_le (by positivity) (denominator_nat_lower hlo k)
-  · apply Summable.of_nonneg_of_le (fun k => (one_div_pos.mpr
-      (denominator_pos hlo hhi (-(k + 1 : ℤ)))).le) _ hp
+  · apply Summable.of_nonneg_of_le (fun k : ℕ => (one_div_pos.mpr
+      (denominator_pos hlo hhi (-((k : ℤ) + 1)))).le) _ hp
     intro k
     exact one_div_le_one_div_of_le (by positivity) (denominator_neg_lower hhi k)
 
@@ -380,9 +407,10 @@ theorem green_eq_cell (n : ℕ) (hgap : gap n ≠ 0) {x : ℝ}
       change liftIoc heptagonP 0 (twistedCell n) (0 : AddCircle heptagonP) = _
       rw [← AddCircle.coe_period heptagonP,
         liftIoc_coe_apply (show heptagonP ∈ Ioc 0 (0 + heptagonP) by
-          constructor <;> simp only [zero_add]; positivity)]
+          exact ⟨by unfold heptagonP; positivity, by simp⟩)]
       exact (twistedCell_endpoints n hgap).symm
-    · exact liftIoc_coe_apply ⟨lt_of_le_of_ne hx.1 (Ne.symm hx0), by simpa using hx.2⟩
+    · change liftIoc heptagonP 0 (twistedCell n) (x : AddCircle heptagonP) = _
+      exact liftIoc_coe_apply ⟨lt_of_le_of_ne hx.1 (Ne.symm hx0), by simpa using hx.2⟩
   unfold green
   rw [hlift, twistedCell, ← mul_assoc, phase_mul_neg, one_mul]
 
@@ -395,18 +423,19 @@ theorem green_hasSum {n : ℕ} (hlo : 3 ≤ n) (hhi : n ≤ 11)
     (kernel_coefficients_summable hlo hhi hgap) (x : AddCircle heptagonP)
   have hm := h.mul_left (phase ((n : ℝ) * x))
   convert hm using 1
-  funext k
-  rw [twistedKernel_coefficient n hgap k (denominator_pos hlo hhi k).ne',
-    smul_eq_mul, cell_character]
-  push_cast
-  have he : phase (frequency n k * x) =
-      phase ((n : ℝ) * x) * phase (14 * (k : ℝ) * x) := by
-    rw [← ResidualTrig.phase_add]
-    congr 1
-    unfold frequency
+  · funext k
+    rw [twistedKernel_coefficient n hgap k (denominator_pos hlo hhi k).ne',
+      smul_eq_mul, cell_character]
+    push_cast
+    have he : phase (frequency n k * x) =
+        phase ((n : ℝ) * x) * phase (14 * (k : ℝ) * x) := by
+      rw [← ResidualTrig.phase_add]
+      congr 1
+      unfold frequency
+      ring
+    rw [he]
     ring
-  rw [he]
-  ring
+  · rfl
 
 theorem green_add_int_period (n : ℕ) (hgap : gap n ≠ 0) (x : ℝ) (j : ℤ) :
     green n hgap (x + (j : ℝ) * heptagonP) =
@@ -414,9 +443,14 @@ theorem green_add_int_period (n : ℕ) (hgap : gap n ≠ 0) (x : ℝ) (j : ℤ) 
   have hp : Function.Periodic
       (fun y : ℝ => twistedKernel n hgap (y : AddCircle heptagonP)) heptagonP := by
     intro y
+    change twistedKernel n hgap ((y + heptagonP : ℝ) : AddCircle heptagonP) =
+      twistedKernel n hgap (y : AddCircle heptagonP)
     rw [AddCircle.coe_add_period]
+  have hx := hp.int_mul j x
+  change twistedKernel n hgap ((x + (j : ℝ) * heptagonP : ℝ) : AddCircle heptagonP) =
+    twistedKernel n hgap (x : AddCircle heptagonP) at hx
   unfold green
-  rw [hp.int_mul j x,
+  rw [hx,
     show (n : ℝ) * (x + (j : ℝ) * heptagonP) =
       (n : ℝ) * (j : ℝ) * heptagonP + (n : ℝ) * x by ring,
     ResidualTrig.phase_add]
@@ -504,7 +538,10 @@ theorem projectedTriangle_shift (n : ℕ) (hgap : gap n ≠ 0)
       phase (-((n : ℝ) * (j : ℝ) * heptagonP)) * projectedTriangle n hgap t α θ := by
   have he (a : ℝ) : a - (θ + (j : ℝ) * heptagonP) =
       (a - θ) + ((-j : ℤ) : ℝ) * heptagonP := by push_cast; ring
-  simp only [projectedTriangle, he, green_add_int_period, Int.cast_neg]
+  unfold projectedTriangle
+  rw [he, he, he, green_add_int_period n hgap _ (-j), green_add_int_period n hgap _ (-j),
+    green_add_int_period n hgap _ (-j)]
+  simp only [Int.cast_neg]
   rw [show (n : ℝ) * -(j : ℝ) * heptagonP = -((n : ℝ) * (j : ℝ) * heptagonP) by ring]
   ring
 
@@ -533,7 +570,9 @@ theorem projectedTriangle_reflection {n : ℕ} (hlo : 3 ≤ n) (hhi : n ≤ 11)
     ring
   unfold projectedTriangle
   rw [Real.cos_pi_div_two_sub, Real.sin_pi_div_two_sub, h₁, h₂, h₃]
-  simp only [green_add_int_period, green_neg hlo hhi hgap,
+  rw [green_add_int_period n hgap _ 3, green_add_int_period n hgap _ 3,
+    green_add_int_period n hgap _ 3]
+  simp only [green_neg hlo hhi hgap,
     Int.cast_ofNat, star_add, star_neg, star_mul, Complex.star_def,
     Complex.conj_ofReal]
   ring
@@ -558,7 +597,7 @@ theorem weightedTerm_norm_integral {n : ℕ} (hlo : 3 ≤ n) (hhi : n ≤ 11)
       (∫ x, |w x| ∂μ) / denominator n k := by
   simp only [weightedTerm, norm_div, norm_mul, Complex.norm_real,
     Real.norm_eq_abs, ResidualRecovery.phase_norm, mul_one,
-    abs_of_pos (denominator_pos hlo hhi k), div_eq_mul_inv,
+    abs_of_pos (denominator_pos hlo hhi k), div_eq_mul_inv, norm_inv,
     integral_mul_const]
 
 /-- All exchanges of the infinite alias series and the curvature integral

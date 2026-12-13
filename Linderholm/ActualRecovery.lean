@@ -29,6 +29,7 @@ open scoped BigOperators
 open BlochGreen BlochResidualIdentification ResidualRecovery Certificate
 open RealFourier SevenPointConvolution
 open ResidualTrig (phase)
+open ResidualCoefficients (mixImag)
 
 def referenceStep (θ : ℝ) : ℝ := if 0 ≤ Real.cos (7 * θ) then -1 / 2 else 1 / 2
 
@@ -50,7 +51,7 @@ theorem referenceStep_periodic : Function.Periodic referenceStep (2 * heptagonP)
 
 theorem referenceStep_full_periodic : Function.Periodic referenceStep (2 * Real.pi) := by
   have h := referenceStep_periodic.nat_mul 7
-  have he : (7 : ℝ) * (2 * heptagonP) = 2 * Real.pi := by unfold heptagonP; ring
+  have he : ((7 : ℕ) : ℝ) * (2 * heptagonP) = 2 * Real.pi := by unfold heptagonP; norm_num; ring
   simpa only [he] using h
 
 def deviation (K : ConvexBody) (θ : ℝ) : ℝ := centeredCurvature K 1 θ - referenceStep θ
@@ -86,9 +87,10 @@ theorem weighted_deviation_intervalIntegrable (K : ConvexBody)
     (hw : HasConstantWidth K.carrier 1) :
     IntervalIntegrable (fun θ => |deviation K θ| * |Real.cos (7 * θ)|)
       volume 0 (2 * Real.pi) := by
-  apply bounded_intervalIntegrable
+  apply bounded_intervalIntegrable (C := 1)
     ((deviation_measurable K).abs.mul (by fun_prop))
   intro θ
+  change abs (abs (deviation K θ) * abs (Real.cos (7 * θ))) ≤ 1
   rw [abs_mul, abs_abs, abs_abs]
   exact (mul_le_mul (deviation_abs_le K hw θ) (Real.abs_cos_le_one _)
     (abs_nonneg _) (by norm_num)).trans_eq (by norm_num)
@@ -166,6 +168,8 @@ theorem reference_residual_integral_zero (z : ℝ) (h : Fin 4) :
   have hp : Function.Periodic
       (fun θ => (referenceStep θ : ℂ) * globalResidual z h θ) (2 * Real.pi) := by
     intro θ
+    change (referenceStep (θ + 2 * Real.pi) : ℂ) * globalResidual z h (θ + 2 * Real.pi) =
+      (referenceStep θ : ℂ) * globalResidual z h θ
     rw [referenceStep_full_periodic θ, globalResidual_periodic z h θ]
   have he (θ : ℝ) : (referenceStep (θ + 2 * heptagonP) : ℂ) *
       globalResidual z h (θ + 2 * heptagonP) =
@@ -198,7 +202,7 @@ theorem density_residual_intervalIntegrable {f : ℝ → ℝ} {C : ℝ}
   have hi : IntervalIntegrable (fun θ => (f θ : ℂ)) volume 0 (2 * Real.pi) := by
     apply complexBounded_intervalIntegrable (Complex.continuous_ofReal.measurable.comp hf)
     intro θ
-    simpa only [Complex.norm_real, Real.norm_eq_abs] using hb θ
+    simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using hb θ
   exact hi.mul_continuousOn (globalResidual_continuous z h).continuousOn
 
 theorem deviation_residual_integral (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
@@ -295,8 +299,7 @@ theorem phase_coefficient (K : ConvexBody) (n : ℕ) :
   simp only [Complex.real_smul]
   push_cast
   have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  field_simp [hp]
-  ring
+  field_simp [hp] <;> ring
 
 theorem curvature_phase_intervalIntegrable (K : ConvexBody)
     (hw : HasConstantWidth K.carrier 1) (n : ℕ) :
@@ -306,7 +309,8 @@ theorem curvature_phase_intervalIntegrable (K : ConvexBody)
       volume 0 (2 * Real.pi) := by
     apply complexBounded_intervalIntegrable (complexCenteredCurvature_measurable K 1)
     intro θ
-    simpa only [Complex.norm_real, Real.norm_eq_abs] using centeredCurvature_abs_le K hw θ
+    simpa only [complexCenteredCurvature, Complex.norm_real, Real.norm_eq_abs] using
+      centeredCurvature_abs_le K hw θ
   exact hr.mul_continuousOn (BlochGreen.phase_continuous.comp (by fun_prop)).continuousOn
 
 def correction (K : ConvexBody) (z : ℝ) (h : Fin 4) : ℂ :=
@@ -346,9 +350,15 @@ theorem integrated_residual_formula (K : ConvexBody)
     funext θ
     rw [globalResidual_formula hz h θ]
     ring
+  have hplus : IntervalIntegrable
+      (fun θ => (centeredCurvature K 1 θ : ℂ) * actualProjected z h θ)
+      volume 0 (2 * Real.pi) := hi₁
+  have hminus : IntervalIntegrable
+      (fun θ => (centeredCurvature K 1 θ : ℂ) * actualReflectedProjected z h θ)
+      volume 0 (2 * Real.pi) := hi₂
   rw [he, intervalIntegral.integral_sub
-    ((hi₁.const_mul _).add (hi₂.const_mul _)) hi₃,
-    intervalIntegral.integral_add (hi₁.const_mul _) (hi₂.const_mul _),
+    ((hplus.const_mul _).add (hminus.const_mul _)) hi₃,
+    intervalIntegral.integral_add (hplus.const_mul _) (hminus.const_mul _),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
   calc
     _ = mix h * ((1 / Real.pi : ℂ) * ∫ θ in (0 : ℝ)..2 * Real.pi,
@@ -399,7 +409,7 @@ theorem actual_recovery (K : ConvexBody)
       spread K z at hrec
   rw [norm_neg, (multipliers_norm z h).1, norm_mul] at hrec
   norm_num at hrec
-  exact hrec.trans (add_le_add_left hfactor _)
+  exact hrec.trans (add_le_add le_rfl hfactor)
 
 theorem actual_four_recovery_bounds (K : ConvexBody)
     (hw : HasConstantWidth K.carrier 1) {z : ℝ} (hz : RootSpecification z) :

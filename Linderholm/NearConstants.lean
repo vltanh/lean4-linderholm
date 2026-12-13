@@ -51,7 +51,7 @@ theorem parameter_checks : ∀ j : Fin 4,
     Expr.safe MiddleConstants.boxes (parameterExpr j) = true ∧
     (parameterBox j).lower ≤ (Expr.bounds MiddleConstants.boxes (parameterExpr j)).lower ∧
     (Expr.bounds MiddleConstants.boxes (parameterExpr j)).upper ≤ (parameterBox j).upper := by
-  decide
+  decide +kernel
 
 theorem parameters_contained {z : ℝ} (hz : RootSpecification z) (j : Fin 4) :
     (parameterBox j).Contains (parameters z j) := by

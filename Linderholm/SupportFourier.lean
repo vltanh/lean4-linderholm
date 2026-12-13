@@ -52,7 +52,7 @@ theorem support_coefficients_norm_summable (K : ConvexBody)
     Summable (fun n : ℤ => ‖complexCoefficient (centeredSupport K 1) n‖) := by
   have hp : Summable (fun k : ℕ => 1 / ((k : ℝ) + 1) ^ 2) := by
     simpa only [Nat.cast_add, Nat.cast_one] using
-      (summable_nat_add_iff 1).mpr (summable_one_div_nat_pow.mpr (show 1 < 2 by omega))
+      (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr (show 1 < 2 by omega))
   have htail : Summable (fun k : ℕ =>
       ‖complexCoefficient (centeredSupport K 1) ((k + 2 : ℕ) : ℤ)‖) :=
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (support_coefficient_tail_bound K hw) hp
@@ -87,8 +87,11 @@ theorem liftIoc_of_periodic {E : Type*} {f : ℝ → E}
 
 theorem circleSupport_coe (K : ConvexBody) (t : ℝ) :
     circleSupport K (t : AddCircle (2 * Real.pi)) = (centeredSupport K 1 t : ℂ) := by
+  change AddCircle.liftIoc (2 * Real.pi) 0 (fun u => (centeredSupport K 1 u : ℂ))
+    (t : AddCircle (2 * Real.pi)) = _
   apply liftIoc_of_periodic
   intro u
+  change (centeredSupport K 1 (u + 2 * Real.pi) : ℂ) = (centeredSupport K 1 u : ℂ)
   rw [centeredSupport_periodic K 1 u]
 
 theorem circleSupport_coefficient (K : ConvexBody) (n : ℤ) :

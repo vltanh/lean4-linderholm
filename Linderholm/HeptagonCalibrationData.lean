@@ -68,6 +68,7 @@ theorem knotUnit_phase {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
   · change CExpr.value (inputValues z) (qExpr * (angleUnitExpr 0).conj) = _
     rw [CExpr.value_mul, CExpr.value_conj, qExpr_value, angleUnit_phase hz, ← phase_sub]
     congr 1
+    change heptagonL - knotAngle z 0 = knot z 2
     have h := (knot_complement z).2
     linarith
 
@@ -86,6 +87,7 @@ theorem knot_mem_half_cell {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
   · exact knotAngle_mem_half_cell hz 2
   · have h := knotAngle_mem_half_cell hz 0
     have he := (knot_complement z).2
+    change knot z 2 ∈ Ioo 0 heptagonL
     constructor <;> linarith [h.1, h.2]
 
 theorem angle_checks : ∀ j : Fin 3,
@@ -93,7 +95,7 @@ theorem angle_checks : ∀ j : Fin 3,
       knotLower j - knotLower j ^ 3 / 6 + knotLower j ^ 5 / 100 <
         (Expr.bounds inputBoxes (knotUnitExpr j).im).lower ∧
       (Expr.bounds inputBoxes (knotUnitExpr j).im).upper <
-        knotUpper j - knotUpper j ^ 3 / 6 := by decide
+        knotUpper j - knotUpper j ^ 3 / 6 := by decide +kernel
 
 theorem knot_bounds {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
     (knotLower j : ℝ) < knot z j ∧ knot z j < (knotUpper j : ℝ) := by
@@ -161,9 +163,12 @@ theorem alpha_imag_value (z : ℝ) :
 
 theorem factorExpr_value (z : ℝ) :
     Expr.value (inputValues z) factorExpr = calibrationFactor z := by
-  simp only [factorExpr, areaExpr, hExpr, Expr.value, inputValues, calibrationFactor,
+  simp [factorExpr, areaExpr, hExpr, Expr.value, inputValues, calibrationFactor,
     heptagonArea, heptagonH, HeptagonRoot.U, HeptagonRoot.V, Real.tan_eq_sin_div_cos]
-  ring
+  <;> ring
+
+private theorem value_neg_expr (v : Fin 7 → ℝ) (a : Expr) :
+    Expr.value v (-a) = -Expr.value v a := rfl
 
 theorem scalarExpr_value {z : ℝ} (hz : RootSpecification z) (j : Fin 5) :
     Expr.value (inputValues z) (scalarExpr j) = scalarValue z j := by
@@ -171,21 +176,21 @@ theorem scalarExpr_value {z : ℝ} (hz : RootSpecification z) (j : Fin 5) :
   · exact alpha_real_value z
   · exact alpha_imag_value z
   · change Expr.value (inputValues z) omegaExpr = omega z
-    simp only [omegaExpr, Expr.value, alpha_real_value, alpha_imag_value,
-      knot_imag_value hz, inputValues, omega, (knot_complement z).2]
     have h := congrArg Complex.im (angleUnit_phase hz 0)
-    exact congrArg (fun q : ℝ =>
-      (-Real.cos (heptagonAlpha z) * Real.sin (knot z 1) +
-        Real.sin (heptagonAlpha z) * Real.sin (knot z 0) + q) / Real.cos heptagonL) h
+    change Expr.value (inputValues z) (angleUnitExpr 0).im = Real.sin (knotAngle z 0) at h
+    simp only [omegaExpr, Expr.value_div, Expr.value_add, Expr.value_mul, value_neg_expr,
+      alpha_real_value, alpha_imag_value, knot_imag_value hz, h, omega, (knot_complement z).2]
+    simp [Expr.value, inputValues]
   · change Expr.value (inputValues z) terminalExpr = terminal z
-    simp only [terminalExpr, Expr.value, alpha_real_value, alpha_imag_value,
-      knot_real_value hz, inputValues, terminal]
+    simp only [terminalExpr, Expr.value_div, Expr.value_add, Expr.value_mul, value_neg_expr,
+      alpha_real_value, alpha_imag_value, knot_real_value hz, terminal]
+    simp [Expr.value, inputValues]
   · exact factorExpr_value z
 
 theorem scalar_checks : ∀ j : Fin 5,
     Expr.safe inputBoxes (scalarExpr j) = true ∧
       (scalarBox j).lower < (Expr.bounds inputBoxes (scalarExpr j)).lower ∧
-      (Expr.bounds inputBoxes (scalarExpr j)).upper < (scalarBox j).upper := by decide
+      (Expr.bounds inputBoxes (scalarExpr j)).upper < (scalarBox j).upper := by decide +kernel
 
 theorem scalar_bounds {z : ℝ} (hz : RootSpecification z) (j : Fin 5) :
     ((scalarBox j).lower : ℝ) < scalarValue z j ∧
@@ -253,7 +258,7 @@ theorem endpointWExpr_value {z : ℝ} (hz : RootSpecification z) (j : Fin 4) :
     rw [CExpr.value_conj, knotUnit_phase hz, knotUnit_phase hz, ← phase_sub] at h
     exact congrArg Complex.im h
   fin_cases j <;>
-    simp only [endpointWExpr, endpointW, Expr.value, hω, hD, hk, hdiff,
+    simp [endpointWExpr, endpointW, hω, hD, hk, hdiff,
       knot_real_value hz, alpha_real_value]
 
 theorem endpointGapExpr_value {z : ℝ} (hz : RootSpecification z) (j : Fin 4) :
@@ -262,13 +267,15 @@ theorem endpointGapExpr_value {z : ℝ} (hz : RootSpecification z) (j : Fin 4) :
         (11 / 250 : ℝ) * (heptagonL - endpointLower j) := by
   have hcos : Expr.value (inputValues z) (endpointCosExpr j) = Real.cos (endpoint z j) := by
     fin_cases j <;> simp [endpointCosExpr, endpoint, Expr.value, knot_real_value hz]
-  simp only [endpointGapExpr, Expr.value, factorExpr_value, endpointWExpr_value hz, hcos]
+  simp only [endpointGapExpr, Expr.value_sub, Expr.value_div, Expr.value_mul,
+    factorExpr_value, endpointWExpr_value hz, hcos]
+  norm_num [Expr.value]
   simp [inputValues, reference, heptagonCircumradius, heptagonL]
   <;> ring
 
 theorem endpoint_checks : ∀ j : Fin 4,
     Expr.safe inputBoxes (endpointGapExpr j) = true ∧
-      0 < (Expr.bounds inputBoxes (endpointGapExpr j)).lower := by decide
+      0 < (Expr.bounds inputBoxes (endpointGapExpr j)).lower := by decide +kernel
 
 /-- Four strict inequalities at the actual active switches, rather than
 assumptions about a numerical calibration table. -/

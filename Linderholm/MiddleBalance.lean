@@ -81,7 +81,7 @@ theorem scalar_checks : ∀ j : Fin 6,
     Expr.safe MiddleConstants.boxes (scalarExpr j) = true ∧
     (scalarBox j).lower ≤ (Expr.bounds MiddleConstants.boxes (scalarExpr j)).lower ∧
     (Expr.bounds MiddleConstants.boxes (scalarExpr j)).upper ≤ (scalarBox j).upper := by
-  decide
+  decide +kernel
 
 theorem scalar_bounds {z : ℝ} (hz : RootSpecification z) (j : Fin 6) :
     (scalarBox j).Contains (scalarValue z j) := by
@@ -96,10 +96,7 @@ theorem cap_nonneg {e g G : ℝ} (he : 0 ≤ e) (hg : 0 ≤ g) (hG : 0 ≤ G) :
   have hk : 0 ≤ visibleCoefficient := by unfold visibleCoefficient; positivity
   unfold cap capValue
   norm_num
-  change 0 ≤ min ((6 / 5 : ℝ) * e + 300 * g)
-    (min ((653 / 400 : ℝ) * e + (137 / 4 : ℝ) * g + 30 * visibleCoefficient * G)
-      ((3 / 2 : ℝ) * e + 56 * visibleCoefficient * G))
-  exact le_min (by positivity) (le_min (by positivity) (by positivity))
+  exact ⟨by positivity, by positivity, by positivity⟩
 
 theorem cap_le (e g G : ℝ) (j : Fin 3) :
     cap e g G ≤ capValue j Real.pi (Real.sqrt 2) e g G := by
@@ -111,12 +108,12 @@ theorem cap_le (e g G : ℝ) (j : Fin 3) :
 theorem cap_secant {z e g u v : ℝ} (hz : RootSpecification z) (huv : u ≤ v) :
     cap e g u ≤ cap e g v ∧ cap e g v - cap e g u ≤ capSlope * (v - u) := by
   have hk := scalar_bounds hz 0
-  change 0 ≤ visibleCoefficient ∧ visibleCoefficient ≤ 373 / 1000 at hk
+  norm_num [scalarBox, scalarValue, Interval.Contains] at hk
+  unfold visibleCoefficient at hk
   have hmono (j : Fin 3) :
       capValue j Real.pi (Real.sqrt 2) e g u ≤
         capValue j Real.pi (Real.sqrt 2) e g v := by
     fin_cases j <;> norm_num [capValue]
-    all_goals change _ + _ * visibleCoefficient * u ≤ _ + _ * visibleCoefficient * v
     all_goals nlinarith [mul_nonneg hk.1 (sub_nonneg.mpr huv)]
   have hupper (j : Fin 3) :
       capValue j Real.pi (Real.sqrt 2) e g v ≤
@@ -132,15 +129,16 @@ theorem cap_secant {z e g u v : ℝ} (hz : RootSpecification z) (huv : u ≤ v) 
         (capValue 0 Real.pi (Real.sqrt 2) e g u + capSlope * (v - u))
         (min (capValue 1 Real.pi (Real.sqrt 2) e g u + capSlope * (v - u))
           (capValue 2 Real.pi (Real.sqrt 2) e g u + capSlope * (v - u))) =
-        cap e g u + capSlope * (v - u) := by simp [cap]
+        cap e g u + capSlope * (v - u) := by simp only [cap, min_add_add_right]
     rw [heq] at h
+    change cap e g v ≤ _ at h
     linarith
 
 theorem cap_le_ceiling {z e g G : ℝ} (hz : RootSpecification z)
     (he : e ≤ 1 / 6) (hG0 : 0 ≤ G) (hG1 : G ≤ ceiling) :
     cap e g G ≤ capCeiling := by
   have hk := scalar_bounds hz 0
-  change 0 ≤ visibleCoefficient ∧ visibleCoefficient ≤ 373 / 1000 at hk
+  norm_num [scalarBox, scalarValue, Interval.Contains] at hk
   have h := cap_le e g G 2
   change cap e g G ≤ (3 / 2 : ℝ) * e + 56 * visibleCoefficient * G at h
   have hprod := mul_le_mul hk.2 hG1 hG0 (by norm_num : (0 : ℝ) ≤ 373 / 1000)
@@ -163,26 +161,22 @@ theorem envelope_secant {z e g u v : ℝ} (hz : RootSpecification z)
       envelope high e g v - envelope high e g u ≤ (14 / 25 : ℝ) * (v - u) := by
   have hcu := cap_nonneg he.1 hg hu
   have hcv := cap_nonneg he.1 hg (hu.trans huv)
-  have hcaps := cap_secant hz huv
-  have hcmax := cap_le_ceiling hz he.2 (hu.trans huv) hv
+  have hcaps := cap_secant (e := e) (g := g) hz huv
+  have hcmax := cap_le_ceiling (g := g) hz he.2 (hu.trans huv) hv
   have hsquare := square_secant hcu hcaps.1 hcmax (sub_nonneg.mpr huv)
     (show 0 ≤ capSlope by norm_num [capSlope]) hcaps.2
   have hq := scalar_bounds hz 2
   have hη := scalar_bounds hz 1
   have hH := scalar_bounds hz 3
-  change 0 ≤ qWeight ∧ qWeight ≤ 13 * (22 / 7) / 2880 at hq
-  change 0 ≤ eta ∧ eta ≤ 163 / 1000 at hη
-  change 0 ≤ highWeight ∧ highWeight ≤ 9 * (22 / 7) * (293 / 500) at hH
+  norm_num [scalarBox, scalarValue, Interval.Contains] at hq hη hH
   have hquad : 0 ≤ cap e g v ^ 2 - cap e g u ^ 2 := by nlinarith
-  have hqbound := mul_le_mul hq.2 hsquare hquad (by norm_num :
-    (0 : ℝ) ≤ 13 * (22 / 7) / 2880)
+  have hqbound := mul_le_mul hq.2 hsquare hquad (by norm_num)
   have hlinear := mul_le_mul_of_nonneg_right hη.2 (sub_nonneg.mpr huv)
   have hGquad : 0 ≤ v ^ 2 - u ^ 2 := by nlinarith
   have hGbound : v ^ 2 - u ^ 2 ≤ 2 * ceiling * (v - u) := by
     have hprod := mul_nonneg (sub_nonneg.mpr huv) (show 0 ≤ 2 * ceiling - u - v by linarith)
     nlinarith
-  have hHbound := mul_le_mul hH.2 hGbound hGquad (by norm_num :
-    (0 : ℝ) ≤ 9 * (22 / 7) * (293 / 500))
+  have hHbound := mul_le_mul hH.2 hGbound hGquad (by norm_num)
   have hqpos := mul_nonneg hq.1 hquad
   have hηpos := mul_nonneg hη.1 (sub_nonneg.mpr huv)
   have hHpos := mul_nonneg hH.1 hGquad
@@ -200,8 +194,8 @@ theorem envelope_difference (e g G : ℝ) :
 
 theorem envelope_match (e g : ℝ) : envelope true e g threshold = envelope false e g threshold := by
   have h := envelope_difference e g threshold
-  simp only [sub_self, zero_pow, mul_zero, sub_eq_zero] at h
-  exact h
+  apply sub_eq_zero.mp
+  simpa only [sub_self, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero] using h
 
 theorem threshold_bounds : 0 ≤ threshold ∧ threshold ≤ ceiling := by
   have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
@@ -232,8 +226,7 @@ theorem iso_secant {z u v : ℝ} (hz : RootSpecification z)
     (9 / 10 : ℝ) * (v - u) ≤ isoRequired z v - isoRequired z u := by
   have hb := scalar_bounds hz 4
   have hC := scalar_bounds hz 5
-  change 1707 / 1000 ≤ isoscelesBeta ∧ isoscelesBeta ≤ 2 at hb
-  change 1 ≤ rightConstantAt z ∧ rightConstantAt z ≤ 469 / 250 at hC
+  norm_num [scalarBox, scalarValue, Interval.Contains] at hb hC
   have hCp : 0 < rightConstantAt z := by linarith
   have hfactor : (9 / 10 : ℝ) ≤
       (2 * isoscelesBeta - u - v) / (2 * rightConstantAt z) := by
@@ -261,7 +254,7 @@ theorem offset_eq (z : ℝ) :
     Expr.value, isoscelesBeta]
 
 theorem kappa_eq (z : ℝ) : MiddleRange.kappa z = 81 * Real.pi / 14000 := by
-  rfl
+  norm_num [MiddleRange.kappa, MiddleConstants.kappaExpr, MiddleConstants.values, Expr.value]
 
 theorem balance_required_eq {z : ℝ} (hz : RootSpecification z) (e g : ℝ) :
     isoRequired z (MiddleRange.balance z e g) = rightRequired z e g := by
@@ -297,15 +290,21 @@ theorem balance_mem {z e g : ℝ} (hz : RootSpecification z)
   have hk : 0 ≤ MiddleRange.kappa z := by rw [kappa_eq]; positivity
   have hB := (MiddleConstants.coordinates_contained hz 1).2.2
   rw [MiddleRange.balancedCoordinate_eq] at hB
-  change (balancedGBox 1).Contains (MiddleRange.balance z MiddleRange.upper 0) at hB
+  simp only [MiddleConstants.epsilonCoordinate, MiddleConstants.gammaCoordinate,
+    MiddleConstants.epsilonExpr, MiddleConstants.gammaExpr] at hB
+  norm_num [Expr.value, MiddleRange.upper] at hB ⊢
   have hBpos : 0 < MiddleRange.balance z MiddleRange.upper 0 := by
     have hl : (0 : ℝ) < (balancedGBox 1).lower := by
       norm_num [balancedGBox, scaledBox]
     exact hl.trans_le hB.1
   have hI := (MiddleConstants.coordinates_contained hz 8).2.2
   rw [MiddleRange.balancedCoordinate_eq] at hI
-  change (balancedGBox 8).Contains
-    (MiddleRange.balance z MiddleRange.lower (MiddleRange.top z MiddleRange.lower)) at hI
+  have hv := congrArg (fun p : ℝ × ℝ => MiddleRange.balance z p.1 p.2)
+    (MiddleRange.vertex_coordinates z 8)
+  change MiddleRange.balance z MiddleRange.lower (MiddleRange.top z MiddleRange.lower) =
+    MiddleRange.balance z (MiddleConstants.epsilonCoordinate z 8)
+      (MiddleConstants.gammaCoordinate z 8) at hv
+  rw [← hv] at hI
   have hIlt : MiddleRange.balance z MiddleRange.lower
       (MiddleRange.top z MiddleRange.lower) < ceiling := by
     have hu : ((balancedGBox 8).upper : ℝ) < ceiling := by

@@ -41,7 +41,8 @@ def derivativeSqExpr (n : ℕ) : Expr :=
 def energyExpr (j : Fin 3) : Expr :=
   Expr.var 0 / Expr.const (if j = 2 then 4 else 2) * aExpr (mode j)
 
-theorem pExpr_value (z : ℝ) : Expr.value (inputValues z) pExpr = heptagonP := rfl
+theorem pExpr_value (z : ℝ) : Expr.value (inputValues z) pExpr = heptagonP := by
+  norm_num [pExpr, Expr.value, inputValues, heptagonP]
 
 theorem power_imag_value (z : ℝ) (n : ℕ) :
     Expr.value (inputValues z) (qExpr.powExpr (2 * n)).im = Real.sin ((n : ℝ) * heptagonP) := by
@@ -57,22 +58,29 @@ theorem power_imag_value (z : ℝ) (n : ℕ) :
 theorem aExpr_value (z : ℝ) (n : ℕ) : Expr.value (inputValues z) (aExpr n) = greenA n := by
   have h := power_imag_value z 1
   norm_num only [Nat.mul_one, Nat.cast_one, one_mul] at h
-  simp only [aExpr, Expr.value, pExpr_value, gapExpr_value, h, greenA]
+  simp only [aExpr, Expr.value_div, Expr.value_mul, Expr.value_nat, pExpr_value,
+    gapExpr_value, h, greenA, Nat.cast_ofNat]
+  norm_num [Expr.value]
 
 theorem bExpr_value (z : ℝ) (n : ℕ) : Expr.value (inputValues z) (bExpr n) = (greenB n).im := by
-  simp only [bExpr, Expr.value, pExpr_value, gapExpr_value, power_imag_value, greenB]
+  simp only [bExpr, Expr.value_div, Expr.value_mul, Expr.value_nat, pExpr_value,
+    gapExpr_value, power_imag_value, greenB, Nat.cast_ofNat]
+  norm_num [Expr.value]
 
 theorem derivativeSqExpr_value (z : ℝ) (n : ℕ) :
     Expr.value (inputValues z) (derivativeSqExpr n) = (greenA n) ^ 2 + ‖greenB n‖ ^ 2 := by
-  simp only [derivativeSqExpr, Expr.value, aExpr_value, bExpr_value, pExpr_value]
+  simp only [derivativeSqExpr, Expr.value_add, Expr.value_mul, Expr.value_div,
+    Expr.value_nat, aExpr_value, bExpr_value, pExpr_value, Nat.cast_ofNat]
   rw [← Complex.normSq_eq_norm_sq]
   simp only [Complex.normSq_apply, greenB]
+  norm_num [Expr.value]
   ring
 
 theorem energyExpr_value (z : ℝ) (j : Fin 3) :
     Expr.value (inputValues z) (energyExpr j) =
       (Real.pi / (if j = 2 then 4 else 2)) * greenA (mode j) := by
-  fin_cases j <;> simp [energyExpr, Expr.value, aExpr_value, inputValues]
+  rw [energyExpr, Expr.value_mul, aExpr_value]
+  fin_cases j <;> norm_num [Expr.value_div, Expr.value, inputValues]
 
 theorem data_checks : ∀ j : Fin 3,
     Expr.safe inputBoxes (gapExpr (mode j)) = true ∧
@@ -80,7 +88,7 @@ theorem data_checks : ∀ j : Fin 3,
     Expr.safe inputBoxes (derivativeSqExpr (mode j)) = true ∧
     (Expr.bounds inputBoxes (derivativeSqExpr (mode j))).upper < derivativeBound j ^ 2 ∧
     Expr.safe inputBoxes (energyExpr j) = true ∧
-    (Expr.bounds inputBoxes (energyExpr j)).upper < energyBound j := by decide
+    (Expr.bounds inputBoxes (energyExpr j)).upper < energyBound j := by decide +kernel
 
 theorem mode_gap_pos (j : Fin 3) : 0 < gap (mode j) := by
   obtain ⟨z, hz, _⟩ := existsUnique_rootSpecification
@@ -150,20 +158,23 @@ theorem green_right_derivative (n : ℕ) (hn : gap n ≠ 0) (x : ℝ) :
   have heq (y : ℝ) (hy : y ∈ Icc x (r + heptagonP)) :
       green n hn y = phase ((n : ℝ) * (j : ℝ) * heptagonP) * cell n (y - r) := by
     have hc : y - r ∈ Icc 0 heptagonP := by
-      have hlow : r ≤ x := by dsimp [r, j]; linarith [hx.1]
+      have hlow : r ≤ x := by
+        have hc := hx.1
+        change 0 ≤ x - r at hc
+        linarith
       constructor <;> linarith [hy.1, hy.2]
     have hs := green_add_int_period n hn (y - r) j
     have hy' : y - r + (j : ℝ) * heptagonP = y := by dsimp [r]; ring
     rw [hy', green_eq_cell n hn hc] at hs
     exact hs
-  have hd := ((cell_hasDerivAt n (x - r)).comp x ((hasDerivAt_id x).sub_const r)).const_mul
+  have hd := ((cell_hasDerivAt n (x - r)).scomp x ((hasDerivAt_id x).sub_const r)).const_mul
     (phase ((n : ℝ) * (j : ℝ) * heptagonP))
   have hh : (green n hn) =ᶠ[𝓝[Ici x] x]
       (fun y => phase ((n : ℝ) * (j : ℝ) * heptagonP) * cell n (y - r)) := by
     filter_upwards [Icc_mem_nhdsGE hxr] with y hy
     exact heq y hy
   have h := hd.hasDerivWithinAt.congr_of_eventuallyEq hh (heq x ⟨le_rfl, hxr.le⟩)
-  simpa only [rightDerivative, cellCoordinate, j, r, mul_one] using h
+  simpa only [rightDerivative, cellCoordinate, j, r, one_smul] using h
 
 theorem green_lipschitz_of_cell_bound (n : ℕ) (hn : gap n ≠ 0) {C : NNReal}
     (hC : ∀ x, ‖cellDerivative n x‖ ≤ C) : LipschitzWith C (green n hn) := by

@@ -12,7 +12,6 @@ The finite character expansion is integrated against normalized Haar measure.
 Its zero-frequency terms are evaluated exactly through degree fourteen.
 This supplies the actual moment identities needed by the polynomial
 majorant; no numerical quadrature or sampled trigonometric values occur.
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -24,35 +23,34 @@ namespace Linderholm.JointHarmonicIntegration
 
 open MeasureTheory AddCircle
 open scoped BigOperators
-open Linderholm.OctagonalFourier (Circle)
 
 local instance : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
 
-theorem character_norm (n : ℤ) (x : Circle) : ‖fourier n x‖ = 1 := by
+theorem character_norm (n : ℤ) (x : OctagonalFourier.Circle) : ‖fourier n x‖ = 1 := by
   rw [fourier_apply]
   exact _root_.Circle.norm_coe _
 
 theorem character_integrable (n : ℤ) :
-    Integrable (fun x : Circle => fourier n x) haarAddCircle := by
+    Integrable (fun x : OctagonalFourier.Circle => fourier n x) haarAddCircle := by
   apply Integrable.of_bound (fourier n).continuous.aestronglyMeasurable 1
   exact Filter.Eventually.of_forall fun x => (character_norm n x).le
 
 theorem integral_character (n : ℤ) :
-    (∫ x : Circle, fourier n x ∂haarAddCircle) = if n = 0 then 1 else 0 := by
+    (∫ x : OctagonalFourier.Circle, fourier n x ∂haarAddCircle) = if n = 0 then 1 else 0 := by
   by_cases hn : n = 0
   · simp [hn, fourier_zero]
   · rw [if_neg hn]
     exact integral_eq_zero_of_add_right_eq_neg
       (fourier_add_half_inv_index hn (show (0 : ℝ) < 2 * Real.pi by positivity))
 
-theorem character_index_nat_mul (n : ℤ) (j : ℕ) (x : Circle) :
+theorem character_index_nat_mul (n : ℤ) (j : ℕ) (x : OctagonalFourier.Circle) :
     fourier (n * (j : ℤ)) x = fourier n x ^ j := by
   induction j with
   | zero => simp [fourier_zero]
   | succ j ih =>
       rw [Nat.cast_succ, mul_add, mul_one, fourier_add, ih, pow_succ]
 
-def pair (n : ℤ) (a b : ℂ) (x : Circle) : ℂ :=
+def pair (n : ℤ) (a b : ℂ) (x : OctagonalFourier.Circle) : ℂ :=
   a * fourier n x + b * fourier (-n) x
 
 def termCoefficient (N j : ℕ) (a b : ℂ) : ℂ :=
@@ -61,7 +59,7 @@ def termCoefficient (N j : ℕ) (a b : ℂ) : ℂ :=
 def termFrequency (n : ℤ) (N j : ℕ) : ℤ := n * (2 * (j : ℤ) - N)
 
 /-- The ordinary binomial theorem in the character algebra. -/
-theorem pair_pow (n : ℤ) (a b : ℂ) (N : ℕ) (x : Circle) :
+theorem pair_pow (n : ℤ) (a b : ℂ) (N : ℕ) (x : OctagonalFourier.Circle) :
     pair n a b x ^ N =
       ∑ j ∈ Finset.range (N + 1),
         termCoefficient N j a b * fourier (termFrequency n N j) x := by
@@ -95,7 +93,7 @@ def productCoefficient (i j : ℕ) (a b c d : ℂ) (rs : ℕ × ℕ) : ℂ :=
 def productFrequency (i j : ℕ) (rs : ℕ × ℕ) : ℤ :=
   termFrequency 7 i rs.1 + termFrequency 9 j rs.2
 
-theorem pair_product_expansion (i j : ℕ) (a b c d : ℂ) (x : Circle) :
+theorem pair_product_expansion (i j : ℕ) (a b c d : ℂ) (x : OctagonalFourier.Circle) :
     pair 7 a b x ^ i * pair 9 c d x ^ j =
       ∑ rs ∈ productIndexSet i j,
         productCoefficient i j a b c d rs * fourier (productFrequency i j rs) x := by
@@ -112,12 +110,12 @@ theorem pair_product_expansion (i j : ℕ) (a b c d : ℂ) (x : Circle) :
 
 theorem character_sum_integrable {ι : Type*} (s : Finset ι)
     (c : ι → ℂ) (n : ι → ℤ) :
-    Integrable (fun x : Circle => ∑ i ∈ s, c i * fourier (n i) x) haarAddCircle :=
+    Integrable (fun x : OctagonalFourier.Circle => ∑ i ∈ s, c i * fourier (n i) x) haarAddCircle :=
   integrable_finsetSum s (fun i _ => (character_integrable (n i)).const_mul (c i))
 
 theorem integral_character_sum {ι : Type*} (s : Finset ι)
     (c : ι → ℂ) (n : ι → ℤ) :
-    (∫ x : Circle, (∑ i ∈ s, c i * fourier (n i) x) ∂haarAddCircle) =
+    (∫ x : OctagonalFourier.Circle, (∑ i ∈ s, c i * fourier (n i) x) ∂haarAddCircle) =
       ∑ i ∈ s, c i * (if n i = 0 then 1 else 0) := by
   rw [integral_finsetSum s (fun i _ => (character_integrable (n i)).const_mul (c i))]
   simp_rw [integral_const_mul, integral_character]
@@ -127,9 +125,9 @@ def mixedMoment (i j : ℕ) (a b c d : ℂ) : ℂ :=
     productCoefficient i j a b c d rs * (if productFrequency i j rs = 0 then 1 else 0)
 
 theorem pair_product_integrable (i j : ℕ) (a b c d : ℂ) :
-    Integrable (fun x : Circle => pair 7 a b x ^ i * pair 9 c d x ^ j)
+    Integrable (fun x : OctagonalFourier.Circle => pair 7 a b x ^ i * pair 9 c d x ^ j)
       haarAddCircle := by
-  have he : (fun x : Circle => pair 7 a b x ^ i * pair 9 c d x ^ j) =
+  have he : (fun x : OctagonalFourier.Circle => pair 7 a b x ^ i * pair 9 c d x ^ j) =
       fun x => ∑ rs ∈ productIndexSet i j,
         productCoefficient i j a b c d rs * fourier (productFrequency i j rs) x :=
     funext (pair_product_expansion i j a b c d)
@@ -137,7 +135,7 @@ theorem pair_product_integrable (i j : ℕ) (a b c d : ℂ) :
   exact character_sum_integrable _ _ _
 
 theorem integral_pair_product (i j : ℕ) (a b c d : ℂ) :
-    (∫ x : Circle, pair 7 a b x ^ i * pair 9 c d x ^ j ∂haarAddCircle) =
+    (∫ x : OctagonalFourier.Circle, pair 7 a b x ^ i * pair 9 c d x ^ j ∂haarAddCircle) =
       mixedMoment i j a b c d := by
   simp_rw [pair_product_expansion]
   exact integral_character_sum _ _ _
@@ -146,7 +144,7 @@ def twoPairMoment (N : ℕ) (a b c d : ℂ) : ℂ :=
   ∑ i ∈ Finset.range (N + 1), (Nat.choose N i : ℂ) * mixedMoment i (N - i) a b c d
 
 theorem integral_two_pair_power (N : ℕ) (a b c d : ℂ) :
-    (∫ x : Circle, (pair 7 a b x + pair 9 c d x) ^ N ∂haarAddCircle) =
+    (∫ x : OctagonalFourier.Circle, (pair 7 a b x + pair 9 c d x) ^ N ∂haarAddCircle) =
       twoPairMoment N a b c d := by
   simp_rw [add_pow]
   rw [integral_finsetSum]
@@ -194,23 +192,23 @@ theorem even_moment_algebra (k : Fin 8) (u w : ℝ) (z₇ z₉ : ℂ)
       Finset.sum_range_succ, Nat.choose] <;>
     push_cast <;> field_simp [hz₇, hz₉] <;> ring
 
-def wave (u w : ℝ) (z₇ z₉ : ℂ) (x : Circle) : ℝ :=
+def wave (u w : ℝ) (z₇ z₉ : ℂ) (x : OctagonalFourier.Circle) : ℝ :=
   u * (z₇ * fourier 7 x).re + w * (z₉ * fourier 9 x).re
 
 theorem ofReal_re_half (z : ℂ) : ((z.re : ℝ) : ℂ) = (z + star z) / 2 := by
   apply Complex.ext <;> simp [Complex.div_re, Complex.div_im] <;> ring
 
-theorem ofReal_wave (u w : ℝ) (z₇ z₉ : ℂ) (x : Circle) :
+theorem ofReal_wave (u w : ℝ) (z₇ z₉ : ℂ) (x : OctagonalFourier.Circle) :
     (wave u w z₇ z₉ x : ℂ) =
       pair 7 ((u : ℂ) * z₇ / 2) ((u : ℂ) * star z₇ / 2) x +
       pair 9 ((w : ℂ) * z₉ / 2) ((w : ℂ) * star z₉ / 2) x := by
   simp only [wave, Complex.ofReal_add, Complex.ofReal_mul, ofReal_re_half,
-    star_mul, ← fourier_neg, pair]
+    star_mul, pair, fourier_neg, Complex.star_def]
   ring
 
 theorem wave_even_moment (k : Fin 8) (u w : ℝ) (z₇ z₉ : ℂ)
     (h₇ : ‖z₇‖ = 1) (h₉ : ‖z₉‖ = 1) :
-    (∫ x : Circle, wave u w z₇ z₉ x ^ (2 * k.val) ∂haarAddCircle) =
+    (∫ x : OctagonalFourier.Circle, wave u w z₇ z₉ x ^ (2 * k.val) ∂haarAddCircle) =
       JointHarmonic.independentMoment k.val (u ^ 2) (w ^ 2) := by
   apply Complex.ofReal_injective
   rw [← integral_complex_ofReal]
@@ -224,7 +222,7 @@ theorem wave_continuous (u w : ℝ) (z₇ z₉ : ℂ) :
   fun_prop
 
 theorem wave_abs_le (u w : ℝ) (z₇ z₉ : ℂ)
-    (h₇ : ‖z₇‖ = 1) (h₉ : ‖z₉‖ = 1) (x : Circle) :
+    (h₇ : ‖z₇‖ = 1) (h₉ : ‖z₉‖ = 1) (x : OctagonalFourier.Circle) :
     |wave u w z₇ z₉ x| ≤ |u| + |w| := by
   have h7 : |(z₇ * fourier 7 x).re| ≤ 1 := by
     simpa only [norm_mul, h₇, character_norm, one_mul] using
@@ -242,33 +240,33 @@ theorem wave_abs_le (u w : ℝ) (z₇ z₉ : ℂ)
 
 theorem wave_power_integrable (N : ℕ) (u w : ℝ) (z₇ z₉ : ℂ)
     (h₇ : ‖z₇‖ = 1) (h₉ : ‖z₉‖ = 1) :
-    Integrable (fun x : Circle => wave u w z₇ z₉ x ^ N) haarAddCircle := by
+    Integrable (fun x : OctagonalFourier.Circle => wave u w z₇ z₉ x ^ N) haarAddCircle := by
   apply Integrable.of_bound ((wave_continuous u w z₇ z₉).pow N).aestronglyMeasurable
     ((|u| + |w|) ^ N)
   apply Filter.Eventually.of_forall
   intro x
-  simpa only [Real.norm_eq_abs, abs_pow] using
+  simpa only [Pi.pow_apply, Real.norm_eq_abs, abs_pow] using
     pow_le_pow_left₀ (abs_nonneg _) (wave_abs_le u w z₇ z₉ h₇ h₉ x) N
 
 /-- The polynomial majorant is now instantiated with the actual 7/9 waves. -/
 theorem wave_mean_abs_le (u w : ℝ) (z₇ z₉ : ℂ)
     (h₇ : ‖z₇‖ = 1) (h₉ : ‖z₉‖ = 1) (huw : u ^ 2 + w ^ 2 = 1) :
-    (∫ x : Circle, |wave u w z₇ z₉ x| ∂haarAddCircle) ≤
+    (∫ x : OctagonalFourier.Circle, |wave u w z₇ z₉ x| ∂haarAddCircle) ≤
       JointHarmonic.amplitudeBound := by
   have hI (k : Fin 8) :
-      Integrable (fun x : Circle => (JointHarmonic.coefficient k : ℝ) *
+      Integrable (fun x : OctagonalFourier.Circle => (JointHarmonic.coefficient k : ℝ) *
         wave u w z₇ z₉ x ^ (2 * k.val)) haarAddCircle :=
     (wave_power_integrable (2 * k.val) u w z₇ z₉ h₇ h₉).const_mul _
-  have hmajorant : (fun x : Circle => JointHarmonic.majorant (wave u w z₇ z₉ x ^ 2)) =
+  have hmajorant : (fun x : OctagonalFourier.Circle => JointHarmonic.majorant (wave u w z₇ z₉ x ^ 2)) =
       fun x => ∑ k : Fin 8, (JointHarmonic.coefficient k : ℝ) *
         wave u w z₇ z₉ x ^ (2 * k.val) := by
     funext x
     simp only [JointHarmonic.majorant, ← pow_mul]
   have hmajorantI : Integrable
-      (fun x : Circle => JointHarmonic.majorant (wave u w z₇ z₉ x ^ 2)) haarAddCircle := by
+      (fun x : OctagonalFourier.Circle => JointHarmonic.majorant (wave u w z₇ z₉ x ^ 2)) haarAddCircle := by
     rw [hmajorant]
     exact integrable_finsetSum _ (fun k _ => hI k)
-  have habsI : Integrable (fun x : Circle => |wave u w z₇ z₉ x|) haarAddCircle := by
+  have habsI : Integrable (fun x : OctagonalFourier.Circle => |wave u w z₇ z₉ x|) haarAddCircle := by
     simpa only [pow_one, Real.norm_eq_abs] using
       (wave_power_integrable 1 u w z₇ z₉ h₇ h₉).norm
   have hle := integral_mono habsI hmajorantI
@@ -306,37 +304,37 @@ theorem unitDirection_alignment (z : ℂ) :
       _ = ((‖z‖ ^ 2 : ℝ) : ℂ) / (‖z‖ : ℂ) := by rw [hs]
       _ = (‖z‖ : ℂ) := by push_cast; field_simp [hn]
 
-theorem pairing_integrand (f : Circle → ℝ) (n : ℤ) (z : ℂ) (x : Circle) :
+theorem pairing_integrand (f : OctagonalFourier.Circle → ℝ) (n : ℤ) (z : ℂ) (x : OctagonalFourier.Circle) :
     (star z * (fourier (-n) x * (f x : ℂ))).re =
       f x * (z * fourier n x).re := by
   rw [fourier_neg]
   simp [Complex.mul_re, Complex.mul_im] <;> ring
 
-theorem pairing_integrable (f : Circle → ℝ)
+theorem pairing_integrable (f : OctagonalFourier.Circle → ℝ)
     (hf : Integrable (fun x => (f x : ℂ)) haarAddCircle) (n : ℤ) (z : ℂ) :
     Integrable (fun x => f x * (z * fourier n x).re) haarAddCircle := by
   have hI : Integrable (fun x => star z * (fourier (-n) x * (f x : ℂ)))
       haarAddCircle := by
     simpa only [smul_eq_mul] using (hf.fourier_smul (-n)).const_mul (star z)
-  simpa only [pairing_integrand] using hI.re
+  simpa only [RCLike.re_eq_complex_re, pairing_integrand] using hI.re
 
 /-- The sign and conjugation convention agrees with Mathlib's normalized
 complex Fourier coefficient. -/
-theorem integral_pairing (f : Circle → ℝ)
+theorem integral_pairing (f : OctagonalFourier.Circle → ℝ)
     (hf : Integrable (fun x => (f x : ℂ)) haarAddCircle) (n : ℤ) (z : ℂ) :
-    (∫ x : Circle, f x * (z * fourier n x).re ∂haarAddCircle) =
+    (∫ x : OctagonalFourier.Circle, f x * (z * fourier n x).re ∂haarAddCircle) =
       (star z * fourierCoeff (fun x => (f x : ℂ)) n).re := by
   have hI : Integrable (fun x => star z * (fourier (-n) x * (f x : ℂ)))
       haarAddCircle := by
     simpa only [smul_eq_mul] using (hf.fourier_smul (-n)).const_mul (star z)
   calc
-    _ = ∫ x : Circle, (star z * (fourier (-n) x * (f x : ℂ))).re
+    _ = ∫ x : OctagonalFourier.Circle, (star z * (fourier (-n) x * (f x : ℂ))).re
         ∂haarAddCircle := by simp only [pairing_integrand]
-    _ = (∫ x : Circle, star z * (fourier (-n) x * (f x : ℂ))
+    _ = (∫ x : OctagonalFourier.Circle, star z * (fourier (-n) x * (f x : ℂ))
         ∂haarAddCircle).re := integral_re hI
     _ = _ := by rw [integral_const_mul]; rfl
 
-theorem wave_pairing_expansion (f : Circle → ℝ) (u w : ℝ) (z₇ z₉ : ℂ) :
+theorem wave_pairing_expansion (f : OctagonalFourier.Circle → ℝ) (u w : ℝ) (z₇ z₉ : ℂ) :
     (fun x => f x * wave u w z₇ z₉ x) =
       fun x => u * (f x * (z₇ * fourier 7 x).re) +
         w * (f x * (z₉ * fourier 9 x).re) := by
@@ -344,7 +342,7 @@ theorem wave_pairing_expansion (f : Circle → ℝ) (u w : ℝ) (z₇ z₉ : ℂ
   unfold wave
   ring
 
-theorem wave_pairing_integrable (f : Circle → ℝ)
+theorem wave_pairing_integrable (f : OctagonalFourier.Circle → ℝ)
     (hf : Integrable (fun x => (f x : ℂ)) haarAddCircle)
     (u w : ℝ) (z₇ z₉ : ℂ) :
     Integrable (fun x => f x * wave u w z₇ z₉ x) haarAddCircle := by
@@ -352,10 +350,10 @@ theorem wave_pairing_integrable (f : Circle → ℝ)
   exact ((pairing_integrable f hf 7 z₇).const_mul u).add
     ((pairing_integrable f hf 9 z₉).const_mul w)
 
-theorem integral_wave_pairing (f : Circle → ℝ)
+theorem integral_wave_pairing (f : OctagonalFourier.Circle → ℝ)
     (hf : Integrable (fun x => (f x : ℂ)) haarAddCircle)
     (u w : ℝ) (z₇ z₉ : ℂ) :
-    (∫ x : Circle, f x * wave u w z₇ z₉ x ∂haarAddCircle) =
+    (∫ x : OctagonalFourier.Circle, f x * wave u w z₇ z₉ x ∂haarAddCircle) =
       u * (star z₇ * fourierCoeff (fun x => (f x : ℂ)) 7).re +
       w * (star z₉ * fourierCoeff (fun x => (f x : ℂ)) 9).re := by
   rw [wave_pairing_expansion, integral_add
@@ -366,16 +364,16 @@ theorem integral_wave_pairing (f : Circle → ℝ)
 /-- The joint seventh/ninth estimate holds for every bounded measurable
 real function.  In particular its proof does not assume that a body has a
 finite Fourier expansion. -/
-theorem joint_energy_le_of_bound (f : Circle → ℝ) (hf : Measurable f)
+theorem joint_energy_le_of_bound (f : OctagonalFourier.Circle → ℝ) (hf : Measurable f)
     (hb : ∀ x, |f x| ≤ (1 / 2 : ℝ)) :
     4 * ‖fourierCoeff (fun x => (f x : ℂ)) 7‖ ^ 2 +
       4 * ‖fourierCoeff (fun x => (f x : ℂ)) 9‖ ^ 2 ≤
       JointHarmonic.energyBound := by
-  have hI : Integrable (fun x : Circle => (f x : ℂ)) haarAddCircle := by
+  have hI : Integrable (fun x : OctagonalFourier.Circle => (f x : ℂ)) haarAddCircle := by
     apply Integrable.of_bound
       (Complex.continuous_ofReal.measurable.comp hf).aestronglyMeasurable (1 / 2)
     exact Filter.Eventually.of_forall fun x => by
-      simpa only [Complex.norm_real, Real.norm_eq_abs] using hb x
+      simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using hb x
   let A : ℂ := fourierCoeff (fun x => (f x : ℂ)) 7
   let B : ℂ := fourierCoeff (fun x => (f x : ℂ)) 9
   let t : ℝ := Real.sqrt (‖A‖ ^ 2 + ‖B‖ ^ 2)
@@ -396,7 +394,7 @@ theorem joint_energy_le_of_bound (f : Circle → ℝ) (hf : Measurable f)
     have h9 : ‖unitDirection B‖ = 1 := unitDirection_norm B
     have hmean := wave_mean_abs_le u w (unitDirection A) (unitDirection B) h7 h9 huw
     have hpair := integral_wave_pairing f hI u w (unitDirection A) (unitDirection B)
-    change (∫ x : Circle, f x * wave u w (unitDirection A) (unitDirection B) x
+    change (∫ x : OctagonalFourier.Circle, f x * wave u w (unitDirection A) (unitDirection B) x
       ∂haarAddCircle) = u * (star (unitDirection A) * A).re +
         w * (star (unitDirection B) * B).re at hpair
     rw [unitDirection_alignment, unitDirection_alignment] at hpair
@@ -407,11 +405,11 @@ theorem joint_energy_le_of_bound (f : Circle → ℝ) (hf : Measurable f)
       nlinarith [ht₂]
     rw [hsum] at hpair
     have hprod := wave_pairing_integrable f hI u w (unitDirection A) (unitDirection B)
-    have habs : Integrable (fun x : Circle =>
+    have habs : Integrable (fun x : OctagonalFourier.Circle =>
         |wave u w (unitDirection A) (unitDirection B) x|) haarAddCircle := by
       simpa only [pow_one, Real.norm_eq_abs] using
         (wave_power_integrable 1 u w (unitDirection A) (unitDirection B) h7 h9).norm
-    have hpoint (x : Circle) :
+    have hpoint (x : OctagonalFourier.Circle) :
         2 * (f x * wave u w (unitDirection A) (unitDirection B) x) ≤
           |wave u w (unitDirection A) (unitDirection B) x| := by
       have hmul := mul_le_mul_of_nonneg_right (hb x)

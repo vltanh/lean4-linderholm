@@ -102,6 +102,7 @@ theorem coefficient_eq_sampleCoefficient (h : Fin 4) (f : ℝ → ℝ) (t : ℝ)
   simp only [coefficient, phase_weight, residual_root,
     ResidualRecovery.sampleCoefficient]
   push_cast
+  rfl
 
 theorem support_projection_filtered_hasSum (K : ConvexBody)
     (hw : HasConstantWidth K.carrier 1) (n : ℕ) (t : ℝ) :
@@ -115,16 +116,17 @@ theorem support_projection_filtered_hasSum (K : ConvexBody)
         phase (-(n : ℝ) * sampleShift j)) :=
     hasSum_sum (fun j _ => (support_hasSum K hw (t + sampleShift j)).mul_right (phase (-(n : ℝ) * sampleShift j)))
   convert hs.mul_left (2 / 7 : ℂ) using 1
-  funext m
-  have he (j : Fin 7) :
-      (complexCoefficient (centeredSupport K 1) m * phase ((m : ℝ) * (t + sampleShift j))) *
-          phase (-(n : ℝ) * sampleShift j) =
-        (complexCoefficient (centeredSupport K 1) m * phase ((m : ℝ) * t)) *
-          root (m - n) ^ j.val := by
-    rw [mul_assoc, phase_sample]
-    ring
-  simp only [he, ← Finset.mul_sum, root_sum]
-  split_ifs <;> ring
+  · funext m
+    have he (j : Fin 7) :
+        (complexCoefficient (centeredSupport K 1) m * phase ((m : ℝ) * (t + sampleShift j))) *
+            phase (-(n : ℝ) * sampleShift j) =
+          (complexCoefficient (centeredSupport K 1) m * phase ((m : ℝ) * t)) *
+            root (m - n) ^ j.val := by
+      rw [mul_assoc, phase_sample]
+      ring
+    simp only [he, ← Finset.mul_sum, root_sum]
+    split_ifs <;> ring
+  · rfl
 
 /-- The seven samples select precisely n+14k for an odd input frequency. -/
 theorem support_projection_hasSum (K : ConvexBody)
@@ -255,7 +257,8 @@ theorem curvature_green_intervalIntegrable (K : ConvexBody)
     apply complexBounded_intervalIntegrable
       (Complex.continuous_ofReal.measurable.comp (centeredCurvature_measurable K 1))
     intro x
-    simpa only [Complex.norm_real, Real.norm_eq_abs] using centeredCurvature_abs_le K hw x
+    simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using
+      centeredCurvature_abs_le K hw x
   exact hr.mul_continuousOn ((BlochGreen.green_continuous n hgap).comp (continuous_const.sub continuous_id)).continuousOn
 
 /-- The actual supporting-triangle array equals the projected curvature
@@ -284,8 +287,10 @@ theorem triangle_projection_eq_convolution (K : ConvexBody)
     funext x
     unfold BlochGreen.projectedTriangle
     ring
-  rw [he, intervalIntegral.integral_add (h₁.neg.add (h₂.const_mul _)) (h₃.const_mul _),
-    intervalIntegral.integral_add h₁.neg (h₂.const_mul _), intervalIntegral.integral_neg,
+  have hneg : IntervalIntegrable (fun x => -((centeredCurvature K 1 x : ℂ) *
+      BlochGreen.green n hgap (t + α - x))) volume 0 (2 * Real.pi) := h₁.neg
+  rw [he, intervalIntegral.integral_add (hneg.add (h₂.const_mul _)) (h₃.const_mul _),
+    intervalIntegral.integral_add hneg (h₂.const_mul _), intervalIntegral.integral_neg,
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
   ring
 
@@ -304,7 +309,8 @@ theorem curvature_projected_intervalIntegrable (K : ConvexBody)
     apply complexBounded_intervalIntegrable
       (Complex.continuous_ofReal.measurable.comp (centeredCurvature_measurable K 1))
     intro x
-    simpa only [Complex.norm_real, Real.norm_eq_abs] using centeredCurvature_abs_le K hw x
+    simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using
+      centeredCurvature_abs_le K hw x
   exact hr.mul_continuousOn (projectedTriangle_continuous n hgap t α).continuousOn
 
 /-- The same identity for the actual perturbation of any two width-one

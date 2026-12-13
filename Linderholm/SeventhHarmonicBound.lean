@@ -11,7 +11,6 @@ public import Linderholm.PositiveMomentIdentification
 Translation invariance computes the absolute mean of every phased seventh
 wave.  Duality then gives the sharp bound 2/pi for the real Fourier
 amplitude of the actual curvature.  No choice of phase is left as an input.
-Uncompiled source draft.
 -/
 
 noncomputable section
@@ -19,12 +18,11 @@ noncomputable section
 namespace Linderholm.SeventhHarmonicBound
 
 open MeasureTheory AddCircle
-open Linderholm.OctagonalFourier (Circle)
 open JointHarmonicIntegration
 
 local instance : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
 
-def phaseShift (z : ℂ) : Circle := ((Complex.arg z / 7 : ℝ) : Circle)
+def phaseShift (z : ℂ) : OctagonalFourier.Circle := ((Complex.arg z / 7 : ℝ) : OctagonalFourier.Circle)
 
 theorem phaseShift_character (z : ℂ) (hz : ‖z‖ = 1) :
     fourier 7 (phaseShift z) = z := by
@@ -37,40 +35,41 @@ theorem phaseShift_character (z : ℂ) (hz : ‖z‖ = 1) :
   apply Complex.ext <;> simp [hr, hi]
 
 theorem phased_seventh_abs_mean (z : ℂ) (hz : ‖z‖ = 1) :
-    (∫ x : Circle, |(z * fourier 7 x).re| ∂haarAddCircle) = 2 / Real.pi := by
-  have he : (fun x : Circle => |(z * fourier 7 x).re|) =
+    (∫ x : OctagonalFourier.Circle, |(z * fourier 7 x).re| ∂haarAddCircle) = 2 / Real.pi := by
+  have he : (fun x : OctagonalFourier.Circle => |(z * fourier 7 x).re|) =
       fun x => |PositiveMoments.realCharacter 7 (x + phaseShift z)| := by
     funext x
     rw [PositiveMoments.realCharacter, OctagonalFourier.character_add,
       phaseShift_character z hz, mul_comm]
-  rw [he, integral_add_right_eq_self]
+  rw [he, integral_add_right_eq_self (fun x : OctagonalFourier.Circle =>
+    |PositiveMoments.realCharacter 7 x|) (phaseShift z)]
   exact PositiveMoments.abs_seventh_mass
 
 theorem phased_seventh_abs_integrable (z : ℂ) (hz : ‖z‖ = 1) :
-    Integrable (fun x : Circle => |(z * fourier 7 x).re|) haarAddCircle := by
+    Integrable (fun x : OctagonalFourier.Circle => |(z * fourier 7 x).re|) haarAddCircle := by
   apply Integrable.of_bound (by fun_prop) 1
   exact Filter.Eventually.of_forall fun x => by
     simp only [Real.norm_eq_abs, abs_abs]
     simpa only [norm_mul, hz, character_norm, one_mul] using
       Complex.abs_re_le_norm (z * fourier 7 x)
 
-theorem seventh_amplitude_le_of_bound (f : Circle → ℝ) (hf : Measurable f)
+theorem seventh_amplitude_le_of_bound (f : OctagonalFourier.Circle → ℝ) (hf : Measurable f)
     (hb : ∀ x, |f x| ≤ (1 / 2 : ℝ)) :
     2 * ‖fourierCoeff (fun x => (f x : ℂ)) 7‖ ≤ 2 / Real.pi := by
-  have hI : Integrable (fun x : Circle => (f x : ℂ)) haarAddCircle := by
+  have hI : Integrable (fun x : OctagonalFourier.Circle => (f x : ℂ)) haarAddCircle := by
     apply Integrable.of_bound
       (Complex.continuous_ofReal.measurable.comp hf).aestronglyMeasurable (1 / 2)
     exact Filter.Eventually.of_forall fun x => by
-      simpa only [Complex.norm_real, Real.norm_eq_abs] using hb x
+      simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using hb x
   let A : ℂ := fourierCoeff (fun x => (f x : ℂ)) 7
   let z : ℂ := unitDirection A
   have hz : ‖z‖ = 1 := unitDirection_norm A
   have hpair := integral_pairing f hI 7 z
-  change (∫ x : Circle, f x * (z * fourier 7 x).re ∂haarAddCircle) =
+  change (∫ x : OctagonalFourier.Circle, f x * (z * fourier 7 x).re ∂haarAddCircle) =
     (star (unitDirection A) * A).re at hpair
   rw [unitDirection_alignment] at hpair
   simp only [Complex.ofReal_re] at hpair
-  have hpoint (x : Circle) :
+  have hpoint (x : OctagonalFourier.Circle) :
       2 * (f x * (z * fourier 7 x).re) ≤ |(z * fourier 7 x).re| := by
     have hm := mul_le_mul_of_nonneg_right (hb x) (abs_nonneg (z * fourier 7 x).re)
     have ha := le_abs_self (f x * (z * fourier 7 x).re)
@@ -91,13 +90,13 @@ theorem actual_curvature_seventh_amplitude (K : ConvexBody)
 
 /-- This translation aligns the seventh coefficient with the negative real
 axis, including the zero-coefficient case. -/
-def alignmentShift (f : Circle → ℝ) : Circle :=
+def alignmentShift (f : OctagonalFourier.Circle → ℝ) : OctagonalFourier.Circle :=
   phaseShift (-star (unitDirection (fourierCoeff (fun x => (f x : ℂ)) 7)))
 
-theorem aligned_seventh_coefficient (f : Circle → ℝ) :
+theorem aligned_seventh_coefficient (f : OctagonalFourier.Circle → ℝ) :
     fourierCoeff (fun x => (f (x + alignmentShift f) : ℂ)) 7 =
       -(‖fourierCoeff (fun x => (f x : ℂ)) 7‖ : ℂ) := by
-  rw [OctagonalFourier.coefficient_shift]
+  rw [OctagonalFourier.coefficient_shift (fun x : OctagonalFourier.Circle => (f x : ℂ))]
   unfold alignmentShift
   rw [phaseShift_character _ (by simp [unitDirection_norm])]
   rw [neg_mul, unitDirection_alignment]

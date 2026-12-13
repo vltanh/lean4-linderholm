@@ -152,7 +152,8 @@ theorem series_inner_sq_le {ι : Type*} (a b : ι → ℂ)
       rw [norm_add_sq_real, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs,
         real_inner_smul_left]
       ring
-    have hpos := tsum_nonneg (fun i => sq_nonneg ‖t • a i + b i‖)
+    have hpos : 0 ≤ ∑' i, ‖t • a i + b i‖ ^ 2 :=
+      tsum_nonneg (fun i => sq_nonneg ‖t • a i + b i‖)
     rw [hn.tsum_eq] at hpos
     have hid : (t ^ 2 * A + (2 * t) * C + B) * A = A * B - C ^ 2 := by
       dsimp [t]
@@ -221,8 +222,10 @@ theorem visibleWeight_le (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
 
 theorem seventhEnergy_eq (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     seventhEnergy K = coefficientEnergy (centeredCurvature K 1) 7 := by
-  rw [seventhEnergy, curvatureCoefficient,
-    complexCoefficient_nat_norm_sq (centeredCurvature_measurable K 1) (centeredCurvature_abs_le K hw)]
+  have h := complexCoefficient_nat_norm_sq
+    (centeredCurvature_measurable K 1) (centeredCurvature_abs_le K hw) 7
+  simp only [Nat.cast_ofNat] at h
+  rw [seventhEnergy, curvatureCoefficient, h]
   unfold coefficientEnergy
   ring
 
@@ -308,7 +311,7 @@ theorem sqrt_energy_tangent {E : ℝ} (hE : E ≤ invisibleCap) :
     have hs3 : Real.sqrt (2 : ℝ) ^ 3 = 2 * Real.sqrt 2 := by
       calc
         _ = Real.sqrt 2 * Real.sqrt 2 ^ 2 := by ring
-        _ = _ := by rw [hs2]
+        _ = _ := by rw [hs2, mul_comm]
     have hs4 : Real.sqrt (2 : ℝ) ^ 4 = 4 := by
       calc
         _ = (Real.sqrt 2 ^ 2) ^ 2 := by ring

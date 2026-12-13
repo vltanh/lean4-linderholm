@@ -40,8 +40,8 @@ theorem alphaUnit_phase (z : ℝ) :
   apply Complex.ext
   all_goals
     simp [phase, heptagonAlpha, Real.cos_arctan, Real.sin_arctan,
-      Complex.div_re, Complex.div_im, Complex.normSq_apply, HeptagonRoot.U] at *
-    field_simp [hu]
+      Complex.div_re, Complex.div_im, Complex.normSq_apply, HeptagonRoot.U] at * <;>
+      field_simp [hu]
 
 theorem tUnit_phase {z : ℝ} (hz : RootSpecification z) :
     CExpr.value (inputValues z) tUnitExpr = phase (HeptagonRight.orientation z) := by
@@ -64,10 +64,11 @@ theorem angleUnit_phase {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
       phase (HeptagonRight.orientation z + heptagonAlpha z - 5 * heptagonL)
     rw [CExpr.value_mul, CExpr.value_mul, CExpr.value_conj,
       tUnit_phase hz, alphaUnit_phase, qPower_value, phase_sub, ResidualTrig.phase_add]
+    simp only [Nat.cast_ofNat]
   · change CExpr.value (inputValues z) (qExpr.powExpr 2 * tUnitExpr.conj) =
       phase (heptagonP - HeptagonRight.orientation z)
-    rw [CExpr.value_mul, CExpr.value_conj, qPower_value, tUnit_phase hz,
-      twiceL, phase_sub]
+    rw [CExpr.value_mul, CExpr.value_conj, qPower_value, tUnit_phase hz]
+    simp only [Nat.cast_ofNat, twiceL, phase_sub]
   · change CExpr.value (inputValues z) (tUnitExpr * qExpr.conj) =
       phase (HeptagonRight.orientation z - heptagonL)
     rw [CExpr.value_mul, CExpr.value_conj, tUnit_phase hz, qExpr_value, phase_sub]
@@ -87,7 +88,7 @@ theorem tangentKnot_eq {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
     Real.cos (knotAngle z j) at hr
   change Expr.value (inputValues z) (angleUnitExpr j).im =
     Real.sin (knotAngle z j) at hi
-  simp only [tangentKnot, tangentKnotExpr, Expr.value, hr, hi, Real.tan_eq_sin_div_cos]
+  simp only [tangentKnot, tangentKnotExpr, Expr.value_div, hr, hi, Real.tan_eq_sin_div_cos]
 
 theorem knotAngle_mem_tan_domain {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
     knotAngle z j ∈ Ioo (-(Real.pi / 2)) (Real.pi / 2) := by
@@ -138,9 +139,17 @@ theorem qIm_value (z : ℝ) (m : ℕ) :
     Expr.value (inputValues z) (qExpr.powExpr m).im = Real.sin ((m : ℝ) * heptagonL) :=
   congrArg Complex.im (qPower_value z m)
 
+private theorem periodExpr_value (z : ℝ) :
+    Expr.value (inputValues z) ResidualCoefficients.pExpr = heptagonP := by
+  norm_num [ResidualCoefficients.pExpr, Expr.value, inputValues, heptagonP]
+
+private theorem value_neg_expr (v : Fin 7 → ℝ) (a : Expr) :
+    Expr.value v (-a) = -Expr.value v a := rfl
+
 theorem greenAExpr_value (z : ℝ) (n : ℕ) :
     Expr.value (inputValues z) (greenAExpr n) = greenA n := by
-  simp only [greenAExpr, Expr.value, qRe_value, qIm_value]
+  simp only [greenAExpr, Expr.value_div, Expr.value_mul, Expr.value_sub, Expr.value,
+    qRe_value, qIm_value, periodExpr_value, Nat.cast_ofNat, Rat.cast_ofNat]
   have he : ((2 * n : ℕ) : ℝ) * heptagonL = (n : ℝ) * heptagonP := by
     push_cast
     rw [← twiceL]
@@ -155,8 +164,9 @@ theorem greenBExpr_value (z : ℝ) (n : ℕ) :
     rw [← twiceL]
     ring
   apply Complex.ext <;>
-    simp only [greenBExpr, CExpr.value, Expr.value, qRe_value, qIm_value,
-      twiceL, he] <;> rfl
+    simp only [greenBExpr, greenB, CExpr.value, Expr.value_div, Expr.value_mul, Expr.value_sub,
+      value_neg_expr, Expr.value, qRe_value, qIm_value, periodExpr_value,
+      Nat.cast_ofNat, Rat.cast_ofNat, twiceL, he, gap]
 
 theorem greenExpr_value (z : ℝ) (n : ℕ) (v : CExpr) (x : ℝ)
     (hv : CExpr.value (inputValues z) v = phase x) :
@@ -280,7 +290,7 @@ theorem denominator_and_spread_checks :
       0 < (Expr.bounds inputBoxes (denominatorNormExpr (residualHarmonic h))).lower ∧
       Expr.safe inputBoxes (spreadMarginExpr h) = true ∧
       0 ≤ (Expr.bounds inputBoxes (spreadMarginExpr h)).lower := by
-  decide
+  decide +kernel
 
 theorem denominatorNormExpr_value (z : ℝ) (n : ℕ) :
     Expr.value (inputValues z) (denominatorNormExpr n) =
@@ -298,7 +308,7 @@ theorem actualProjected_center_ne_zero {z : ℝ} (hz : RootSpecification z) (h :
   rw [denominatorNormExpr_value, ← actualProjected_center hz h] at hb
   intro he
   rw [he, norm_zero, zero_pow (by decide : 2 ≠ 0)] at hb
-  linarith
+  exact (not_lt_of_ge hb.1) hl
 
 theorem actual_spread_multiplier_le {z : ℝ} (hz : RootSpecification z) (h : Fin 4) :
     4 * ‖ResidualRecovery.symmetricMix (mixImag h : ℝ)‖ /
@@ -319,7 +329,7 @@ theorem actual_spread_multiplier_le {z : ℝ} (hz : RootSpecification z) (h : Fi
       rw [Complex.sq_norm]
       simp [ResidualRecovery.symmetricMix, Complex.normSq_apply, pow_two]
     have h := hl.trans hb.1
-    simp only [spreadMarginExpr, Expr.value, hv] at h
+    simp only [spreadMarginExpr, Expr.value_sub, Expr.value_mul, Expr.value, hv] at h
     push_cast at h
     rw [hmix]
     exact h
@@ -434,7 +444,7 @@ theorem actualProjected_negative {z : ℝ} (hz : RootSpecification z) (h : Fin 4
     rw [← ResidualTrig.phase_add]
     congr 1
     ring
-  rw [hcond, harg]
+  simp only [hcond, harg]
   by_cases hc : knotAngle z 1 < u
   · simp only [if_pos hc]
     calc
@@ -457,10 +467,10 @@ def initialSlope (z : ℝ) (h : Fin 4) : ℂ :=
 
 theorem mixExpr_value (z : ℝ) (h : Fin 4) :
     CExpr.value (inputValues z) (mixExpr h) = mix h := by
-  rfl
+  norm_num [mixExpr, mix, ResidualRecovery.symmetricMix, CExpr.value, Expr.value]
 
 theorem mix_add_star (h : Fin 4) : mix h + star (mix h) = 1 := by
-  ext <;> norm_num [mix, ResidualRecovery.symmetricMix]
+  apply Complex.ext <;> norm_num [mix, ResidualRecovery.symmetricMix]
 
 theorem jumpValue_formula {z : ℝ} (hz : RootSpecification z) (h : Fin 4) :
     jumpValue z h 0 = mix h * ((heptagonP : ℂ) *
@@ -488,19 +498,19 @@ theorem jumpValue_formula {z : ℝ} (hz : RootSpecification z) (h : Fin 4) :
   · change CExpr.value (inputValues z) (mixExpr h * middleJumpExpr (residualHarmonic h)) = _
     rw [CExpr.value_mul, mixExpr_value, middleJumpExpr, CExpr.value_div,
       CExpr.value_mul, CExpr.value_real, qPower_value, h4, s0Expr_value hz]
-    rfl
+    rw [periodExpr_value]
   constructor
   · change CExpr.value (inputValues z) ((mixExpr h * leftJumpExpr (residualHarmonic h)).conj) = _
     rw [CExpr.value_conj, CExpr.value_mul, mixExpr_value, leftJumpExpr,
       CExpr.value_div, CExpr.value_mul, CExpr.value_real, qPower_value,
       h8, s0Expr_value hz]
     simp only [Expr.value, hs, Complex.ofReal_mul, Complex.ofReal_neg]
-    rfl
+    rw [periodExpr_value]
   · change CExpr.value (inputValues z) (mixExpr h * rightJumpExpr (residualHarmonic h)) = _
     rw [CExpr.value_mul, mixExpr_value, rightJumpExpr, CExpr.value_div,
       CExpr.value_real, s0Expr_value hz]
     simp only [Expr.value, hc, Complex.ofReal_mul, Complex.ofReal_neg]
-    rfl
+    rw [periodExpr_value]
 
 theorem initialSlope_formula {z : ℝ} (hz : RootSpecification z) (h : Fin 4) :
     initialSlope z h =
@@ -514,12 +524,12 @@ theorem initialSlope_formula {z : ℝ} (hz : RootSpecification z) (h : Fin 4) :
   have hi := congrArg Complex.im hv
   change Expr.value (inputValues z) (derivativeRatioExpr (residualHarmonic h)).re = _ at hr
   change Expr.value (inputValues z) (derivativeRatioExpr (residualHarmonic h)).im = _ at hi
-  change (⟨0, Expr.value (inputValues z) (derivativeRatioExpr (residualHarmonic h)).im +
-      2 * (mixImag h : ℝ) *
-        Expr.value (inputValues z) (derivativeRatioExpr (residualHarmonic h)).re⟩ : ℂ) = _
-  rw [hr, hi]
+  simp only [initialSlope, centralDExpr, CExpr.value, Expr.value_add, Expr.value_mul,
+    Expr.value, hr, hi, Rat.cast_ofNat]
   apply Complex.ext <;>
-    simp [mix, ResidualRecovery.symmetricMix, Complex.mul_re, Complex.mul_im] <;> ring
+    simp only [mix, ResidualRecovery.symmetricMix, Complex.sub_re, Complex.sub_im,
+      Complex.mul_re, Complex.mul_im, Complex.star_def, Complex.conj_re, Complex.conj_im,
+      Rat.cast_zero] <;> ring
 
 theorem central_mixed_identity {z : ℝ} (hz : RootSpecification z) (h : Fin 4) (u : ℝ) :
     mix h * (centralFunction z (residualHarmonic h) u / centralValue z (residualHarmonic h)) +
@@ -565,7 +575,7 @@ theorem actualMixedResidual_sines {z : ℝ} (hz : RootSpecification z) (h : Fin 
     by_cases hc₁ : knotAngle z 1 < u <;>
     by_cases hc₂ : knotAngle z 2 < u <;>
     simp [hc₀, hc₁, hc₂, h₀, h₁, h₂, add_div, star_add, star_mul, star_div₀, star_neg,
-      Complex.star_def, Complex.conj_ofReal] at hb ⊢ <;>
+      Complex.star_def, Complex.conj_ofReal, ← Complex.sin_conj] at hb ⊢ <;>
     linear_combination hb
 
 theorem angleRe_value {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
@@ -576,7 +586,7 @@ theorem angleIm_value {z : ℝ} (hz : RootSpecification z) (j : Fin 3) :
     Expr.value (inputValues z) (angleUnitExpr j).im = Real.sin (knotAngle z j) :=
   congrArg Complex.im (angleUnit_phase hz j)
 
-theorem value_one (z : ℝ) : CExpr.value (inputValues z) (1 : CExpr) = 1 := by rfl
+theorem value_one (z : ℝ) : CExpr.value (inputValues z) (1 : CExpr) = 1 := CExpr.value_one _
 
 /-- The recurrence used by the exact coefficient evaluator is precisely the
 finite sum of sine responses to the preceding switches. -/
@@ -646,7 +656,7 @@ theorem actualMixedResidual_neg (z : ℝ) (h : Fin 4) (u : ℝ) :
     rw [← BlochGreen.phase_neg]
     congr 1
     ring
-  simp only [actualMixedResidual, add_neg_eq_sub, sub_neg_eq_add,
+  simp only [actualMixedResidual, ← sub_eq_add_neg, sub_neg_eq_add,
     star_sub, star_add, star_mul, star_star, hp]
   ring
 
@@ -702,6 +712,7 @@ theorem actualMixedResidual_shift (z : ℝ) (h : Fin 4) (u : ℝ) (j : ℤ) :
 theorem actualMixedResidual_norm_periodic (z : ℝ) (h : Fin 4) :
     Function.Periodic (fun u => ‖actualMixedResidual z h u‖) heptagonP := by
   intro u
+  change ‖actualMixedResidual z h (u + heptagonP)‖ = ‖actualMixedResidual z h u‖
   have he := actualMixedResidual_shift z h u 1
   norm_num only [Int.cast_one, mul_one, one_mul] at he
   rw [he, norm_mul, ResidualRecovery.phase_norm, one_mul]
@@ -709,6 +720,7 @@ theorem actualMixedResidual_norm_periodic (z : ℝ) (h : Fin 4) :
 theorem abs_sin_seven_periodic :
     Function.Periodic (fun u : ℝ => |Real.sin (7 * u)|) heptagonP := by
   intro u
+  change |Real.sin (7 * (u + heptagonP))| = |Real.sin (7 * u)|
   have he : 7 * (u + heptagonP) = 7 * u + Real.pi := by unfold heptagonP; ring
   rw [he, Real.sin_add_pi, abs_neg]
 
@@ -815,7 +827,7 @@ theorem globalResidual_formula {z : ℝ} (hz : RootSpecification z) (h : Fin 4) 
   have hcenter : centralValue z (residualHarmonic h) = actualProjected z h heptagonL := by
     rw [actualProjected_center hz h, s0Expr_value hz]
   have hm : 1 - mix h = star (mix h) := by
-    linear_combination mix_add_star h
+    linear_combination -(mix_add_star h)
   have hreflect := actualReflectedProjected_reflection z h (θ - heptagonL)
   have hreflect₀ := actualReflectedProjected_reflection z h 0
   rw [show heptagonL + (θ - heptagonL) = θ by ring] at hreflect

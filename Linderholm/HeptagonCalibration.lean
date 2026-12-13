@@ -102,7 +102,7 @@ theorem W_upper_strict {z u : ℝ} (hz : RootSpecification z)
     have hwu := mul_le_mul_of_nonneg_left (Real.cos_le_one u) (by linarith : 0 ≤ omega z)
     have hu104 : u ≤ 104 / 1000 := by linarith
     have hsquare := pow_le_pow_left₀ hu₀ hu104 2
-    have hcos := Real.one_sub_sq_div_two_le_cos (7 * u)
+    have hcos : 1 - (7 * u) ^ 2 / 2 ≤ Real.cos (7 * u) := Real.one_sub_sq_div_two_le_cos
     nlinarith
   have hu0' : knot z 0 ≤ u := le_of_not_ge hu0
   by_cases hu1 : u ≤ knot z 1
@@ -114,7 +114,7 @@ theorem W_upper_strict {z u : ℝ} (hz : RootSpecification z)
     have hcu := mul_le_mul_of_nonneg_left hdiff₁ hc.1.le
     have hu122 : u ≤ 122 / 1000 := by linarith
     have hsquare := pow_le_pow_left₀ hu₀ hu122 2
-    have hcos := Real.one_sub_sq_div_two_le_cos (7 * u)
+    have hcos : 1 - (7 * u) ^ 2 / 2 ≤ Real.cos (7 * u) := Real.one_sub_sq_div_two_le_cos
     nlinarith
   have hu1' : knot z 1 ≤ u := le_of_not_ge hu1
   by_cases hu2 : u ≤ knot z 2
@@ -190,14 +190,11 @@ theorem piece_formula {z : ℝ} (hz : RootSpecification z) (j : Fin 4) {u : ℝ}
     simp [reference, HarmonicCell.value, harmonicA, harmonicB]
     <;> ring
   · rw [calibration, W_second hz hu.1 hu.2]
-    simp only [reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub]
-    ring
+    simp [reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub] <;> ring
   · rw [calibration, W_third hz hu.1 hu.2]
-    simp only [reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub]
-    ring
+    simp [reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub] <;> ring
   · rw [calibration, W_terminal hz hu.1]
-    simp only [reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub]
-    ring
+    simp [reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub] <;> ring
 
 theorem piece_in_sector {z : ℝ} (hz : RootSpecification z) (j : Fin 4) {u : ℝ}
     (hu : u ∈ Icc (endpoint z j) (rightEndpoint z j)) : u ∈ Icc 0 heptagonL := by
@@ -219,7 +216,7 @@ theorem piece_calibration {z : ℝ} (hz : RootSpecification z) (j : Fin 4) {u : 
   apply HarmonicCell.affine_lower_of_endpoints hne hu
   · intro v hv
     rw [← piece_formula hz j hv]
-    exact (calibration_gt_neg_half hz (piece_in_sector hz j hv)).le
+    simpa only [neg_div] using (calibration_gt_neg_half hz (piece_in_sector hz j hv)).le
   · rw [← piece_formula hz j hl]
     exact (calibration_at_endpoint hz j).le
   · rw [← piece_formula hz j hr]
