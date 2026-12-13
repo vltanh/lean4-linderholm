@@ -88,9 +88,9 @@ fidelity:
     arbitrary positive width, actual Euclidean enclosures, Lebesgue area,
     and the same equality conditions.
 review:
-  status: local Lean build and axiom audit
+  status: local Lean build, axiom audit, and sandboxed Comparator
   reviewers: []
-  notes: See FORMALIZATION_STATUS.md for the verification status and docs/PRIOR_WORK.md for the literature.
+  notes: Nanoda and Lean's default kernel accept the Solution export. See FORMALIZATION_STATUS.md for the verification scope and docs/PRIOR_WORK.md for the literature.
 alignment:
   namespace: Linderholm
   statements:

@@ -4,6 +4,8 @@ The library, standalone Challenge, and Solution build on the pinned Lean
 and Mathlib release. The library-wide axiom audit checks the sharp
 theorems, every compared theorem, and the supporting declarations against
 `propext`, `Quot.sound`, and `Classical.choice`.
+The sandboxed Comparator matches every configured declaration and replays
+the Solution export with Nanoda and Lean's default kernel.
 
 ## Main declarations
 

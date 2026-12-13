@@ -4079,11 +4079,7 @@ q_9\le{}&(1+B/u_5)q_5\\
 \tag{RM12}
 $$
 
-Any positive tangent point is valid; it need not be an optimizer. The same
-construction applies to (RM6), (RM7), and (RM9). 
-
-
-
+Any positive tangent point gives a valid bound in (RM6), (RM7), and (RM9).
 
 ---
 
