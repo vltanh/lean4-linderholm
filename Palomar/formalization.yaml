@@ -22,7 +22,7 @@ classification:
 sources:
 - title: Sharp right-triangle enclosures of constant-width bodies
   type: original-proof
-  location: docs/paper/sections/01-introduction.tex
+  location: docs/paper/main.tex
   relationship: other
   note: The written argument gives the exact heptagon geometry, Fourier estimates, global exclusions, and local rigidity.
 - title: A note on a problem posed by Linderholm

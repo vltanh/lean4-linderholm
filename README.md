@@ -9,6 +9,10 @@ equal length, the sharp factor is $1.8841974735\ldots$. In either class,
 the regular Reuleaux heptagon is the unique worst case up to similarity.
 [Manuscript (PDF)](docs/paper/main.pdf) · [LaTeX source and build instructions](docs/paper/README.md)
 
+![Optimal right and isosceles right triangles enclosing the same blue Reuleaux heptagon at equal scale. Orange dots mark the support contacts.](docs/figures/optimal-enclosures.svg)
+
+*The unrestricted minimum on the left has unequal legs. The equal-leg minimum on the right encloses the same body at a different orientation.*
+
 ## Definitions
 
 A body is a compact convex subset of the Euclidean plane with nonempty
@@ -18,6 +22,10 @@ the minimum Lebesgue area of a filled containing triangle in the
 specified class, divided by the area of the body. Similarities allow
 translation, rotation, reflection, and positive scaling.
 [Definitions and statement correspondence](docs/definitions.md)
+
+![A blue Reuleaux heptagon with its disk centers marked. The highlighted boundary arc has unit radius, and the parallel supports are one unit apart.](docs/figures/reuleaux-heptagon.svg)
+
+*The reference body is the intersection of the unit disks centered at the marked vertices. The highlighted arc belongs to the disk centered at the rightmost vertex.*
 
 ## Results
 
@@ -72,9 +80,10 @@ Linderholm.lean   Lean library entry point
 Linderholm/       Geometry, Fourier estimates, exact certificates, and sharp theorems
 Palomar/          Challenge, Solution, Comparator, and metadata
 docs/paper/       Manuscript and LaTeX sources
+docs/figures/      Reuleaux heptagon and optimal enclosure diagrams
 docs/proof/       Supporting mathematical proof
 docs/archive/     Research snapshots
-scripts/          Lean axiom audit
+scripts/          Lean axiom audit and figure generation
 ~~~
 
 ## Verification

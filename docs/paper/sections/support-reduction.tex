@@ -1,0 +1,84 @@
+\section{The enclosure problem at width one}\label{sec:reduction}
+
+A similarity multiplies both areas by the same factor, so we work at
+width one. Write $u(t)=(\cos t,\sin t)$ and let $h(t)$ be the support
+number of $K$ in direction $u(t)$. Then $h(t)+h(t+\pi)=1$.
+
+\subsection{Supporting triangles and attainment}
+
+For an orientation $t$ and an acute angle $\alpha$, take the three
+supporting half-planes with outward normals $-u(t)$, $-u(t+\pi/2)$, and
+$u(t+\alpha)$. Their intersection is a right triangle $T_{t,\alpha}$.
+Put
+\[
+ H(t,\alpha)=h(t+\alpha)+\cos\alpha\,h(t+\pi)
+                         +\sin\alpha\,h(t+3\pi/2).
+\]
+In coordinates measured from the right-angle vertex the two leg
+lengths are $H/\cos\alpha$ and $H/\sin\alpha$. Thus
+\begin{equation}\label{eq:triangle-area}
+ A(T_{t,\alpha})=\frac{H(t,\alpha)^2}{\sin 2\alpha}.
+\end{equation}
+Any containing right triangle can be tightened to these supporting
+lines at its orientation and aspect. The hypotenuse height is $H$ and
+the width in its normal direction is one, so $H\ge 1$. The area
+therefore tends uniformly to infinity at either endpoint of the aspect
+interval. The minimum is attained on a compact subinterval and one
+orientation period. At $\alpha=\pi/4$ the orientation circle alone
+gives attainment. See Appendix~\ref{app:fourier} for the full
+geometric reduction.
+
+Let $\beta=1+1/\sqrt2$. The isosceles leg length is
+$F(t)=\sqrt2 H(t,\pi/4)=\beta+g(t)$, where $g(t+\pi)=-g(t)$.
+For $G=\|g\|_\infty$, the exact isosceles minimum ratio is
+\begin{equation}\label{eq:isosceles-ratio}
+ R_{\rm iso}(K)=\frac{(\beta-G)^2}{2A(K)}.
+\end{equation}
+
+\subsection{Curvature and area}
+
+The distribution $h+h''$ is a nonnegative measure. Its sum with the
+antipodal translate is Lebesgue measure, so $h+h''=\rho\,dt$ for an
+essentially bounded density $0\le\rho\le 1$. With the Steiner point
+as origin, let $r=\rho-\tfrac12$ and set
+\[
+ r_n=\frac1\pi\int_0^{2\pi}r(t)e^{-int}\,dt,\qquad
+ \varepsilon=\frac2\pi-|r_7|.
+\]
+The first harmonic vanishes, and only odd harmonics occur.
+The area formula and Parseval give
+\begin{equation}\label{eq:fourier-deficit}
+ \delta:=\frac{\pi}{4}-A(K)
+   =\frac{\pi}{2}
+      \sum_{\substack{n\ge 3\\ n\ {\rm odd}}}\frac{|r_n|^2}{n^2-1},
+ \qquad
+ \sum_{\substack{n\ge 3\\ n\ {\rm odd}}}|r_n|^2\le\frac12 .
+\end{equation}
+Integration against the phase-aligned seventh cosine gives
+$|r_7|\le 2/\pi$, so $\varepsilon\ge 0$. Appendix~\ref{app:fourier}
+derives \eqref{eq:fourier-deficit} for the actual Lebesgue area of
+every constant-width body, including those with nonsmooth boundary.
+
+\subsection{The reference heptagon}
+
+Let $K_7$ be the seven-disk intersection of the introduction, with
+$p=\pi/7$ and $L=p/2$. Its support is periodic with period $2p$ and
+on a period is
+\[
+ h_7(t)=
+ \begin{cases}
+   R\cos t,&-L\le t\le L,\\
+   1-R\cos(t-p),&L\le t\le 3L,
+ \end{cases}
+ \qquad R=\frac1{2\cos L}.
+\]
+The pieces come from a vertex and an arc of the boundary, and satisfy
+$h_7(t+p)=1-h_7(t)$. Its area is $A_7$ from the introduction.
+Substituting this support into \eqref{eq:triangle-area} gives the
+reference minima. For arbitrary right triangles the contact
+calculation identifies a feasible minimizing aspect $\alpha_*=\arctan z$
+for the isolated root $z$. At the fixed isosceles aspect, minimizing
+over orientation gives the exact expression for $C_{\rm iso}$.
+Appendix~\ref{exact-enclosure-constants-for-the-regular-reuleaux-heptagon}
+proves the support formula, exhausts the contact patterns, and shows
+that $R_{\rm rt}(K_7)=C_{\rm rt}$ and $R_{\rm iso}(K_7)=C_{\rm iso}$.

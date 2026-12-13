@@ -1,18 +1,14 @@
 \section{Exact enclosure constants for the regular Reuleaux
 heptagon}\label{exact-enclosure-constants-for-the-regular-reuleaux-heptagon}
 
-This section supplies the complete geometric and scalar proof for the
-explicit seven-disk body used in the sharp constant-width theorem. It
-identifies that body's support and area, exhausts every
-possible minimizing right triangle, and proves existence and uniqueness
-of the relevant aspect root. It does not by itself prove that the
-heptagon is extremal among all constant-width bodies.
+The support function of the seven-disk body determines its area and the
+contact patterns of its optimal enclosures.
 
 All terminating decimals below denote exact rationals. Numerical
 evaluations of the final constants are descriptive; the proof uses the
 displayed exact expressions and rational comparisons.
 
-\subsection*{1. The seven-disk body and its exact
+\subsection{The seven-disk body and its exact
 support}\label{the-seven-disk-body-and-its-exact-support}
 
 Put
@@ -76,7 +72,7 @@ unit-circle arcs, each of angular extent \(p\), joined at the seven
 vertices. A vertex's normal cone has angle \(p<\pi/2\);
 every nonvertex arc point has a unique normal.
 
-\subsection*{2. Exact area}\label{exact-area}
+\subsection{Exact area}\label{exact-area}
 
 The boundary description decomposes \(K_7\) into its regular seven-gon
 and the seven circular segments outside its sides. A segment has area
@@ -92,7 +88,7 @@ and the seven circular segments outside its sides. A segment has area
 \(\sin p=\tan L(1+\cos p)\). This computes the actual Lebesgue area of
 the seven-disk intersection.
 
-\subsection*{3. All right triangles reduce to the support
+\subsection{All right triangles reduce to the support
 family}\label{all-right-triangles-reduce-to-the-support-family}
 
 Choose perpendicular unit vectors \(u(t)\), \(u(t+\pi/2)\), and an acute
@@ -120,14 +116,14 @@ the positive unit square. Constant width gives
 \[H=1+\min_{x\in K_7}x\cdot u(\alpha).\]
  A minimum of zero would force
 the square corner to lie in \(K_7\), giving one boundary point two
-perpendicular supporting normals. The boundary description in Section 1
+perpendicular supporting normals. The boundary description in Section~\ref{the-seven-disk-body-and-its-exact-support}
 excludes that possibility. Compactness therefore makes the displayed
 minimum strictly positive.
 
 In particular \(Q^2>1/\sin2\alpha\), uniformly in orientation. A global
 minimum exists and stays away from the endpoint aspects \(0,\pi/2\).
 
-\subsection*{4. Restricting the aspect without a numerical
+\subsection{Restricting the aspect without a numerical
 search}\label{restricting-the-aspect-without-a-numerical-search}
 
 Direct integration of (H1), or the square-wave Fourier series of
@@ -168,17 +164,17 @@ derivative has the sign of
  The first term is strictly
 increasing. Until \(\cos2x=1/\sqrt3\), the positive expression being
 subtracted strictly decreases; thereafter it is nonpositive. The
-rational checks in Section 9 give
+rational checks in Section~\ref{explicit-rational-arithmetic-for-every-scalar-cutoff} give
 \[D_E(\pi/28)>3/40,\qquad
  q_E(\pi/28)>301/250.\]
  Thus \(q_E(x)>301/250\) for \(x\ge\pi/28\).
-Section 8 constructs an actual supporting triangle at \(z=28/25\) with
+Section~\ref{feasibility-of-the-minimizing-contact-configuration} constructs an actual supporting triangle at \(z=28/25\) with
 \(Q<301/250\). Every global minimizer must consequently satisfy
 
 \[\frac{3p}{2}<\alpha<2p.
  \tag{H6}\]
 
-\subsection*{5. Complete contact-pattern exhaustion, including
+\subsection{Complete contact-pattern exhaustion, including
 boundaries}\label{complete-contact-pattern-exhaustion-including-boundaries}
 
 Use the rotational period to take \(0\le t<2p\), and write
@@ -236,7 +232,7 @@ The exact symmetry
  preserves (H3), and
 interchanges D1 with B1. Thus only A and B1 remain.
 
-\subsection*{6. Pattern A has no joint local
+\subsection{Pattern A has no joint local
 minimum}\label{pattern-a-has-no-joint-local-minimum}
 
 The support points in A are \(P_0,P_2,P_1\). The smaller stationary
@@ -267,7 +263,7 @@ aspect branch has nonzero derivative except at \(\alpha=\pi/4\). At that
 aspect \(w\) has a strict local minimum, so \(Q_A\) has a strict local
 maximum. Pattern A therefore supplies no joint local minimum.
 
-\subsection*{7. The remaining profile and its unique minimizing
+\subsection{The remaining profile and its unique minimizing
 root}\label{the-remaining-profile-and-its-unique-minimizing-root}
 
 In B1, (H1) gives
@@ -299,7 +295,7 @@ Write \(u=\sqrt{1+z^2}\), \(v=\sqrt{(z-d)^2+e^2}\). Direct
 differentiation gives
 \[\Phi'(z)=1+\frac zu+\frac{2z}{u^3}
                -\frac{z-d}{v}-\frac{2e^2z}{v^3}.\]
- By Section 9, the
+ By Section~\ref{explicit-rational-arithmetic-for-every-scalar-cutoff}, the
 relevant range has \(z>79/100\), and \(a>19/100,\ d<7/20,\ e^2<2/25\).
 Therefore
 \[v^2-\frac4{25}u^2
@@ -315,13 +311,13 @@ sign follows from
 
 \[\frac{2e^2}{z^2+3}<\frac4{75}<\frac8{125}<\frac{v^3}{u^3}.\]
  The
-explicit endpoint comparisons in Section 9 prove
+explicit endpoint comparisons in Section~\ref{explicit-rational-arithmetic-for-every-scalar-cutoff} prove
 \(\Phi(111/100)<0<\Phi(113/100)\). Continuity and strict increase
 therefore yield one and only one zero \(z_7\) in the relevant range; it
 lies in \((111/100,113/100)\). The profile \(Q_B\) strictly decreases
 before that root and strictly increases after it.
 
-\subsection*{8. Feasibility of the minimizing contact
+\subsection{Feasibility of the minimizing contact
 configuration}\label{feasibility-of-the-minimizing-contact-configuration}
 
 The smaller stationary orientation is
@@ -329,8 +325,8 @@ The smaller stationary orientation is
  For the
 entire bracket \(1.11\le z\le1.13\), the aspect itself lies in (H6):
 \(\tan(3p/2)<.9<1.11\), since \(3p/2<.675\), \(\sin(3p/2)<.675\), and
-\(\cos(3p/2)>3/4\); while \(\tan2p>.78182/.62350>1.13\) by Section 9.
-For \(111/100\le z\le113/100\), the rational bounds in Section 9 imply
+\(\cos(3p/2)>3/4\); while \(\tan2p>.78182/.62350>1.13\) by Section~\ref{explicit-rational-arithmetic-for-every-scalar-cutoff}.
+For \(111/100\le z\le113/100\), the rational bounds in Section~\ref{explicit-rational-arithmetic-for-every-scalar-cutoff} imply
 
 \[\frac13<\frac e{z-d}<\frac25.\]
  Thus \(p/2<t<p\). For the lower
@@ -361,7 +357,7 @@ has its unique minimum at this feasible configuration. Therefore
 configurations, modulo the rotations and reflections of the heptagon.
 Numerically, \(C_{7,\mathrm{rt}}\approx1.87596216939762040335\).
 
-\subsection*{9. Explicit rational arithmetic for every scalar
+\subsection{Explicit rational arithmetic for every scalar
 cutoff}\label{explicit-rational-arithmetic-for-every-scalar-cutoff}
 
 One may obtain \(3.14159<\pi<3.14160\) from Machin's
@@ -450,7 +446,7 @@ denominator is positive, and the final comparison is rational. Also
 \(\cos(\pi/12)=(\sqrt6+\sqrt2)/4>20/21\). These establish every coarse
 cutoff used above.
 
-\subsection*{10. The exact isosceles
+\subsection{The exact isosceles
 optimum}\label{the-exact-isosceles-optimum}
 
 For completeness, the same support function also gives the isosceles

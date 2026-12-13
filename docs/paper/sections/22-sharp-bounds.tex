@@ -1,39 +1,76 @@
-\section{Assembly of the two sharp geometric
-theorems}\label{assembly-of-the-two-sharp-geometric-theorems}
+\section{Local rigidity and the sharp bounds}\label{sec:sharp-bounds}
 
-Let \(K\) be any planar convex body of positive constant width \(w\).
-Scaling by \(1/w\) preserves each triangle class and containment, and
-scales both areas by \(w^{-2}\). It suffices to work at width one.
+Rotate a competitive body so that its seventh curvature coefficient is
+real and nonpositive. The reference centered curvature in these
+coordinates is
+$r^{(7)}(t)=-\tfrac12\operatorname{sign}(\cos 7t)$.
+Let $w=r-r^{(7)}$ and write
+$w=\operatorname{sign}(\cos 7t)v$ with $0\le v\le 1$. If $d(t)$ is the
+distance to the nearest switch of the reference curvature, the
+phase alignment gives
+\[
+ T=\int_0^{2\pi}d(t)v(t)\,dt,\qquad
+ \pi\varepsilon=\int_0^{2\pi}|\cos 7t|v(t)\,dt,\qquad
+ T\le\frac{\pi^2}{14}\varepsilon .
+\]
+The last inequality uses $|\cos 7t|=\sin(7d(t))\ge 14d(t)/\pi$.
 
-For isosceles triangles, if the attained minimum \(R_{\rm iso}(K)\) is
-already less than \(C_{\rm iso}\), there is nothing further to prove.
-Otherwise the spectral proximity theorem gives \(G<1/500\) and
-\(\varepsilon<1/500\). Full-body isosceles rigidity then gives
-\(R_{\rm iso}(K)\le C_{\rm iso}\), strictly whenever the phase-aligned
-curvature differs from the heptagon on a set of positive measure.
-Equality therefore forces zero switch-distance moment and a translate of
-a rotated heptagon. The exact heptagon computation proves the converse.
+Write $f_7=h_7-\tfrac12$. The difference of the two area formulas is
+\begin{equation}\label{eq:local-area}
+ A(K)-A_7
+   =\int_0^{2\pi}|f_7|v\,dt-E,\qquad
+ E=\tfrac12\langle w,\mathcal K w\rangle ,
+\end{equation}
+where $\mathcal K=-(D^2+1)^{-1}$ on the odd Fourier modes with the
+first harmonic removed. The first term is linear in the
+perturbation. The energy $E$ accounts for the quadratic correction.
 
-For arbitrary right triangles, suppose \(R_{\rm rt}(K)\ge C_{\rm rt}\).
-Align the seventh coefficient and set \(\varepsilon=2/\pi-|r_7|\ge0\).
-If \(\varepsilon\le1/160\), full-body right rigidity proves the bound
-and identifies the equality body. Otherwise the outer-range proposition
-gives \(G,M<9/1000\). The near argument excludes
-\(1/160\le\varepsilon\le3/40\); the polygon argument excludes
-\(3/40\le\varepsilon\le1/6\); the quartic excludes
-\(1/6\le\varepsilon\le2/5\); and aspect descent excludes
-\(\varepsilon\ge2/5\). These closed ranges include all shared endpoints
-and cover every remaining value. The second case is impossible. Hence
-\(R_{\rm rt}(K)\le C_{\rm rt}\) for every body, with equality exactly
-for the heptagon, whose exact optimal enclosure establishes the
-converse.
+Compare the area gain with the change in the numerator at the
+heptagon's minimizing triangles. Averaging their linear response
+gives a Green-kernel integral whose difference from the scaled
+linear area gain controls $T$. Taking the best of the sampled
+triangles adds a nonnegative term proportional to the gap between
+the mean and the best response. The remaining energy can be
+estimated by concentrating the signed curvature masses at the
+reference switches, then bounding the primitive after these masses
+are removed. The sampled triangle responses control the
+nonrigid mass modes. In both classes the resulting energy
+bound is strictly smaller than the calibrated gain when $T>0$ in
+the localized regime.
 
-The support construction attains the minima, so these inequalities give
-actual containing triangles. If a smaller constant were universal in
-either class, applying it to the explicit width-one heptagon would
-contradict its computed minimum. Both constants are best possible.
+\begin{proposition}[Local comparison]\label{prop:rigidity}
+For a body of constant width one the following statements hold.
+\begin{enumerate}
+\item If $\varepsilon<1/500$ and $G<1/500$, then
+  $R_{\rm iso}(K)\le C_{\rm iso}$.
+\item If $\varepsilon\le 1/160$, then $R_{\rm rt}(K)\le C_{\rm rt}$.
+\end{enumerate}
+Equality in either statement forces $T=0$.
+\end{proposition}
 
-Finally, every similarity preserves the two triangle classes and scales
-body and triangle areas by the same positive factor. Undoing
-normalization therefore gives exactly all sets similar to the seven-disk
-heptagon. \(\square\)
+The estimates for the isosceles comparison are in
+Appendix~\ref{app:isosceles}. Appendix~\ref{app:right-rigidity} gives
+the right-triangle comparison using the rotated and reflected
+reference triangles and the quadratic response of their areas.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Normalize the width to one and fix the triangle class. If the body
+is competitive, Proposition~\ref{prop:iso-localization} or
+Proposition~\ref{prop:rt-localization} puts it in the corresponding
+range of Proposition~\ref{prop:rigidity}. This proves the upper
+bound. The support reduction attains the minimum in both classes.
+
+If the ratio equals the sharp factor, the local comparison gives
+$T=0$. The distance factor vanishes only at the finitely many
+switches, so $v=0$ almost everywhere. It follows that
+$(D^2+1)(h-h_7)=0$, and the difference of the support functions is a
+first harmonic, corresponding to a translation. Reversing the
+phase rotation and the width normalization gives a body similar
+to $K_7$.
+
+Conversely, the exact computation of the heptagon minima gives
+equality for $K_7$. A similarity preserves the triangle classes
+and scales both areas equally, so every body similar to $K_7$
+attains the same ratios. Applying either bound to $K_7$ also
+proves that no smaller factor is universal.
+\end{proof}

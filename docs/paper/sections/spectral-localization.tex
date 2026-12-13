@@ -1,0 +1,82 @@
+\section{Spectral localization of competitors}\label{sec:localization}
+
+Call a body competitive in a triangle class if its minimum enclosure
+ratio is at least the heptagon's in that class. Fourier estimates
+confine competitive bodies to the curvature regimes where the local
+comparison applies.
+
+\subsection{Isosceles right triangles}
+
+The multiplier of the isosceles leg function vanishes at odd
+frequencies congruent to $1$ or $7$ modulo $8$. The eight-point
+projection bounds the curvature energy in these classes. The visible
+coefficients are controlled by $G$, and a joint seventh- and ninth-harmonic
+estimate bounds the contribution of the leading invisible modes.
+Feeding these inequalities into \eqref{eq:fourier-deficit} and
+\eqref{eq:isosceles-ratio} first bounds $G$ and gives a preliminary
+upper bound for $\varepsilon$. Near the heptagon, the fixed directions
+of its minimizing triangles give a second bound on $G$ in terms of
+$\varepsilon$. Combining that bound with finite Fourier cutoffs and
+analytic tail estimates proves the following statement. The
+projection and area estimates are in Appendix~\ref{app:fourier};
+the localization is proved in
+Section~\ref{an-unconditional-spectral-proximity-theorem-for-isosceles-right-enclosures}.
+
+\begin{proposition}[Isosceles localization]\label{prop:iso-localization}
+If $R_{\rm iso}(K)\ge C_{\rm iso}$, then
+\[
+ G<\frac1{500},\qquad 0\le\varepsilon<\frac1{500}.
+\]
+\end{proposition}
+
+\subsection{Arbitrary right triangles}
+
+In addition to the isosceles family, use the supporting triangle
+families with acute angles $\alpha_*$ and $\pi/2-\alpha_*$. Let $M$
+be the larger of the centered numerator norms in the two families.
+Their common mean is
+$B_*=(1+\cos\alpha_*+\sin\alpha_*)/2$. Put $S_*=\sin(2\alpha_*)$.
+The best triangle area in these two fixed-aspect families is
+$(B_*-M)^2/S_*$. Consequently a competitive body must satisfy
+\begin{equation}\label{eq:required-deficits}
+ \delta\ge
+ \max\left\{
+ \frac{\pi}{4}-\frac{(\beta-G)^2}{2C_{\rm rt}},
+ \frac{\pi}{4}-\frac{(B_*-M)^2}{S_*C_{\rm rt}}
+ \right\}.
+\end{equation}
+The outer estimate gives $G,M<9/1000$ for any such body.
+
+The active triangles of $K_7$ give a lower bound for $M$ at a prescribed
+$\varepsilon$. Positive-moment constraints on the curvature
+perturbation then bound individual harmonic amplitudes. The
+upper bounds for $\delta$ are compared with
+\eqref{eq:required-deficits} in the following ranges.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Range of $\varepsilon$ & Comparison \\
+\midrule
+$[1/160,\,3/40]$ & Finite Parseval cutoffs and separate convexity \\
+$[3/40,\,1/6]$ & Balanced enclosure bounds on convex polygons \\
+$[1/6,\,2/5]$ & Convex quartic bound \\
+$[2/5,\,\infty)$ & Aspect descent \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first range the active coefficient caps make the upper
+comparison separately convex, so it suffices to check the ends of
+the cap intervals. For the middle range the best possible balance in
+$G$ leaves a convex gap on each polygon in the remaining variables.
+The sign then follows from the vertex comparisons. In the farther
+range the quartic is convex, and for large deficits varying the
+aspect improves the isosceles comparison. Each comparison is strict,
+including at shared endpoints. Appendix~\ref{app:exclusion} gives
+the exclusions, with the interval and polynomial arithmetic in
+Appendices~\ref{app:scalar} and~\ref{app:residual}.
+
+\begin{proposition}[Right-triangle localization]\label{prop:rt-localization}
+If $R_{\rm rt}(K)\ge C_{\rm rt}$, then $\varepsilon<1/160$.
+\end{proposition}

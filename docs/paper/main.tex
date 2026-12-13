@@ -1,29 +1,32 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,reqno]{amsart}
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
-\usepackage{microtype,booktabs,longtable,array,calc,newunicodechar}
-\usepackage{tocloft}
-\usepackage[margin=1in]{geometry}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Sharp right-triangle enclosures of constant-width bodies},
-  pdfauthor={The-Anh Vu-Le}}
+\usepackage[final]{microtype}
+\usepackage{booktabs,longtable,array,calc,newunicodechar}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,
+  urlcolor=blue!50!black,pdftitle={Sharp right-triangle enclosures of constant-width bodies},
+  pdfauthor={The-Anh Vu-Le}]{hyperref}
 
 \setlength{\emergencystretch}{2em}
-\setlength{\cftbeforesecskip}{1pt}
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
 
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \input{notation}
 
 \title{Sharp right-triangle enclosures of constant-width bodies}
 \author{The-Anh Vu-Le}
 \date{}
+\subjclass[2020]{52A10, 52A38, 52A40}
+\keywords{constant width, enclosing triangles, Reuleaux heptagon, support functions}
 
 \begin{document}
-\maketitle
 
 \begin{abstract}
 We determine the sharp area factors for enclosing a planar convex
@@ -37,11 +40,22 @@ and quantitative local rigidity. Lean 4 verifies the sharp bounds and
 equality classifications.
 \end{abstract}
 
-\tableofcontents
+\maketitle
+
+{\small\tableofcontents}
 \clearpage
 
 \input{sections/01-introduction}
 \input{sections/prior-work}
+\input{sections/support-reduction}
+\input{sections/spectral-localization}
+\input{sections/22-sharp-bounds}
+\input{sections/verification}
+
+\clearpage
+\appendix
+
+\section{Support-function and Fourier estimates}\label{app:fourier}
 \input{sections/02-spectral-constants}
 \input{sections/03-support-and-enclosures}
 \input{sections/04-octagonal-constraints}
@@ -49,25 +63,38 @@ equality classifications.
 \input{sections/06-area-deficit}
 \input{sections/07-aspect-descent}
 \input{sections/08-universal-estimate}
+
+\clearpage
 \input{sections/09-reference-heptagon}
-\input{sections/10-right-dihedral}
+
+\clearpage
+\section{Isosceles proximity and local rigidity}\label{app:isosceles}
 \input{sections/11-isosceles-dihedral}
 \input{sections/12-isosceles-proximity}
 \input{sections/13-isosceles-rigidity}
 \input{sections/14-local-certificates}
+
+\clearpage
+\section{Local rigidity for arbitrary right triangles}\label{app:right-rigidity}
+\input{sections/10-right-dihedral}
 \input{sections/15-primitive-energy}
 \input{sections/16-right-rigidity}
+
+\clearpage
+\section{Global exclusions for arbitrary right triangles}\label{app:exclusion}
 \input{sections/17-positive-moments}
 \input{sections/18-active-average}
 \input{sections/19-outer-range}
 \input{sections/20-large-deficit}
 \input{sections/21-global-exclusion}
-\input{sections/22-sharp-bounds}
-\input{sections/23-perimeter-bound}
-\input{sections/verification}
-\appendix
+
+\clearpage
 \input{sections/a1-local-certificates}
+
+\clearpage
 \input{sections/a2-middle-range}
+
+\input{sections/23-perimeter-bound}
 \input{references}
 
 \end{document}
