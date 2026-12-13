@@ -1,4 +1,4 @@
-# Unrestricted source review — 12 December 2026
+# Unrestricted source review — 13 December 2026
 
 This record concerns source inspection and exact development arithmetic.
 It is not an elaboration, kernel, or Comparator result.
@@ -93,3 +93,54 @@ use, local imports, and forbidden constructs. Actual continuum geometry,
 area integration, and the global structural theorems are not supplied by
 those scalar declarations. The Challenge package was not expanded to imply
 otherwise. No Lean, Lake, build, compilation, Comparator, kernel, or CI was run.
+
+## Universal upper bound and fixed-contact continuation
+
+The new geometric proof normalizes a diameter-aligned bounding rectangle,
+constructs four actual containing right triangles, and bounds the body by
+two concave caps. Its three-point cap argument was independently reviewed,
+including the case where the peak lies to the right of both product
+witnesses. That case correctly omits the right witness and compares the
+resulting three-point polygon area with the middle-case expression.
+
+The complete scalar argument proves `A≥5M/6` for `M≥3/5`; the elementary
+area bound `A≥1/2` handles the complement. Three quadratic certificates,
+their completed-square endpoint values, and all rational margins were
+recomputed exactly. Region IV was simplified to a convex combination of
+the two lower-cap estimates, followed by
+`1−3c/5+c²/2−21/25=(2/5−c)(2/5−c/2)≥0`.
+Together these give the unrestricted upper bound `12/5` without numerical
+optimization, a fixed contact count, or an assumed symmetry.
+
+The fixed-cage theorem received a separate geometric review of the two
+support-functional forcing arguments, the smaller-triangle-area case,
+uniform generator truncation, vertical derivative bounds, and tapered
+convex-hull area comparison. The exact `--cage-audit` replay passes, but
+the displayed hand argument supplies the theorem. The resulting class
+keeps four anchors and five cage supports fixed; no reduction of an
+unrestricted maximizer to that class is asserted.
+
+The nonsmooth curvature theorem was reviewed through its separation
+argument, dilation normalization, elementary moment duality, and the
+strict-convexity argument removing the obstacle. It is a necessary
+condition, not an optimality certificate.
+
+The support-height search records asymmetric and corner-splitting trials,
+including failed optimizer statuses. Its floating-point minima and dual
+multipliers are not proof premises. It found no stronger lower witness.
+
+`UnrestrictedCapAlgebra` is an additional **uncompiled** supporting source
+draft. Its scope is scalar algebra and inequalities; it does not construct
+the normalized body or its caps and does not assert a complete formal
+`12/5` geometric theorem. The comparator's six selected unrestricted
+statements and all earlier proof modules remain unchanged. No Lean/Lake
+execution, build, compilation, Comparator, kernel replay, or CI was run.
+
+The new module has 36 theorem declarations, including two private scalar
+helpers. Static review checked the full parameter-range proofs, denominator
+signs, square-root comparisons, weighted maximum, and plausible tactic/API
+use. Comment/string-aware forbidden-construct and delimiter scans passed;
+all local imports resolve without cycles. JSON/YAML/TOML metadata and the
+research Python files parse as data/source. The original 14 and unrestricted
+6 deliberate Challenge stubs remain the only intentional proof holes.
+These checks do not establish Lean elaboration or kernel acceptance.

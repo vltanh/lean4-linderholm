@@ -94,3 +94,24 @@ compactness and extremality theorems. The six selected unrestricted
 Challenge/Solution statements are unchanged. All prior proof modules and the
 constant-width geometric target are preserved; only the unrestricted
 aggregate adds the two imports. No compiler, build, or CI was run.
+
+### Universal upper bound: 13 December continuation
+
+The new written proof establishes `R(K) ≤ 12/5` for **every** planar convex
+body. A diameter-aligned rectangle, four corner-product triangles, and a
+three-point cap lemma reduce it to the complete four-region scalar argument
+in `docs/unrestricted/cap-inequality-audit.md`. The resulting proved bracket
+is `2.02648738 < C_* ≤ 2.4`; the sharp constant remains undetermined.
+
+`UnrestrictedCapAlgebra` supplies an additional uncompiled draft of supporting
+scalar identities and inequalities. The geometric cap reduction and final
+body-level upper bound remain written proofs. The six Challenge/Solution
+statements are unchanged. No build, compilation, kernel replay, or CI was run.
+
+The same continuation proves exact unique optimality of the continuum body
+among every convex body between the explicit fixed trapezoid and pentagon,
+including asymmetric competitors and those with a smaller minimum triangle
+area. It also proves a nonsmooth curvature obstacle for every unrestricted
+local maximizer and removes that obstacle for strictly convex maximizers.
+These geometric and variational theorems remain written proofs. The fixed
+class has not been shown to contain an unrestricted maximizer.

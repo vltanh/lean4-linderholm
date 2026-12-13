@@ -11,13 +11,14 @@ R(K)=m(K)/A(K),\qquad C_* = \sup_K R(K).
 current proved bracket is
 
 \[
-\boxed{2.02648738<C_*\le2(1-2.6\cdot10^{-7})\sqrt2
-\approx2.828426389.}
+\boxed{2.02648738<C_*\le\frac{12}{5}=2.4.}
 \]
 
-The lower endpoint is improved here by an exact continuum construction. The
-upper endpoint is a literature-derived bound described below, not a matching
-sharp inequality. A numerical roof-family candidate has ratio approximately
+The lower endpoint comes from the exact continuum construction. The new
+upper endpoint has a complete hand proof for every planar convex body,
+using a diameter, four corner-product triangles, and two concave caps.
+It improves the previously recorded composite bound of about 2.828426389;
+no claim to the best bound in the literature is made. A numerical roof-family candidate has ratio approximately
 2.02648739024; that value is not asserted to equal C_*.
 
 ## Literature and attribution
@@ -65,6 +66,17 @@ witness. Its 311 rational rows and the original source draft are preserved.
 
 ## 2. Global results beyond a single construction
 
+The [universal upper-bound proof](universal-upper-continuation.md), with its
+[complete scalar argument](cap-inequality-audit.md), proves that every planar
+convex body has a containing right triangle of area at most `12/5` times its
+own area. A diameter-aligned bounding rectangle normalizes to the unit square
+with a full horizontal chord. The minimum of the four corner product maxima
+is denoted by `M`; it supplies an actual right triangle of area `2M`.
+The two concave caps have total area at least `1/2`, and at least `5M/6`
+when `M≥3/5`. Both cases give `2M/A≤12/5`. The scalar argument covers four
+explicit regions and uses rational quadratic bounds, with no numerical
+minimization or finite-contact assumption.
+
 The [prescribed-side and thin-body proof](prescribed-side-and-flat-limit.md)
 establishes the following.
 
@@ -102,7 +114,36 @@ These reductions apply without reflection symmetry or constant width. They
 do not imply that a roof is the extremizer, and the finite searches are not
 claimed practical at the accuracy needed to determine the displayed digits.
 
-## 3. Earlier geometric tools retained
+## 3. Exact optimality with fixed contacts
+
+The [fixed-contact and curvature proof](extremal-stationarity.md) supplies
+an explicit inner trapezoid `P₄` and outer pentagon `Q`, both defined from
+the rational continuum body's four base and shoulder anchors. It proves
+
+\[
+P_4\subseteq L\subseteq Q
+\quad\Longrightarrow\quad
+R(L)\le R(K_0),\qquad
+R(L)=R(K_0)\Longleftrightarrow L=K_0.
+\]
+
+The competitors include all convex bodies between these two polygons:
+asymmetry, arbitrary convex boundary changes, and a smaller minimum
+enclosing-triangle area are allowed. The proof forces a parameterized
+quartic/parabolic envelope into every competitor, then controls the area's
+change by `1089/1250` times the change in its half-triangle-area parameter.
+This proves exact optimality after the anchors and cage supports are fixed.
+It does not show that an unrestricted maximizer can be placed in this class.
+
+![The inner trapezoid, continuum maximizer, and outer pentagon defining the fixed class](figures/fixed-cage.svg)
+
+The same note proves a necessary curvature-measure obstacle condition for
+every unrestricted local maximizer, allowing flat faces and corners. The
+obstacle vanishes for strictly convex maximizers, extending the earlier
+smooth positive-curvature measure balance. These first-order conditions do
+not establish global optimality of the candidate.
+
+## 4. Earlier geometric tools retained
 
 For every fixed rational polygon, a minimum enclosing right triangle has a
 side flush with a polygon edge. Its exact minimum follows from rational
@@ -124,17 +165,24 @@ vertices. No better unrelated construction was found. A reported optimizer
 improvement failed complete orientation validation and is explicitly rejected.
 Failure to find a larger ratio is not a global upper bound.
 
+The [support-height continuation](beyond-roof-search.md) also allows
+independent asymmetric support changes and corner splitting. It found no
+stronger validated example. Its numerical first-variation values and dual
+multipliers are recorded as exploration, not as exact optimality evidence.
+
 ## Formalization scope
 
 [Unrestricted.lean](../../Unrestricted.lean) is a separate, **partial and
 uncompiled** aggregate. It supplies all 311 polygon row proofs, complete
 chart/reflection coverage, actual convex-hull witnesses, an absolute area
 lower bound for all containing triangles, an actual upper triangle with its
-Lebesgue area, and smoothing inclusions. Two additional modules supply the
-continuum rational endpoint/interval inequalities and thin-body algebra.
+Lebesgue area, and smoothing inclusions. Supporting modules supply the
+continuum rational endpoint/interval inequalities, thin-body algebra, and
+scalar identities and inequalities from the two-cap upper bound.
 
 The new continuum body's construction and area integration, the
-prescribed-side geometric theorem, and the global attainment/contact/finite
+prescribed-side geometric theorem, the body-level `12/5` upper bound, fixed-cage
+optimality, curvature obstacle, and the global attainment/contact/finite
 approximation theorems remain written proofs. The polygon's shoelace value
 also still needs identification with its actual convex-hull Lebesgue measure
 in Lean. No scalar lemma is presented as a completed body-level theorem.
@@ -157,19 +205,23 @@ theorem and finite-accuracy reductions make those tasks more concrete; they
 do not finish them. Reflection symmetry, the present contact pattern, and
 optimality of the joined roof remain unproved restrictions.
 
-The upper bound currently recorded follows from combining Fodor–Grundbacher's
+The earlier upper bound follows from combining Fodor–Grundbacher's
 [quadrangle approximation theorem](https://arxiv.org/abs/2506.05185) with
 Mögling's factor-two theorem for quadrilaterals, as reported by
 [Thäle](https://doi.org/10.1007/s00022-025-00783-4). We did not newly prove
 either input or establish that this composite bound is the best available
-unrestricted upper bound.
+in the literature. The new `12/5` hand proof is independent of both inputs.
 
 ## Reading order
 
 1. [Exact continuum witness and complete hand proof](continuum-sharp-candidate.md).
-2. [Prescribed side, thin bodies, attainment, and finite grid error](prescribed-side-and-flat-limit.md).
-3. [Global contact conditions and polygon approximation](sharp-global-analysis.md).
-4. [Earlier 64-gon proof](refined-roof.md), [polygon reduction](geometry-reduction.md),
+2. [Universal `12/5` upper bound](universal-upper-continuation.md) and
+   [complete two-cap scalar proof](cap-inequality-audit.md).
+3. [Prescribed side, thin bodies, attainment, and finite grid error](prescribed-side-and-flat-limit.md).
+4. [Global contact conditions and polygon approximation](sharp-global-analysis.md).
+5. [Fixed-cage optimum and nonsmooth curvature condition](extremal-stationarity.md).
+6. [Earlier 64-gon proof](refined-roof.md), [polygon reduction](geometry-reduction.md),
    and [analytic smoothing](smooth-counterexamples.md).
-5. [Literature audit](literature-audit.md), [numerical audit](global-search-notes.md),
+7. [Literature audit](literature-audit.md), [numerical audit](global-search-notes.md),
+   [support-height search](beyond-roof-search.md),
    and [formalization boundaries](STATUS.md).

@@ -13,6 +13,7 @@ public import Linderholm.UnrestrictedGeometryReduction
 public import Linderholm.UnrestrictedGeometrySmoothing
 public import Linderholm.UnrestrictedFlatAlgebra
 public import Linderholm.UnrestrictedContinuumAlgebra
+public import Linderholm.UnrestrictedCapAlgebra
 
 /-!
 # Unrestricted enclosure research: uncompiled supporting formalization
@@ -23,7 +24,10 @@ certificates, complete orientation-to-triangle transfer, actual upper triangle,
 and smoothing inclusions. A separate scalar module supports the new
 prescribed-side and thin-body hand proofs; the continuum algebra module
 supplies rational endpoint and interval inequalities. The continuum geometry
-and new global theorems remain written proofs. The polygon's shoelace-to-Lebesgue-area identification
+and new global theorems remain written proofs. The cap algebra module supplies
+supporting scalar identities and inequalities for the written universal 12/5
+upper bound; it does not assert that body-level theorem.
+The polygon's shoelace-to-Lebesgue-area identification
 and analytic-boundary regularity remain explicit formalization obligations.
 No complete formal ratio theorem or kernel verification is claimed here.
 -/

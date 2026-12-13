@@ -134,3 +134,17 @@ so a containing constant-width body does not preserve the required ratio.
 Searches were performed with both available web search engines. They were
 sufficient to locate and check the counterexample but do not establish
 exhaustive priority for later extensions.
+
+## 13 December continuation
+
+The new [diameter and two-cap argument](universal-upper-continuation.md)
+proves the unrestricted bound `C_right ≤ 12/5 = 2.4`, independently of the
+quadrangle-approximation route above. The
+[scalar companion](cap-inequality-audit.md) contains the entire rational
+four-region calculation. Combining it with this repository's continuum
+witness gives `2.02648738 < C_right ≤ 2.4`.
+
+Additional searches for Linderholm, right-triangle enclosures, `12/5`, and
+`2.4` did not locate a primary source with this bound. That negative search
+result does not establish priority or exclude a stronger bound under other
+terminology. No best-known or novelty claim is made on this basis.

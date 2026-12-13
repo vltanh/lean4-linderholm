@@ -1,0 +1,501 @@
+{
+  "status": "numerical exploration, not a mathematical or Lean certificate",
+  "no_material_improvement": true,
+  "runs": [
+    {
+      "name": "coarse_linear",
+      "exact_tangent_active_angles_included": false,
+      "parameters": {
+        "curve_points": 12,
+        "corner_normals": 24,
+        "mesh": 256,
+        "rounds": 8,
+        "radius": 0.0001,
+        "quadratic": false,
+        "maxiter": 50,
+        "near_edge": 0.0
+      },
+      "normal_count": 58,
+      "continuum_family_candidate_ratio": 2.0264873902409755,
+      "initial_polygon": {
+        "vertex_count": 39,
+        "area": 3.142819054560323,
+        "dense_ratio": 2.026485879087851,
+        "dense_angle": 0.727178357308189,
+        "flush_ratio": 2.026485879087851,
+        "agreement_error": 2.826056493489029e-16
+      },
+      "best_polygon": {
+        "vertex_count": 39,
+        "area": 3.142819054560323,
+        "dense_ratio": 2.026485879087851,
+        "dense_angle": 0.727178357308189,
+        "flush_ratio": 2.026485879087851,
+        "agreement_error": 2.826056493489029e-16
+      },
+      "history": [
+        {
+          "round": 0,
+          "linear_area_change": -2.0279206134669403e-08,
+          "quadratic_area_change": -2.0290360445630208e-08,
+          "support_convexity_minimum": -3.552713678800501e-15,
+          "triangle_constraint_slack": -4.440892098500626e-16,
+          "actual_area": 3.142819034269962,
+          "actual_triangle_area": 6.368877826043168,
+          "actual_ratio": 2.0264856985386626,
+          "minimizing_angle": 0.7367862434383203,
+          "qp_status": null
+        },
+        {
+          "round": 1,
+          "linear_area_change": -1.1835186464965764e-08,
+          "quadratic_area_change": -1.1839545072372835e-08,
+          "support_convexity_minimum": -3.748763255373433e-08,
+          "triangle_constraint_slack": -1.3296737488843746e-08,
+          "actual_area": 3.142819083277402,
+          "actual_triangle_area": 6.368877833050492,
+          "actual_ratio": 2.026485669168358,
+          "minimizing_angle": 0.834010070389106,
+          "qp_status": null
+        },
+        {
+          "round": 2,
+          "linear_area_change": 1.8378361241438652e-08,
+          "quadratic_area_change": 1.8373999943919004e-08,
+          "support_convexity_minimum": -1.802949967100176e-08,
+          "triangle_constraint_slack": -5.501989974732169e-10,
+          "actual_area": 3.142819066651739,
+          "actual_triangle_area": 6.368877893531892,
+          "actual_ratio": 2.0264856991328792,
+          "minimizing_angle": 0.7756331671063871,
+          "qp_status": null
+        },
+        {
+          "round": 3,
+          "linear_area_change": -4.1484075326202755e-10,
+          "quadratic_area_change": -4.185880797565973e-10,
+          "support_convexity_minimum": -2.6052585866409572e-08,
+          "triangle_constraint_slack": -1.1243006525774035e-09,
+          "actual_area": 3.1428190614138947,
+          "actual_triangle_area": 6.3688778714755925,
+          "actual_ratio": 2.026485695492236,
+          "minimizing_angle": 0.7951631804659977,
+          "qp_status": null
+        },
+        {
+          "round": 4,
+          "lp_failed": "The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+        }
+      ]
+    },
+    {
+      "name": "medium_quadratic",
+      "exact_tangent_active_angles_included": false,
+      "parameters": {
+        "curve_points": 24,
+        "corner_normals": 48,
+        "mesh": 256,
+        "rounds": 8,
+        "radius": 0.001,
+        "quadratic": true,
+        "maxiter": 70,
+        "near_edge": 0.0
+      },
+      "normal_count": 118,
+      "continuum_family_candidate_ratio": 2.0264873902409755,
+      "initial_polygon": {
+        "vertex_count": 75,
+        "area": 3.142817224648302,
+        "dense_ratio": 2.0264870590135695,
+        "dense_angle": 0.8456990104941172,
+        "flush_ratio": 2.02648705901357,
+        "agreement_error": 8.47817441689932e-16
+      },
+      "best_polygon": {
+        "vertex_count": 75,
+        "area": 3.142817224648302,
+        "dense_ratio": 2.0264870590135695,
+        "dense_angle": 0.8456990104941172,
+        "flush_ratio": 2.02648705901357,
+        "agreement_error": 8.47817441689932e-16
+      },
+      "history": [
+        {
+          "round": 0,
+          "linear_area_change": -1.9077483811537596e-08,
+          "quadratic_area_change": -1.9111195142392106e-08,
+          "support_convexity_minimum": -2.3869795029440866e-13,
+          "triangle_constraint_slack": -1.2878587085651816e-14,
+          "actual_area": 3.142817205537779,
+          "actual_triangle_area": 6.368877774527511,
+          "actual_ratio": 2.02648686131197,
+          "minimizing_angle": 0.7947387403891288,
+          "qp_status": {
+            "success": true,
+            "message": "Optimization terminated successfully",
+            "iterations": 28
+          }
+        },
+        {
+          "round": 1,
+          "linear_area_change": 1.3440570377345306e-09,
+          "quadratic_area_change": 1.333404683730838e-09,
+          "support_convexity_minimum": -2.2737367544323206e-13,
+          "triangle_constraint_slack": -2.0872192862952943e-14,
+          "actual_area": 3.1428172068707436,
+          "actual_triangle_area": 6.368877774526947,
+          "actual_ratio": 2.026486860452296,
+          "minimizing_angle": 0.7760575864051347,
+          "qp_status": {
+            "success": true,
+            "message": "Optimization terminated successfully",
+            "iterations": 18
+          }
+        },
+        {
+          "round": 2,
+          "linear_area_change": 1.3439563937593124e-09,
+          "quadratic_area_change": 1.3333040402208896e-09,
+          "support_convexity_minimum": -1.7763568394002505e-13,
+          "triangle_constraint_slack": -1.1102230246251565e-14,
+          "actual_area": 3.142817208204085,
+          "actual_triangle_area": 6.368877933017654,
+          "actual_ratio": 2.02648691002206,
+          "minimizing_angle": 0.8411170117787043,
+          "qp_status": {
+            "success": false,
+            "message": "Positive directional derivative for linesearch",
+            "iterations": 14
+          }
+        },
+        {
+          "round": 3,
+          "linear_area_change": 9.919946437703029e-10,
+          "quadratic_area_change": 9.858573370497339e-10,
+          "support_convexity_minimum": -2.0961010704922955e-13,
+          "triangle_constraint_slack": -6.661338147750939e-15,
+          "actual_area": 3.1428172091899564,
+          "actual_triangle_area": 6.368877933017748,
+          "actual_ratio": 2.0264869093864006,
+          "minimizing_angle": 0.7296793150129041,
+          "qp_status": {
+            "success": true,
+            "message": "Optimization terminated successfully",
+            "iterations": 17
+          }
+        },
+        {
+          "round": 4,
+          "linear_area_change": 9.91996265012441e-10,
+          "quadratic_area_change": 9.858589582058002e-10,
+          "support_convexity_minimum": -3.339550858072471e-13,
+          "triangle_constraint_slack": -1.199040866595169e-14,
+          "actual_area": 3.142817210176039,
+          "actual_triangle_area": 6.368878026420716,
+          "actual_ratio": 2.0264869384700788,
+          "minimizing_angle": 0.7205294517499954,
+          "qp_status": {
+            "success": false,
+            "message": "Positive directional derivative for linesearch",
+            "iterations": 17
+          }
+        },
+        {
+          "round": 5,
+          "linear_area_change": 8.088707468638401e-10,
+          "quadratic_area_change": 8.04809044511654e-10,
+          "support_convexity_minimum": -1.248778858098376e-12,
+          "triangle_constraint_slack": -5.684341886080802e-14,
+          "actual_area": 3.1428172109828103,
+          "actual_triangle_area": 6.368878026422851,
+          "actual_ratio": 2.0264869379505526,
+          "minimizing_angle": 0.8502668556074278,
+          "qp_status": {
+            "success": false,
+            "message": "Positive directional derivative for linesearch",
+            "iterations": 16
+          }
+        },
+        {
+          "round": 6,
+          "linear_area_change": 7.995012384988227e-10,
+          "quadratic_area_change": 7.954401358438272e-10,
+          "support_convexity_minimum": -2.504663143554353e-13,
+          "triangle_constraint_slack": -1.6431300764452317e-14,
+          "actual_area": 3.1428172117766686,
+          "actual_triangle_area": 6.368877685615823,
+          "actual_ratio": 2.0264868289986957,
+          "minimizing_angle": 0.7527678801540887,
+          "qp_status": {
+            "success": false,
+            "message": "Positive directional derivative for linesearch",
+            "iterations": 17
+          }
+        },
+        {
+          "round": 7,
+          "linear_area_change": 1.5167845515725814e-09,
+          "quadratic_area_change": 1.5030790865613296e-09,
+          "support_convexity_minimum": -1.2967404927621828e-13,
+          "triangle_constraint_slack": -5.773159728050814e-15,
+          "actual_area": 3.142817213279142,
+          "actual_triangle_area": 6.368878104815448,
+          "actual_ratio": 2.0264869614132954,
+          "minimizing_angle": 0.813382185749542,
+          "qp_status": {
+            "success": false,
+            "message": "Positive directional derivative for linesearch",
+            "iterations": 13
+          }
+        }
+      ]
+    },
+    {
+      "name": "fine_linear",
+      "exact_tangent_active_angles_included": false,
+      "parameters": {
+        "curve_points": 48,
+        "corner_normals": 60,
+        "mesh": 256,
+        "rounds": 1,
+        "radius": 0.0001,
+        "quadratic": false,
+        "maxiter": 50,
+        "near_edge": 0.0
+      },
+      "normal_count": 202,
+      "continuum_family_candidate_ratio": 2.0264873902409755,
+      "initial_polygon": {
+        "vertex_count": 147,
+        "area": 3.142816831730684,
+        "dense_ratio": 2.026487312366687,
+        "dense_angle": 0.693182040945999,
+        "flush_ratio": 2.026487312366687,
+        "agreement_error": 0.0
+      },
+      "best_polygon": {
+        "vertex_count": 147,
+        "area": 3.142816831730684,
+        "dense_ratio": 2.026487312366687,
+        "dense_angle": 0.693182040945999,
+        "flush_ratio": 2.026487312366687,
+        "agreement_error": 0.0
+      },
+      "history": [
+        {
+          "round": 0,
+          "linear_area_change": -7.561068814670407e-09,
+          "quadratic_area_change": -7.56536618132981e-09,
+          "support_convexity_minimum": -7.079673736143377e-09,
+          "triangle_constraint_slack": -4.683116117121244e-10,
+          "actual_area": 3.142816828935641,
+          "actual_triangle_area": 6.368878225581013,
+          "actual_ratio": 2.026487247663722,
+          "minimizing_angle": 0.8776142895439296,
+          "qp_status": null
+        }
+      ]
+    },
+    {
+      "name": "near_edge_quadratic",
+      "exact_tangent_active_angles_included": false,
+      "parameters": {
+        "curve_points": 32,
+        "corner_normals": 48,
+        "mesh": 256,
+        "rounds": 4,
+        "radius": 0.0003,
+        "near_edge": 0.002,
+        "quadratic": true,
+        "maxiter": 70
+      },
+      "normal_count": 148,
+      "continuum_family_candidate_ratio": 2.0264873902409755,
+      "initial_polygon": {
+        "vertex_count": 99,
+        "area": 3.1428169910774013,
+        "dense_ratio": 2.0264872096199844,
+        "dense_angle": 3.0849320795125044,
+        "flush_ratio": 2.0264872096199844,
+        "agreement_error": 0.0
+      },
+      "best_polygon": {
+        "vertex_count": 99,
+        "area": 3.1428169910774013,
+        "dense_ratio": 2.0264872096199844,
+        "dense_angle": 3.0849320795125044,
+        "flush_ratio": 2.0264872096199844,
+        "agreement_error": 0.0
+      },
+      "history": [
+        {
+          "round": 0,
+          "linear_area_change": -1.0247776006835347e-08,
+          "quadratic_area_change": -1.0260021726387463e-08,
+          "support_convexity_minimum": -2.3874235921539366e-12,
+          "support_halfplane_violation": 2.376765451117535e-12,
+          "triangle_constraint_slack": -1.0658141036401503e-14,
+          "actual_area": 3.142816980821652,
+          "actual_triangle_area": 6.368878008409855,
+          "actual_ratio": 2.0264870806268798,
+          "minimizing_angle": 0.813082173804568,
+          "qp_status": {
+            "success": false,
+            "message": "Positive directional derivative for linesearch",
+            "iterations": 15
+          }
+        },
+        {
+          "round": 1,
+          "linear_area_change": 6.410746821455591e-10,
+          "quadratic_area_change": 6.350920958705629e-10,
+          "support_convexity_minimum": -4.052091995276896e-12,
+          "support_halfplane_violation": 4.054201419023684e-12,
+          "triangle_constraint_slack": -7.105427357601002e-15,
+          "actual_area": 3.142816981464557,
+          "actual_triangle_area": 6.368878008424947,
+          "actual_ratio": 2.0264870802171373,
+          "minimizing_angle": 0.7577141641902067,
+          "qp_status": {
+            "success": false,
+            "message": "Positive directional derivative for linesearch",
+            "iterations": 18
+          }
+        },
+        {
+          "round": 2,
+          "linear_area_change": 6.410691609264809e-10,
+          "quadratic_area_change": 6.350865741466585e-10,
+          "support_convexity_minimum": -5.073719222536965e-12,
+          "support_halfplane_violation": 5.08715292113493e-12,
+          "triangle_constraint_slack": -8.43769498715119e-15,
+          "actual_area": 3.142816982104814,
+          "actual_triangle_area": 6.368878203232591,
+          "actual_ratio": 2.0264871417893424,
+          "minimizing_angle": 0.8405247906429474,
+          "qp_status": {
+            "success": false,
+            "message": "Positive directional derivative for linesearch",
+            "iterations": 15
+          }
+        },
+        {
+          "round": 3,
+          "linear_area_change": 3.388981748540893e-10,
+          "quadratic_area_change": 3.3713768054004047e-10,
+          "support_convexity_minimum": -1.0907719172337238e-11,
+          "support_halfplane_violation": 1.0912604153645589e-11,
+          "triangle_constraint_slack": -1.021405182655144e-14,
+          "actual_area": 3.142816982458029,
+          "actual_triangle_area": 6.36887820326233,
+          "actual_ratio": 2.026487141571052,
+          "minimizing_angle": 0.7302715345290343,
+          "qp_status": {
+            "success": false,
+            "message": "Positive directional derivative for linesearch",
+            "iterations": 17
+          }
+        }
+      ]
+    },
+    {
+      "name": "fine_exact_active",
+      "exact_tangent_active_angles_included": true,
+      "parameters": {
+        "curve_points": 48,
+        "corner_normals": 60,
+        "mesh": 256,
+        "rounds": 1,
+        "radius": 0.0001,
+        "near_edge": 0.0,
+        "quadratic": false,
+        "maxiter": 50
+      },
+      "normal_count": 202,
+      "continuum_family_candidate_ratio": 2.0264873902409755,
+      "initial_polygon": {
+        "vertex_count": 147,
+        "area": 3.142816831730684,
+        "dense_ratio": 2.026487312366687,
+        "dense_angle": 0.693182040945999,
+        "flush_ratio": 2.026487312366687,
+        "agreement_error": 0.0
+      },
+      "best_polygon": {
+        "vertex_count": 147,
+        "area": 3.142816831730684,
+        "dense_ratio": 2.026487312366687,
+        "dense_angle": 0.693182040945999,
+        "flush_ratio": 2.026487312366687,
+        "agreement_error": 0.0
+      },
+      "history": [
+        {
+          "round": 0,
+          "linear_area_change": -4.631067758963616e-12,
+          "quadratic_area_change": -4.631509687421838e-12,
+          "support_convexity_minimum": -1.649132741476933e-08,
+          "support_halfplane_violation": 6.8478882564448895e-09,
+          "triangle_constraint_slack": -5.356479704232697e-10,
+          "actual_area": 3.1428168381037938,
+          "actual_triangle_area": 6.368878434594712,
+          "actual_ratio": 2.0264873082573116,
+          "minimizing_angle": 0.8466720988735638,
+          "qp_status": null
+        }
+      ]
+    },
+    {
+      "name": "near_edge_exact_active",
+      "exact_tangent_active_angles_included": true,
+      "parameters": {
+        "curve_points": 32,
+        "corner_normals": 48,
+        "mesh": 256,
+        "rounds": 2,
+        "radius": 0.0003,
+        "near_edge": 0.002,
+        "quadratic": true,
+        "maxiter": 70
+      },
+      "normal_count": 148,
+      "continuum_family_candidate_ratio": 2.0264873902409755,
+      "initial_polygon": {
+        "vertex_count": 99,
+        "area": 3.1428169910774013,
+        "dense_ratio": 2.0264872096199844,
+        "dense_angle": 3.0849320795125044,
+        "flush_ratio": 2.0264872096199844,
+        "agreement_error": 0.0
+      },
+      "best_polygon": {
+        "vertex_count": 99,
+        "area": 3.1428169910774013,
+        "dense_ratio": 2.0264872096199853,
+        "dense_angle": 3.0849320795125044,
+        "flush_ratio": 2.0264872096199853,
+        "agreement_error": 0.0
+      },
+      "history": [
+        {
+          "round": 0,
+          "linear_area_change": -1.6856203041220746e-15,
+          "quadratic_area_change": -1.685620304126642e-15,
+          "support_convexity_minimum": -7.105427357601002e-15,
+          "support_halfplane_violation": 1.3766765505351941e-14,
+          "triangle_constraint_slack": -3.552713678800501e-15,
+          "actual_area": 3.1428169910774013,
+          "actual_triangle_area": 6.368878434594721,
+          "actual_ratio": 2.0264872096199853,
+          "minimizing_angle": 3.0849320795125044,
+          "qp_status": {
+            "success": true,
+            "message": "Optimization terminated successfully",
+            "iterations": 1
+          }
+        }
+      ]
+    }
+  ],
+  "limitation": "Normal directions are fixed during each optimization. Missing angles/aspects are separated numerically. Solver tolerances and failed line searches are explicitly recorded."
+}

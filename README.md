@@ -6,9 +6,12 @@ Full written research proof and a **complete uncompiled Lean proof draft** of th
 
 The [unrestricted research extension](docs/unrestricted/README.md) credits the
 November 2026 preprint disproving the original factor-two assertion and proves
-a stronger continuum lower bound **C_* > 2.02648738**. Its complete hand proof
-covers every triangle orientation and gives an exact minimum for the stated
-body. Global results include attainment of the unrestricted supremum, a
+a stronger continuum lower bound and a universal upper bound:
+**2.02648738 < C_* ≤ 12/5 = 2.4**. The
+[new upper-bound hand proof](docs/unrestricted/universal-upper-continuation.md)
+applies to every planar convex body. The continuum construction's complete
+hand proof covers every triangle orientation and gives an exact minimum for
+the stated body. Global results include attainment of the unrestricted supremum, a
 quantitative thin-body bound, necessary contact conditions, and finite
 approximations with explicit error. **The sharp unrestricted constant remains
 undetermined**; the numerical roof-family value near 2.02648739024 is a
