@@ -1,12 +1,15 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: v0.5
+version: v0.4
 project:
-  name: Sharp constant-width triangle enclosures
+  name: Sharp right-triangle enclosures of constant-width bodies
   description: >-
-    The project states sharp area-ratio bounds for enclosing a planar convex
-    body of positive constant width in a right triangle or an isosceles right
-    triangle. Both equality cases characterize regular Reuleaux heptagons up
-    to similarity. The statements include exact constants and attainment.
+    Every planar convex body of positive constant width has a smallest
+    enclosing right triangle and a smallest enclosing isosceles right
+    triangle. The sharp ratios of triangle area to body area are approximately
+    1.8759621694 and 1.8841974735, respectively. Equality in either class
+    holds exactly for bodies similar to the regular Reuleaux heptagon. Lean
+    verifies the exact factors, the minimum-attainment statements, and the
+    width, area, and enclosure optima of the reference heptagon.
   authors:
   - The-Anh Vu-Le
   license: Apache-2.0
@@ -21,17 +24,36 @@ classification:
   - 52A40
 sources:
 - title: Sharp right-triangle enclosures of constant-width bodies
+  authors:
+  - The-Anh Vu-Le
   type: original-proof
-  location: docs/paper/main.tex
+  location: docs/paper/main.pdf
   relationship: other
-  note: The written argument gives the exact heptagon geometry, Fourier estimates, global exclusions, and local rigidity.
+  note: >-
+    Theorem 1.1 gives the sharp bounds and equality cases. The appendices
+    give the heptagon geometry, Fourier estimates, global exclusions, local
+    rigidity, and arithmetic certificates. The LaTeX entry point is
+    docs/paper/main.tex.
+- title: Right-triangle enclosure problem in Intuitive Geometry
+  contributors:
+  - name: Carl E. Linderholm
+    role: Problem proposer
+  type: proceedings problem
+  location: https://katalog.slub-dresden.de/id/0-02741552X
+  relationship: background
+  note: >-
+    The problem on page 698 of the Siófok proceedings asks for a factor-two
+    right-triangle enclosure for arbitrary planar convex bodies.
 - title: A note on a problem posed by Linderholm
   authors:
   - Christoph Thäle
   id: doi:10.1007/s00022-025-00783-4
   type: journal article
   relationship: background
-  note: Published constant-width area-ratio comparison.
+  note: >-
+    The published constant-width comparison states a factor of approximately
+    2.07016. The sharp constant-width theorem uses its own support-function
+    reduction and estimates.
 - title: A Pentagonal Counterexample to the Linderholm Conjecture
   authors:
   - John W. G. Seamons
@@ -57,109 +79,138 @@ sources:
 related_formalizations:
 - id: https://github.com/jpbald93/barbier
   relationship: other
-  note: A Lean support-function formalization of Barbier's theorem for the Reuleaux triangle and of the convex four-vertex theorem.
+  note: >-
+    Joshua Bald formalizes Barbier's theorem for the Reuleaux triangle and
+    the convex four-vertex theorem. This development derives its own support
+    and curvature identities.
 - id: https://github.com/tejasvi/lebesgue-cover-bound/tree/v9/formal
   relationship: other
-  note: Formalizes the regular Reuleaux heptagon as a test body for lower bounds on Lebesgue's universal covering constant.
+  note: >-
+    Tejasvi Singh Tomar uses the regular Reuleaux heptagon as a test body for
+    Lebesgue's universal covering problem. The development here derives the
+    heptagon geometry and solves its minimum-area triangle problems.
 status:
   scope: >-
-    The statements cover all convex bodies of positive constant width and use
-    Lebesgue area and Euclidean containment. They include exact constants,
-    attainment, optimality, and equality up to similarity.
+    The sharp bounds cover all compact convex planar bodies with nonempty
+    interior and positive constant width. The compared statements use
+    Lebesgue area and Euclidean containment of filled triangles. They cover
+    exact constants, attainment, optimality, equality up to similarity,
+    the reference heptagon, and selected supporting bounds. The manuscript's
+    perimeter estimate for general convex bodies and the literature results
+    are outside the compared statements. The sorry counts cover the proof
+    development and exclude the deliberate Challenge theorem placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
 automation:
   methods:
   - method: agent
-    models: []
-    framework: Assisted Lean development
-    tool_setup: Lean, Lake, and Mathlib with exact real and rational arithmetic tactics.
+    models: [GPT-6 Astra Pro]
+    framework: ChatGPT
+    tool_setup: Manuscript drafting, Lean proof development, source review, and exact rational development checks.
     cost:
       wall_time: not tracked
       spend_usd: not tracked
-      hardware: hosted tools and local machine
-    prompting_notes: Preserve the geometric statement and supply proofs for the full constant-width class.
+    prompting_notes: Prove the Euclidean enclosure statements for the full constant-width class and use exact certificates.
+  - method: agent
+    models: [GPT-6]
+    framework: Codex
+    tool_setup: Lean and Lake build, proof completion, library axiom audit, Comparator, and manuscript and metadata preparation.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+    prompting_notes: Preserve the geometric definitions and exact constants and verify the submitted theorem declarations.
   spend_usd: not tracked
-  notes: See docs/CREDITS.md for the research sources and verification record.
+  notes: See docs/CREDITS.md for the production and verification record.
 fidelity:
   divergences: >-
-    The companion proof and formal targets use the same exact constants,
-    arbitrary positive width, actual Euclidean enclosures, Lebesgue area,
-    and the same equality conditions.
+    The formal statements use the same constants, hypotheses and equality
+    conditions as Theorem 1.1. Lean states the enclosure minima by an attained
+    triangle and comparison with every eligible triangle. The right-triangle
+    factor is parametrized by the unique root in the rational isolating
+    interval. For the area formula, Lean uses vertical sections and Lebesgue
+    integration, where the manuscript uses Green's formula and smooth
+    approximation. Lean verifies scalar inequalities with exact rational
+    bounds and polynomial positivity arguments. The intentional proof
+    placeholders occur in the standalone Challenge.
 review:
-  status: local Lean build, axiom audit, and sandboxed Comparator
-  reviewers: []
-  notes: Nanoda and Lean's default kernel accept the Solution export. See FORMALIZATION_STATUS.md for the verification scope and docs/prior-work.md for the literature.
+  status: agent-reviewed
+  notes: >-
+    Source review covered the geometric statements, curvature estimates,
+    and rational certificates. The local Lean build, library-wide axiom
+    audit, and sandboxed Comparator are documented in FORMALIZATION_STATUS.md.
+    Comparator permits only propext, Quot.sound, and Classical.choice.
+    See docs/CREDITS.md for the scope of the review and the hosted preflight
+    evidence.
 alignment:
-  namespace: Linderholm
+  namespace: Linderholm.Palomar
   statements:
-  - source: Full sharp constant-width claims
+  - source: Manuscript Theorem 1.1 and Appendix B, reference geometry
     lean: Linderholm.Palomar.sharp_constant_width_theory
     module: Palomar.Solution
     status: proved
-    note: Joint statement of both enclosure bounds, optimality, and equality cases.
-  - source: Eight-point projected energy inequality
+    note: Joint statement of the sharp bounds, optimality, equality cases, and geometric facts about the heptagon.
+  - source: Manuscript Appendix A, The octagonal Fourier constraints
     lean: Linderholm.Palomar.octagonal_projection_bound
     module: Palomar.Solution
     status: proved
-    note: Sharp finite projection estimate for the curvature-energy bound.
-  - source: Hand-proof Section 3, rational endpoint substitutions
+    note: For inputs in the unit cube, the squared norm of the frequency-one projection is at most (2 + sqrt(2)) / 8.
+  - source: Manuscript Appendix E, The near global range (G3)
     lean: Linderholm.Palomar.near_rational_endpoints
     module: Palomar.Solution
     status: proved
-    note: Strict negativity at the selected rational endpoints.
-  - source: Hand-proof Sections 7-8, rational-center polynomials
+    note: The outward-rational deficit gap is strictly negative at every cutoff and cap-switch combination in the endpoint table.
+  - source: Manuscript Appendix E, polynomial recovery and rational-center certificates (G7 and G8)
     lean: Linderholm.Palomar.residual_center_positivity
     module: Palomar.Solution
     status: proved
-    note: Whole-interval nonnegativity for the rational-center expressions.
-  - source: Hand-proof Section 5, quartic exclusion
+    note: For each listed harmonic and piece, the residual polynomial at the tabulated rational centers is nonnegative throughout the corresponding closed interval.
+  - source: Manuscript Appendix E, The farther range (G5)
     lean: Linderholm.Palomar.far_range_quartic_negative
     module: Palomar.Solution
     status: proved
-    note: Whole-interval negativity with pi and sqrt(2).
-  - source: Actual heptagon geometry
+    note: The quartic evaluated at pi and sqrt(2) is strictly negative on the closed interval [1/6, 2/5].
+  - source: Manuscript Appendix B, seven-disk support and exact area
     lean: Linderholm.Palomar.heptagon_geometric_facts
     module: Palomar.Solution
     status: proved
-    note: Seven-disk compactness, convexity, interior, width and actual area.
-  - source: Isolated exact aspect root
+    note: The seven-disk intersection is a compact convex body with nonempty interior, width one, and area (pi - 7 tan(pi/14)) / 2.
+  - source: Manuscript Appendix B, unique minimizing root and rational endpoint checks
     lean: Linderholm.Palomar.aspect_root_exists_unique
     module: Palomar.Solution
     status: proved
-    note: Existence and uniqueness within the open rational interval.
-  - source: All right-triangle attainment
+    note: Existence and uniqueness of the aspect root in (111/100, 113/100).
+  - source: Manuscript Section 2, Supporting triangles and attainment
     lean: Linderholm.Palomar.right_minimum_exists
     module: Palomar.Solution
     status: proved
     note: Actual global minimizing enclosure for every positive-width body.
-  - source: All isosceles-triangle attainment
+  - source: Manuscript Section 2, Supporting triangles and attainment
     lean: Linderholm.Palomar.isosceles_minimum_exists
     module: Palomar.Solution
     status: proved
     note: Actual global minimizing isosceles enclosure.
-  - source: Exact reference isosceles optimum
+  - source: Manuscript Appendix B, The exact isosceles optimum
     lean: Linderholm.Palomar.heptagon_isosceles_optimum
     module: Palomar.Solution
     status: proved
     note: All actual containing isosceles triangles and an attained equality triangle.
-  - source: Geometric area consequence
+  - source: Manuscript Appendix A, Support functions and the two enclosure parameters, equation (2)
     lean: Linderholm.Palomar.body_area_bounds
     module: Palomar.Solution
     status: proved
-    note: Actual-area bounds from full Fourier/curvature representation.
-  - source: Exact reference arbitrary-right optimum
+    note: For width w the area lies between 7 pi w^2 / 32 and pi w^2 / 4.
+  - source: Manuscript Appendix B, right-triangle contact patterns and unique minimizing root
     lean: Linderholm.Palomar.heptagon_right_optimum
     module: Palomar.Solution
     status: proved
-    note: Exhaustive actual contact classification, all containing right triangles, and attained equality.
-  - source: Full sharp arbitrary-right theorem
+    note: The factor at the isolated root times the heptagon area is the minimum, with an attaining right triangle.
+  - source: Manuscript Theorem 1.1, right-triangle assertion
     lean: Linderholm.Palomar.sharp_right_theorem
     module: Palomar.Solution
     status: proved
     note: Every positive-width convex body, exact best constant, and complete equality classification.
-  - source: Full sharp isosceles-right theorem
+  - source: Manuscript Theorem 1.1, isosceles right-triangle assertion
     lean: Linderholm.Palomar.sharp_isosceles_theorem
     module: Palomar.Solution
     status: proved
