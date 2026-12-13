@@ -9,14 +9,10 @@ public import Linderholm.ActualRecovery
 # Sharp energy inequalities for measurable curvature ramps
 
 A bounded measurable density is integrated to an actual Lipschitz primitive.
-The substitution formula for that primitive proves the two-ramp estimate
-without an area-formula assumption.  The sharp cubic and mass-linear bounds
-are then derived by polynomial identities.  No differentiability of the
-density, finite number of arcs, or strict monotonicity is required.
-
-The last theorems instantiate every density hypothesis for the discrepancy
-of an arbitrary width-one body from the seventh reference step function.
-This is an uncompiled source draft.
+The substitution formula for the primitive gives the two-ramp estimate.
+Polynomial identities yield the sharp cubic and mass-linear bounds. The
+bounds apply to the discrepancy of a width-one body from the seventh
+reference step function.
 -/
 
 noncomputable section
@@ -52,7 +48,7 @@ theorem ramp_lipschitz {v : ℝ → ℝ} (hv : IsDensity v) :
   rw [ramp_sub hv y x]
   simpa only [NNReal.coe_one, one_mul, Real.norm_eq_abs] using
     (intervalIntegral.norm_integral_le_of_norm_le_const
-      (a := y) (b := x) (C := (1 : ℝ)) fun t _ => by
+      (a := y) (b := x) (C := (1 : ℝ)) (f := v) fun t _ => by
         simpa only [Real.norm_eq_abs, abs_of_nonneg (hv.2 t).1] using (hv.2 t).2)
 
 theorem ramp_monotone {v : ℝ → ℝ} (hv : IsDensity v) : Monotone (ramp v) := by
@@ -88,14 +84,20 @@ theorem integral_linear_quadratic (A a b : ℝ) :
   apply intervalIntegral.integral_eq_sub_of_hasDerivAt
   · intro x _
     convert ((((hasDerivAt_id x).pow 2).const_mul A).div_const 2).sub
-      (((hasDerivAt_id x).pow 3).div_const 3) using 1 <;> ring
+      (((hasDerivAt_id x).pow 3).div_const 3) using 1
+    · funext y
+      simp only [id, Pi.pow_apply, Pi.sub_apply] <;> ring
+    · simp only [id] <;> ring
   · exact (by fun_prop : Continuous (fun y : ℝ => A * y - y ^ 2)).intervalIntegrable _ _
 
 theorem integral_linear (a b : ℝ) :
     (∫ y in a..b, y) = b ^ 2 / 2 - a ^ 2 / 2 := by
   apply intervalIntegral.integral_eq_sub_of_hasDerivAt
   · intro x _
-    convert ((hasDerivAt_id x).pow 2).div_const 2 using 1 <;> ring
+    convert ((hasDerivAt_id x).pow 2).div_const 2 using 1
+    · funext y
+      simp only [id, Pi.pow_apply]
+    · norm_num [id]
   · exact continuous_id.intervalIntegrable _ _
 
 /-- A ramp may have flat intervals. Substitution and the a.e. slope bound
@@ -126,8 +128,10 @@ theorem squareMoment_le {v : ℝ → ℝ} (hv : IsDensity v) {l A : ℝ}
           (norm_deriv_le_of_lipschitz hp (x₀ := x)))
       nlinarith [mul_nonneg hpos (sub_nonneg.mpr hd)])
   rw [hsub, ramp_zero, integral_linear_quadratic] at hineq
+  have hsq : IntervalIntegrable (fun x => ramp v x ^ 2) volume 0 l :=
+    (hc.pow 2).intervalIntegrable _ _
   rw [intervalIntegral.integral_sub ((hc.const_mul A).intervalIntegrable _ _)
-    ((hc.pow 2).intervalIntegrable _ _), intervalIntegral.integral_const_mul] at hineq
+    hsq, intervalIntegral.integral_const_mul] at hineq
   change A * (ramp v l) ^ 2 / 2 - (ramp v l) ^ 3 / 3 -
       (A * 0 ^ 2 / 2 - 0 ^ 3 / 3) ≤ A * firstMoment v l - squareMoment v l at hineq
   nlinarith
@@ -139,8 +143,8 @@ theorem endpoint_sq_le_twice_firstMoment {v : ℝ → ℝ} (hv : IsDensity v)
   have hc := hp.continuous
   have hder := hp.lipschitzOnWith.absolutelyContinuousOnInterval
     (a := (0 : ℝ)) (b := l) |>.intervalIntegrable_deriv
-  have hsub := VerticalArea.integral_comp_mul_deriv_on hp (ramp_nonneg hv hl)
-    (g := fun y : ℝ => y) continuous_id.continuousOn (ramp_range hv hl)
+  have hsub := VerticalArea.integral_comp_mul_deriv_on (a := 0) (b := l) hp (ramp_nonneg hv hl)
+    (g := fun y : ℝ => y) continuous_id.continuousOn (fun _ hx => ramp_range hv hl hx)
   have hineq := intervalIntegral.integral_mono_on hl
     (hder.continuousOn_mul hc.continuousOn) (hc.intervalIntegrable 0 l)
     (fun x hx => by
@@ -163,8 +167,8 @@ theorem firstMoment_eq_distanceMoment {v : ℝ → ℝ} (hv : IsDensity v) (l : 
     intro x y
     rw [show l - x - (l - y) = -(x - y) by ring, norm_neg]
     simp
-  have hparts := hlin.lipschitzOnWith.absolutelyContinuousOnInterval.
-    integral_mul_deriv_eq_deriv_mul
+  have habs := hlin.lipschitzOnWith.absolutelyContinuousOnInterval (a := (0 : ℝ)) (b := l)
+  have hparts := habs.integral_mul_deriv_eq_deriv_mul
       (hp.lipschitzOnWith.absolutelyContinuousOnInterval (a := (0 : ℝ)) (b := l))
   have hder (x : ℝ) : deriv (fun x : ℝ => l - x) x = -1 :=
     ((hasDerivAt_id x).const_sub l).deriv

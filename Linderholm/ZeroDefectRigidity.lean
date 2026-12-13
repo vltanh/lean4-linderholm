@@ -14,10 +14,8 @@ public import Linderholm.HeptagonAreaIntegral
 
 The reference step function is identified with the actual curvature of the
 seven-disk heptagon. Zero weighted distance gives equality almost everywhere
-on one period; periodicity extends it to the full real line. Actual support
-uniqueness then gives a translation of the actual heptagon carrier.
-
-Uncompiled source draft.
+on one period. Periodicity extends the equality to the real line, and
+support uniqueness identifies a translate of the heptagon.
 -/
 
 @[expose] public section
@@ -49,7 +47,9 @@ theorem cos_seven_vertex_shift (k : ℤ) (t : ℝ) :
   have he : 7 * (HeptagonSupport.angle k + t) = (k : ℝ) * (2 * Real.pi) + 7 * t := by
     unfold HeptagonSupport.angle heptagonP
     ring
-  rw [he, Real.cos_add, Real.cos_int_mul_two_pi, Real.sin_int_mul_two_pi]
+  have hs : Real.sin ((k : ℝ) * (2 * Real.pi)) = 0 := by
+    simpa only [sub_zero, Real.sin_zero, neg_zero] using Real.sin_int_mul_two_pi_sub 0 k
+  rw [he, Real.cos_add, Real.cos_int_mul_two_pi, hs]
   ring
 
 theorem cos_seven_switch (t : ℝ)
@@ -111,6 +111,7 @@ theorem reference_ae_of_zero (K : ConvexBody) (hw : HasConstantWidth K.carrier 1
   have hi' : Integrable
       (fun t => |centeredCurvature K 1 t - ActualRecovery.referenceStep t| *
         |Real.cos (7 * t + 0)|) (volume.restrict (Ioc 0 (2 * Real.pi))) := by
+    change IntegrableOn _ (Ioc 0 (2 * Real.pi)) volume
     simpa only [ActualRecovery.deviation, add_zero,
       intervalIntegrable_iff_integrableOn_Ioc_of_le hp] using hi
   have hz : (∫ t in (0 : ℝ)..2 * Real.pi,

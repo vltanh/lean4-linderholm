@@ -11,12 +11,9 @@ public import Linderholm.ActualRecovery
 /-!
 # Phase alignment by an actual rotation of the body
 
-The clockwise Euclidean rotation below shifts the angular support by the
-opposite angle. Its curvature Fourier multiplier follows from the proved
-support/curvature identity. Thus phase alignment preserves actual area,
-constant width, and containing triangles.
-
-Uncompiled source draft.
+A clockwise Euclidean rotation shifts the angular support in the opposite
+direction and multiplies each curvature Fourier coefficient by a phase.
+It preserves area, constant width, and containment.
 -/
 
 @[expose] public section
@@ -28,7 +25,6 @@ open scoped ComplexConjugate
 namespace Linderholm.RotationNormalization
 
 open RealFourier
-open OctagonalFourier (Circle)
 
 local instance : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
 
@@ -86,10 +82,10 @@ def body (a : ℝ) (K : ConvexBody) : ConvexBody := (similarity a).body K
 
 theorem body_width (a : ℝ) (K : ConvexBody) {w : ℝ}
     (hw : HasConstantWidth K.carrier w) : HasConstantWidth (body a K).carrier w := by
-  simpa only [similarity, one_mul] using (similarity a).hasConstantWidth_body K hw
+  simpa only [body, similarity, one_mul] using (similarity a).hasConstantWidth_body K hw
 
 theorem body_area (a : ℝ) (K : ConvexBody) : (body a K).area = K.area := by
-  simpa only [similarity, one_pow, one_mul] using (similarity a).body_area K
+  simpa only [body, similarity, one_pow, one_mul] using (similarity a).body_area K
 
 theorem angularSupport_body (a : ℝ) (K : ConvexBody) (t : ℝ) :
     angularSupport (body a K) t = angularSupport K (t + a) := by
@@ -102,20 +98,20 @@ theorem centeredSupport_body (a : ℝ) (K : ConvexBody) (w t : ℝ) :
     centeredSupport (body a K) w t = centeredSupport K w (t + a) := by
   simp only [centeredSupport, angularSupport_body]
 
-theorem circleSupport_body (a : ℝ) (K : ConvexBody) (x : Circle) :
+theorem circleSupport_body (a : ℝ) (K : ConvexBody) (x : OctagonalFourier.Circle) :
     SupportFourier.circleSupport (body a K) x =
-      SupportFourier.circleSupport K (x + (a : Circle)) := by
+      SupportFourier.circleSupport K (x + (a : OctagonalFourier.Circle)) := by
   obtain ⟨t, rfl⟩ := CircleRealTools.exists_real_representative x
   rw [← AddCircle.coe_add, SupportFourier.circleSupport_coe,
     SupportFourier.circleSupport_coe, centeredSupport_body]
 
 theorem support_coefficient_body (a : ℝ) (K : ConvexBody) (n : ℤ) :
     complexCoefficient (centeredSupport (body a K) 1) n =
-      fourier n (a : Circle) * complexCoefficient (centeredSupport K 1) n := by
+      fourier n (a : OctagonalFourier.Circle) * complexCoefficient (centeredSupport K 1) n := by
   rw [← SupportFourier.circleSupport_coefficient,
     ← SupportFourier.circleSupport_coefficient]
-  have he : (SupportFourier.circleSupport (body a K) : Circle → ℂ) =
-      fun x => SupportFourier.circleSupport K (x + (a : Circle)) :=
+  have he : (SupportFourier.circleSupport (body a K) : OctagonalFourier.Circle → ℂ) =
+      fun x => SupportFourier.circleSupport K (x + (a : OctagonalFourier.Circle)) :=
     funext (circleSupport_body a K)
   rw [he, OctagonalFourier.coefficient_shift]
 
@@ -124,7 +120,7 @@ frequency and the zero and translation modes. -/
 theorem curvature_coefficient_body (a : ℝ) (K : ConvexBody)
     (hw : HasConstantWidth K.carrier 1) (n : ℤ) :
     curvatureComplexCoefficient (body a K) 1 n =
-      fourier n (a : Circle) * curvatureComplexCoefficient K 1 n := by
+      fourier n (a : OctagonalFourier.Circle) * curvatureComplexCoefficient K 1 n := by
   rw [curvatureComplexCoefficient_eq, centered_curvature_coefficient_int _ (body_width a K hw),
     support_coefficient_body, curvatureComplexCoefficient_eq,
     centered_curvature_coefficient_int K hw]
@@ -144,7 +140,7 @@ def alignmentAngle (K : ConvexBody) : ℝ :=
 def alignedBody (K : ConvexBody) : ConvexBody := body (alignmentAngle K) K
 
 theorem alignment_character (K : ConvexBody) :
-    fourier 7 (alignmentAngle K : Circle) =
+    fourier 7 (alignmentAngle K : OctagonalFourier.Circle) =
       -star (JointHarmonicIntegration.unitDirection (curvatureComplexCoefficient K 1 7)) := by
   exact SeventhHarmonicBound.phaseShift_character _
     (by simp [JointHarmonicIntegration.unitDirection_norm])

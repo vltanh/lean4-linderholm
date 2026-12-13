@@ -10,11 +10,9 @@ public import Linderholm.HeptagonCalibration
 /-!
 # The actual isosceles Green calibration
 
-The four explicit kernel pieces give both the absolute linear envelope and
-the seventh-harmonic envelope. Four actual endpoint checks, followed by
-harmonic concavity on the closed pieces, give the coefficient `1/20`.
-No numerical extremum search, kernel-envelope assumption, or symmetry
-assumption on a later input density is used. Uncompiled draft.
+The explicit kernel pieces give an absolute linear envelope and a
+seventh-harmonic envelope. The endpoint bounds and harmonic concavity
+on the closed pieces give the lower coefficient `1 / 20`.
 -/
 
 @[expose] public section
@@ -83,11 +81,13 @@ theorem W_at_endpoint (j : Fin 4) : W (endpoint j) = endpointW j := by
   fin_cases j
   · simpa [endpoint, endpointW] using W_initial node_order.1.le
   · exact W_initial le_rfl
-  · rw [show endpoint 2 = active by rfl, W_second node_order.2.1.le le_rfl]
-    simp only [endpointW, node]
-    rw [show active - (active - heptagonL / 2) = heptagonL / 2 by ring]
+  · change W active = endpointW 2
+    rw [W_second (u := active) node_order.2.1.le le_rfl]
+    have hd : active - node 0 = heptagonL / 2 := by dsimp [node]; ring
+    rw [hd]
     rfl
-  · rw [show endpoint 3 = node 2 by rfl, W_terminal le_rfl]
+  · change W (node 2) = endpointW 3
+    rw [W_terminal le_rfl]
     have h : heptagonL - node 2 = node 0 := by linarith [node_complement]
     rw [h]
     rfl
@@ -115,7 +115,7 @@ theorem W_early_bounds {u : ℝ} (hu₀ : 0 ≤ u) (hu₁ : u ≤ active) :
     have hupper₂ := mul_le_mul_of_nonneg_right inv_s_bounds.2.le hd₀
     have hu160 : u ≤ 160 / 1000 := by linarith
     have hu2 := pow_le_pow_left₀ hu₀ hu160 2
-    have hcosLower := Real.one_sub_sq_div_two_le_cos u
+    have hcosLower : 1 - u ^ 2 / 2 ≤ Real.cos u := Real.one_sub_sq_div_two_le_cos
     have hinit := mul_le_mul_of_nonneg_right initial_bounds.2.le hcos₀
     constructor
     · nlinarith [initial_bounds.1]
@@ -186,23 +186,24 @@ theorem W_seventh_bound {u : ℝ} (hu : u ∈ Icc 0 heptagonL) :
   have h₀ := node_bounds 0
   have ht := node_bounds 1
   have h₂ := node_bounds 2
-  norm_num [nodeLower, nodeUpper, node] at h₀ ht h₂
+  norm_num [nodeLower, nodeUpper] at h₀ h₂
+  norm_num [nodeLower, nodeUpper, node] at ht
   by_cases hearly : u ≤ active
   · have hW := (W_early_bounds hu.1 hearly).2
     have hsmall : u ≤ 160 / 1000 := by linarith
     have hu2 := pow_le_pow_left₀ hu.1 hsmall 2
-    have hc := Real.one_sub_sq_div_two_le_cos (7 * u)
+    have hc : 1 - (7 * u) ^ 2 / 2 ≤ Real.cos (7 * u) := Real.one_sub_sq_div_two_le_cos
     nlinarith
   have hlate : active ≤ u := le_of_not_ge hearly
   by_cases hu2 : u ≤ node 2
   · rw [W_third hlate hu2, HeptagonCalibration.cosine_complement]
     let d := heptagonL - u
     let r := node 2 - u
-    have hd₀ : 46 / 1000 ≤ d := by dsimp [d]; linarith [node_complement]
+    have hd₀ : 46 / 1000 ≤ d := by dsimp [d]; linarith [node_complement, h₀.1]
     have hd₁ : d ≤ 67 / 1000 := by dsimp [d]; linarith [HeptagonRoot.angle_bounds.2]
     have hr₀ : 0 ≤ r := by dsimp [r]; linarith
-    have hr₁ : r ≤ 21 / 1000 := by dsimp [r]; linarith
-    have hdr : d - r ≤ 47 / 1000 := by dsimp [d, r]; linarith [node_complement]
+    have hr₁ : r ≤ 21 / 1000 := by dsimp [r]; linarith [h₂.2, ht.1]
+    have hdr : d - r ≤ 47 / 1000 := by dsimp [d, r]; linarith [node_complement, h₀.2]
     have hdp : 0 ≤ d := by linarith
     have hsind := mul_le_mul_of_nonneg_left (Real.sin_le hdp) (by linarith [terminal_bounds.1] : 0 ≤ terminal)
     have hDu := mul_le_mul_of_nonneg_right terminal_bounds.2.le hdp
@@ -219,7 +220,7 @@ theorem W_seventh_bound {u : ℝ} (hu : u ∈ Icc 0 heptagonL) :
   · rw [W_terminal (le_of_not_ge hu2), HeptagonCalibration.cosine_complement]
     let d := heptagonL - u
     have hd₀ : 0 < d := by dsimp [d]; linarith
-    have hd₁ : d ≤ 47 / 1000 := by dsimp [d]; linarith [node_complement]
+    have hd₁ : d ≤ 47 / 1000 := by dsimp [d]; linarith [node_complement, h₀.2]
     have hsind := mul_le_mul_of_nonneg_left (Real.sin_le hd₀.le)
       (by linarith [terminal_bounds.1] : 0 ≤ terminal)
     have hDu := mul_le_mul_of_nonneg_right terminal_bounds.2.le hd₀.le
@@ -262,14 +263,11 @@ theorem piece_formula (j : Fin 4) {u : ℝ} (hu : u ∈ Icc (endpoint j) (rightE
     simp [HeptagonCalibration.reference, HarmonicCell.value, harmonicA, harmonicB]
     <;> ring
   · rw [calibration, W_second hu.1 hu.2]
-    simp only [HeptagonCalibration.reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub]
-    ring
+    simp [HeptagonCalibration.reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub] <;> ring
   · rw [calibration, W_third hu.1 hu.2]
-    simp only [HeptagonCalibration.reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub]
-    ring
+    simp [HeptagonCalibration.reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub] <;> ring
   · rw [calibration, W_terminal hu.1]
-    simp only [HeptagonCalibration.reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub]
-    ring
+    simp [HeptagonCalibration.reference, HarmonicCell.value, harmonicA, harmonicB, Real.sin_sub] <;> ring
 
 theorem piece_in_sector (j : Fin 4) {u : ℝ} (hu : u ∈ Icc (endpoint j) (rightEndpoint j)) :
     u ∈ Icc 0 heptagonL := by
@@ -289,7 +287,7 @@ theorem piece_calibration (j : Fin 4) {u : ℝ} (hu : u ∈ Icc (endpoint j) (ri
   apply HarmonicCell.affine_lower_of_endpoints hne hu
   · intro v hv
     rw [← piece_formula j hv]
-    exact (calibration_gt_neg_half (piece_in_sector j hv)).le
+    simpa only [neg_div] using (calibration_gt_neg_half (piece_in_sector j hv)).le
   · rw [← piece_formula j hl]
     exact (calibration_at_endpoint j).le
   · rw [← piece_formula j hr]
@@ -332,7 +330,8 @@ theorem weighted_absolute (v : ℝ → ℝ) (hv : IntervalIntegrable v volume 0 
   have h := intervalIntegral.integral_mono_on heptagonL_pos.le hW.abs hcv (fun u hu => by
     rw [abs_mul, abs_of_nonneg (hv₀ u hu)]
     exact mul_le_mul_of_nonneg_right (W_abs_bound hu) (hv₀ u hu))
-  have hleft := intervalIntegral.abs_integral_le_integral_abs (f := fun u => W u * v u) heptagonL_pos.le
+  have hleft := intervalIntegral.abs_integral_le_integral_abs
+    (μ := volume) (f := fun u => W u * v u) heptagonL_pos.le
   have he : (∫ u in 0..heptagonL, (101 / 100 : ℝ) * (heptagonL - u) * v u) =
       (101 / 100 : ℝ) * ∫ u in 0..heptagonL, (heptagonL - u) * v u := by
     simp only [mul_assoc, intervalIntegral.integral_const_mul]

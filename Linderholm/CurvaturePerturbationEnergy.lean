@@ -144,17 +144,16 @@ theorem weighted_term (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) (n : 
         (complexCoefficient (curvatureDifference K) (n : ℤ)) := by
   by_cases hn : n = 1
   · subst n
-    rw [curvatureDifference_first K hw]
-    simp
+    simp [curvatureDifference_first K hw]
   · have hnr : (n : ℝ) ≠ 1 := by exact_mod_cast hn
     have hden : (n : ℝ) ^ 2 - 1 ≠ 0 := by
       intro hd
       apply hnr
       apply (sq_eq_sq₀ (Nat.cast_nonneg n) (by norm_num : (0 : ℝ) ≤ 1)).mp
       nlinarith
-    rw [coefficient_relation K hw, norm_mul, norm_smul, mul_pow,
-      Real.norm_eq_abs, sq_abs, real_inner_smul_right, real_inner_self_eq_norm_sq]
-    norm_num only [Int.cast_natCast, show ‖(2 : ℂ)‖ = (2 : ℝ) by norm_num]
+    rw [coefficient_relation K hw, norm_mul, norm_smul, Real.norm_eq_abs,
+      real_inner_smul_right, real_inner_self_eq_norm_sq]
+    simp only [mul_pow, sq_abs, Int.cast_natCast, show ‖(2 : ℂ)‖ = (2 : ℝ) by norm_num]
     field_simp [hden]
     <;> ring
 
@@ -180,7 +179,7 @@ theorem difference_energy_hasSum (K : ConvexBody) (hw : HasConstantWidth K.carri
       <;> ring
   have hodd := hasSum_odd_from_three hnat (fun k => by
     rw [show ((2 * k : ℕ) : ℤ) = 2 * (k : ℤ) by omega, curvatureDifference_even K hw]
-    simp) (by rw [curvatureDifference_first K hw]; simp)
+    simp) (by simp [curvatureDifference_first K hw])
   simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using hodd
 
 theorem actualEnergy_support_formula (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
@@ -260,7 +259,8 @@ theorem area_expansion (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     exact intervalIntegral.integral_sub hHK hHH
   have hareaK := area_eq_half_integral_support_curvature K hw
   have hareaH := area_eq_half_integral_support_curvature heptagonBody reuleauxHeptagon_constantWidth
-  rw [reuleauxHeptagon_area] at hareaH
+  have hHarea : heptagonBody.area = heptagonArea := reuleauxHeptagon_area
+  rw [hHarea] at hareaH
   have henergy := actualEnergy_support_formula K hw
   rw [hexpand] at henergy
   have hcross := mixed_symmetry K heptagonBody hw reuleauxHeptagon_constantWidth

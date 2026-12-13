@@ -9,12 +9,8 @@ public import Linderholm.SimilarityClassification
 /-!
 # From actual competitor rigidity to the unrestricted sharp statements
 
-These transport lemmas separate the genuine analytic classification from
-width normalization, actual triangle attainment, and the logical assembly
-of the universal inequality and its equality cases. Their classification
-premises are explicit and are not assertions of the sharp target.
-
-Uncompiled source draft.
+Similarity transports the heptagon's exact enclosing triangles. Width
+normalization extends the extremal classification to all positive widths.
 -/
 
 @[expose] public section
@@ -31,7 +27,10 @@ theorem right_attainment_of_similarToHeptagon {K : ConvexBody} {z : ℝ}
   obtain ⟨T, hc, ha⟩ := (heptagon_right_exact hz).2
   rw [he]
   refine ⟨S.triangle T, S.triangle_contains_image T hc, ?_⟩
-  rw [S.triangle_area, S.body_area, reuleauxHeptagon_area, ha]
+  rw [S.triangle_area, S.body_area, ha]
+  change S.scale ^ 2 * (rightConstantAt z * heptagonArea) =
+    rightConstantAt z * (S.scale ^ 2 * planarArea reuleauxHeptagon)
+  rw [reuleauxHeptagon_area]
   ring
 
 theorem isosceles_attainment_of_similarToHeptagon {K : ConvexBody}
@@ -45,7 +44,10 @@ theorem isosceles_attainment_of_similarToHeptagon {K : ConvexBody}
   rw [he]
   refine ⟨S.triangle T, (S.triangle_isosceles_iff T).2 hi,
     S.triangle_contains_image T hc, ?_⟩
-  rw [S.triangle_area, S.body_area, reuleauxHeptagon_area, ha]
+  rw [S.triangle_area, S.body_area, ha]
+  change S.scale ^ 2 * (isoscelesConstant * heptagonArea) =
+    isoscelesConstant * (S.scale ^ 2 * planarArea reuleauxHeptagon)
+  rw [reuleauxHeptagon_area]
   ring
 
 theorem right_classification_of_widthOne {c : ℝ}

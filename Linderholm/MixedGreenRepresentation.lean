@@ -14,8 +14,7 @@ Two integrations by parts prove the Neumann--Dirichlet Green representation
 for a function whose first derivative is absolutely continuous. The source
 term is only required to agree almost everywhere with `g + g''`.
 
-The final specialization uses exactly the kernel in `HeptagonGreen`.
-Uncompiled source draft.
+The specialization uses the kernel in `HeptagonGreen`.
 -/
 
 @[expose] public section
@@ -74,12 +73,14 @@ theorem cos_second_deriv (u : ℝ) : deriv (deriv Real.cos) u = -Real.cos u := b
 theorem reflected_sin_deriv (L : ℝ) :
     deriv (fun u => Real.sin (L - u)) = fun u => -Real.cos (L - u) := by
   funext u
-  convert (((hasDerivAt_id u).const_sub L).sin).deriv using 1 <;> ring
+  convert (((hasDerivAt_id u).const_sub L).sin).deriv using 1 <;> simp only [id] <;> ring
 
 theorem reflected_sin_second_deriv (L u : ℝ) :
     deriv (deriv (fun t => Real.sin (L - t))) u = -Real.sin (L - u) := by
   rw [reflected_sin_deriv]
-  convert ((((hasDerivAt_id u).const_sub L).cos).neg).deriv using 1 <;> ring
+  convert ((((hasDerivAt_id u).const_sub L).cos).neg).deriv using 1
+  · rfl
+  · simp only [id] <;> ring
 
 theorem left_integral {g v : ℝ → ℝ} {x : ℝ}
     (hg : AbsolutelyContinuousOnInterval g 0 x)
@@ -95,7 +96,7 @@ theorem left_integral {g v : ℝ → ℝ} {x : ℝ}
   have h := harmonic_test hg hdg hcos.contDiffOn.absolutelyContinuousOnInterval
     hdcos.contDiffOn.absolutelyContinuousOnInterval cos_second_deriv hode
   simpa only [cos_deriv, hzero, Real.cos_zero, Real.sin_zero,
-    mul_zero, zero_mul, sub_zero, neg_mul, sub_neg_eq_add, add_zero] using h
+    mul_zero, zero_mul, sub_zero, neg_mul, sub_neg_eq_add, neg_zero, add_zero] using h
 
 theorem right_integral {g v : ℝ → ℝ} {L x : ℝ}
     (hg : AbsolutelyContinuousOnInterval g x L)
@@ -120,7 +121,7 @@ theorem source_intervalIntegrable {g v : ℝ → ℝ} {a b : ℝ}
     (hode : ∀ᵐ u, v u = g u + deriv (deriv g) u) :
     IntervalIntegrable v volume a b := by
   exact (hg.continuousOn.intervalIntegrable.add hdg.intervalIntegrable_deriv).congr_ae
-    (ae_restrict_of_ae hode.symm)
+    (ae_restrict_of_ae (hode.mono fun _ h => h.symm))
 
 /-- The exact integral split at the pole of the Green kernel. -/
 theorem split_integral {v : ℝ → ℝ} {L x : ℝ}
@@ -143,6 +144,7 @@ theorem split_integral {v : ℝ → ℝ} {L x : ℝ}
         apply intervalIntegral.integral_congr
         intro u hu
         rw [uIcc_of_le hx.1] at hu
+        change kernel L x u * v u = _
         rw [kernel, min_eq_right hu.2, max_eq_left hu.2]
         ring
       _ = _ := intervalIntegral.integral_const_mul _ _
@@ -152,6 +154,7 @@ theorem split_integral {v : ℝ → ℝ} {L x : ℝ}
         apply intervalIntegral.integral_congr
         intro u hu
         rw [uIcc_of_le hx.2] at hu
+        change kernel L x u * v u = _
         rw [kernel, min_eq_left hu.1, max_eq_right hu.1]
         ring
       _ = _ := intervalIntegral.integral_const_mul _ _

@@ -148,7 +148,7 @@ public import Linderholm.ZeroDefectRigidity
 /-!
 # Sharp constant-width triangle enclosures
 
-Complete uncompiled source draft of the unchanged actual geometric target.
-FORMALIZATION_STATUS.md records coverage and the verification boundary.
-No Lean, Lake, Comparator, kernel replay, or CI was run.
+Sharp area ratios for right and isosceles right triangles enclosing planar
+convex bodies of positive constant width. Both equality cases characterize
+the regular Reuleaux heptagon up to similarity.
 -/

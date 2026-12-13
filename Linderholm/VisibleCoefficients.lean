@@ -10,24 +10,20 @@ public import Linderholm.VisibleSupport
 /-!
 # Sharp individual visible Fourier bounds
 
-The regular octagon is represented by four line segments. Its support
-function is a sum of four absolute linear forms; each has exact Haar mean
-2/pi. This proves the perimeter bound without a piecewise orbit integral.
-The estimate is then applied to the actual support oscillation and actual
-curvature coefficients of an arbitrary body of width one.
-
-Uncompiled source draft.
+The regular octagon is a Minkowski sum of line segments. Its support
+function is a sum of absolute linear forms, each with exact Haar mean
+`2 / π`. The resulting perimeter bound controls the support oscillation
+and the visible curvature coefficients of a body of width one.
 -/
 
 @[expose] public section
 noncomputable section
 
-open MeasureTheory Set
+open MeasureTheory Set AddCircle
 open scoped ComplexConjugate
 
 namespace Linderholm.VisibleCoefficients
 
-open OctagonalFourier (Circle)
 open CircleRealTools JointHarmonicIntegration RealFourier
 
 local instance : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
@@ -39,12 +35,12 @@ theorem abs_sum_of_octagon {a b G : ℝ}
   · by_cases hb : 0 ≤ b
     · simpa only [abs_of_nonneg ha, abs_of_nonneg hb, abs_of_nonneg (add_nonneg ha hb)] using hab
     · have hb' := le_of_not_ge hb
-      simpa only [abs_of_nonneg ha, abs_of_nonpos hb',
-        abs_of_nonneg (sub_nonneg.mpr (hb'.trans ha)), sub_eq_add_neg] using hsub
+      rw [abs_of_nonneg (sub_nonneg.mpr (hb'.trans ha))] at hsub
+      simpa only [abs_of_nonneg ha, abs_of_nonpos hb', sub_eq_add_neg] using hsub
   · have ha' := le_of_not_ge ha
     by_cases hb : 0 ≤ b
-    · simpa only [abs_of_nonpos ha', abs_of_nonneg hb,
-        abs_of_nonpos (sub_nonpos.mpr (ha'.trans hb)), neg_sub, sub_eq_add_neg, add_comm] using hsub
+    · rw [abs_of_nonpos (sub_nonpos.mpr (ha'.trans hb)), neg_sub] at hsub
+      simpa only [abs_of_nonpos ha', abs_of_nonneg hb, sub_eq_add_neg, add_comm] using hsub
     · have hb' := le_of_not_ge hb
       simpa only [abs_of_nonpos ha', abs_of_nonpos hb',
         abs_of_nonpos (add_nonpos ha' hb'), neg_add] using hab
@@ -131,12 +127,12 @@ theorem diagonal_norm : ‖diagonalMinus‖ = 1 ∧ ‖diagonalPlus‖ = 1 := by
     nlinarith
   constructor <;> nlinarith [norm_nonneg diagonalMinus, norm_nonneg diagonalPlus]
 
-def dualMajorant (n : ℤ) (z : ℂ) (x : Circle) : ℝ :=
+def dualMajorant (n : ℤ) (z : ℂ) (x : OctagonalFourier.Circle) : ℝ :=
   |(z * fourier n x).re| + |(z * fourier n x).im| +
     (Real.sqrt 2 / 2) * (|(z * fourier n x).re + (z * fourier n x).im| +
       |(z * fourier n x).re - (z * fourier n x).im|)
 
-theorem dualMajorant_decomposition (n : ℤ) (z : ℂ) (x : Circle) :
+theorem dualMajorant_decomposition (n : ℤ) (z : ℂ) (x : OctagonalFourier.Circle) :
     dualMajorant n z x = |(z * fourier n x).re| + |((-Complex.I * z) * fourier n x).re| +
       |((diagonalMinus * z) * fourier n x).re| + |((diagonalPlus * z) * fourier n x).re| := by
   have hi : ((-Complex.I * z) * fourier n x).re = (z * fourier n x).im := by
@@ -165,14 +161,15 @@ theorem dualMajorant_integrable (n : ℤ) (z : ℂ) :
       (phased_abs_integrable n (diagonalPlus * z))
 
 theorem dualMajorant_mean (n : ℤ) (hn : n ≠ 0) (z : ℂ) (hz : ‖z‖ = 1) :
-    (∫ x : Circle, dualMajorant n z x ∂haarAddCircle) = 8 / Real.pi := by
+    (∫ x : OctagonalFourier.Circle, dualMajorant n z x ∂haarAddCircle) = 8 / Real.pi := by
   simp_rw [dualMajorant_decomposition]
-  rw [integral_add
+  have h₁ := integral_add
     (((phased_abs_integrable n z).add (phased_abs_integrable n (-Complex.I * z))).add
-      (phased_abs_integrable n (diagonalMinus * z))) (phased_abs_integrable n (diagonalPlus * z)),
-    integral_add ((phased_abs_integrable n z).add (phased_abs_integrable n (-Complex.I * z)))
-      (phased_abs_integrable n (diagonalMinus * z)),
-    integral_add (phased_abs_integrable n z) (phased_abs_integrable n (-Complex.I * z))]
+      (phased_abs_integrable n (diagonalMinus * z))) (phased_abs_integrable n (diagonalPlus * z))
+  have h₂ := integral_add ((phased_abs_integrable n z).add (phased_abs_integrable n (-Complex.I * z)))
+    (phased_abs_integrable n (diagonalMinus * z))
+  simp only [Pi.add_apply] at h₁ h₂
+  rw [h₁, h₂, integral_add (phased_abs_integrable n z) (phased_abs_integrable n (-Complex.I * z))]
   rw [phased_abs_mean n hn z hz,
     phased_abs_mean n hn (-Complex.I * z) (by simp [norm_mul, hz]),
     phased_abs_mean n hn (diagonalMinus * z) (by rw [norm_mul, diagonal_norm.1, hz, one_mul]),
@@ -181,7 +178,7 @@ theorem dualMajorant_mean (n : ℤ) (hn : n ≠ 0) (z : ℂ) (hz : ‖z‖ = 1) 
 
 /-- A pair of functions in the octagon, with the exact quarter-turn
 coefficient relation, has the sharp perimeter coefficient bound. -/
-theorem coefficient_le_of_octagon (f g : Circle → ℝ)
+theorem coefficient_le_of_octagon (f g : OctagonalFourier.Circle → ℝ)
     (hf : Integrable (fun x => (f x : ℂ)) haarAddCircle)
     (hg : Integrable (fun x => (g x : ℂ)) haarAddCircle)
     (n : ℤ) (hn : n ≠ 0) {G : ℝ}
@@ -199,7 +196,7 @@ theorem coefficient_le_of_octagon (f g : Circle → ℝ)
     simpa only [z, unitDirection_alignment, Complex.ofReal_re]
   have hright : (star (-Complex.I * z) * (-Complex.I * A)).re = ‖A‖ := by
     have he : star (-Complex.I * z) * (-Complex.I * A) = star z * A := by
-      simp only [map_mul, map_neg, Complex.conj_I, neg_neg]
+      simp only [star_mul, star_neg, Complex.star_def, Complex.conj_I, neg_neg]
       ring_nf
       simp [Complex.I_sq]
     rw [he, hleft]
@@ -209,10 +206,10 @@ theorem coefficient_le_of_octagon (f g : Circle → ℝ)
   change (∫ x, g x * ((-Complex.I * z) * fourier n x).re ∂haarAddCircle) =
     (star (-Complex.I * z) * (-Complex.I * A)).re at hp₂
   rw [hright] at hp₂
-  have hi (x : Circle) : ((-Complex.I * z) * fourier n x).re = (z * fourier n x).im := by
+  have hi (x : OctagonalFourier.Circle) : ((-Complex.I * z) * fourier n x).re = (z * fourier n x).im := by
     rw [mul_assoc]
     simp [Complex.mul_re]
-  have hpoint (x : Circle) : f x * (z * fourier n x).re +
+  have hpoint (x : OctagonalFourier.Circle) : f x * (z * fourier n x).re +
       g x * ((-Complex.I * z) * fourier n x).re ≤
       ((Real.sqrt 2 - 1) * G) * dualMajorant n z x := by
     rw [hi]
@@ -220,10 +217,10 @@ theorem coefficient_le_of_octagon (f g : Circle → ℝ)
   have h := integral_mono ((pairing_integrable f hf n z).add
     (pairing_integrable g hg n (-Complex.I * z)))
     ((dualMajorant_integrable n z).const_mul ((Real.sqrt 2 - 1) * G)) hpoint
+  simp only [Pi.add_apply] at h
   rw [integral_add (pairing_integrable f hf n z) (pairing_integrable g hg n (-Complex.I * z)),
     hp₁, hp₂, integral_const_mul, dualMajorant_mean n hn z hz] at h
-  dsimp [A] at h
-  nlinarith
+  convert h using 1 <;> ring
 
 theorem actual_octagon (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) (t : ℝ) :
     |isoscelesOscillation K t| ≤ isoscelesAmplitude K ∧
@@ -242,8 +239,8 @@ theorem actual_octagon (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) (t :
     exact mul_le_mul_of_nonneg_left (hb _) (Real.sqrt_nonneg 2)
 
 theorem class_three_quarter_character (m : ℤ) :
-    fourier (8 * m + 3) ((Real.pi / 2 : ℝ) : Circle) = -Complex.I := by
-  have he : ((Real.pi / 2 : ℝ) : Circle) = (2 : ℕ) • OctagonalFourier.step := by
+    fourier (8 * m + 3) ((Real.pi / 2 : ℝ) : OctagonalFourier.Circle) = -Complex.I := by
+  have he : ((Real.pi / 2 : ℝ) : OctagonalFourier.Circle) = (2 : ℕ) • OctagonalFourier.step := by
     rw [OctagonalFourier.step, ← AddCircle.coe_nsmul]
     congr 1
     simp only [nsmul_eq_mul]
@@ -258,7 +255,7 @@ theorem actual_oscillation_coefficient_le (K : ConvexBody)
       8 * (Real.sqrt 2 - 1) * isoscelesAmplitude K / Real.pi := by
   let f := lift (isoscelesOscillation K) (isoscelesOscillation_continuous K)
     (isoscelesOscillation_periodic K hw)
-  let g : Circle → ℝ := fun x => f (x + ((Real.pi / 2 : ℝ) : Circle))
+  let g : OctagonalFourier.Circle → ℝ := fun x => f (x + ((Real.pi / 2 : ℝ) : OctagonalFourier.Circle))
   have hf := complex_integrable_of_bound f.continuous.measurable
     (lift_bound _ _ _ (isoscelesAmplitude_spec K hw).1)
   have hg : Integrable (fun x => (g x : ℂ)) haarAddCircle := hf.comp_add_right _
@@ -270,7 +267,9 @@ theorem actual_oscillation_coefficient_le (K : ConvexBody)
     simpa only [f, g, ← AddCircle.coe_add, lift_coe] using actual_octagon K hw t
   have hc : fourierCoeff (fun x => (g x : ℂ)) (8 * m + 3) =
       -Complex.I * fourierCoeff (fun x => (f x : ℂ)) (8 * m + 3) := by
-    rw [g, OctagonalFourier.coefficient_shift, class_three_quarter_character]
+    dsimp only [g]
+    rw [OctagonalFourier.coefficient_shift (fun x : OctagonalFourier.Circle => (f x : ℂ)),
+      class_three_quarter_character]
   have h := coefficient_le_of_octagon f g hf hg (8 * m + 3) (by omega) ho hc
   simpa only [f, lift_coefficient] using h
 
@@ -303,8 +302,7 @@ theorem actual_visible_curvature_coefficient_le (K : ConvexBody)
       ring_nf
       rw [hs2]
       ring
-    nlinarith [norm_nonneg (complexCoefficient (isoscelesOscillation K) n),
-      norm_nonneg (complexCoefficient (centeredSupport K 1) n)]
+    exact (sq_eq_sq₀ (norm_nonneg _) (by positivity)).mp (hsq.trans he.symm)
   have hcurv : ‖complexCoefficient (centeredCurvature K 1) n‖ =
       d * ‖complexCoefficient (centeredSupport K 1) n‖ := by
     rw [centered_curvature_coefficient_int K hw, norm_smul, Real.norm_eq_abs,
@@ -317,13 +315,13 @@ theorem actual_visible_curvature_coefficient_le (K : ConvexBody)
   rw [hnrm] at hcoef
   have hsupp : 2 * ‖complexCoefficient (centeredSupport K 1) n‖ ≤
       visibleConstant * isoscelesAmplitude K := by
-    apply (mul_le_mul_left hs).mp
+    apply (le_of_mul_le_mul_left _ hs)
     unfold visibleConstant
     have hid : Real.sqrt 2 * (4 * (Real.sqrt 2 - 1) / (Real.pi * Real.sqrt 2) *
         isoscelesAmplitude K) = 4 * (Real.sqrt 2 - 1) * isoscelesAmplitude K / Real.pi := by
       field_simp [Real.pi_ne_zero, ne_of_gt hs]
     rw [hid]
-    linarith
+    convert mul_le_mul_of_nonneg_right hcoef (show 0 ≤ (1 / 2 : ℝ) by norm_num) using 1 <;> ring
   have h := mul_le_mul_of_nonneg_left hsupp hd.le
   change 2 * ‖complexCoefficient (centeredCurvature K 1) n‖ ≤ d * visibleConstant * isoscelesAmplitude K
   rw [hcurv]

@@ -16,7 +16,6 @@ The seventh coefficient is exactly one sixth of the curvature amplitude;
 the twenty-first is controlled by the sharp visible coefficient bound.
 The exact dual test then supplies the derivative used by geometric descent.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -90,7 +89,7 @@ theorem derivative_coefficient (K : ConvexBody) (hw : HasConstantWidth K.carrier
     derivative_cosCoefficient K hw, derivative_sinCoefficient K hw]
   push_cast
   ring_nf
-  simp [Complex.I_sq]
+  simp [Complex.I_sq] <;> ring
 
 theorem kernel_nat_mul (n : ℤ) (t : ℝ) (k : ℕ) :
     kernel n ((k : ℝ) * t) = kernel n t ^ k := by
@@ -112,12 +111,17 @@ theorem J_coefficient (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) (n : 
     funext t
     simp only [J, numeratorDerivative, Real.sin_pi_div_four, Real.cos_pi_div_four]
     ring
-  rw [he, complexCoefficient_sub_of_continuous (hd.comp (continuous_id.add continuous_const))
-    (continuous_const.mul ((hf.comp (continuous_id.add continuous_const)).sub
-      (hf.comp (continuous_id.add continuous_const)))),
-    complexCoefficient_const_mul,
-    complexCoefficient_sub_of_continuous (hf.comp (continuous_id.add continuous_const))
-      (hf.comp (continuous_id.add continuous_const)),
+  have hd' : Continuous (fun t : ℝ => deriv (angularSupport K) (t + Real.pi / 4)) :=
+    hd.comp (continuous_id.add continuous_const)
+  have hπ : Continuous (fun t : ℝ => angularSupport K (t + Real.pi)) :=
+    hf.comp (continuous_id.add continuous_const)
+  have h₃ : Continuous (fun t : ℝ => angularSupport K (t + 3 * Real.pi / 2)) :=
+    hf.comp (continuous_id.add continuous_const)
+  have hscaled : Continuous (fun t : ℝ =>
+      (Real.sqrt 2 / 2) * (angularSupport K (t + Real.pi) - angularSupport K (t + 3 * Real.pi / 2))) :=
+    (hπ.sub h₃).const_mul _
+  rw [he, complexCoefficient_sub_of_continuous hd' hscaled,
+    complexCoefficient_const_mul, complexCoefficient_sub_of_continuous hπ h₃,
     complexCoefficient_shift _ (angularSupport_deriv_periodic K hw),
     complexCoefficient_shift _ (angularSupport_periodic K),
     complexCoefficient_shift _ (angularSupport_periodic K), derivative_coefficient K hw]
@@ -137,22 +141,32 @@ theorem support_coefficient_eq_centered (K : ConvexBody) {n : ℤ} (hn : n ≠ 0
 
 theorem seventh_step_character :
     fourier 7 OctagonalFourier.step = (⟨Real.sqrt 2 / 2, -Real.sqrt 2 / 2⟩ : ℂ) := by
-  have h := congrArg conj (OctagonalFourier.weight_formula (7 : Fin 8))
-  have he : conj (fourier (-1) ((7 : ℕ) • OctagonalFourier.step)) =
-      fourier 7 OctagonalFourier.step := by
-    rw [fourier_neg]
-    simp [fourier_apply, natCast_zsmul]
-  simpa [he, OctagonalFourier.weightRe, OctagonalFourier.weightIm] using h
+  have h := OctagonalFourier.weight_formula (7 : Fin 8)
+  change fourier (-1) ((7 : ℕ) • OctagonalFourier.step) = _ at h
+  rw [fourier_neg] at h
+  have hh := congrArg conj h
+  rw [Complex.conj_conj] at hh
+  rw [fourier_apply] at hh ⊢
+  rw [one_zsmul] at hh
+  rw [show (7 : ℤ) = ((7 : ℕ) : ℤ) by rfl, natCast_zsmul]
+  apply Complex.ext
+  · simpa [OctagonalFourier.weightRe, OctagonalFourier.weightIm] using congrArg Complex.re hh
+  · simpa [OctagonalFourier.weightRe, OctagonalFourier.weightIm, neg_div] using congrArg Complex.im hh
 
 theorem twentyfirst_step_character :
     fourier 21 OctagonalFourier.step = (⟨-Real.sqrt 2 / 2, -Real.sqrt 2 / 2⟩ : ℂ) := by
-  have h := congrArg conj (OctagonalFourier.weight_formula (5 : Fin 8))
-  have he : conj (fourier (-1) ((5 : ℕ) • OctagonalFourier.step)) =
-      fourier 5 OctagonalFourier.step := by
-    rw [fourier_neg]
-    simp [fourier_apply, natCast_zsmul]
   have h5 : fourier 5 OctagonalFourier.step = (⟨-Real.sqrt 2 / 2, -Real.sqrt 2 / 2⟩ : ℂ) := by
-    simpa [he, OctagonalFourier.weightRe, OctagonalFourier.weightIm] using h
+    have h := OctagonalFourier.weight_formula (5 : Fin 8)
+    change fourier (-1) ((5 : ℕ) • OctagonalFourier.step) = _ at h
+    rw [fourier_neg] at h
+    have hh := congrArg conj h
+    rw [Complex.conj_conj] at hh
+    rw [fourier_apply] at hh ⊢
+    rw [one_zsmul] at hh
+    rw [show (5 : ℤ) = ((5 : ℕ) : ℤ) by rfl, natCast_zsmul]
+    apply Complex.ext
+    · simpa [OctagonalFourier.weightRe, OctagonalFourier.weightIm, neg_div] using congrArg Complex.re hh
+    · simpa [OctagonalFourier.weightRe, OctagonalFourier.weightIm, neg_div] using congrArg Complex.im hh
   have hreduce : (21 : ℤ) • OctagonalFourier.step = (5 : ℤ) • OctagonalFourier.step := by
     rw [show (21 : ℤ) = 2 * 8 + 5 by norm_num, add_zsmul, mul_zsmul,
       OctagonalFourier.eight_step, smul_zero, zero_add]
@@ -231,18 +245,17 @@ theorem J_twentyfirst_le (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
       ring_nf
       rw [hs2]
       ring
-    nlinarith [norm_nonneg (complexCoefficient (isoscelesOscillation K) 21),
-      norm_nonneg (complexCoefficient (centeredSupport K 1) 21)]
+    exact (sq_eq_sq₀ (norm_nonneg _) (by positivity)).mp (hsq.trans he.symm)
   have hbound := VisibleCoefficients.actual_oscillation_coefficient_le K hw (-3)
   norm_num [complexCoefficient_neg_index, Complex.norm_conj] at hbound
   rw [hg] at hbound
   rw [hJ, norm_mul, hmult]
-  apply (mul_le_mul_left hs).mp
+  apply le_of_mul_le_mul_left _ hs
   have hid : Real.sqrt 2 * ((88 * (Real.sqrt 2 - 1) / (Real.pi * Real.sqrt 2)) *
       isoscelesAmplitude K) = 88 * (Real.sqrt 2 - 1) * isoscelesAmplitude K / Real.pi := by
     field_simp [Real.pi_ne_zero, ne_of_gt hs]
   rw [hid]
-  nlinarith
+  convert mul_le_mul_of_nonneg_right hbound (show 0 ≤ (11 : ℝ) by norm_num) using 1 <;> ring
 
 theorem derivative_lower_bound (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     guaranteedDerivative K ≤ derivativeAmplitude K := by
@@ -257,7 +270,7 @@ theorem derivative_lower_bound (K : ConvexBody) (hw : HasConstantWidth K.carrier
       (2 * AspectCosineTest.massConstant / Real.pi) * derivativeAmplitude K := by linarith
   have hden : 0 < 2 * AspectCosineTest.massConstant / Real.pi :=
     div_pos (mul_pos (by norm_num) AspectCosineTest.massConstant_pos) Real.pi_pos
-  have hdiv := (div_le_iff₀ hden).mpr hraw
+  have hdiv := (div_le_iff₀ hden).mpr (hraw.trans_eq (mul_comm _ _))
   have he : (seventhAmplitude K / 6 - AspectCosineTest.lambda *
       ((88 * (Real.sqrt 2 - 1) / (Real.pi * Real.sqrt 2)) * isoscelesAmplitude K)) /
         (2 * AspectCosineTest.massConstant / Real.pi) =

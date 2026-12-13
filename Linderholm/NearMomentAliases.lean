@@ -28,11 +28,11 @@ open BlochGreen
 
 local instance : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
 
-theorem coefficient_norm_le_mass {a : Circle → ℝ} (ha : ∀ x, 0 ≤ a x) (n : ℤ) :
+theorem coefficient_norm_le_mass {a : OctagonalFourier.Circle → ℝ} (ha : ∀ x, 0 ≤ a x) (n : ℤ) :
     ‖coefficient a n‖ ≤ mass a := by
-  change ‖∫ x : Circle, fourier (-n) x * (a x : ℂ) ∂haarAddCircle‖ ≤ _
+  change ‖∫ x : OctagonalFourier.Circle, fourier (-n) x * (a x : ℂ) ∂haarAddCircle‖ ≤ _
   calc
-    _ ≤ ∫ x : Circle, ‖fourier (-n) x * (a x : ℂ)‖ ∂haarAddCircle :=
+    _ ≤ ∫ x : OctagonalFourier.Circle, ‖fourier (-n) x * (a x : ℂ)‖ ∂haarAddCircle :=
       norm_integral_le_integral_norm _
     _ = mass a := by
       apply integral_congr_ae
@@ -40,7 +40,7 @@ theorem coefficient_norm_le_mass {a : Circle → ℝ} (ha : ∀ x, 0 ≤ a x) (n
         simp only [norm_mul, JointHarmonicIntegration.character_norm, one_mul,
           Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (ha x)]
 
-theorem moment_norm_le_epsilon {a : Circle → ℝ} (ha : ∀ x, 0 ≤ a x) (n : ℤ) :
+theorem moment_norm_le_epsilon {a : OctagonalFourier.Circle → ℝ} (ha : ∀ x, 0 ≤ a x) (n : ℤ) :
     ‖moment a n‖ ≤ epsilon a := by
   have h := coefficient_norm_le_mass ha n
   simp only [moment, epsilon, norm_mul]
@@ -71,24 +71,25 @@ theorem character_step_ne_one_of_not_dvd (n : ℤ) (hn : ¬14 ∣ n) :
   have hni : n = 14 * k := by exact_mod_cast hnr
   exact hn ⟨k, hni⟩
 
-/-- The entire zero pattern, rather than a finite assumed Fourier table. -/
+/-- The absolute seventh character has Fourier coefficients only at multiples of fourteen. -/
 theorem abs_seventh_coefficient_zero (n : ℤ) (hn : ¬14 ∣ n) :
     coefficient (fun x => |realCharacter 7 x|) n = 0 := by
-  have hshift : (fun x : Circle => (|realCharacter 7 (x + heptagonStep)| : ℂ)) =
-      fun x : Circle => (|realCharacter 7 x| : ℂ) := by
+  have hshift : (fun x : OctagonalFourier.Circle => ((|realCharacter 7 (x + heptagonStep)| : ℝ) : ℂ)) =
+      fun x : OctagonalFourier.Circle => ((|realCharacter 7 x| : ℝ) : ℂ) := by
     funext x
     rw [abs_seventh_period]
   have h := OctagonalFourier.coefficient_shift
-    (fun x => (|realCharacter 7 x| : ℂ)) n heptagonStep
+    (fun x => ((|realCharacter 7 x| : ℝ) : ℂ)) n heptagonStep
   rw [hshift] at h
+  change coefficient (fun x => |realCharacter 7 x|) n =
+    fourier n heptagonStep * coefficient (fun x => |realCharacter 7 x|) n at h
   have he : (fourier n heptagonStep - 1) *
       coefficient (fun x => |realCharacter 7 x|) n = 0 := by
-    dsimp [coefficient]
-    linear_combination h
+    rw [sub_mul, one_mul, ← h, sub_self]
   exact (mul_eq_zero.mp he).resolve_left
     (sub_ne_zero.mpr (character_step_ne_one_of_not_dvd n hn))
 
-def absWave (n : ℤ) (t : ℝ) : ℂ := phase (-(n : ℝ) * t) * (|Real.cos (7 * t)| : ℂ)
+def absWave (n : ℤ) (t : ℝ) : ℂ := phase (-(n : ℝ) * t) * ((|Real.cos (7 * t)| : ℝ) : ℂ)
 
 theorem absWave_continuous (n : ℤ) : Continuous (absWave n) := by
   unfold absWave
@@ -118,7 +119,7 @@ theorem absWave_full_from_cell (k : ℤ) :
   have hcell : -heptagonL + heptagonP = heptagonL := by
     unfold heptagonL heptagonP
     ring
-  simp only [zero_add, zsmul_eq_mul, hperiod, smul_eq_mul] at hmul
+  simp only [zero_add, zsmul_eq_mul, Int.cast_ofNat, hperiod] at hmul
   simp only [zero_add, hcell] at hshift
   rw [hmul, ← hshift]
 
@@ -126,13 +127,15 @@ theorem abs_seventh_coefficient_integral (n : ℤ) :
     coefficient (fun x => |realCharacter 7 x|) n =
       (1 / (2 * Real.pi : ℝ) : ℝ) • ∫ t in (0 : ℝ)..2 * Real.pi, absWave n t := by
   have h := fourierCoeff_eq_intervalIntegral
-    (fun x : Circle => (|realCharacter 7 x| : ℂ)) n 0
+    (fun x : OctagonalFourier.Circle => ((|realCharacter 7 x| : ℝ) : ℂ)) n 0
   change coefficient (fun x => |realCharacter 7 x|) n = _ at h
   rw [h]
   simp only [zero_add, one_div, smul_eq_mul]
   congr 1
   apply intervalIntegral.integral_congr
   intro t _
+  change fourier (-n) (t : OctagonalFourier.Circle) *
+    ((|realCharacter 7 (t : OctagonalFourier.Circle)| : ℝ) : ℂ) = absWave n t
   rw [realCharacter_coe, SupportFourier.character_eq_phase]
   simp [absWave]
 
@@ -151,49 +154,54 @@ theorem integral_phase_cell (m : ℝ) (hm : m ≠ 0) :
 
 theorem phase_at_seven : phase (7 * heptagonL) = Complex.I := by
   rw [show 7 * heptagonL = Real.pi / 2 by unfold heptagonL; ring]
-  ext <;> simp [phase]
+  apply Complex.ext <;> simp [phase]
 
 theorem phase_at_twenty_one : phase (21 * heptagonL) = -Complex.I := by
   rw [show 21 * heptagonL = Real.pi / 2 + Real.pi by unfold heptagonL; ring,
     ResidualTrig.phase_add]
-  have hhalf : phase (Real.pi / 2) = Complex.I := by ext <;> simp [phase]
-  have hpi : phase Real.pi = -1 := by ext <;> simp [phase]
+  have hhalf : phase (Real.pi / 2) = Complex.I := by apply Complex.ext <;> simp [phase]
+  have hpi : phase Real.pi = -1 := by apply Complex.ext <;> simp [phase]
   rw [hhalf, hpi]
   ring
 
 theorem phase_at_thirty_five : phase (35 * heptagonL) = Complex.I := by
   rw [show 35 * heptagonL = Real.pi / 2 + (1 : ℤ) * (2 * Real.pi) by
     unfold heptagonL; norm_num; ring, ResidualTrig.phase_add, phase_int_period, mul_one]
-  ext <;> simp [phase]
+  apply Complex.ext <;> simp [phase]
 
 theorem integral_phase_seven :
     (∫ t in -heptagonL..heptagonL, phase (-7 * t)) = (2 / 7 : ℂ) := by
   rw [integral_phase_cell 7 (by norm_num), show -7 * heptagonL = -(7 * heptagonL) by ring,
     phase_neg, phase_at_seven]
-  norm_num [Complex.div_re, Complex.div_im]
+  apply Complex.ext <;> norm_num [Complex.div_re, Complex.div_im, Complex.normSq_apply,
+    Complex.mul_re, Complex.mul_im]
 
 theorem integral_phase_twenty_one :
     (∫ t in -heptagonL..heptagonL, phase (-21 * t)) = (-2 / 21 : ℂ) := by
   rw [integral_phase_cell 21 (by norm_num),
     show -21 * heptagonL = -(21 * heptagonL) by ring, phase_neg, phase_at_twenty_one]
-  norm_num [Complex.div_re, Complex.div_im]
+  apply Complex.ext <;> norm_num [Complex.div_re, Complex.div_im, Complex.normSq_apply,
+    Complex.mul_re, Complex.mul_im]
 
 theorem integral_phase_thirty_five :
     (∫ t in -heptagonL..heptagonL, phase (-35 * t)) = (2 / 35 : ℂ) := by
   rw [integral_phase_cell 35 (by norm_num),
     show -35 * heptagonL = -(35 * heptagonL) by ring, phase_neg, phase_at_thirty_five]
-  norm_num [Complex.div_re, Complex.div_im]
+  apply Complex.ext <;> norm_num [Complex.div_re, Complex.div_im, Complex.normSq_apply,
+    Complex.mul_re, Complex.mul_im]
 
 theorem phase_cos_product (n t : ℝ) :
     phase (-n * t) * (Real.cos (7 * t) : ℂ) =
       (phase (-(n - 7) * t) + phase (-(n + 7) * t)) / 2 := by
-  have he : (Real.cos (7 * t) : ℂ) = (phase (7 * t) + phase (-7 * t)) / 2 := by
-    ext <;> simp [phase, Real.cos_neg, Real.sin_neg] <;> ring
+  have he : (Real.cos (7 * t) : ℂ) = (phase (7 * t) + phase (-(7 * t))) / 2 := by
+    apply Complex.ext <;> norm_num only [phase, Complex.ofReal_re, Complex.ofReal_im,
+      Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.normSq_apply,
+      Complex.re_ofNat, Complex.im_ofNat, Real.cos_neg, Real.sin_neg] <;> ring
   rw [he]
   have hp := ResidualTrig.phase_add (-n * t) (7 * t)
-  have hm := ResidualTrig.phase_add (-n * t) (-7 * t)
+  have hm := ResidualTrig.phase_add (-n * t) (-(7 * t))
   rw [show -n * t + 7 * t = -(n - 7) * t by ring] at hp
-  rw [show -n * t + -7 * t = -(n + 7) * t by ring] at hm
+  rw [show -n * t + -(7 * t) = -(n + 7) * t by ring] at hm
   rw [hp, hm]
   ring
 
@@ -209,12 +217,15 @@ theorem absWave_cell_formula (n : ℤ) :
     have hL : 0 < heptagonL := by unfold heptagonL; positivity
     rw [uIcc_of_le (by linarith)] at ht
     have hcos : 0 ≤ Real.cos (7 * t) := Real.cos_nonneg_of_mem_Icc
-      ⟨by unfold heptagonL at ht; linarith, by unfold heptagonL at ht; linarith⟩
+      ⟨by linarith [ht.1, show heptagonL = Real.pi / 14 by rfl],
+       by linarith [ht.2, show heptagonL = Real.pi / 14 by rfl]⟩
     rw [absWave, abs_of_nonneg hcos, phase_cos_product]
+  have hm : Continuous (fun t : ℝ => phase (-((n : ℝ) - 7) * t)) :=
+    phase_continuous.comp (by fun_prop)
+  have hp : Continuous (fun t : ℝ => phase (-((n : ℝ) + 7) * t)) :=
+    phase_continuous.comp (by fun_prop)
   rw [he, intervalIntegral.integral_div,
-    intervalIntegral.integral_add
-      ((phase_continuous.comp (by fun_prop)).intervalIntegrable _ _)
-      ((phase_continuous.comp (by fun_prop)).intervalIntegrable _ _)]
+    intervalIntegral.integral_add (hm.intervalIntegrable _ _) (hp.intervalIntegrable _ _)]
 
 theorem abs_seventh_coefficient_fourteen :
     coefficient (fun x => |realCharacter 7 x|) 14 = (2 / (3 * Real.pi) : ℂ) := by
@@ -272,7 +283,7 @@ theorem actual_alias (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
 
 theorem curvatureHarmonic_one (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     curvatureHarmonic K 1 = 0 := by
-  rw [curvatureHarmonic, curvatureComplexCoefficient_eq,
+  rw [curvatureHarmonic, RealFourier.curvatureComplexCoefficient_eq,
     RealFourier.centered_curvature_first_zero K hw, mul_zero]
 
 /-- The fifteenth-mode alias needed by the full middle spectral envelope. -/
@@ -360,11 +371,11 @@ theorem actual_special_aliases (K : ConvexBody) (hw : HasConstantWidth K.carrier
     linarith
   · have hnorm := norm_add_le (((-2 / (5 * Real.pi) + e : ℝ) : ℂ)) (2 * (q - p))
     rw [← he35, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_nonpos (by dsimp [e]; linarith)] at hnorm
+      abs_of_nonpos (by dsimp [e]; rw [neg_div]; linarith)] at hnorm
     have hsub := norm_sub_le q p
     norm_num at hnorm
     dsimp [p, q, e] at hnorm hsub
-    linarith
+    linarith [show (-2 : ℝ) / (5 * Real.pi) = -(2 / (5 * Real.pi)) by rw [neg_div]]
 
 theorem seventh_upper_constant : 2 / Real.pi ≤ Near.amplitudeUpper := by
   apply (div_le_iff₀ Real.pi_pos).2

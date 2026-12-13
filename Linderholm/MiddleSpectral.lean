@@ -18,7 +18,6 @@ The two scalar envelopes follow by a tangent inequality and completion of
 a square. The three ninth-harmonic caps are derived from the actual
 positive moments, recovery estimates, and visible coefficients.
 
-Uncompiled source draft.
 -/
 
 @[expose] public section
@@ -120,7 +119,8 @@ theorem low_energy_envelope (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
   have hrem := mul_nonneg (sub_nonneg.mpr hE)
     (show 0 ≤ (1 / 576 : ℝ) - Real.sqrt 2 * isoscelesAmplitude K / 4 by linarith)
   have hremπ := mul_nonneg Real.pi_pos.le hrem
-  unfold MiddleBalance.eta invisibleCap at hE hroot hremπ ⊢
+  unfold invisibleCap at hE hroot hremπ
+  unfold MiddleBalance.eta
   nlinarith
 
 theorem high_energy_envelope (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
@@ -139,7 +139,7 @@ theorem high_energy_envelope (K : ConvexBody) (hw : HasConstantWidth K.carrier 1
   have hb : Real.pi * invisibleEnergy K / 576 +
       (Real.pi * isoscelesAmplitude K / 4) * y ≤
       Real.pi / 1152 + 9 * Real.pi * d * isoscelesAmplitude K ^ 2 := by
-    apply (mul_le_mul_left hd).mp
+    apply le_of_mul_le_mul_left _ hd
     have hid : Real.pi * (y - 72 * d * isoscelesAmplitude K) ^ 2 =
         576 * (d * (Real.pi / 1152 + 9 * Real.pi * d * isoscelesAmplitude K ^ 2) -
           d * (Real.pi * invisibleEnergy K / 576 +
@@ -153,7 +153,7 @@ theorem positive_epsilon_eq (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     PositiveMoments.epsilon (PositiveMoments.curvatureWeight K) = ActualRecovery.seventhDefect K := by
   rw [PositiveMoments.curvatureWeight_epsilon K hw, ActualRecovery.seventhDefect_eq K hw]
   simp only [PositiveMoments.curvatureHarmonic, Complex.mul_re,
-    Complex.ofNat_re, Complex.ofNat_im, zero_mul, sub_zero]
+    Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
 
 theorem harmonic_norm (K : ConvexBody) (n : ℤ) :
     ‖PositiveMoments.curvatureHarmonic K n‖ = 2 * ‖curvatureComplexCoefficient K 1 n‖ := by

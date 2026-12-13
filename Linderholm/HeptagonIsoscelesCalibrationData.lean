@@ -11,9 +11,8 @@ public import Linderholm.HeptagonCalibrationData
 # Exact data for the isosceles active calibration
 
 The active phase is the arctangent of the proved positive harmonic
-coefficients. Its unit vector is given by exact radicals. All angle, kernel,
-and endpoint bounds below are derived from those actual quantities.
-Uncompiled source draft.
+coefficients. Exact radicals for its unit vector give rational enclosures
+for the angles, kernel values, and endpoint values.
 -/
 
 @[expose] public section
@@ -50,7 +49,7 @@ theorem active_components :
   have ha : 0 < amplitude := Real.sqrt_pos.mpr (by nlinarith [sq_nonneg v, u_pos])
   have hs : Real.sqrt (1 + (v / u) ^ 2) = amplitude / u := by
     have he : 1 + (v / u) ^ 2 = (amplitude / u) ^ 2 := by
-      rw [div_pow, show amplitude ^ 2 = u ^ 2 + v ^ 2 from Real.sq_sqrt (by positivity)]
+      rw [div_pow, div_pow, show amplitude ^ 2 = u ^ 2 + v ^ 2 from Real.sq_sqrt (by positivity)]
       field_simp [ne_of_gt u_pos]
       <;> ring
     rw [he, Real.sqrt_sq_eq_abs, abs_of_pos (div_pos ha u_pos)]
@@ -96,15 +95,17 @@ theorem activeUnit_phase : CExpr.value values activeUnit = phase active := by
 
 theorem nodeUnit_phase (j : Fin 3) : CExpr.value values (nodeUnit j) = phase (node j) := by
   fin_cases j
-  · rw [nodeUnit, CExpr.value_mul, CExpr.value_conj, activeUnit_phase, halfUnit_phase,
+  · change CExpr.value values (activeUnit * halfUnit.conj) = phase (active - heptagonL / 2)
+    rw [CExpr.value_mul, CExpr.value_conj, activeUnit_phase, halfUnit_phase,
       ← BlochResidualIdentification.phase_sub]
-    rfl
   · exact activeUnit_phase
-  · rw [nodeUnit, CExpr.value_mul, CExpr.value_powExpr, CExpr.value_conj,
+  · change CExpr.value values (halfUnit.powExpr 3 * activeUnit.conj) =
+      phase (3 * heptagonL / 2 - active)
+    rw [CExpr.value_mul, CExpr.value_powExpr, CExpr.value_conj,
       activeUnit_phase, halfUnit_phase, ← ResidualTrig.phase_nat_mul,
       ← BlochResidualIdentification.phase_sub]
     congr 1
-    simp only [node]
+    push_cast
     ring
 
 theorem node_real_value (j : Fin 3) : Expr.value values (nodeUnit j).re = Real.cos (node j) :=
@@ -116,13 +117,13 @@ theorem node_domain (j : Fin 3) : node j ∈ Icc (-(Real.pi / 2)) (Real.pi / 2) 
   have ht₀ := active_pos
   have ht₁ := active_lt_pi_div_two
   fin_cases j <;> dsimp [node] <;> constructor <;>
-    unfold heptagonL <;> linarith [Real.pi_pos]
+    (try simp only [heptagonL]) <;> linarith [ht₀, ht₁, Real.pi_pos]
 
 theorem angle_checks : ∀ j : Fin 3,
     Expr.safe boxes (nodeUnit j).im = true ∧
       nodeLower j - nodeLower j ^ 3 / 6 + nodeLower j ^ 5 / 100 <
         (Expr.bounds boxes (nodeUnit j).im).lower ∧
-      (Expr.bounds boxes (nodeUnit j).im).upper < nodeUpper j - nodeUpper j ^ 3 / 6 := by decide
+      (Expr.bounds boxes (nodeUnit j).im).upper < nodeUpper j - nodeUpper j ^ 3 / 6 := by decide +kernel
 
 theorem node_bounds (j : Fin 3) : (nodeLower j : ℝ) < node j ∧ node j < (nodeUpper j : ℝ) := by
   have h := Expr.bounds_sound boxes values values_contained (nodeUnit j).im (angle_checks j).1
@@ -151,15 +152,15 @@ theorem node_order : 0 < node 0 ∧ node 0 < node 1 ∧ node 1 < node 2 ∧ node
   norm_num [nodeLower, nodeUpper] at h₀ h₁ h₂
   exact ⟨by linarith, by linarith, by linarith, by linarith [HeptagonRoot.angle_bounds.1]⟩
 
-theorem node_complement : node 0 + node 2 = heptagonL := by unfold node; ring
+theorem node_complement : node 0 + node 2 = heptagonL := by simp [node]; ring
 
 /-- This explicit phase attains the actual isosceles oscillation maximum. -/
 theorem active_attains : HeptagonIsosceles.g active = heptagonIsoscelesOscillation := by
   have ht := node_bounds 1
   norm_num [nodeLower, nodeUpper, node] at ht
   have ha : 0 < amplitude := Real.sqrt_pos.mpr (by nlinarith [sq_nonneg v, u_pos])
-  have hhar : harmonic active = amplitude := by
-    unfold harmonic
+  have hhar : HeptagonIsosceles.harmonic active = amplitude := by
+    unfold HeptagonIsosceles.harmonic
     rw [active_components.1, active_components.2]
     field_simp [ne_of_gt ha]
     nlinarith [show amplitude ^ 2 = u ^ 2 + v ^ 2 from Real.sq_sqrt (by positivity)]
@@ -198,19 +199,25 @@ theorem scalarExpr_value (j : Fin 4) : Expr.value values (scalarExpr j) = scalar
     simp [Expr.value, peakExpr, radiusExpr, values, peak, heptagonCircumradius]
     <;> ring
   fin_cases j
-  · simp only [scalarExpr, scalarValue, initialExpr, Expr.value, complement_imag_value, hcomp,
-      values, initial]
-  · simp only [scalarExpr, scalarValue, terminalExpr, Expr.value, hactive, node_real_value,
-      values, terminal]
-  · simp only [scalarExpr, scalarValue, factorExpr, hExpr, areaExpr, Expr.value, hpeak, values,
+  · change Expr.value values initialExpr = initial
+    simp only [initialExpr, Expr.value_add, Expr.value_sub, Expr.value_mul, Expr.value_div,
+      complement_imag_value, hcomp, initial]
+    simp [Expr.value, values]
+  · change Expr.value values terminalExpr = terminal
+    simp only [terminalExpr, Expr.value_add, Expr.value_sub, Expr.value_mul, Expr.value_div,
+      hactive, node_real_value, terminal]
+    simp [Expr.value, values]
+  · change Expr.value values factorExpr = factor
+    simp only [factorExpr, hExpr, areaExpr, Expr.value_add, Expr.value_sub, Expr.value_mul,
+      Expr.value_div, hpeak,
       factor, H, heptagonArea, Real.tan_eq_sin_div_cos, isoscelesBeta, s]
-    ring
+    norm_num [Expr.value, values, s] <;> ring
   · simp [scalarExpr, scalarValue, Expr.value, values]
 
 theorem scalar_checks : ∀ j : Fin 4,
     Expr.safe boxes (scalarExpr j) = true ∧
       (scalarBox j).lower < (Expr.bounds boxes (scalarExpr j)).lower ∧
-      (Expr.bounds boxes (scalarExpr j)).upper < (scalarBox j).upper := by decide
+      (Expr.bounds boxes (scalarExpr j)).upper < (scalarBox j).upper := by decide +kernel
 
 theorem scalar_bounds (j : Fin 4) :
     ((scalarBox j).lower : ℝ) < scalarValue j ∧ scalarValue j < ((scalarBox j).upper : ℝ) := by
@@ -220,7 +227,7 @@ theorem scalar_bounds (j : Fin 4) :
     lt_of_le_of_lt h.2 (by exact_mod_cast (scalar_checks j).2.2)⟩
 
 theorem initial_bounds : -(28 / 1000 : ℝ) < initial ∧ initial < -(27 / 1000 : ℝ) := by
-  simpa [scalarValue, scalarBox] using scalar_bounds 0
+  convert scalar_bounds 0 using 1 <;> norm_num [scalarValue, scalarBox]
 theorem terminal_bounds : (1 : ℝ) < terminal ∧ terminal < 1003 / 1000 := by
   simpa [scalarValue, scalarBox] using scalar_bounds 1
 theorem factor_bounds : 0 < factor ∧ factor < 13 / 280 := by
@@ -256,13 +263,13 @@ theorem endpointGapExpr_value (j : Fin 4) : Expr.value values (endpointGapExpr j
   have hc : Expr.value values activeUnit.re = Real.cos active := congrArg Complex.re activeUnit_phase
   fin_cases j <;>
     simp [endpointGapExpr, endpointCosExpr, endpointWExpr, endpointLower, endpoint, endpointW,
-      Expr.value, hi, ht, hf, hc, node_real_value, node_imag_value,
-      HeptagonCalibration.reference, heptagonCircumradius, heptagonL, values, node]
-    <;> ring
+      hi, ht, hf, hc, node_real_value, node_imag_value] <;>
+    simp [Expr.value, HeptagonCalibration.reference, heptagonCircumradius, heptagonL, values, node] <;>
+    ring
 
 theorem endpoint_checks : ∀ j : Fin 4,
     Expr.safe boxes (endpointGapExpr j) = true ∧
-      0 < (Expr.bounds boxes (endpointGapExpr j)).lower := by decide
+      0 < (Expr.bounds boxes (endpointGapExpr j)).lower := by decide +kernel
 
 theorem endpoint_calibration (j : Fin 4) :
     (1 / 20 : ℝ) * (heptagonL - endpoint j) <

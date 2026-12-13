@@ -6,6 +6,7 @@ module
 
 public import Linderholm.Similarity
 public import Linderholm.HeptagonRightMinimum
+public import Linderholm.HeptagonIsosceles
 public import Linderholm.ZeroDefectRigidity
 public import Linderholm.RotationNormalization
 
@@ -50,8 +51,8 @@ theorem similar_image_iff (S : BodySimilarity) (s t : Set Plane) :
     refine ⟨(S.symm.comp T).scale, (S.symm.comp T).scale_pos,
       (S.symm.comp T).offset, (S.symm.comp T).isometry, ?_⟩
     change t = (S.symm.comp T) '' s
-    rw [show (S.symm.comp T : Plane → Plane) = S.symm ∘ T from funext (S.symm.comp_apply T),
-      ← Set.image_image, ← he', S.image_symm_image]
+    rw [show (S.symm.comp T : Plane → Plane) = (fun x => S.symm (T x)) from
+      funext (S.symm.comp_apply T), ← Set.image_image S.symm T s, ← he', S.image_symm_image]
   · rintro ⟨r, hr, p, U, he⟩
     let T : BodySimilarity := ⟨r, hr, p, U⟩
     have he' : t = T '' s := he

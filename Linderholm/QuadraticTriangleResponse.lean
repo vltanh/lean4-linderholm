@@ -13,12 +13,10 @@ public import Linderholm.HeptagonIsosceles
 /-!
 # Quadratic response of the actual containing-triangle functional
 
-The support Fourier series is evaluated at all three supporting directions.
-The translation modes cancel algebraically. The resulting complete odd
-series is bounded by the curvature perturbation energy, with the multiplier
-trace kept explicit until its Green-kernel evaluation below.
-
-Uncompiled source draft.
+The triangle functional evaluates the support Fourier series at its supporting
+directions. The translation modes cancel, and Cauchy–Schwarz bounds the odd
+series by the curvature perturbation energy and the multiplier trace, which
+is evaluated using the odd Green series.
 -/
 
 @[expose] public section
@@ -57,7 +55,8 @@ theorem denominator_pos (k : ℕ) : 0 < denominator k := by
   nlinarith [Nat.cast_nonneg (α := ℝ) k]
 
 theorem multiplier_first (α : ℝ) : multiplier 1 α = 0 := by
-  ext <;> simp [multiplier, phase]
+  apply Complex.ext <;> simp [multiplier, phase, Complex.mul_re, Complex.mul_im,
+    Complex.cos_ofReal_re, Complex.sin_ofReal_re]
 
 theorem multiplier_neg (n : ℤ) (α : ℝ) : multiplier (-n) α = conj (multiplier n α) := by
   simp only [multiplier, Int.cast_neg, neg_mul, BlochGreen.phase_neg, map_sub,
@@ -124,13 +123,20 @@ theorem responseMode_eq (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (t α : ℝ) (k : ℕ) : responseMode K t α k =
       2 * (supportTerm K t α ((2 * k + 3 : ℕ) : ℤ)).re := by
   have hd : (denominator k : ℂ) ≠ 0 := by exact_mod_cast (denominator_pos k).ne'
+  have hk : (((2 * k + 3 : ℕ) : ℤ) : ℝ) = 2 * (k : ℝ) + 3 := by
+    rw [Int.cast_natCast]
+    push_cast <;> rfl
   have he : -curvatureMode K k / (denominator k : ℂ) =
       2 * complexCoefficient (supportDifference K) ((2 * k + 3 : ℕ) : ℤ) := by
     rw [curvatureMode, coefficient_relation K hw, Complex.real_smul]
-    push_cast
-    unfold denominator
-    field_simp [hd]
-    <;> ring
+    rw [hk, div_eq_iff hd]
+    have hscale : ((1 - (2 * (k : ℝ) + 3) ^ 2 : ℝ) : ℂ) = -(denominator k : ℂ) := by
+      rw [← Complex.ofReal_neg]
+      congr 1
+      unfold denominator
+      ring
+    rw [hscale]
+    ring
   have hmode : -curvatureMode K k * phase ((2 * (k : ℝ) + 3) * t) *
       multiplier ((2 * k + 3 : ℕ) : ℤ) α / (denominator k : ℂ) =
       2 * supportTerm K t α ((2 * k + 3 : ℕ) : ℤ) := by
@@ -138,7 +144,8 @@ theorem responseMode_eq (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
         multiplier ((2 * k + 3 : ℕ) : ℤ) α / (denominator k : ℂ) =
         (-curvatureMode K k / (denominator k : ℂ)) * phase ((2 * (k : ℝ) + 3) * t) *
           multiplier ((2 * k + 3 : ℕ) : ℤ) α by ring, he]
-    simp only [supportTerm, Int.cast_natCast, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+    unfold supportTerm
+    rw [hk]
     ring
   unfold responseMode
   rw [hmode]
@@ -196,10 +203,8 @@ theorem responseVector_inner (K : ConvexBody) (t α : ℝ) (k : ℕ) :
   unfold responseMode
   rw [Complex.div_ofReal_re]
   field_simp [(denominator_pos k).ne', hspos.ne']
-  have hsq := congrArg (fun x : ℝ => x *
-    (-curvatureMode K k * phase ((2 * (k : ℝ) + 3) * t) *
-      multiplier ((2 * k + 3 : ℕ) : ℤ) α).re) hs
-  nlinarith only [hsq]
+  rw [hs]
+  ring
 
 theorem energyVector_hasSum (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     HasSum (fun k => ‖energyVector K k‖ ^ 2) (2 * actualEnergy K / Real.pi) := by
@@ -211,8 +216,7 @@ theorem energyVector_hasSum (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
   rw [he] at h
   exact h.congr_fun (fun k => energyVector_norm K k)
 
-/-- Cauchy--Schwarz for the complete series, with an explicit trace value.
-The trace evaluation is a separate theorem, rather than a numerical cutoff. -/
+/-- Cauchy–Schwarz bounds the complete series using its multiplier trace. -/
 theorem response_sq_le_of_trace (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
     (t α : ℝ) {B : ℝ}
     (htrace : HasSum (fun k : ℕ => ‖multiplier ((2 * k + 3 : ℕ) : ℤ) α‖ ^ 2 /
@@ -256,7 +260,10 @@ theorem trace_of_kernel {α : ℝ}
     (hβ.mul_left (2 * Real.sin α))).add (hmid.mul_left (2 * Real.cos α * Real.sin α)) using 1
   · funext k
     rw [multiplier_norm_sq]
-    simp only [Int.cast_natCast, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+    have hk : (((2 * k + 3 : ℕ) : ℤ) : ℝ) = 2 * (k : ℝ) + 3 := by
+      rw [Int.cast_natCast]
+      push_cast <;> rfl
+    rw [hk]
     ring
   · rw [Real.sin_two_mul]
     nlinarith [Real.cos_sq_add_sin_sq α]
@@ -306,7 +313,7 @@ theorem multiplier_trace {α : ℝ} (hα : α ∈ Ioo 0 (Real.pi / 2)) :
       ring
   · have h := OddGreen.cell_hasSum (show Real.pi / 2 ∈ Icc 0 Real.pi by
       constructor <;> linarith [Real.pi_pos])
-    simpa [denominator] using h
+    simpa [denominator, show 2 * (Real.pi / 2) - Real.pi = 0 by ring] using h
 
 /-- Sharp response bound for every orientation and every acute aspect. -/
 theorem response_sq_le (K : ConvexBody) (hw : HasConstantWidth K.carrier 1)
@@ -367,6 +374,7 @@ theorem isosceles_oscillation_eq (K : ConvexBody) (t : ℝ) :
     nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   unfold isoscelesOscillation AspectComparison.oscillation SupportModel.numeratorOscillation
   rw [isoscelesLeg_eq_sqrt_two_numerator, SupportTriangles.numerator_eq_supportModel, hmean]
+  unfold angularSupport
   ring
 
 theorem isosceles_amplitude_eq (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :

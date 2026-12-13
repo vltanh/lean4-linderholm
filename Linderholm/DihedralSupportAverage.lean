@@ -11,11 +11,9 @@ public import Linderholm.HeptagonIsoscelesCalibration
 /-!
 # The actual dihedral average and its mixed Green representation
 
-The average is a finite expression in the support and curvature of the
-given body. Its differential equation and both mixed boundary conditions
-are proved here. In particular the nonnegative density in the active
-calibrations is no longer an abstract input. No symmetry is imposed on the
-original body.
+The rotational and reflected averages of the support and curvature
+satisfy the differential equation and mixed boundary conditions of the
+Green representation. The sector density is nonnegative.
 -/
 
 @[expose] public section
@@ -64,7 +62,7 @@ theorem orbit_periodic {f : ℝ → ℝ} (hf : Function.Periodic f (2 * Real.pi)
   have hF : F 7 = F 0 := by
     simp only [F, Nat.cast_zero, zero_mul, add_zero]
     have he : (7 : ℝ) * (2 * heptagonP) = 2 * Real.pi := by unfold heptagonP; ring
-    simpa only [he] using hf t
+    simpa only [Nat.cast_ofNat, he] using hf t
   have hshift (j : Fin 7) :
       f (t + 2 * heptagonP + sampleShift j) = F (j.val + 1) := by
     congr 1
@@ -123,7 +121,7 @@ theorem even_half_period {f : ℝ → ℝ}
   have he : t + heptagonP + (3 : ℝ) * (2 * heptagonP) = t + Real.pi := by
     unfold heptagonP
     ring
-  rw [he, even_antipodal ha] at h
+  rw [Nat.cast_ofNat, he, even_antipodal ha] at h
   exact h.symm
 
 theorem even_at_L {f : ℝ → ℝ}
@@ -141,7 +139,9 @@ theorem orbit_hasDerivAt {f f' : ℝ → ℝ} {t : ℝ}
       (∑ j : Fin 7, f' (t + sampleShift j)) t := by
     apply HasDerivAt.fun_sum
     intro j _
-    simpa only [mul_one] using (hf j).comp t ((hasDerivAt_id t).add_const (sampleShift j))
+    convert (hf j).comp t ((hasDerivAt_id t).add_const (sampleShift j)) using 1
+    · rfl
+    · rw [mul_one]
   exact hs.div_const 7
 
 theorem even_hasDerivAt {f f' : ℝ → ℝ} {t : ℝ}
@@ -150,7 +150,7 @@ theorem even_hasDerivAt {f f' : ℝ → ℝ} {t : ℝ}
     HasDerivAt (even f) (odd f' t) t := by
   have hn := (orbit_hasDerivAt hm).comp t (hasDerivAt_id t).neg
   convert ((orbit_hasDerivAt hp).add hn).div_const 2 using 1 <;>
-    simp only [even, odd, mul_neg_one, sub_eq_add_neg]
+    first | rfl | simp only [even, odd, mul_neg_one, sub_eq_add_neg]
 
 theorem odd_hasDerivAt {f f' : ℝ → ℝ} {t : ℝ}
     (hp : ∀ j : Fin 7, HasDerivAt f (f' (t + sampleShift j)) (t + sampleShift j))
@@ -158,7 +158,7 @@ theorem odd_hasDerivAt {f f' : ℝ → ℝ} {t : ℝ}
     HasDerivAt (odd f) (even f' t) t := by
   have hn := (orbit_hasDerivAt hm).comp t (hasDerivAt_id t).neg
   convert ((orbit_hasDerivAt hp).sub hn).div_const 2 using 1 <;>
-    simp only [even, odd, mul_neg_one, sub_neg_eq_add]
+    first | rfl | simp only [even, odd, mul_neg_one, sub_neg_eq_add]
 
 theorem shifted_lipschitz {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a : ℝ) :
     LipschitzWith C (fun t => f (t + a)) := by
@@ -190,24 +190,31 @@ theorem orbit_ac {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a b : 
   have hs := finite_sum_ac Finset.univ (fun j _ =>
     (shifted_lipschitz hf (sampleShift j)).lipschitzOnWith.absolutelyContinuousOnInterval
       (a := a) (b := b))
-  simpa only [orbit, div_eq_mul_inv, mul_comm] using hs.const_mul (1 / 7 : ℝ)
+  convert hs.const_mul (1 / 7 : ℝ) using 1
+  funext t
+  unfold orbit
+  ring
 
 theorem orbit_reflected_ac {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a b : ℝ) :
     AbsolutelyContinuousOnInterval (fun t => orbit f (-t)) a b := by
   have hs := finite_sum_ac Finset.univ (fun j _ =>
     (reflected_shift_lipschitz hf (sampleShift j)).lipschitzOnWith.absolutelyContinuousOnInterval
       (a := a) (b := b))
-  simpa only [orbit, div_eq_mul_inv, mul_comm] using hs.const_mul (1 / 7 : ℝ)
+  simpa only [orbit, div_eq_mul_inv, one_mul, mul_comm] using hs.const_mul (1 / 7 : ℝ)
 
 theorem even_ac {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a b : ℝ) :
     AbsolutelyContinuousOnInterval (even f) a b := by
-  simpa only [even, div_eq_mul_inv, mul_comm] using
-    ((orbit_ac hf a b).add (orbit_reflected_ac hf a b)).const_mul (1 / 2 : ℝ)
+  convert ((orbit_ac hf a b).add (orbit_reflected_ac hf a b)).const_mul (1 / 2 : ℝ) using 1
+  funext t
+  simp only [even, Pi.add_apply]
+  ring
 
 theorem odd_ac {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f) (a b : ℝ) :
     AbsolutelyContinuousOnInterval (odd f) a b := by
-  simpa only [odd, div_eq_mul_inv, mul_comm] using
-    ((orbit_ac hf a b).sub (orbit_reflected_ac hf a b)).const_mul (1 / 2 : ℝ)
+  convert ((orbit_ac hf a b).sub (orbit_reflected_ac hf a b)).const_mul (1 / 2 : ℝ) using 1
+  funext t
+  simp only [odd, Pi.sub_apply]
+  ring
 
 theorem ae_shift {P : ℝ → Prop} (h : ∀ᵐ t : ℝ, P t) (a : ℝ) :
     ∀ᵐ t : ℝ, P (t + a) := (eventually_add_right_iff volume a).2 h
@@ -280,7 +287,7 @@ theorem perturbation_hasDerivAt (K : ConvexBody) (hw : HasConstantWidth K.carrie
     HasDerivAt (perturbation K)
       (odd (deriv (angularSupport K)) t + heptagonCircumradius * Real.sin t) t := by
   convert (support_hasDerivAt K hw t).sub ((Real.hasDerivAt_cos t).const_mul heptagonCircumradius)
-    using 1 <;> simp only [perturbation] <;> ring
+    using 1 <;> first | rfl | ring
 
 theorem perturbation_deriv (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     deriv (perturbation K) = fun t =>
@@ -309,9 +316,13 @@ theorem perturbation_ode (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
       DifferentiableAt ℝ (angularSupportPoint K) (-t + sampleShift j) :=
     ae_all_iff.mpr fun j => ae_reflected_shift (angularSupportPoint_ae_differentiable K hw) (sampleShift j)
   filter_upwards [hp, hm] with t htPlus htMinus
-  have hd := odd_hasDerivAt (fun j => angularSupport_second_derivative K hw (htPlus j))
+  have hd := odd_hasDerivAt (t := t)
+    (f' := fun u => curvatureDensity K u - angularSupport K u)
+    (fun j => angularSupport_second_derivative K hw (htPlus j))
     (fun j => angularSupport_second_derivative K hw (htMinus j))
   have hd' := hd.add ((Real.hasDerivAt_sin t).const_mul heptagonCircumradius)
+  change HasDerivAt
+    (fun u => odd (deriv (angularSupport K)) u + heptagonCircumradius * Real.sin u) _ t at hd'
   rw [← perturbation_deriv K hw] at hd'
   rw [hd'.deriv, even_sub]
   unfold perturbation density support
@@ -319,7 +330,9 @@ theorem perturbation_ode (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
 
 theorem perturbation_deriv_zero (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
     deriv (perturbation K) 0 = 0 := by
-  rw [perturbation_deriv K hw, odd_zero, Real.sin_zero]
+  rw [perturbation_deriv K hw]
+  change odd (deriv (angularSupport K)) 0 + heptagonCircumradius * Real.sin 0 = 0
+  rw [odd_zero, Real.sin_zero]
   ring
 
 theorem perturbation_at_L (K : ConvexBody) (hw : HasConstantWidth K.carrier 1) :
