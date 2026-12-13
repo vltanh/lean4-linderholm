@@ -11,19 +11,23 @@ R(K)=m(K)/A(K),\qquad C_* = \sup_K R(K).
 current proved bracket is
 
 \[
-\boxed{2.02648738<C_*<\frac94=2.25.}
+\boxed{2.02648738<C_*\le\frac{10000}{4497}<2.224.}
 \]
 
-The lower endpoint comes from the exact continuum construction. The new
-upper endpoint has a complete hand proof for every planar convex body,
-using a diameter, four corner-product triangles, and one cap inequality
-proved entirely by squares and factorizations. Equality in the diameter-frame
-bound forces a rhombus, which has a better triangle in another orientation;
-the proved attainment of `C_*` then gives the strict upper inequality.
-This improves the earlier `12/5` bound and the previously recorded composite
-bound of about 2.828426389;
-no claim to the best bound in the literature is made. A numerical roof-family candidate has ratio approximately
-2.02648739024; that value is not asserted to equal C_*.
+The lower endpoint comes from the exact continuum construction. The latest
+[universal hand proof](adaptive-direction-bound.md) combines a diameter-frame
+cap estimate with a right triangle obtained through a containing quadrilateral.
+It uses Mögling's classical quadrilateral factor-two theorem, planar mixed
+area, and displayed scalar inequalities over all parameter ranges. No
+numerical optimization or angle mesh is a premise. The exact rational upper
+bound is approximately `2.223704692`.
+
+The earlier [9/4 proof](sharp-two-cap-bound.md) remains independent of the
+quadrilateral theorem and is sharp when triangle legs must follow a diameter
+frame. No best-known or literature-priority claim is made. The roof-family
+value near `2.02648739024` remains a numerical candidate for the unrestricted
+constant. The new moving-contact theorem proves sharpness only within its
+explicitly defined union of cages.
 
 ## Literature and attribution
 
@@ -61,14 +65,38 @@ arithmetic checks.
 
 Numerical evaluation of this **fixed rational body** gives
 R≈2.026487389686216. Optimizing its two shape parameters numerically gives
-R≈2.026487390240976. Neither numerical calculation proves optimality within
-the family or over all bodies.
+R≈2.026487390240976. Neither numerical calculation proves optimality over the full two-parameter
+family or all bodies. The later moving-contact proof establishes a unique
+optimum at one fixed area level within its stated contact class.
 
 The earlier [integer 64-gon](refined-roof.md), with
 2.0264864<R(P64)<2.0264865, remains as an independently certified finite
 witness. Its 311 rational rows and the original source draft are preserved.
 
 ## 2. Global results beyond a single construction
+
+The [adaptive quadrilateral proof](adaptive-direction-bound.md) starts with
+any inscribed quadrilateral `Q⊆K`. Moving its four side lines outward to
+support `K` gives a containing quadrilateral `P`. Mixed area gives
+
+\[
+A(Q)A(P)\le V(Q,P)^2=V(Q,K)^2\le A(K)^2.
+\]
+
+Mögling's theorem, applied in the original Euclidean coordinates, yields
+`R(K)≤2A(K)/A(Q)`. For the diameter endpoints and highest/lowest points,
+`A(Q)` is half the diameter-box area. In the unit-box normalization this
+combines with the corner-product construction to give
+
+\[
+R(K)\le\min\{4A,2M/A\}\le\sqrt{8M}.
+\]
+
+For `M≥6181/10000`, four coefficient estimates and five cap-height intervals
+prove `2A/M>4497/2500`. For smaller `M`, the adaptive square-root estimate is
+already below `10000/4497`. All four discriminants, ten endpoint comparisons,
+and the asymmetric one-variable bound appear in the proof. The new bound
+applies to every convex body and is supplied as a written proof only.
 
 The [complete `9/4` pen-and-paper proof](sharp-two-cap-bound.md) normalizes
 a diameter-aligned bounding rectangle to the unit square with a full
@@ -173,6 +201,25 @@ obstacle vanishes for strictly convex maximizers, extending the earlier
 smooth positive-curvature measure balance. These first-order conditions do
 not establish global optimality of the candidate.
 
+### Movable contacts and smooth-extremizer restrictions
+
+The [moving-contact continuation](free-contact-continuation.md) allows the
+shoulder points, flanks, and outer cage to move with an algebraically defined
+parameter. It proves a unique optimum over the entire union of those cages,
+including asymmetric competitors inside each cage. The key new estimate is
+`d²A(K_b)/db²>7/2` at fixed minimum triangle area. The optimizer is algebraically
+specified and strictly improves the original rational body. The common
+triangle-area level, reflected shoulder coupling, and cage condition remain
+restrictions; this is not a global classification.
+
+The [smooth-extremizer note](global-deformation-continuation.md) proves that a
+positively curved `C²` local maximizer must have an interval of active frames.
+For an analytic positively curved maximizer, every frame must be active.
+A constant optimal aspect then forces a disk, and an explicit seventh-harmonic
+deformation shows that a disk is not locally maximal. The remaining analytic
+case has varying aspect; no exclusion of that case or all smooth maximizers
+is claimed.
+
 ## 4. Earlier geometric tools retained
 
 For every fixed rational polygon, a minimum enclosing right triangle has a
@@ -212,8 +259,8 @@ scalar identities and inequalities from the two-cap upper bound.
 
 The new continuum body's construction and area integration, the
 prescribed-side geometric theorem, the `9/4` upper bound and equality analysis,
-the earlier body-level `12/5` bound, fixed-cage
-optimality, curvature obstacle, and the global attainment/contact/finite
+the earlier body-level `12/5` bound, the adaptive bound below `2.224`,
+fixed- and moving-cage optimality, smooth-extremizer restrictions, curvature obstacle, and the global attainment/contact/finite
 approximation theorems remain written proofs. The polygon's shoelace value
 also still needs identification with its actual convex-hull Lebesgue measure
 in Lean. No scalar lemma is presented as a completed body-level theorem.
@@ -242,17 +289,20 @@ Mögling's factor-two theorem for quadrilaterals, as reported by
 [Thäle](https://doi.org/10.1007/s00022-025-00783-4). We did not newly prove
 either input or establish that this composite bound is the best available
 in the literature. Both the `12/5` and `9/4` hand proofs are independent of
-those inputs.
+those inputs. The latest adaptive bound uses Mögling's quadrilateral theorem
+but does not use the Fodor–Grundbacher approximation bound.
 
 ## Reading order
 
-1. [Exact continuum witness and complete hand proof](continuum-sharp-candidate.md).
-2. [Complete `9/4` pen-and-paper proof and equality classification](sharp-two-cap-bound.md).
-3. [Prescribed side, thin bodies, attainment, and finite grid error](prescribed-side-and-flat-limit.md).
-4. [Global contact conditions and polygon approximation](sharp-global-analysis.md).
-5. [Fixed-cage optimum and nonsmooth curvature condition](extremal-stationarity.md).
+1. [Universal adaptive bound below `2.224`](adaptive-direction-bound.md).
+2. [Exact continuum witness and complete hand proof](continuum-sharp-candidate.md).
+3. [Sharp `9/4` diameter-frame theorem](sharp-two-cap-bound.md).
+4. [Moving-contact optimum](free-contact-continuation.md) and
+   [fixed-cage/curvature proof](extremal-stationarity.md).
+5. [Smooth-extremizer restrictions](global-deformation-continuation.md),
+   [global contact conditions](sharp-global-analysis.md), and
+   [thin bodies and attainment](prescribed-side-and-flat-limit.md).
 6. [Earlier 64-gon proof](refined-roof.md), [polygon reduction](geometry-reduction.md),
    and [analytic smoothing](smooth-counterexamples.md).
 7. [Literature audit](literature-audit.md), [numerical audit](global-search-notes.md),
-   [support-height search](beyond-roof-search.md),
-   and [formalization boundaries](STATUS.md).
+   [support-height search](beyond-roof-search.md), and [formalization boundaries](STATUS.md).

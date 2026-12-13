@@ -168,3 +168,48 @@ not presented as a new unrestricted lower witness.
 
 No Lean files were edited or added for this continuation. No Lean/Lake,
 build, compilation, Comparator, kernel replay, or CI was run.
+
+## Adaptive directions, moving contacts, and smooth restrictions
+
+The adaptive upper bound `C_*≤10000/4497<2.224` was independently read by
+the root and a second research agent. The geometric review checked that
+the parallel-support quadrilateral is bounded, that the mixed-area
+identity holds even for redundant support constraints, and that the
+right-triangle enclosure is constructed in the original Euclidean
+coordinates. No claim that arbitrary affine maps preserve right angles
+is used. Mögling's classical factor-two quadrilateral theorem is an
+explicit input; its original proof is not reproduced here.
+
+The root replayed all four discriminants, ten endpoint square-root bounds,
+the asymmetric one-variable inequality, and the final rational comparisons
+using exact fractions. The written proof supplies the identities and
+inequalities themselves. The exhaustive cap-height cases and their
+threshold overlaps were checked independently. The coefficient statement
+at `M=0` is written in undivided form, avoiding an unnecessary division.
+
+The moving-contact proof was reviewed for its first-derivative cancellation,
+common-tangent second-variation identity, implicit flank derivatives, and
+strict area convexity. The root also checked the displayed rational
+antiderivative and flank derivative identities symbolically. The wider
+interval `1.09≤b≤1.0921` received an independent geometric review: both
+joins persist, the negative orientation chart is covered by an exact
+reflected parabolic witness, and the fixed-cage comparison transfers with
+truncation at `X=0.4`. The initial parabolic extension is shown redundant
+by curvature; an earlier height comparison that fails over the wider
+interval is not used. The curvature statement is explicitly restricted
+to the portion needed before the shoulder contact. None of these checks
+supplies a reduction of unrestricted maximizers to the moving-cage class.
+
+The smooth-extremizer restrictions were independently reviewed by the root
+and the adaptive-bound author. The review covered the nondegenerate contact
+map, the image-of-nowhere-dense-set lemma, analytic continuation, Fourier
+multipliers, and uniform localization of the optimizing aspect in the disk
+perturbation. Constant aspect forces a disk in the stated regularity class,
+and the explicit seventh harmonic improves the disk. Variable aspect remains
+unresolved; the note does not exclude all analytic or strictly convex
+maximizers.
+
+Only manuscripts and research/status metadata changed. No Lean files were
+added or edited, and no Lean/Lake execution, build, compilation, Comparator,
+kernel replay, or CI was run. Exact and symbolic development checks are not
+premises of the printed hand proofs or evidence of Lean verification.

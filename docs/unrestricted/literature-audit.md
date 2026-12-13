@@ -155,3 +155,28 @@ improves the upper result to `R(K)<9/4` and, by the proved attainment theorem,
 Searches for Linderholm/right-triangle enclosure together with `9/4` and
 `2.25` did not locate a primary source asserting this result. This remains
 a limited literature search, not an exhaustive priority or best-known claim.
+
+## Adaptive quadrilateral continuation
+
+The [adaptive-direction proof](adaptive-direction-bound.md) now gives
+`C_right≤10000/4497<2.224`. Unlike the preceding diameter-only arguments,
+it uses the classical theorem that every convex quadrilateral admits a
+containing right triangle of at most twice its area. This is attributed to:
+
+W. Mögling, *Über ein Problem von Linderholm: Konvexen Vierecken
+umbeschriebene rechtwinklige Dreiecke*, Wissenschaftliche Zeitschrift der
+Pädagogischen Hochschule Erfurt/Mühlhausen, Mathematisch-Naturwissenschaftliche
+Reihe **27** (1991), 7–19.
+
+The theorem's scope and this bibliographic record were checked again in
+the introduction and reference 9 of Thäle's
+[primary publisher article](https://link.springer.com/article/10.1007/s00022-025-00783-4).
+The original Mögling article was not located or independently read. Its
+theorem is a cited input, and the present note does not claim to reproduce
+that part of the argument. The parallel-support mixed-area comparison and
+the ensuing cap inequalities are supplied in full.
+
+Additional searches for enclosing right triangles, convex quadrilaterals,
+Mögling, and the new numerical range did not establish an existing sharp
+unrestricted theorem. This remains a limited literature audit. No priority,
+best-known-bound, or full-solution claim follows from it.

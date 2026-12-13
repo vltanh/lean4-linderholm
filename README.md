@@ -7,11 +7,15 @@ Full written research proof and a **complete uncompiled Lean proof draft** of th
 The [unrestricted research extension](docs/unrestricted/README.md) credits the
 November 2026 preprint disproving the original factor-two assertion and proves
 a stronger continuum lower bound and a universal upper bound:
-**2.02648738 < C_* < 9/4 = 2.25**. The
-[new pen-and-paper proof](docs/unrestricted/sharp-two-cap-bound.md)
-applies to every planar convex body and establishes the sharp constant
-`9/4` when the triangle's legs must follow a diameter frame. The strict
-unrestricted inequality also uses the proved attainment theorem.
+**2.02648738 < C_* ≤ 10000/4497 < 2.224**. The
+[new pen-and-paper bound](docs/unrestricted/adaptive-direction-bound.md)
+combines the cap argument with an adaptive quadrilateral enclosure, using
+Mögling's classical factor-two theorem for quadrilaterals. The earlier
+[diameter-frame theorem](docs/unrestricted/sharp-two-cap-bound.md) remains
+sharp at `9/4` under its directional restriction. A separate
+[moving-contact theorem](docs/unrestricted/free-contact-continuation.md)
+proves a unique optimum over a specified union of contact cages; this class
+has not been shown to contain an unrestricted maximizer.
 The continuum construction's complete
 hand proof covers every triangle orientation and gives an exact minimum for
 the stated body. Global results include attainment of the unrestricted supremum, a

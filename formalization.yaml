@@ -1,4 +1,4 @@
-version: v0.9
+version: v0.10
 project:
   name: 'Sharp constant-width triangle enclosures: research and Lean draft'
   description: Complete written research proof and complete uncompiled Lean source draft of both sharp
@@ -166,17 +166,20 @@ alignment:
 acknowledgements: Lean, Mathlib, and the Palomar template and metadata standards. Earlier literature is
   credited in the manuscript bibliography.
 unrestricted_extension:
-  name: Universal 9/4 upper bound, sharp diameter frame, and continuum obstruction
+  name: Adaptive bound below 2.224, moving-contact optimum, and continuum obstruction
   literature_correction: >-
     The factor-two conjecture was already disproved in John W. G. Seamons's
     unrefereed 10 November 2026 preprint, DOI 10.5281/zenodo.24095174. The
     original disproof and point-product method are credited to that source.
   mathematical_results:
+    - Every planar convex body has R(K) <= 10000/4497 < 2.224 by an adaptive quadrilateral and cap hand proof; Mögling's classical quadrilateral theorem is an explicitly cited input.
+    - A unique algebraically specified optimizer maximizes R over an explicit union of moving contact cages; the common area level and contact geometry remain restrictions.
+    - A positively curved C2 local maximizer has an interval of active frames; analyticity forces every frame active, and constant aspect then forces a disk, which is not locally maximal.
     - Every planar convex body has R(K) < 9/4 by a complete pen-and-paper proof; prior attainment gives C_* < 9/4.
     - The enclosure constant is exactly 9/4 if the triangle legs must follow a diameter frame; equality classification gives rhombi.
     - An explicit pentagon shows that the minimum-area-rectangle frame alone requires ratio at least (4+8 sqrt(2))/7, while that pentagon has an oblique cover of ratio below 2.
     - Every planar convex body has a containing right triangle of area at most 12/5 times its own area, by a complete diameter and two-cap hand proof.
-    - The proved unrestricted bracket is 2.02648738 < C_* < 2.25; its endpoints do not match.
+    - The proved unrestricted bracket is 2.02648738 < C_* <= 10000/4497 < 2.224; its endpoints do not match.
     - Explicit continuum convex body with exact minimum right-triangle area 2M and R > 2.02648738, proved by all-orientation envelopes and rational area bounds.
     - New explicit integer 64-gon with 2.0264864 < R < 2.0264865, exceeding the cited 32-gon's upper bound.
     - Explicit real-analytic positively curved convex counterexample with R > 2.02.
@@ -219,6 +222,8 @@ unrestricted_extension:
     scalar regions, and the concluding ratio arithmetic.
     The later sharp diameter-frame 9/4 theorem and its equality analysis are
     supplied as pen-and-paper proofs only, with no additional Lean source.
+    The adaptive bound below 2.224, moving-cage optimum, and smooth-extremizer
+    restrictions likewise remain written proofs with no new Lean code.
   remaining_formalization:
     - Identify the polygon shoelace area with actual convex-hull Lebesgue measure and package the ratio theorem.
     - Identify the smoothing Hessian and formalize analytic-boundary and curvature conclusions.
@@ -227,6 +232,7 @@ unrestricted_extension:
     - Formalize the cap geometry and complete scalar assembly for the body-level universal 12/5 upper bound.
     - Formalize the later single-cap square-factor proof, sharp 9/4 diameter-frame bound, and equality analysis; these remain written proofs.
     - Formalize the fixed-cage optimality theorem and nonsmooth curvature-obstacle theorem, currently supplied as written proofs.
+    - Formalize the adaptive quadrilateral/mixed-area bound below 2.224, the moving-contact optimum, and smooth-extremizer restrictions.
     - Elaborate, compile, inspect transitive axioms, and run the comparator when authorized.
   verification: >-
     Exact rational and symbolic development checks and source review only.
@@ -239,6 +245,9 @@ unrestricted_extension:
     source embeds all row data and does not invoke an external checker.
     Constant-width target definitions and prior proof modules are preserved.
   documents:
+    - docs/unrestricted/adaptive-direction-bound.md
+    - docs/unrestricted/free-contact-continuation.md
+    - docs/unrestricted/global-deformation-continuation.md
     - docs/unrestricted/README.md
     - docs/unrestricted/continuum-sharp-candidate.md
     - docs/unrestricted/sharp-two-cap-bound.md

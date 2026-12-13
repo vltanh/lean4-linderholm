@@ -129,3 +129,20 @@ As requested, this continuation supplies the pen-and-paper argument first.
 No Lean files were edited or added. The existing supporting cap module
 still concerns the earlier `12/5` argument; it is not a formalization of the
 new theorem. The sharp unrestricted constant remains undetermined.
+
+
+### Adaptive bound and moving contacts: further written proofs
+
+The latest hand proof gives `C_*≤10000/4497<2.224`. It combines the cap
+argument with mixed-area comparison to an inscribed quadrilateral and
+Mögling's classical quadrilateral enclosure theorem. Four negative
+discriminants, ten endpoint inequalities, and the asymmetric scalar bound
+are displayed in the manuscript. This theorem has no new Lean source.
+
+Two further written results establish a unique optimum over an explicit
+union of moving contact cages and restrictions on smooth local maximizers.
+The former permits moving shoulders and asymmetric competitors within each
+cage, but retains its area-level and contact restrictions. The latter does
+not exclude every smooth extremizer. Neither determines the unrestricted
+sharp constant. All existing Lean files, targets, comparators, and dependency
+pins are unchanged. No build, compilation, kernel replay, or CI was run.

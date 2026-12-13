@@ -5,6 +5,7 @@
 | Result | Evidence and scope |
 | --- | --- |
 | Original factor-two conjecture is false | Seamons's credited November 2026 preprint; primary paper read and exact certificate checked |
+| Every body has R(K)≤10000/4497<2.224 | Complete adaptive quadrilateral/mixed-area argument and full-range cap estimates; uses Mögling's classical quadrilateral theorem, explicitly credited |
 | Every body has R(K)<9/4; the attained supremum also obeys C_*<9/4 | Complete single-cap square-factor proof, paired fourth-power identity, equality classification, and an explicit better triangle for every equality rhombus; strict supremum uses the earlier attainment theorem |
 | The diameter-frame enclosure constant is exactly 9/4 | Universal construction and an explicit square for which both diameter frames attain 9/4 |
 | Every planar convex body has R(K)≤12/5 | Complete diameter normalization, three-point cap proof, and four-region scalar hand proof; no symmetry or boundary restriction |
@@ -18,6 +19,8 @@
 | Unrestricted supremum is attained | Complete written proof excluding degeneration and applying Hausdorff compactness |
 | Contact-hull theorem and smooth measure balance | Complete written necessary conditions; no symmetry reduction assumed |
 | Continuum candidate uniquely maximizes R over every P₄⊆L⊆Q | Complete forced-envelope and area-change hand proof; includes asymmetric and smaller-triangle-area competitors; anchors and five cage supports are fixed |
+| Unique optimum over an explicit union of moving cages | Complete written first/second variation proof, algebraic isolation, and uniform transfer to every convex competitor in the stated class; no unrestricted reduction |
+| Smooth local maximizers require intervals of active frames | Complete contact-hull/regularity argument; analytic positive curvature forces all frames active; constant aspect then forces a disk, explicitly shown nonmaximal |
 | Nonsmooth curvature obstacle and strictly convex measure balance | Complete written necessary conditions, including bodies with corners; no sufficient/global optimality claim |
 | Global finite-accuracy reductions | Explicit polygon and rational-grid error bounds; fixed-N algebraicity in principle; optimizations not executed |
 | Exact unrestricted sharp constant and extremizers | Still undetermined in this work |
@@ -26,7 +29,7 @@ The lower constructions improve the specific published 32-gon. The continuum
 body also improves the earlier 64-gon. The numerical value near
 2.02648739024 is only a roof-family candidate. It is not a new disproof of Linderholm's original assertion.
 
-The current proved bracket is **2.02648738 < C_* < 2.25**. The upper bound
+The current proved bracket is **2.02648738 < C_* ≤ 10000/4497 < 2.224**. The upper bound
 and lower construction do not match, so they do not determine the sharp constant.
 
 ## Lean source coverage
@@ -63,7 +66,7 @@ so the drafted bound has an explicit positive area gap of two.
 3. Formalize the complete polygon contact-cell reduction and the global
    Hausdorff/density consequences if those written results are selected for
    further formalization. Their supporting algebra is already drafted.
-4. Formalize the continuum convex body and its area integral, and the prescribed-side, thin-body, attainment, contact, and global finite-approximation geometric theorems. Formalize the cap geometry, universal `9/4` bound and its equality analysis, the earlier `12/5` bound, fixed-cage optimality, and the curvature obstacle. The scalar modules do not assert those body-level conclusions.
+4. Formalize the continuum convex body and its area integral, and the prescribed-side, thin-body, attainment, contact, and global finite-approximation geometric theorems. Formalize the cap geometry, universal `9/4` bound and its equality analysis, the earlier `12/5` bound, fixed- and moving-cage optimality, the curvature obstacle, the adaptive quadrilateral bound below `2.224`, and the smooth-extremizer restrictions. The scalar modules do not assert those body-level conclusions.
 5. Elaborate and compile the source, repair issues, run both configured
    comparators, inspect transitive axioms, and independently check the proof.
 
